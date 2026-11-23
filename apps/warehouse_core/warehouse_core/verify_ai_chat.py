@@ -17,6 +17,7 @@ from warehouse_core.ai import AIUnavailable
 
 class AllowanceFixture(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(frappe.conf, {"vectoria_enabled": 1}))
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.ledger = ai_chat.chat_allowance.Allowance(Path(folder.name) / "quota.sqlite3", lambda: 10000)

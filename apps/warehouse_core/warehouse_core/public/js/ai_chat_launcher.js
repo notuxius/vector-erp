@@ -1,6 +1,19 @@
 // Keep the launcher and pending error receipts available on every Desk page.
 (() => {
     const asset = frappe.boot.vector_ai_chat_asset;
+    if (frappe.boot.vector_flow_chat && !document.getElementById("vector-flow-launcher")) {
+        const button = document.createElement("button");
+        button.id = "vector-flow-launcher";
+        button.className = "vector-flow-launcher";
+        button.type = "button";
+        button.setAttribute("data-flow-toggle", "");
+        button.setAttribute("aria-haspopup", "dialog");
+        const label = __("Open Flow");
+        button.setAttribute("aria-label", label);
+        button.innerHTML = frappe.utils.icon("sparkles", "lg", "", "", "", true);
+        document.body.append(button);
+        frappe.vector_tooltip(button, label);
+    }
     if (!asset || document.getElementById("vector-ai-launcher")) return;
     const feedbackApi = "warehouse_core.warehouse_core.doctype.vectoria_feedback.vectoria_feedback.";
     const queueKey = "vectoria-errors:" + encodeURIComponent(frappe.boot.user.name) + "/";

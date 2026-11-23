@@ -8,13 +8,9 @@ Vector ERP is a local business management system powered by ERPNext, with a Ukra
 
 The **MTech Telegram bot** runs on Cloudflare Workers + D1 at `https://mtech-telegram-bot.notuxius.workers.dev`, using Telegram webhooks and a durable notification queue. Its source is in `services/telegram_worker`; shared Ukrainian content remains in `services/telegram_bot/content.json`. Run `npm test` in the Worker directory for behavioral parity, transaction, concurrency, and webhook checks. The Python simulator remains available with `python -m services.telegram_bot simulate`. The former Docker poller is stopped; do not start it while the cloud webhook is active. See the [Ukrainian setup and operations guide](docs/telegram-bot.uk.md).
 
-The owner’s Telegram `/ai question` uses the relay and spending gateway on
-Contabo VPS 6. Model calls use the configured ERP budget. Direct `/ai залишки` lookups
-remain available when AI spending is blocked. It shares the ERP ledger and never puts the OpenAI
-key in Cloudflare. See [pilot setup and current acceptance status](docs/telegram-ai-pilot.uk.md).
-The dedicated Telegram ERP Reader account can query stock, reservations, and
-permitted knowledge articles through two restricted APIs. Use `/ai залишки`
-or `/ai залишки: item name`; edits, payments, and order access are blocked.
+Vectoria is paused by default in Desk and in the Telegram Worker. Flow is the AI
+chat on the laptop demo. Telegram continues to handle customer requests and
+deliver spending alerts. See the [archived pilot and restoration steps](docs/telegram-ai-pilot.uk.md).
 The owner's **Вектор ERP** menu provides separate buttons for direct stock,
 product search, AI questions, and knowledge questions. Search/AI buttons accept
 the next message without a command prefix; customer drafts remain separate.
@@ -89,7 +85,9 @@ Chart redraws safely replace temporary animation SVGs when the window or chart c
 
 Tutorial videos are removed across Desk: onboarding thumbnails/players, video help links, and Item/BOM video help. Written onboarding instructions, actions, and progress remain available. The install/migrate hook clears both onboarding video fields, and `public/js/tutorial_media.js` prevents tutorial media from rendering or loading again, including lazily loaded help.
 
-The demo uses Ukrainian (`uk`) for the system and Administrator interface. Vector ERP includes over 18,600 catalog entries covering navigation, forms, reports, settings, imports, printing, help text and validation messages across Frappe and ERPNext. Technical identifiers, product names and business records remain unchanged. The catalog combines a pinned community translation with the installed Ukrainian pack and project corrections; some inherited wording is machine-translated and may need proofreading. See [catalog provenance, coverage and maintenance](apps/warehouse_core/warehouse_core/translation_sources/PROVENANCE.md). Each user can select their language in **Мої налаштування → Мова**; **Налаштування системи → Мова** controls the fallback.
+The demo uses Ukrainian (`uk`) for the system and Administrator interface. Vector ERP includes over 20,000 catalog entries covering navigation, forms, reports, settings, imports, printing, help text and validation messages across Frappe and ERPNext. Technical identifiers and business records remain unchanged. The catalog combines a pinned community translation with the installed Ukrainian pack and project corrections. Each user can select their language in **Мої налаштування → Мова**. **Налаштування системи → Мова** controls the fallback. See [catalog provenance, coverage and maintenance](apps/warehouse_core/warehouse_core/translation_sources/PROVENANCE.md).
+
+Studio's home, app dialog and editor navigation use the active language. Flow's chat and settings also use the active language. Review new and changed screens on every update. The laptop release checks the installed versions, the packaged Ukrainian dictionary, and newly untranslated catalog entries.
 
 Ukrainian Desk loads the current site translation catalog as a versioned browser resource. Catalog changes, including saved Translation overrides, get a new URL on the next normal refresh. If the resource fails to load, Desk retries with translations in the page. Run `node scripts/check_desk_translations.cjs` against the laptop demo to verify caching and fallback.
 
@@ -130,11 +128,11 @@ The first run downloads ERPNext, builds our app into the image, and creates the 
 - Site name inside containers: `frontend`
 - Local image: `vector-erp:0.1.0`. The Dockerfile pins the upstream image digest for ERPNext 16.60.0 and Frappe 16.60.2; the version tag alone has served different framework versions. Desk update notices are available to Administrator and users with the System Manager role.
 
-**Local testing and remote releases.** On the configured Windows demo, run `.\scripts\erp.ps1 autodeploy` once. The watcher starts now and at sign-in. The watcher needs Git, Node.js and Python with Kyiv time zone data (the project virtual environment includes it). While Docker Desktop and the demo are running, it checks the ERP app, infrastructure, Compose, gateway, relay, Telegram Worker and shared bot content every 20 seconds, including uncommitted edits. Two matching scans trigger one build. It backs up the site with files and the spending ledger, applies the local migration, and verifies login, installed code, rollback-only transactions and the spending guard. Only the VPS runs the live Telegram relay and enables AI spending.
+**Local testing and remote releases.** On the configured Windows demo, run `.\scripts\erp.ps1 autodeploy` once. The watcher starts now and at sign-in. The watcher needs Git, Node.js and Python with Kyiv time zone data (the project virtual environment includes it). While Docker Desktop and the demo are running, it checks the ERP app, infrastructure, Compose, gateway, relay, Telegram Worker and shared bot content every 20 seconds, including uncommitted edits. Two matching scans trigger one build. It backs up the site with files and the spending ledger, applies the local migration, and verifies login, installed code, rollback-only transactions and the spending guard. The VPS runs the live Telegram relay. The laptop can enable spending through the same guard for the opt-in local Flow pilot. See [AI spending control](docs/ai-spending-control.uk.md).
 
 Test at [the local dashboard](http://localhost:8080/desk/operations-overview). Get the verified semantic release version with `python scripts/local_release.py --candidate`. Versions start at `0.1.1` and the patch number increases automatically for each changed deployment (`0.1.2`, `0.1.3`, …); an unchanged, healthy deployment keeps its version. Release-script changes also trigger verification. The persistent counter is `.artifacts/local-release/version.json`: preserve it alongside release records when moving the laptop environment. Failed attempts consume a number but have no verified release ID; inspect `.artifacts/local-release/deploy.log`, fix the issue or run `python scripts/local_release.py` to retry. The watcher leaves a stopped demo stopped. To disable it, remove **Vector ERP local deploy** from the Windows Startup folder and sign out.
 
-The **About System** dialog shows the semantic release version in the **Vector ERP** row. The release build embeds that version in the ERP image and verifies it before publishing a candidate.
+For a release that needs a minor or major bump, run `python scripts/local_release.py --version MAJOR.MINOR.PATCH` on the laptop, using a version newer than the current counter. The **About System** dialog shows the semantic release version in the **Vector ERP** row. The release build embeds that version in the ERP image and verifies it before publishing a candidate. Tag stable releases as `vMAJOR.MINOR.PATCH` after approval.
 
 After the owner accepts that version, use `python scripts/local_release.py --pack RELEASE_ID` (for example, `--pack 0.1.1`) to export the **tested images**, their digests and the matching ERP and Telegram Worker sources into `.artifacts/local-release/RELEASE_ID/`. Tested image tags use the same version, such as `vector-erp:tested-0.1.1`; `release.json` records the version and original source/image digests for integrity checks. The `0.1.0` Compose tags remain mutable runtime aliases, not release identifiers. A stale version is rejected. On Contabo (`vector-erp-vps6`, project `/opt/vector-erp`):
 
@@ -172,26 +170,14 @@ Only the web interface is published, bound to `127.0.0.1`. This is a local evalu
 
 ## Implementation approach
 
-The local AI gateway uses a $7 usage budget. It sends private Telegram alerts at
-75% and 95% and reserves estimated costs before accepting a request. The 95%
-cutoff is $6.65. The gateway uses its persistent usage ledger without checking
-provider funding or grant dates. It also enforces pricing verification and
-holds for uncertain requests. See [AI spending control](docs/ai-spending-control.uk.md).
-The round **✦** button at the bottom right of Desk opens **Vectoria ✦ AI-assistant** (Ukrainian: **Векторія ✦ ШІ-помічниця**).
-Its default **Залишки та база знань** mode routes quantities to live stock and specifications or procedures to approved articles. A mixed question checks both sources. A product name alone prompts for a choice. Stock cards show on-hand quantities,
-physical reservations, production demand and incoming purchase quantities within
-the user's record and field permissions. Filter searches work without AI; natural
-language filter extraction uses the existing spending gateway and receives no
-inventory rows. See [product and parts availability](docs/product-availability.uk.md).
-Simple stock requests and item codes bypass the model. Article answers and
-customer drafts use accessible, current, published articles approved for AI
-use. The article lookup skips generation when it finds no permitted sources.
-General chat and business-record writes remain disabled. See [AI chat](docs/ai-chat.uk.md).
-Follow-up questions use up to five recent exchanges in session-bound server
-memory with a 30-minute TTL. Historical answers are context, not factual sources;
-changed or revoked KB sources invalidate the conversation before reuse.
-All AI features must use `warehouse_core.ai.generate_text`; do not add direct
-OpenAI clients to the ERP or expose the key to browsers.
+On sites configured with the supervised Flow service, users with Flow access
+can open its panel on the current Desk page with **Open Flow** at the bottom
+right. Flow also has a [standalone page on the laptop](http://localhost:8080/flow). The existing
+[Knowledge Base](http://localhost:8080/desk/knowledge-base) continues to use its
+article permissions. The laptop Flow pilot uses the guarded GPT-6 Luna model.
+All model calls must pass through the internal spending gateway.
+See [AI spending control](docs/ai-spending-control.uk.md) and the
+[archived Vectoria chat guide](docs/ai-chat.uk.md).
 
 The current client questionnaire is [open questions in Ukrainian](docs/moysklad-questionnaire.uk.md); [confirmed sales and reservation answers](docs/client-answers-2026-10-20.uk.md) are kept separately. Preserve question IDs when recording subsequent answers.
 

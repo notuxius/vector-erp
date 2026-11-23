@@ -1,0 +1,825 @@
+1 edit,1 правка
+1 file changed,1 змінений файл
+1 hit,1 збіг
+1 model,1 модель
+1 record,1 запис
+1 result,1 результат
+403: Permission Denied,403: Доступ заборонено
+"<span class=""h4""><b>Flow</b></span>","<span class=""h4""><b>Потік</b></span>"
+"<span class=""h4""><b>Manage</b></span>","<span class=""h4""><b>Керування</b></span>"
+A global skill named “{0}” already exists.,Глобальна навичка «{0}» вже існує.
+A helper model handles approvals.,Допоміжна модель керує підтвердженнями.
+A key is saved. Paste a new one to replace it.,"Ключ збережено. Вставте новий, щоб замінити його."
+A message can carry at most {0} attachments.,До повідомлення можна додати щонайбільше {0} вкладень.
+A moment's thought,Хвилина на роздуми
+A project skill named “{0}” already exists.,Навичка проєкту «{0}» вже існує.
+"A short name with underscores, like close_overdue_orders.","Коротка назва з підкресленнями, наприклад close_overdue_orders."
+A sub-agent's thread opens here.,Тут відкривається гілка підагенту.
+AI API Key,Ключ API ШІ
+AI Settings,Налаштування ШІ
+API Parameters,Параметри API
+API Resource,Ресурс API
+API URL,URL API
+API key,Ключ API
+API key (if it needs one),Ключ API (за потреби)
+API key {0}(optional){1},Ключ API {0}(необов’язково){1}
+Abort,Перервати
+Actions agents can take.,"Дії, доступні агентам."
+Add Component,Додати компонент
+Add a model from {0},Додати модель від {0}
+Add a skill,Додати навичку
+Add custom endpoint,Додати власну кінцеву точку
+Add endpoint,Додати кінцеву точку
+Add it to the running turn,Додати до поточного запиту
+Add model,Додати модель
+"Add one in Models first, such as OpenAI's text-embedding-3-small.","Спочатку додайте модель у розділі «Моделі», наприклад text-embedding-3-small від OpenAI."
+Add people…,Додати людей…
+Add the {0},Додати {0}
+Add to chat,Додати до чату
+Add to the default prompt,Додати до стандартної інструкції
+Added to the prompt of every new chat.,Додається до інструкції кожного нового чату.
+Adds to prompt,Доповнює інструкцію
+Agent preset,Набір налаштувань агента
+Agent presets,Набори налаштувань агентів
+Agent: shared by everyone. User: one person only.,Агент: спільна для всіх. Користувач: лише для однієї людини.
+Agent: {0},Агент: {0}
+Agents this one can hand a task to.,"Агенти, яким можна передати завдання."
+All knowledge bases,Усі бази знань
+Allow Guest Access,Дозволити гостьовий доступ
+An admin needs to connect a provider first.,Спочатку адміністратор має підключити постачальника.
+Answer the approval before sending another message.,"Підтвердьте дію, перш ніж надсилати наступне повідомлення."
+"Any server that speaks the OpenAI API, such as vLLM, LM Studio or a LiteLLM proxy.","Будь-який сервер, сумісний з OpenAI API, наприклад vLLM, LM Studio або проксі LiteLLM."
+Anyone chatting with the agent can start it by typing /skill: and its name.,"Будь-хто в чаті з агентом може запустити навичку, ввівши /skill: і її назву."
+App Export Settings,Налаштування експорту застосунку
+App Export is enabled,Експорт застосунку увімкнено
+App Home,Головна сторінка застосунку
+"App Name must be lowercase, with hyphens instead of spaces or punctuation.",Назва застосунку має бути в нижньому регістрі. Замість пробілів і розділових знаків використовуйте дефіси.
+App Options,Параметри застосунку
+App Route,Маршрут застосунку
+App Title,Заголовок застосунку
+Applies to new chats and the current one.,Діє в нових і поточному чатах.
+Apply 1 edit to {0}?,Застосувати 1 правку до {0}?
+Apply {0} edits to {1}?,Застосувати правки ({0}) до {1}?
+Approval Mode,Режим підтвердження
+Approval mode,Режим підтвердження
+Approval mode: {0},Режим підтвердження: {0}
+Approve,Підтвердити
+Approve {0}?,Підтвердити {0}?
+Ask an administrator to enable an agent.,Попросіть адміністратора увімкнути агента.
+Ask flow…,Запитайте Потік…
+Ask for approval,Запитати підтвердження
+Ask for changes,Запросити зміни
+Ask the user before it runs.,Запитати користувача перед запуском.
+Ask {0}…,Запитайте {0}…
+Asks before changing anything.,Запитує підтвердження перед будь-якою зміною.
+Asks before edits and commands.,Запитує підтвердження перед змінами та командами.
+Attach images,Додати зображення
+Attached: {0},Вкладення: {0}
+Auto Sync,Автоматична синхронізація
+Auto fetch data on load,Автоматично отримувати дані під час завантаження
+Auto sync,Автоматична синхронізація
+Auto-approve,Автоматичне підтвердження
+Available to All Agents,Доступно всім агентам
+Available to all agents,Доступно всім агентам
+Back to Dashboard,Повернутися до огляду
+Back to chat,До чату
+Back to models,До моделей
+Back to presets,До наборів налаштувань
+Back to skills,До навичок
+Back to {0},Назад до {0}
+Bad response,Невдала відповідь
+Balanced depth,Збалансована глибина
+Bases,Бази знань
+Block,Блок
+Boolean,Логічне значення
+Branch from before your last message,Створити гілку перед останнім повідомленням
+Browse…,Огляд…
+Called APIs,Виклики API
+Called {0},Викликано {0}
+Calling API,Виклик API
+Cancelled by user,Скасовано користувачем
+Cannot be 0. Using the default.,Значення не може бути 0. Використано стандартне.
+Change key,Змінити ключ
+Change the {0},Змінити {0}
+Change working directory,Змінити робочу папку
+Chat deleted,Чат видалено
+Chat name,Назва чату
+Chat options,Параметри чату
+Chat renamed,Чат перейменовано
+Chats,Чати
+Checking {0}…,Перевірка {0}…
+Choose Model,Вибрати модель
+Choose a project folder before sending a message.,"Виберіть папку проєкту, перш ніж надсилати повідомлення."
+Choose a project folder to start,"Виберіть папку проєкту, щоб почати"
+Choose a provider,Виберіть постачальника
+Choose an agent,Виберіть агента
+Choose the agent,Виберіть агента
+Choose the model,Виберіть модель
+Chunk Count,Кількість фрагментів
+Chunk Index,Індекс фрагмента
+Chunk Overlap,Перекриття фрагментів
+Chunk Size,Розмір фрагмента
+Chunk overlap,Перекриття фрагментів
+Chunk size,Розмір фрагмента
+Chunking,Поділ на фрагменти
+Chunks,Фрагменти
+Close file,Закрити файл
+Close panel,Закрити панель
+Close sidebar,Закрити бічну панель
+"Comes with an app, so greyed-out fields can't be changed.","Поля, позначені сірим, постачаються із застосунком і доступні лише для перегляду."
+Commands,Команди
+Compacting context,Стиснення контексту
+Complete sign-in,Завершити вхід
+Component ID,Ідентифікатор компонента
+Connect,Підключити
+Connect a provider,Підключити постачальника
+Connect a provider to get started.,"Підключіть постачальника, щоб почати."
+"Connect a provider, then add the models chats can use.",Підключіть постачальника й додайте моделі для чатів.
+Connect model providers,Підключити постачальників моделей
+Connect provider,Підключити постачальника
+Connect {0},Підключити {0}
+Connected,Підключено
+Connecting…,Підключення…
+Connection OK,З’єднання в порядку
+Container (c),Контейнер (c)
+Content Fields,Поля вмісту
+Content fields,Поля вмісту
+Context Window,Вікно контексту
+Context compacted ({0}),Контекст стиснено ({0})
+Context used,Використано контексту
+Conversations,Розмови
+Copied,Скопійовано
+Copy JSON,Копіювати JSON
+Copy code,Копіювати код
+Copy link,Копіювати посилання
+Copy response,Копіювати відповідь
+Core tools and the built-in prompt.,Основні інструменти й вбудована інструкція.
+Could not load the page.,Не вдалося завантажити сторінку.
+Could not prepare {0}: {1},Не вдалося підготувати {0}: {1}
+Could not save feedback.,Не вдалося зберегти відгук.
+Couldn't save it. Please try again.,Не вдалося зберегти. Спробуйте ще раз.
+Create a key in the {0} and paste it here.,Створіть ключ у {0} і вставте його сюди.
+Create a new key,Створити новий ключ
+Create a preset,Створити набір налаштувань
+Created records,Створені записи
+Creating records,Створення записів
+Cron expression,Вираз cron
+Current context,Поточний контекст
+Custom endpoint,Власна кінцева точка
+Custom instructions,Власні інструкції
+Custom instructions saved,Власні інструкції збережено
+"Custom instructions, defaults and theme","Власні інструкції, стандартні параметри й тема"
+Custom provider,Власний постачальник
+Declined: {0},Відхилено: {0}
+Decrease font size,Зменшити розмір шрифту
+Defaults for new chats.,Стандартні параметри для нових чатів.
+Defaults to the page title. Use {{ }} for dynamic data,Стандартно використовується заголовок сторінки. Для динамічних даних використовуйте {{ }}.
+Definition,Визначення
+Delete App,Видалити застосунок
+Delete chat?,Видалити чат?
+Delete preset?,Видалити набір налаштувань?
+Delete skill?,Видалити навичку?
+Delete this provider?,Видалити цього постачальника?
+Delete this {0}?,Видалити {0}?
+Delete workspace?,Видалити робочу область?
+Deleted records,Видалені записи
+Deleting records,Видалення записів
+Denied by user,Відхилено користувачем
+Denied {0},Відхилено {0}
+Describe what you want instead…,Опишіть бажані зміни…
+Description (LLM-facing),Опис для мовної моделі
+Description (for the model),Опис для моделі
+Diffs,Відмінності
+Disable word wrap,Вимкнути перенесення рядків
+Discard changes?,Відкинути зміни?
+Disconnect,Від’єднати
+Doc event,Подія документа
+Document List,Список документів
+Document Resource,Ресурс документа
+"Does quick side jobs, like chat titles. A cheaper model saves credits.","Виконує короткі допоміжні завдання, наприклад називає чати. Дешевша модель зменшує витрати."
+Download JSON,Завантажити JSON
+Draft Blocks,Чернетки блоків
+Drag to resize · double-click to reset,"Перетягніть, щоб змінити розмір. Двічі клацніть, щоб скинути."
+Drop files to attach,Перетягніть сюди файли для вкладення
+Drops the built-in guidance. Project context and skills stay.,"Вилучає вбудовану інструкцію, зберігаючи контекст проєкту й навички."
+Edit App,Редагувати застосунок
+Edit Code,Редагувати код
+Edit model,Редагувати модель
+Edit preset,Редагувати набір налаштувань
+Edit provider,Редагувати постачальника
+Edited files,Змінені файли
+Editing file,Редагування файла
+Editor,Редактор
+Embedding,Векторне подання
+Embedding Dimension,Розмірність вектора
+Embedding Model,Модель векторизації
+Embedding dimension,Розмірність вектора
+Embedding model,Модель векторизації
+Empty folder,Порожня папка
+Enable App Export,Увімкнути експорт застосунку
+Enable an agent,Увімкнути агента
+Enter callback URL,Введіть URL зворотного виклику
+"Enter it here, not in the chat",Введіть тут
+Every Flow user,Усі користувачі Потоку
+"Every agent can use it, not only the ones it is added to.",Доступна для всіх агентів незалежно від призначення.
+"Every model is set, but no agent is enabled.","Моделі налаштовано, але жодного агента ще не увімкнено."
+Every step and what it cost in tokens,Кожен крок і його витрати в токенах
+Everything from this point is removed from the conversation. Changes made by tools are not reverted.,"Повідомлення від цього місця буде вилучено. Зміни, які внесли інструменти, збережуться."
+Everything the model has,Увесь контекст моделі
+Export App,Експортувати застосунок
+Export app changes to an existing Frappe App,Експортувати зміни до наявного застосунку Frappe
+Exported to the app's files,Експортовано у файли застосунку
+Extension error: {0},Помилка розширення: {0}
+Extensions,Розширення
+Extensions reloaded: none loaded,Перезавантаження розширень завершено. Розширень немає.
+Extensions reloaded: {0},Перезавантажено розширень: {0}
+"Extra LiteLLM params sent with every call to this model. Anyone who can use Flow can read them, so keep keys out.","Додаткові параметри LiteLLM для кожного виклику цієї моделі. Їх можуть читати всі користувачі Потоку, тож не додавайте сюди ключі."
+Extra Params,Додаткові параметри
+Extra params,Додаткові параметри
+Extra thorough,Дуже докладно
+Extracted Text,Витягнутий текст
+Favicon,Значок сайту
+Feedback Comment,Коментар до оцінки
+Feedback Rating,Оцінка відгуку
+File Path,Шлях до файла
+Finding APIs,Пошук API
+Finding DocTypes,Пошук типів документів
+Finishing sign-in…,Завершення входу…
+Flow,Потік
+Flow Agent,Агент Потоку
+Flow Agent Knowledge Base,База знань агента Потоку
+Flow Agent Memory,Пам’ять агента Потоку
+Flow Agent Skill,Навичка агента Потоку
+Flow Agent Sub Agent,Підагент Потоку
+Flow Agent Tool,Інструмент агента Потоку
+Flow Knowledge Base,База знань Потоку
+Flow Knowledge Chunk,Фрагмент бази знань Потоку
+Flow Knowledge Settings,Налаштування баз знань Потоку
+Flow Knowledge Settings Required,Потрібно налаштувати бази знань Потоку
+Flow Knowledge Source,Джерело знань Потоку
+Flow Model,Модель Потоку
+Flow Provider,Постачальник Потоку
+Flow Run,Виконання Потоку
+Flow Server,Сервер Потоку
+Flow Server Run,Запуск на сервері Потоку
+Flow Session,Сеанс Потоку
+Flow Session Attachment,Вкладення сеансу Потоку
+Flow Session Message,Повідомлення сеансу Потоку
+Flow Settings,Налаштування Потоку
+Flow Skill,Навичка Потоку
+Flow Tool,Інструмент Потоку
+Flow Trigger,Тригер Потоку
+Flow User,Користувач Потоку
+Flow chat,Чат Потоку
+Flow could not start,Не вдалося запустити Потік
+Flow could not start.,Не вдалося запустити Потік.
+Flow could not start. Reload the page to try again.,Не вдалося запустити Потік. Перезавантажте сторінку та спробуйте ще раз.
+"Flow currently supports PNG, JPEG, GIF, WebP, and BMP images only.","Потік підтримує зображення у форматах PNG, JPEG, GIF, WebP і BMP."
+Flow is in beta and can make mistakes,Потік у бета-версії й може помилятися
+Flow menu,Меню Потоку
+Flow settings,Налаштування Потоку
+Flow workspace,Робочий простір Потоку
+Open Flow,Відкрити Потік
+Page Title cannot be empty or contain slashes.,Заголовок сторінки не може бути порожнім або містити скісні риски.
+Route {0} is already used by: {1},Маршрут {0} уже використовується для: {1}
+Vectoria is paused.,Векторію призупинено.
+"Follow the system, or pick one.",Використовуйте системну тему або виберіть іншу.
+Font weight,Насиченість шрифту
+"For anything else, like Ollama, LM Studio or a gateway, pick OpenAI-compatible endpoint or LiteLLM proxy and set its Base URL.","Для Ollama, LM Studio чи шлюзу виберіть кінцеву точку, сумісну з OpenAI, або проксі LiteLLM і задайте базовий URL."
+Found APIs,Знайдені API
+Found DocTypes,Знайдені типи документів
+Frappe App,Застосунок Frappe
+Frappe App (for export),Застосунок Frappe для експорту
+Frappe Studio,Студія Frappe
+Function Name,Назва функції
+Function name,Назва функції
+General Access,Загальний доступ
+General access,Загальний доступ
+Get a key,Отримати ключ
+Go to Desk,Перейти до робочого столу
+Go to prompt,До інструкції
+Good response,Вдала відповідь
+Group and sort,Групування й сортування
+"Hello, {0}","Вітаю, {0}"
+Helper Model,Допоміжна модель
+Helper model,Допоміжна модель
+Hide code,Приховати код
+Hide files,Приховати файли
+Hide sidebar,Приховати бічну панель
+How Flow looks.,Вигляд Потоку.
+How many steps the agent may take before giving up.,Скільки кроків агент може виконати за одну спробу.
+Import Path,Шлях імпорту
+Import path,Шлях імпорту
+In one list,Єдиним списком
+Increase font size,Збільшити розмір шрифту
+Initial Value,Початкове значення
+Input,Вхідні дані
+Input Name,Назва вхідного параметра
+Inputs,Вхідні параметри
+Instructions agents can use for specific tasks.,"Інструкції, які агенти можуть використовувати для окремих завдань."
+Interface,Інтерфейс
+Interrupt the running turn,Перервати поточний запит
+Interrupted by user,Перервано користувачем
+Is Disabled,Вимкнено
+Is Running,Виконується
+It is hidden once saved.,Після збереження ключ буде приховано.
+Keep editing,Продовжити редагування
+Keeps Flow's built-in guidance and adds yours.,Зберігає вбудовану інструкцію Потоку та додає вашу.
+Know-how the agent can use when a task calls for it.,"Знання, які агент може застосувати, коли цього потребує завдання."
+Knowledge,Знання
+Knowledge Bases,Бази знань
+Knowledge base,База знань
+Knowledge bases,Бази знань
+Knowledge settings,Налаштування баз знань
+Last Fired At,Останнє спрацювання
+Last Interaction On,Остання взаємодія
+Last Synced At,Остання синхронізація
+Last Task Type,Тип останнього завдання
+Last fired,Останнє спрацювання
+Last synced,Остання синхронізація
+Last updated,Останнє оновлення
+Leave empty for local runtimes,Залиште порожнім для локальних середовищ
+Leave empty to keep the saved key,"Залиште порожнім, щоб зберегти поточний ключ"
+Leave empty to use the default.,Залиште порожнім для стандартного значення.
+Let the provider decide,За рішенням постачальника
+LiteLLM proxy,Проксі LiteLLM
+Live updates are unavailable for this conversation. Reopen it to refresh.,"Оновлення наживо недоступні для цієї розмови. Відкрийте її знову, щоб оновити."
+Loaded skills,Завантажені навички
+Loading more…,Завантаження ще…
+Loading skill,Завантаження навички
+Loading…,Завантаження…
+Local Ollama,Локальна Ollama
+"Lowercase letters, digits, and single hyphens.","Малі латинські літери, цифри й одинарні дефіси."
+Max,Макс.
+Max Iterations,Максимум ітерацій
+Max iterations,Максимум ітерацій
+Memories,Пам’ять
+Memory Limit,Ліміт пам’яті
+Metadata JSON,Метадані JSON
+Minimal,Мінімально
+Model ID,Ідентифікатор моделі
+Model and thinking,Модель і міркування
+Model calls,Виклики моделей
+Models,Моделі
+More matches not shown — narrow the search,"Щоб побачити інші збіги, уточніть пошук"
+More matches than shown — keep typing to narrow.,"Уточніть пошук, щоб побачити інші збіги."
+More providers,Інші постачальники
+New App,Новий застосунок
+New Page,Нова сторінка
+New chat,Новий чат
+New chat in {0},Новий чат у {0}
+New key for {0},Новий ключ для {0}
+New preset,Новий набір налаштувань
+New skill,Нова навичка
+New tab,Нова вкладка
+New workspace,Нова робоча область
+No agents found,Агентів не знайдено
+No chats match,Чатів за запитом не знайдено
+No chats yet,Чатів ще немає
+No chats yet — start one.,Чатів ще немає. Почніть розмову.
+No extended thinking,Без розширених міркувань
+No file open,Жодного файла не відкрито
+No files here,У цій папці немає файлів
+No folder dialog on this host — use /cwd <path> instead.,Вибір папки на цьому хості недоступний. Скористайтеся /cwd <path>.
+No global skills yet.,Глобальних навичок ще немає.
+No limit,Без обмеження
+No matches,Збігів немає
+No matching agents,Немає агентів за запитом
+No matching apps found,Застосунків за запитом не знайдено
+No matching chats,Немає чатів за запитом
+No matching commands,Немає команд за запитом
+No matching files,Немає файлів за запитом
+No matching levels,Немає рівнів за запитом
+No matching models,Немає моделей за запитом
+No matching presets,Немає наборів налаштувань за запитом
+No matching skills,Немає навичок за запитом
+No models available,Немає доступних моделей
+No models yet,Моделей ще немає
+No models yet.,Моделей ще немає.
+No other models from {0},Інших моделей від {0} немає
+No providers found,Постачальників не знайдено
+No providers yet,Постачальників ще немає
+No records,Немає записів
+No skills,Немає навичок
+No skills in {0} yet.,Навичок у {0} ще немає.
+No uncommitted changes,Усі зміни зафіксовано
+No {0} yet.,Поки що немає: {0}.
+Not a git repository,Папка поза репозиторієм Git
+Not connected,Без підключення
+Not every skill is shown: this folder has too many entries.,Через велику кількість елементів у папці показано лише частину навичок.
+Not needed for local servers such as Ollama.,"Не потрібно для локальних серверів, наприклад Ollama."
+Nothing sent yet.,Ще нічого не надіслано.
+Object,Об’єкт
+"Ollama, LM Studio, or any OpenAI-compatible URL","Ollama, LM Studio або будь-який URL, сумісний з OpenAI"
+On Complete,Після завершення
+On Error,У разі помилки
+On Success,У разі успіху
+One line on what this covers and when to use it.,"Одним рядком опишіть, що охоплює ця навичка й коли її використовувати."
+"One per line (or comma separated). Each id needs a prefix, e.g. {0}.","По одному в рядку або через кому. Кожен ідентифікатор потребує префікса, наприклад {0}."
+One short fact.,Один короткий факт.
+Only for a proxy or a self-hosted server.,Лише для проксі або власного сервера.
+Only people you add,"Лише люди, яких ви додали"
+"Only run when this is true, for example doc.status == ""Open"". A multi-line condition must set result to True or False.","Виконується лише за істинної умови, наприклад doc.status == ""Open"". У кількох рядках задайте для result значення True або False."
+Only the owner of this chat can send messages.,Лише власник цього чату може надсилати повідомлення.
+Only {0} can send messages in this chat.,Лише {0} може надсилати повідомлення в цьому чаті.
+Open in new tab,Відкрити в новій вкладці
+Open panel,Відкрити панель
+Open the Desk,Відкрити робочий стіл
+Open the sign-in page,Відкрити сторінку входу
+OpenAI-compatible endpoint,"Кінцева точка, сумісна з OpenAI"
+Order by,Сортувати за
+Owner (you),Власник (ви)
+Page Script,Сценарій сторінки
+Page Title,Заголовок сторінки
+Page URL,URL сторінки
+Paste the key,Вставте ключ
+Paste your API key,Вставте ключ API
+Paste your key,Вставте свій ключ
+Pending Questions,Запитання без відповіді
+Pick a model,Виберіть модель
+Pick a {0} model,Виберіть модель від {0}
+Pick answers,Виберіть відповіді
+"Pick one of the provider's models, or type any other id. Without a provider, add its prefix: anthropic/claude-sonnet-4-6.",Виберіть модель постачальника або введіть інший ідентифікатор. Без постачальника додайте префікс: anthropic/claude-sonnet-4-6.
+"Pick one, then add the models chats can use.","Виберіть постачальника, а потім додайте моделі для чатів."
+Pick the model chats start with.,Виберіть стандартну модель для нових чатів.
+Please try again.,Спробуйте ще раз.
+Preparing {0},Підготовка {0}
+Preset deleted,Набір налаштувань видалено
+Preset saved,Набір налаштувань збережено
+Project · {0},Проєкт · {0}
+Prompt,Інструкція
+Prompt Template,Шаблон інструкції
+Prompt template,Шаблон інструкції
+Providers,Постачальники
+Providers and their models.,Постачальники та їхні моделі.
+Publish App,Опублікувати застосунок
+Publish Page,Опублікувати сторінку
+Publishing App...,Публікація застосунку…
+Publishing Page...,Публікація сторінки…
+"Python, with the logic in a main() function.",Код Python із логікою у функції main().
+Quick reasoning,Швидкі міркування
+Ran code,Виконано код
+Ran commands,Виконано команди
+Ran document actions,Виконано дії з документами
+Ran reports,Виконано звіти
+Ran sub-agents,Запущено підагентів
+Re-import server extensions,Повторно імпортувати серверні розширення
+Read APIs,Прочитано API
+Read DocType meta,Прочитано метадані типів документів
+Read files,Прочитано файли
+Read pages,Прочитано сторінки
+Read records,Прочитано записи
+Read the screen,Прочитати екран
+Reading DocType meta,Читання метаданих типу документа
+Reading an API,Читання API
+Reading file,Читання файла
+Reading page,Читання сторінки
+Reading records,Читання записів
+Reading screen,Читання екрана
+Ready to use,Готово до використання
+Rebuild started,Перебудову розпочато
+Recent chats,Останні чати
+Reconcile started,Звіряння розпочато
+Refresh models,Оновити моделі
+Refresh providers,Оновити постачальників
+Reload extensions,Перезавантажити розширення
+Reload page,Перезавантажити сторінку
+Remove attachment,Видалити вкладення
+Remove from queue,Вилучити з черги
+Remove quote,Видалити цитату
+Remove reference,Видалити посилання
+Remove {0},Видалити {0}
+Remove {0}'s access,Відкликати доступ для {0}
+Removed from agent memory.,Видалено з пам’яті агента.
+Rename chat,Перейменувати чат
+Rename workspace,Перейменувати робочу область
+Renamed,Перейменовано
+Renaming,Перейменування
+Render this page for logged-out visitors. Its layout and script become publicly readable; data it fetches depends on the data source permissions,Показувати сторінку відвідувачам без входу. Її макет і сценарій стають загальнодоступними. Доступ до даних залежить від прав доступу до джерела.
+Replace file,Замінити файл
+Replace the default prompt,Замінити стандартну інструкцію
+Replaces prompt,Замінює інструкцію
+Reply in short sentences. Prefer Python over shell scripts.,Відповідай короткими реченнями. Віддавай перевагу Python перед сценаріями оболонки.
+Request failed,Помилка запиту
+Requires Confirmation,Потрібне підтвердження
+Requires confirmation,Потрібне підтвердження
+Resource Type,Тип ресурсу
+Resources,Ресурси
+Resync,Синхронізувати повторно
+Resync started,Повторну синхронізацію розпочато
+Retry {0},Повторити {0}
+Retrying,Повторна спроба
+Reusable instructions the agent can load.,"Багаторазові інструкції, які може завантажити агент."
+Revert Changes,Скасувати зміни
+Reviewer,Рецензент
+Rewind,Повернутися назад
+Rewind to this message,Повернутися до цього повідомлення
+Rewind to this message?,Повернутися до цього повідомлення?
+Run an agent when a document changes or on a schedule.,Запускайте агента за розкладом або при зміні документа.
+Run as,Запустити від імені
+Run failed,Помилка виконання
+Run in Background,Виконувати у фоновому режимі
+Run in background,Запустити у фоновому режимі
+"Run it in a background job, for slow tools.",Виконувати повільні інструменти у фоновому завданні.
+Run this command?,Виконати цю команду?
+Running code,Виконання коду
+Running command,Виконання команди
+Running document actions,Виконання дій з документами
+Running report,Виконання звіту
+Running {0},Виконання {0}
+Runs,Виконання
+Runs everything without asking.,Виконує всі дії без підтвердження.
+Save (⌘S),Зберегти (⌘S)
+Save API key,Зберегти ключ API
+Save changes,Зберегти зміни
+Save first,Спершу збережіть
+Saved a password,Пароль збережено
+Saved as {0},Збережено як {0}
+Saved memory,Збережений спогад
+Saved setups for new chats. Pick the one to use.,Збережені налаштування для нових чатів. Виберіть потрібний набір.
+Saved straight into the field. The assistant and this chat never see it.,Зберігається безпосередньо в полі. Помічник і чат не отримають значення.
+Saved to agent memory for everyone.,Збережено в спільній пам’яті агента.
+Saved to your memory: the assistant uses it in your chats.,Збережено у вашій пам’яті. Помічник використовуватиме це у ваших чатах.
+Saving a password,Збереження пароля
+Saving memory,Збереження в пам’яті
+Scroll to bottom,Прокрутити до кінця
+Search API Key,Ключ API для пошуку
+Search API key,Ключ API для пошуку
+Search Provider,Постачальник пошуку
+Search Type,Тип пошуку
+Search agents…,Шукати агентів…
+Search chats,Шукати чати
+Search chats…,Шукати чати…
+Search files,Шукати файли
+Search models…,Шукати моделі…
+Search or type a model id,Знайдіть або введіть ідентифікатор моделі
+Search pages,Пошук сторінок
+Search presets…,Шукати набори налаштувань…
+Search properties,Пошук властивостей
+Search skills…,Шукати навички…
+Searched attachments,Пошук у вкладеннях завершено
+Searched code,Пошук у коді завершено
+Searched knowledge,Пошук у базі знань завершено
+Searched the docs,Пошук у документації завершено
+Searched the web,Пошук в інтернеті завершено
+Searching attachments,Пошук у вкладеннях
+Searching code,Пошук у коді
+Searching knowledge,Пошук у базі знань
+Searching the docs,Пошук у документації
+Searching the web,Пошук в інтернеті
+Searching…,Пошук…
+Select (v),Вибір (v)
+Select App,Вибрати застосунок
+Select a changed file to review its diff,"Виберіть змінений файл, щоб переглянути відмінності"
+Select a file to view or edit it,Виберіть файл для перегляду або редагування
+Selected Model,Вибрана модель
+Select…,Виберіть…
+Send it now,Надіслати зараз
+Server Tool,Серверний інструмент
+Server URL,URL сервера
+"Server scripts are off on this bench, so these can't run: {0}.",На цьому сервері серверні сценарії вимкнено. Неможливо запустити: {0}.
+"Server scripts are off on this bench, so this tool can't run.","Цей інструмент не запуститься, бо серверні сценарії вимкнено."
+Session,Сеанс
+Set route variable values here to preview page data,"Задайте значення змінних маршруту, щоб переглянути дані сторінки"
+Set the reasoning effort,Задати глибину міркувань
+Share chat,Поділитися чатом
+"Sharing ""{0}""",Спільний доступ до «{0}»
+Show all {0} files,Показати всі файли ({0})
+Show code,Показати код
+Show each step separately,Показувати кожен крок окремо
+Show files,Показати файли
+Show less,Показати менше
+Show {0} more,Показати ще {0}
+Show {0} more ({1} remaining),Показати ще {0} (залишилося {1})
+Sign in,Увійти
+Signed in as,Ви увійшли як
+Skill,Навичка
+Skill deleted,Навичку видалено
+Skill management is turned off by this daemon's policy.,Політика цієї служби вимикає керування навичками.
+Skill saved,Навичку збережено
+Skills,Навички
+Source Processing,Обробка джерела
+Source Run,Виконання джерела
+Source type,Тип джерела
+Sources,Джерела
+Sources Processing,Обробка джерел
+Sources agents can search.,"Джерела, у яких агенти можуть шукати."
+Standard preset,Стандартний набір налаштувань
+Start a chat in a folder to see its skills.,"Почніть чат у папці, щоб побачити її навички."
+Start a fresh conversation,Почати нову розмову
+Starting…,Запуск…
+Steer,Спрямувати відповідь
+Stopped — model hit its length limit,Зупинено через обмеження довжини моделі
+Stopped — token budget reached,Зупинено через вичерпання бюджету токенів
+Stopped — turn limit reached,Зупинено через обмеження кількості кроків
+String,Рядок
+Studio,Студія
+Studio AI Message,Повідомлення ШІ в Студії
+Studio AI Session,Сеанс ШІ в Студії
+Studio App,Застосунок Студії
+Studio App File,Файл застосунку Студії
+Studio Component,Компонент Студії
+Studio Component Input,Вхідний параметр компонента Студії
+Studio Page,Сторінка Студії
+Studio Page Resource,Ресурс сторінки Студії
+Studio Page Variable,Змінна сторінки Студії
+Studio Settings,Налаштування Студії
+Studio User,Користувач Студії
+Studio is not built yet. Run {0} and reload.,Студію ще не зібрано. Виконайте {0} і перезавантажте сторінку.
+Sub-agent,Підагент
+Sub-agent: {0},Підагент: {0}
+Sub-agents,Підагенти
+Suggested replies,Пропоновані відповіді
+Summarize and shrink context,Підсумувати й стиснути контекст
+Summary (for people),Короткий опис для людей
+Summary (human-facing),Короткий опис для людей
+Summary of the chat so far,Підсумок чату
+System Generated,Створено системою
+System prompt,Системна інструкція
+Tab Title,Заголовок вкладки
+Target DocType,Цільовий тип документа
+Test Connection,Перевірити з’єднання
+Test connection,Перевірити з’єднання
+The agent acts as this user. Empty means whoever created the trigger.,"Агент діятиме від імені цього користувача. Порожнє поле означає користувача, який створив тригер."
+The agent is fixed once the conversation starts.,Агент закріплюється на початку розмови.
+The agents you can chat with.,"Агенти, з якими ви можете спілкуватися."
+The chat's model,Модель чату
+The daemon did not report any tools.,Служба не повідомила про жоден інструмент.
+The daemon is running older code than this UI — restart it and retry.,Версія служби старіша за цей інтерфейс. Перезапустіть її та спробуйте знову.
+The key and endpoint come from the provider.,Ключ і кінцева точка беруться з налаштувань постачальника.
+The page you are looking for does not exist.,Такої сторінки немає.
+The selected model cannot view images. Switch to a vision-capable model before sending.,Вибрана модель не підтримує зображення. Перед надсиланням виберіть модель із підтримкою зображень.
+The service agents use to search the web.,"Сервіс, яким агенти користуються для пошуку в інтернеті."
+The size of the chat's text. The rest of Flow scales with it.,Розмір тексту чату. Інші елементи Потоку масштабуються відповідно.
+The steps to follow.,Послідовність дій.
+The weight of the chat's text.,Насиченість тексту чату.
+Thinking,Міркування
+Thinking is encrypted for this model.,Міркування цієї моделі зашифровано.
+"Thinking, not shown by the provider.",Постачальник не показує міркування.
+This app,Цей застосунок
+This app could not start. Please try again later.,Не вдалося запустити застосунок. Спробуйте пізніше.
+This chat keeps the preset it started with. Start a new chat to switch.,"Чат зберігає початковий набір налаштувань. Щоб змінити набір, почніть новий чат."
+Thorough reasoning,Докладні міркування
+Thought,Міркування
+Token Budget,Бюджет токенів
+Token Usage,Використання токенів
+Token budget,Бюджет токенів
+Tokens,Токени
+"Tokens a single run may spend, shared with its sub-agents. Cached reads are not counted.",Спільний ліміт токенів для одного запуску та його підагентів. Читання з кешу не враховуються.
+Tokens used so far,Токенів витрачено
+"Tokens, step by step",Токени за кроками
+Tool,Інструмент
+Tool Call ID,Ідентифікатор виклику інструмента
+Tool Calls,Виклики інструментів
+Transcript,Стенограма
+Transform,Перетворення
+Triggers,Тригери
+Turn off,Вимкнути
+Turn on,Увімкнути
+Turns text into vectors for Knowledge's search. Not offered in chats.,Перетворює текст на вектори для пошуку в базах знань. У чатах ця модель недоступна.
+Unavailable,Недоступно
+Undo rating,Скасувати оцінку
+Ungrouped,Без групи
+Unified view,Об’єднаний вигляд
+Unpublish App,Зняти застосунок із публікації
+Unpublish Page,Зняти сторінку з публікації
+Unsaved Changes,Незбережені зміни
+Unsaved changes — close file,Незбережені зміни. Закрити файл?
+Untitled chat,Чат без назви
+Updated once a day.,Оновлюється раз на день.
+Updated records,Оновлені записи
+Updating records,Оновлення записів
+Uploading {0}%,Вивантаження {0}%
+"Use ""{0}""",Використати «{0}»
+Use a different tab title,Використати інший заголовок вкладки
+Use another provider,Використати іншого постачальника
+Use the typed id,Використати введений ідентифікатор
+Use “{0}”,Використати «{0}»
+User Invocable,Користувач може запускати
+User asked for changes,Користувач запросив зміни
+User invocable,Користувач може запускати
+Variable Type,Тип змінної
+View App,Переглянути застосунок
+View App in Desk,Відкрити застосунок на робочому столі
+View Only,Лише перегляд
+View Page in Desk,Відкрити сторінку на робочому столі
+View in Desk,Переглянути на робочому столі
+View in Flow,Переглянути в Потоці
+View only,Лише перегляд
+Waiting for sign-in…,Очікування входу…
+Web Search,Пошук в інтернеті
+Web search,Пошук в інтернеті
+Web search saved,Налаштування пошуку в інтернеті збережено
+What agents have remembered.,Що агенти зберегли в пам’яті.
+"What is in here, in one line.",Опишіть вміст одним рядком.
+"What the agent can search. Anyone who can use the agent can read them, whatever their own access.",Дані для пошуку. Усі користувачі агента можуть їх прочитати незалежно від своїх прав доступу.
+"What the agent does, and the rules it follows. {{ user }}, {{ full_name }} and {{ today }} are filled in when a chat starts.","Завдання агента та його правила. Значення {{ user }}, {{ full_name }} і {{ today }} підставляються на початку чату."
+"What this agent is for, read by an agent that has it as a sub-agent.","Призначення цього агента для інших агентів, які викликають його як підагента."
+What to ask the agent. {{ doc.name }} inserts the record's name.,Запит для агента. {{ doc.name }} підставляє назву запису.
+What went wrong?,Що пішло не так?
+What went wrong? How should it respond instead?,Що пішло не так? Як слід було відповісти?
+What would you like to build?,Що бажаєте створити?
+What would you like to do?,Що бажаєте зробити?
+"When off, steps are grouped into one line.","Коли вимкнено, кроки згруповано в один рядок."
+Where,Де
+Whitelisted Methods,Дозволені методи
+"Who can use this agent directly; empty means every Flow user. As a sub-agent it works for anyone using an agent that has it. Disabling a role also drops it here, which can leave the agent open to every Flow user.",Хто може користуватись агентом напряму. Порожнє поле дозволяє доступ усім користувачам Потоку. Як підагент він доступний усім користувачам основного агента. Вимкнення ролі видаляє її звідси й може відкрити доступ усім.
+Who can use this model; empty means every Flow user. A sub-agent on it still works for anyone using its agent.,Хто може користуватись моделлю. Порожнє поле дозволяє доступ усім користувачам Потоку. Підагент із цією моделлю доступний усім користувачам основного агента.
+With their own key,З власним ключем
+Worked,Спрацювало
+Worked for {0},Спрацювало для {0}
+Workspace deleted,Робочу область видалено
+Workspace options,Параметри робочої області
+Workspace renamed,Робочу область перейменовано
+Wrap text,Переносити текст
+Write {0}?,Записати {0}?
+Writing file,Запис файла
+Wrote files,Файли записано
+X-High,Надзвичайно високо
+You are a careful reviewer.,Ретельно перевіряй результат.
+You declined this action,Ви відхилили цю дію
+"You don't have any apps yet. Click on the ""+ New App"" button to create a new app","У вас ще немає застосунків. Натисніть «Новий застосунок», щоб створити перший."
+You don't have permission to access this page. Make sure you have the right roles & permissions.,Ви не маєте доступу до цієї сторінки. Перевірте свої ролі й права доступу.
+You stopped after {0},Ви зупинили після {0}
+You stopped this response,Ви зупинили цю відповідь
+Your account and how Flow looks.,Ваш обліковий запис і вигляд Потоку.
+Your account and site settings.,Ваш обліковий запис і налаштування сайту.
+Your changes to this {0} are not saved.,Зміни для {0} не збережено.
+Your edits to this preset have not been saved.,Зміни в цьому наборі налаштувань не збережено.
+Your edits to this skill have not been saved.,Зміни в цій навичці не збережено.
+"Your free AI credits are used up. Grove is coming soon. Until then, connect another provider.",Ваші безкоштовні кредити ШІ вичерпано. Grove з’явиться згодом. Поки що підключіть іншого постачальника.
+"Your free AI credits have expired. Grove is coming soon. Until then, connect another provider.",Термін дії безкоштовних кредитів ШІ минув. Grove з’явиться згодом. Поки що підключіть іншого постачальника.
+aborted,перервано
+agent,агент
+by {0},від {0}
+cancelled,скасовано
+change requested,запитано зміни
+denied,відхилено
+diff,відмінності
+exit {0},код завершення {0}
+file,файл
+full output: {0},повний вивід: {0}
+knowledge base,база знань
+memory,пам’ять
+model,модель
+of {0},з {0}
+on this server,на цьому сервері
+output,вивід
+provider,постачальник
+renamed,перейменовано
+session,сеанс
+shared,спільний доступ
+skill,навичка
+source,джерело
+tool,інструмент
+trigger,тригер
+truncated,скорочено
+{0} API key,Ключ API {0}
+{0} attachment(s),Вкладення: {0}
+{0} cached,{0} з кешу
+{0} chars,{0} симв.
+{0} console,Консоль {0}
+{0} context,Контекст {0}
+{0} deleted,Видалено {0}
+{0} details,Деталі {0}
+{0} done,Завершено {0}
+{0} edits,Правок: {0}
+{0} failed,Не вдалося: {0}
+{0} files changed,Змінених файлів: {0}
+{0} hits,Збігів: {0}
+{0} in,{0} на вході
+{0} in context,{0} у контексті
+{0} is a standard app and can only be edited in developer mode.,{0} — стандартний застосунок. Його можна редагувати лише в режимі розробника.
+{0} is connected,{0} підключено
+{0} is connected for everyone,{0} підключено для всіх
+{0} isn't available to you. Pick a different model.,{0} вам недоступна. Виберіть іншу модель.
+{0} key saved,Ключ {0} збережено
+{0} lines,Рядків: {0}
+{0} matches,Збігів: {0}
+{0} models,Моделей: {0}
+{0} of 1 record,{0} з 1 запису
+{0} of 1 row,{0} з 1 рядка
+{0} of {1} records,Записів: {0} з {1}
+{0} of {1} rows,Рядків: {0} з {1}
+{0} of {1} tools,Інструментів: {0} з {1}
+{0} on,{0} увімкнено
+{0} out,{0} на виході
+{0} records,Записів: {0}
+{0} results,Результатів: {0}
+{0} settings,Налаштування {0}
+{0} tools,Інструментів: {0}
+{0} used,Використано {0}
+{0} · thinking {1},{0} · міркування {1}
+{0}% cached,{0}% з кешу
+“{0}” and its 1 model will be permanently removed.,«{0}» і його модель буде видалено назавжди.
+“{0}” and its full history will be permanently removed.,«{0}» і всю його історію буде видалено назавжди.
+“{0}” and its {1} models will be permanently removed.,«{0}» і всі його моделі ({1}) буде видалено назавжди.
+“{0}” has unsaved changes.,У «{0}» є незбережені зміни.
+"“{0}” leaves the sidebar. Its folder and chats are kept, and the chats move to Ungrouped.","«{0}» зникне з бічної панелі. Папка й чати збережуться, а чати перейдуть до розділу «Без групи»."
+“{0}” will be permanently removed.,«{0}» буде видалено назавжди.
+“{0}” will be removed from disk.,«{0}» буде видалено з диска.
+“{0}” will be removed.,«{0}» буде видалено.
+⏎ send · esc cancel,⏎ надіслати · esc скасувати
+Amending,Внесення змін
+Cancelling,Скасування
+Submitting,Проведення

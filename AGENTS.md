@@ -6,6 +6,7 @@
 
 - Use natural English for English app names, modules, role profiles, package names, and routes (for example, `Warehouse Core`, `warehouse_core`, and `warehouse-core`). Do not transliterate Ukrainian words into English identifiers.
 - Use Ukrainian normally in Ukrainian interface labels and client documentation.
+- For every app or framework update, review new and changed pages in Ukrainian before releasing. Cover navigation, page titles, controls, dialogs, empty states, and validation messages, including standalone apps. Add the strings to the translation catalog in the same change and check the Ukrainian and English pages headlessly on the laptop. Resolve new gaps reported by `warehouse_core.localization.translation_gaps` before regenerating the catalog.
 - Give every new or changed Vector ERP button an icon from the app's Lucide set that matches its action. Update the icon when the action changes, including alternate button states, and preserve accessible labels.
 - Keep the Telegram bot's `/help` current in the same change whenever user-facing menus, commands, workflows, AI capabilities, access, limits, or availability change. Update the shared help text in `services/telegram_bot/content.json`, preserve owner-only AI guidance, verify help against the actual behavior, and update the relevant Telegram documentation before deployment.
 - Use the app's styled tooltip component whenever a tooltip is needed; do not use browser-default `title` tooltips. The top-panel Search and Notifications buttons should have no tooltip; retain their accessible labels.

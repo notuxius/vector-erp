@@ -13,6 +13,17 @@
         return setPinned.call(this, true);
     };
 
+    const makeDockItem = prototype.make_dock_item;
+    prototype.make_dock_item = function (entry) {
+        if (entry.module === "Flow" && entry.link_type !== "URL") return null;
+        return makeDockItem.call(this, entry);
+    };
+    const makeUtility = prototype.make_utility;
+    prototype.make_utility = function (options) {
+        if (options.icon === "flow") return $();
+        return makeUtility.call(this, options);
+    };
+
     let actions;
     let actionHost;
     let labelFrame;
@@ -193,6 +204,7 @@
         sync();
         frappe.app?.sidebar?.dock?.apply_pin();
     });
+    if (frappe.app?.sidebar?.dock?.$items) frappe.app.sidebar.dock.render_entries();
     sync();
     Object.values(frappe.ui.pages || {}).forEach(watchPage);
     window.addEventListener("resize", positionNotifications);

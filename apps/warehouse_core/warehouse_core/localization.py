@@ -11,12 +11,14 @@ from collections import Counter
 from pathlib import Path
 
 import frappe
+from babel.messages.jslexer import unquote_string
 from babel.messages.pofile import read_po
 
 ROOT = Path(__file__).parent
 SOURCES = ROOT / "translation_sources"
 PLACEHOLDER = re.compile(r"\{(?:\d+|[A-Za-z_]\w*)?(?:![rsa])?(?::[^{}]+)?\}|%(?:\([\w]+\))?[-+#0]*\d*(?:\.\d+)?[sdif](?![A-Za-z])")
 HTML_TAG = re.compile(r"<(/?)(a|b|strong|em|i|u|br|p|div|span|code|pre|ul|li|ol|table|tr|td|th|h[1-6]|script|iframe|img|input|button)\b[^>]*>", re.I)
+UI_MESSAGE = re.compile(r"""\b__\(\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')""")
 
 
 def placeholders(text):
@@ -44,7 +46,25 @@ def key(source, context=None):
     return source + ":" + context if context else source
 
 
-def build():
+def flow_messages():
+    """Flow's Vue island and shared chat components sit outside Frappe's main.pot."""
+    repo = Path(frappe.get_app_path("frappe")).parent
+    messages = set()
+    for relative in ("flow/frontend/src", "flow/harness/ui/core/src"):
+        directory = repo / relative
+        assert directory.is_dir(), f"Review Flow translation sources: {relative}"
+        for path in directory.rglob("*"):
+            if path.suffix not in {".js", ".ts", ".vue"}:
+                continue
+            for match in UI_MESSAGE.finditer(path.read_text(encoding="utf-8")):
+                source = unquote_string(match[1])
+                if re.search(r"[a-zA-Z]", source):
+                    messages.add(source)
+    return messages
+
+
+def audit():
+    import erpnext
     from warehouse_core.branding import brand_catalog
 
     translations = {}
@@ -69,7 +89,8 @@ def build():
             translations[key(message.id, message.context)] = (
                 message.id, message.string, message.context or "")
     seen = set()
-    for filename in ("overrides.uk.csv", "supplemental.uk.csv", "navigation.uk.csv", "configuration.uk.csv"):
+    for filename in ("overrides.uk.csv", "supplemental.uk.csv", "navigation.uk.csv",
+                     "configuration.uk.csv", "interfaces.uk.csv"):
         with (SOURCES / filename).open(encoding="utf-8", newline="") as stream:
             for row in csv.reader(stream):
                 if not row:
@@ -82,13 +103,16 @@ def build():
                 assert placeholders(source) == placeholders(translated), f"Placeholder mismatch: {source}"
                 seen.add(identifier)
                 translations[identifier] = (source, translated, context)
-                if filename == "configuration.uk.csv":
+                if filename in {"configuration.uk.csv", "interfaces.uk.csv"}:
                     current[identifier] = (source, context or None)
     preserved = set(json.loads((SOURCES / "keep_english.json").read_text(encoding="utf-8")))
     supplemental = json.loads((SOURCES / "supplemental_sources.json").read_text(encoding="utf-8"))
     for entry in supplemental:
         current[key(entry["source"])] = (normalize(entry["source"]), None)
     for source in json.loads((SOURCES / "navigation_sources.json").read_text(encoding="utf-8")):
+        current[key(source)] = (normalize(source), None)
+    flow = flow_messages()
+    for source in flow:
         current[key(source)] = (normalize(source), None)
     # These JSON descriptions are translated dynamically by ChartWidget and
     # are absent from the upstream gettext catalogs.
@@ -98,14 +122,6 @@ def build():
             source = chart.get("empty_state_message")
             if source:
                 current[key(source)] = (normalize(source), None)
-    english = brand_catalog(translations, current)
-    with (ROOT / "translations" / "en.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, lineterminator="\n")
-        for identifier in sorted(english):
-            source, translated, context = english[identifier]
-            assert placeholders(source) == placeholders(translated), source
-            assert markup(source) == markup(translated), source
-            writer.writerow((source, translated, context) if context else (source, translated))
     missing = [source for identifier, (source, context) in current.items()
                if identifier not in translations and source not in preserved]
     report = {
@@ -117,7 +133,24 @@ def build():
         "missing": sorted(set(missing)),
         "rejected_source_entries": rejected,
         "frappe_version": frappe.__version__,
+        "erpnext_version": erpnext.__version__,
+        "missing_flow_messages": sorted(source for source in flow
+                                        if key(source) not in translations and source not in preserved),
     }
+    english = brand_catalog(translations, current)
+    return translations, english, report
+
+
+def build():
+    translations, english, report = audit()
+    check_gaps(report, coverage())
+    with (ROOT / "translations" / "en.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        for identifier in sorted(english):
+            source, translated, context = english[identifier]
+            assert placeholders(source) == placeholders(translated), source
+            assert markup(source) == markup(translated), source
+            writer.writerow((source, translated, context) if context else (source, translated))
     for source, translated, context in translations.values():
         assert markup(source) == markup(translated), f"HTML tag mismatch: {source}"
     with (ROOT / "translations" / "uk.csv").open("w", encoding="utf-8", newline="") as stream:
@@ -128,6 +161,38 @@ def build():
             writer.writerow((source, translated, context) if context else (source, translated))
     (SOURCES / "coverage.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {k: len(v) if isinstance(v, list) else v for k, v in report.items()}
+
+
+def coverage():
+    return json.loads((SOURCES / "coverage.json").read_text(encoding="utf-8"))
+
+
+def translation_gaps(report=None, baseline=None):
+    """List every uncovered source added since the last reviewed catalog."""
+    report = report or audit()[2]
+    baseline = baseline or coverage()
+    return sorted(set(report["missing"]) - set(baseline["missing"]))
+
+
+def check_gaps(report, baseline):
+    new_missing = translation_gaps(report, baseline)
+    assert not new_missing, f"New untranslated messages: {new_missing[:30]}"
+    assert not report["missing_flow_messages"], f"Untranslated Flow labels: {report['missing_flow_messages'][:30]}"
+    assert not report["rejected_source_entries"], "Source entries require review"
+
+
+def verify_upgrade():
+    """Require locale review on upgrades and reject new untranslated catalog entries."""
+    translations, _, report = audit()
+    baseline = coverage()
+    check_gaps(report, baseline)
+    for app in ("frappe", "erpnext"):
+        version = f"{app}_version"
+        assert report[version] == baseline.get(version), f"Review new {app} pages, then regenerate Ukrainian catalogs"
+    with (ROOT / "translations" / "uk.csv").open(encoding="utf-8", newline="") as stream:
+        packaged = {key(row[0], row[2] if len(row) == 3 else None): row[1] for row in csv.reader(stream) if row}
+    assert packaged == {identifier: row[1] for identifier, row in translations.items()}, "Regenerate the packaged Ukrainian catalog"
+    return {"audited_messages": report["current_messages"], "missing_audited_messages": len(report["missing"])}
 
 
 def verify():
@@ -147,8 +212,4 @@ def verify():
             assert markup(source) == markup(translated), source
             assert actual.get(identifier) == translated.strip(), f"Site translation mismatch: {identifier}"
             seen.add(identifier)
-    report = json.loads((SOURCES / "coverage.json").read_text(encoding="utf-8"))
-    assert not report["missing"], "Untranslated messages remain in the audited source set"
-    assert not report["rejected_source_entries"], "Source entries require review"
-    return {"verified_translations": len(seen), "audited_messages": report["current_messages"],
-            "language": "uk", "missing_audited_messages": 0}
+    return {"verified_translations": len(seen), "language": "uk", **verify_upgrade()}

@@ -114,6 +114,16 @@ docker compose --project-name vector-erp exec -T backend bench --site frontend e
 
 Deploy edited source files in the image before regenerating. Generation is
 never performed by install/migrate hooks and requires no network service.
-Refresh the source audit when upgrading ERPNext; newly introduced strings
-may need translations. Keep terms such as submission = document posting
-(`проведення`) and account = ledger account (`рахунок`) context-sensitive.
+On every Frappe or ERPNext upgrade, review new and changed pages in Ukrainian
+and English, including standalone apps. Run `bench --site frontend execute
+warehouse_core.localization.translation_gaps` in the matching image. Add
+translations at their source and regenerate the catalogs. The release check
+compares the installed versions and generated dictionary, and rejects new
+untranslated entries. The `missing` list in `coverage.json` records existing
+catalog gaps for future translation work. Keep its entries until translated
+or intentionally preserved in `keep_english.json`.
+
+`interfaces.uk.csv` adds Studio and Flow captions. Flow's Vue source lives
+outside the upstream gettext catalog, so the build also scans its source for
+literal translation calls. `infra/patch_studio_translations.py` wires Studio's
+main screens to the signed-in language and rebuilds its frontend.

@@ -107,7 +107,8 @@ export class ReplyTyping {
 function store(env) {
   // Primary reads are required for optimistic concurrency; do not use read replicas here.
   const owner = Number(env.TELEGRAM_STAFF_CHAT_ID);
-  return new Store(env.DB, content, owner, env.AI_PILOT_ENABLED === 'true' ? owner : null);
+  const aiEnabled = env.AI_PILOT_ENABLED === 'true';
+  return new Store(env.DB, content, owner, aiEnabled ? owner : null, !aiEnabled);
 }
 function startTypingTimer(ctx, api, chatId) {
   ctx.waitUntil(api.startTyping(chatId).catch(() => console.error('Typing timer unavailable')));
@@ -142,6 +143,10 @@ export default {
         const bot = store(env);
         const payload = JSON.parse(new TextDecoder().decode(bytes));
         if (payload?.action === 'cloud_usage') return Response.json({ text: await cloudUsage(env) });
+        if (env.AI_PILOT_ENABLED !== 'true') {
+          if (payload?.action === 'claim') return Response.json({ job: null });
+          return new Response('Assistant paused', { status: 409 });
+        }
         if ((await quotaStatus(env)).blocked) return new Response('Unavailable', { status: 503 });
         const result = await new AIQueue(bot, env).bridge(payload);
         const api = new Telegram(env);
@@ -225,7 +230,7 @@ export default {
       const api = new Telegram(env);
       // Start even if an older outgoing message is waiting for a delivery retry.
       const showTyping = chatId => startTypingTimer(ctx, api, chatId);
-      if (!await new AIQueue(bot, env).process(update, showTyping)) await bot.process(update);
+      if (env.AI_PILOT_ENABLED !== 'true' || !await new AIQueue(bot, env).process(update, showTyping)) await bot.process(update);
       ctx.waitUntil(bot.dispatch(api).catch(() => console.error('Outbound dispatch failed; queued items retained')));
       return new Response('OK');
     } catch {

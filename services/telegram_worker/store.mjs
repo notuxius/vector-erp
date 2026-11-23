@@ -4,9 +4,10 @@ import { erpKeyboard, inputKeyboard } from './ai.mjs';
 const nowSeconds = () => Date.now() / 1000;
 const json = JSON.stringify;
 export class Store {
-  constructor(db, content, staffChatId, aiOwnerId = null) {
+  constructor(db, content, staffChatId, aiOwnerId = null, aiPaused = false) {
     this.db = db; this.c = content; this.staff = staffChatId;
     this.aiOwner = Number.isSafeInteger(aiOwnerId) && aiOwnerId > 0 ? aiOwnerId : null;
+    this.aiPaused = aiPaused;
   }
   sql(query, ...values) { return this.db.prepare(query).bind(...values); }
   enqueue(method, payload, requestId = null, now = nowSeconds()) {
@@ -105,6 +106,7 @@ export class Store {
         };
         const customer = {
           staff: chat.id === this.staff, erp: chat.id === this.aiOwner,
+          aiPaused: this.aiPaused && chat.id === this.staff,
           requests: (await this.sql('SELECT id,flow,status,created_at FROM requests WHERE chat_id=? ORDER BY created_ts DESC,id DESC LIMIT 10', chat.id).all()).results,
           subscribed,
           profile: JSON.parse((await this.sql('SELECT data FROM customer_profiles WHERE chat_id=?', chat.id).first())?.data || '{}')
@@ -178,6 +180,17 @@ export class Store {
     if (!await this.acquire('dispatch', owner)) return;
     const deadline = Date.now() + 20000;
     try {
+      if (this.aiPaused && Number.isSafeInteger(this.staff) && this.staff > 0) {
+        await this.db.batch([
+          this.sql("UPDATE ai_jobs SET state='expired' WHERE chat_id=? AND state IN ('pending','running')", this.staff),
+          this.sql(`UPDATE outbox SET status='suppressed',error='Assistant paused'
+            WHERE chat_id=? AND status IN ('pending','failed') AND (
+              json_type(payload,'$._erp_progress') IS NOT NULL OR json_type(payload,'$._erp_result') IS NOT NULL
+              OR EXISTS (SELECT 1 FROM json_each(payload,'$.commands') WHERE json_extract(value,'$.command')='ai')
+              OR EXISTS (SELECT 1 FROM json_tree(payload,'$.reply_markup') WHERE key='callback_data'
+                AND (value LIKE 'erp:%' OR value LIKE '%|erp:%')))`, this.staff)
+        ]);
+      }
       for (let sent = 0; sent < budget && Date.now() < deadline; sent++) {
         const row = await this.sql(`SELECT o.* FROM outbox o WHERE o.status='pending' AND o.available_at<=?
           AND (o.chat_id IS NULL OR NOT EXISTS (SELECT 1 FROM outbox p WHERE p.chat_id=o.chat_id

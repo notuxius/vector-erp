@@ -3,7 +3,8 @@ USER root
 COPY infra/realtime_origin.conf /etc/nginx/conf.d/realtime_origin.conf
 RUN sed -i 's@proxy_set_header Origin .*;@proxy_set_header Origin $realtime_origin;@' /templates/nginx/frappe.conf.template
 COPY infra/patch_realtime.py /tmp/patch_realtime.py
-RUN python /tmp/patch_realtime.py
+RUN python /tmp/patch_realtime.py \
+    && ln -s /home/frappe/frappe-bench/assets sites/assets
 COPY infra/patch_banking.py /tmp/patch_banking.py
 RUN python /tmp/patch_banking.py
 COPY infra/patch_trend_translations.py /tmp/patch_trend_translations.py
@@ -13,7 +14,15 @@ RUN python /tmp/patch_desk_translations.py
 COPY infra/patch_update_notifications.py /tmp/patch_update_notifications.py
 RUN python /tmp/patch_update_notifications.py
 COPY --chown=frappe:frappe apps/warehouse_core /home/frappe/frappe-bench/apps/warehouse_core
+COPY infra/patch_studio_translations.py /tmp/patch_studio_translations.py
+RUN python /tmp/patch_studio_translations.py \
+    && cd apps/frappe/studio/frontend \
+    && node node_modules/vite/bin/vite.js build
+RUN cd apps/frappe/flow && node build-islands.mjs --production
+# Frappe Flow checks stale daemon PIDs when the container restarts.
+RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
 USER frappe
+RUN mkdir -m 700 flow-server
 RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps defusedxml==0.7.1 openpyxl==3.1.5
 RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps -e /home/frappe/frappe-bench/apps/warehouse_core
 RUN env/bin/python -m pip check

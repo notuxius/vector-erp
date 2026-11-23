@@ -50,7 +50,8 @@ def local_guard():
     status = json.loads(output(COMPOSE + ["exec", "-T", "ai-gateway", "python", "-c",
         "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8091/status',timeout=5).read().decode())"]))
     alerts = status["notifications"]
-    require(not status["enabled"] and status["allowance_usd"] > 0 and status["cutoff_percent"] == 95
+    require((not status["enabled"] or status.get("flow_enabled")) and status["allowance_usd"] > 0
+            and status["cutoff_percent"] == 95
             and status["alert_thresholds"] == alerts["thresholds"] == [75, 95]
             and alerts["enabled"] and alerts["configured"] and not alerts["tests_enabled"]
             and alerts["delivered"] > 0 and not alerts["worker_error"], "Local spending guard failed acceptance")
@@ -83,6 +84,7 @@ def deploy(source, version):
     migration = output(COMPOSE + ["ps", "-aq", "create-site"])
     require(output(DOCKER + ["inspect", "-f", "{{.State.ExitCode}}", migration]) == "0", "Site migration failed")
     require("warehouse_core" in output(bench + ["list-apps"]), "Warehouse Core is missing")
+    run(bench + ["execute", "warehouse_core.localization.verify_upgrade"])
     run(bench + ["execute", "warehouse_core.verify.run"])
     run([sys.executable, "scripts/check_local.py"], env=release_env)
     local_guard()
@@ -105,11 +107,16 @@ def platform_digest(tag):
 
 
 def check_running(images):
-    services = ERP + ["ai-gateway"]
+    configured = output(COMPOSE + ["config", "--services"]).splitlines()
+    erp = ERP + (["flow-server"] if "flow-server" in configured else [])
+    services = erp + ["ai-gateway"]
     rows = output(DOCKER + ["inspect", "-f", "{{.ImageManifestDescriptor.Digest}} {{.State.Running}}",
                             *(f"vector-erp-{service}-1" for service in services)]).splitlines()
-    expected = [images[IMAGES[0]] + " true"] * len(ERP) + [images[IMAGES[1]] + " true"]
+    expected = [images[IMAGES[0]] + " true"] * len(erp) + [images[IMAGES[1]] + " true"]
     require(rows == expected, "Running containers do not match the tested local release")
+    if "flow-server" in configured:
+        flow_status = output(COMPOSE + ["exec", "-T", "backend", "bench", "flow-server", "status"])
+        require(flow_status.startswith("flow server running on "), "The local Flow server is not reachable from Desk")
 
 
 def tested_tag(name, version):
@@ -123,12 +130,14 @@ def release_id(record):
     return version
 
 
-def reserve_version():
+def reserve_version(requested=None):
     # Persist before building so a failed deployment never reuses an image tag.
     counter = STATE / "version.json"
     previous = json.loads(counter.read_text()) if counter.exists() else {"version": "0.1.0"}
     major, minor, patch = map(int, release_id(previous).split("."))
-    version = f"{major}.{minor}.{patch + 1}"
+    version = release_id({"version": requested}) if requested is not None else f"{major}.{minor}.{patch + 1}"
+    require(tuple(map(int, version.split("."))) > (major, minor, patch),
+            "Release version must be newer than the last reserved version")
     counter.with_suffix(".tmp").write_text(json.dumps({"version": version}), encoding="utf-8")
     counter.with_suffix(".tmp").replace(counter)
     return version
@@ -160,7 +169,7 @@ def pack(approved):
     print("Local promotion bundle:", folder)
 
 
-def once():
+def once(requested=None):
     with (STATE / "deploy.lock").open("a+b") as lock:
         lock.seek(0)
         deadline = time.monotonic() + 900
@@ -174,7 +183,7 @@ def once():
         source = fingerprint()
         if READY.exists():
             record = json.loads(READY.read_text())
-            if record["source"] == source and record.get("version"):
+            if record["source"] == source and record.get("version") and requested in (None, record["version"]):
                 try:
                     check_running(record["images"])
                 except (RuntimeError, sp.CalledProcessError):
@@ -182,7 +191,7 @@ def once():
                 else:
                     print("Already deployed:", release_id(record))
                     return
-        version = reserve_version()
+        version = reserve_version(requested)
         READY.unlink(missing_ok=True)
         deploy(source, version)
 
@@ -231,7 +240,9 @@ if __name__ == "__main__":
         print(release_id(record))
     elif len(sys.argv) == 3 and sys.argv[1] == "--pack":
         pack(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] == "--version":
+        once(sys.argv[2])
     elif not sys.argv[1:]:
         once()
     else:
-        raise SystemExit("usage: local_release.py [--watch | --candidate | --pack RELEASE_ID]")
+        raise SystemExit("usage: local_release.py [--watch | --candidate | --version RELEASE_ID | --pack RELEASE_ID]")

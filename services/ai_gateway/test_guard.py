@@ -1,12 +1,13 @@
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
-from guard import Blocked, Ledger, MAX_INPUT, MAX_OUTPUT, INPUT_RATE, OUTPUT_RATE, USD, PRICE_VALIDITY
-from server import generate, usage_text
+from guard import Blocked, Ledger, MAX_INPUT, MAX_OUTPUT, INPUT_RATE, OUTPUT_RATE, USD, PRICE_VALIDITY, MODEL
+from server import flow_completion, generate, usage_text
 
 
 class SpendingGuardTests(unittest.TestCase):
@@ -86,6 +87,36 @@ class SpendingGuardTests(unittest.TestCase):
         self.ledger.settle(request, MAX_INPUT, MAX_OUTPUT, MAX_OUTPUT)
         with self.assertRaisesRegex(Blocked, 'cutoff_95_percent'):
             self.ledger.reserve(1)
+
+    def test_flow_settles_stream_usage_and_uses_the_same_cutoff(self):
+        self.enable()
+        payload = {'model': MODEL, 'messages': [{'role': 'user', 'content': 'Hello'}],
+                   'stream': True, 'max_tokens': MAX_OUTPUT + 1, 'service_tier': 'priority'}
+        usage = {'model': MODEL, 'usage': {'prompt_tokens': 10, 'completion_tokens': 4}}
+        stream = b'data: ' + json.dumps(usage).encode() + b'\n\ndata: [DONE]\n\n'
+        provider = Mock(return_value=stream)
+        self.assertEqual(flow_completion(self.ledger, payload, provider), stream)
+        body = provider.call_args.args[0]
+        self.assertEqual(body['service_tier'], 'default')
+        self.assertEqual(body['max_completion_tokens'], MAX_OUTPUT)
+        self.assertEqual(body['stream_options'], {'include_usage': True})
+        self.assertEqual(self.ledger.status()['reserved_usd'], 0)
+        self.assertEqual(self.ledger.status()['accounted_usage_usd'], (10 * INPUT_RATE + 4 * OUTPUT_RATE) / USD)
+        self.fund(spent=int(94.9 * USD))
+        with self.assertRaisesRegex(Blocked, 'next_request_would_cross'):
+            flow_completion(self.ledger, payload, provider)
+        provider.assert_called_once()
+
+    def test_flow_rejects_hosted_tools_and_keeps_a_hold_on_missing_stream_usage(self):
+        self.enable()
+        payload = {'model': MODEL, 'messages': [{'role': 'user', 'content': 'Hello'}], 'stream': True}
+        provider = Mock(return_value=b'data: [DONE]\n\n')
+        with self.assertRaisesRegex(ValueError, 'local function tools'):
+            flow_completion(self.ledger, {**payload, 'tools': [{'type': 'web_search'}]}, provider)
+        provider.assert_not_called()
+        with self.assertRaisesRegex(Blocked, 'provider_outcome_uncertain'):
+            flow_completion(self.ledger, payload, provider)
+        self.assertGreater(self.ledger.status()['reserved_usd'], 0)
 
     def test_concurrent_reservations_cannot_overspend(self):
         self.enable(allowance=USD)

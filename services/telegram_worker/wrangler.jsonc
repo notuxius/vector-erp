@@ -8,7 +8,7 @@
   "preview_urls": false,
   "durable_objects": { "bindings": [{ "name": "REPLY_TYPING", "class_name": "ReplyTyping" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ReplyTyping"] }],
-  "vars": { "BOT_ENABLED": "true", "QUOTA_GUARD_ENABLED": "true", "AI_PILOT_ENABLED": "true" },
+  "vars": { "BOT_ENABLED": "true", "QUOTA_GUARD_ENABLED": "true", "AI_PILOT_ENABLED": "false" },
   "services": [{ "binding": "QUOTA_GUARD", "service": "mtech-quota-guard" }],
   "triggers": { "crons": ["* * * * *"] },
   "observability": { "enabled": false },

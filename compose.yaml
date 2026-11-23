@@ -13,6 +13,7 @@ services:
       - path: .env.telegram
         required: false
     environment:
+      AI_FLOW_ENABLED: ${VECTOR_ERP_LOCAL_FLOW:-false}
       AI_TELEGRAM_ALERTS_ENABLED: "true"
       AI_TELEGRAM_TESTS_ENABLED: "false"
       AI_ALERT_TELEGRAM_USER: notuxius
@@ -49,6 +50,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - flow-runtime:/home/frappe/frappe-bench/flow-server
     environment:
       GUNICORN_TIMEOUT: 240
       DB_HOST: db
@@ -58,6 +60,24 @@ services:
     depends_on:
       configurator:
         condition: service_completed_successfully
+
+  flow-server:
+    image: vector-erp:0.1.0
+    profiles: [local-flow]
+    restart: unless-stopped
+    entrypoint: ["bench", "flow-server", "serve"]
+    command: []
+    environment:
+      FLOW_SERVER_MANAGER: supervisor
+    networks:
+      - frappe_network
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites
+      - logs:/home/frappe/frappe-bench/logs
+      - flow-runtime:/home/frappe/frappe-bench/flow-server
+    depends_on:
+      backend:
+        condition: service_started
 
   configurator:
     image: vector-erp:0.1.0
@@ -79,12 +99,17 @@ services:
         bench set-config -g redis_socketio "redis://$$REDIS_QUEUE";
         bench set-config -gp socketio_port $$SOCKETIO_PORT;
         bench set-config -g chromium_path /usr/bin/chromium-headless-shell;
+        if [[ "$$VECTOR_ERP_LOCAL_FLOW" == true ]]; then
+          bench set-config -g flow_server_url http://backend:8000;
+          bench set-config -g flow_server_manager supervisor;
+        fi;
     environment:
       DB_HOST: db
       DB_PORT: "3306"
       REDIS_CACHE: redis-cache:6379
       REDIS_QUEUE: redis-queue:6379
       SOCKETIO_PORT: "9000"
+      VECTOR_ERP_LOCAL_FLOW: ${VECTOR_ERP_LOCAL_FLOW:-false}
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
@@ -99,6 +124,7 @@ services:
     volumes:
       - sites:/home/frappe/frappe-bench/sites
       - logs:/home/frappe/frappe-bench/logs
+      - flow-runtime:/home/frappe/frappe-bench/flow-server
     entrypoint:
       - bash
       - -ec
@@ -290,6 +316,7 @@ services:
 
 volumes:
   ai-ledger:
+  flow-runtime:
   db-data:
   redis-queue-data:
   sites:

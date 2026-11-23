@@ -8,6 +8,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener
 
 import frappe
+from frappe.utils import cint
 
 from warehouse_core import chat_allowance
 from warehouse_core.telegram_access import USER as TELEGRAM_USER
@@ -32,10 +33,21 @@ def require_desk_user():
     return user
 
 
+def require_vectoria_user():
+    if not cint(frappe.conf.get("vectoria_enabled")):
+        frappe.throw(frappe._("Vectoria is paused."), frappe.PermissionError)
+    return require_desk_user()
+
+
 def boot_session(bootinfo):
-    bootinfo.vector_ai_chat = frappe.get_cached_value(
+    bootinfo.vector_ai_chat = bool(cint(frappe.conf.get("vectoria_enabled"))) and frappe.get_cached_value(
         "User", frappe.session.user, "user_type"
     ) == "System User"
+    bootinfo.vector_flow_chat = (
+        not bootinfo.vector_ai_chat
+        and frappe.conf.get("flow_server_manager") == "supervisor"
+        and bool(frappe.has_permission("Flow Session", "read"))
+    )
     if bootinfo.vector_ai_chat:
         bootinfo.vector_ai_chat_asset = f"/assets/warehouse_core/js/ai_chat.js?v={_CHAT_ASSET_VERSION}"
         prompts = Path(__file__).with_name("assistant_content") / "quick_inputs.json"
@@ -74,7 +86,7 @@ def context_reset(message):
 
 @frappe.whitelist(methods=["POST"])
 def reset(conversation_id):
-    user = require_desk_user()
+    user = require_vectoria_user()
     try:
         key = memory_key(conversation_id)
     except ValueError:
@@ -92,7 +104,7 @@ def reset(conversation_id):
 
 @frappe.whitelist(methods=["GET"])
 def status():
-    require_desk_user()
+    require_vectoria_user()
     try:
         request = Request("http://ai-gateway:8091/status")
         with build_opener(NoRedirect()).open(request, timeout=3) as response:
@@ -121,13 +133,13 @@ def allowance():
 
 @frappe.whitelist(methods=["POST"])
 def question_usage():
-    state = allowance().status(quota_person(require_desk_user()))
+    state = allowance().status(quota_person(require_vectoria_user()))
     return {"text": chat_allowance.describe(state), **state}
 
 
 @frappe.whitelist(methods=["POST"])
 def usage():
-    user = require_desk_user()
+    user = require_vectoria_user()
     sections = [question_usage()["text"]]
     incidents = []
     if user == "Administrator" or "System Manager" in frappe.get_roles(user):
@@ -147,7 +159,7 @@ def usage():
 
 @frappe.whitelist(methods=["POST"])
 def route(message, previous_mode=None, count_clarification=False):
-    user = require_desk_user()
+    user = require_vectoria_user()
     validate_request(message, [])
     requests = plan(message, previous_mode)
     if not requests and count_clarification in (True, 1, "1"):
@@ -161,7 +173,7 @@ def route(message, previous_mode=None, count_clarification=False):
 
 @frappe.whitelist(methods=["POST"])
 def send(message, history=None, mode="knowledge", conversation_id=None, availability_filters=None, next_page=False):
-    user = require_desk_user()
+    user = require_vectoria_user()
     try:
         validate_request(message, [] if history is None else history)
         if conversation_id is not None:
@@ -190,7 +202,7 @@ def send(message, history=None, mode="knowledge", conversation_id=None, availabi
 
 @frappe.whitelist(methods=["POST"])
 def combined(message, previous_mode=None, conversations=None):
-    user = require_desk_user()
+    user = require_vectoria_user()
     validate_request(message, [])
     requests = plan(message, previous_mode)
     if len(requests) != 2:

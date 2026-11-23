@@ -486,6 +486,33 @@ test('help explains the current menus and shows AI guidance only to the enabled 
   assert.equal(await helpText(123), content.texts.help_staff);
 });
 
+test('paused assistant drops stale buttons and queued work while the bot menu and owner help still work', async () => {
+  const { bot: { db } } = aiFixture();
+  const bot = new Store(db, content, 123, null, true);
+  await bot.sql('INSERT INTO sessions(chat_id,state,updated_at) VALUES(?,?,?)',
+    123, JSON.stringify({ command_menu_version: '18-ai' }), Date.now() / 1000).run();
+  await bot.sql("INSERT INTO ai_jobs VALUES(7,123,'old question','running',1,'old-claim')").run();
+  await bot.enqueue('sendMessage', { chat_id: 123, text: 'Old answer', _erp_result: 7 }).run();
+  await bot.enqueue('sendMessage', { chat_id: 123, text: 'Old menu', reply_markup: erpKeyboard }).run();
+  await bot.process(message(123, '/ai old question'));
+  await bot.process(erpClick('stock', 123));
+  await bot.process(message(123, '/help'));
+  await bot.process(message(123, '/menu'));
+  const sent = [];
+  await bot.dispatch({ call: async (method, payload) => sent.push([method, payload]) }, 25);
+  const notice = content.texts.help_ai_paused;
+  assert.ok(sent.some(([method, payload]) => method === 'answerCallbackQuery' && payload.text === notice));
+  assert.ok(sent.some(([method, payload]) => method === 'sendMessage' && payload.text === notice));
+  assert.ok(sent.some(([method, payload]) => method === 'sendMessage' && payload.text === content.texts.help + '\n\n' + notice));
+  assert.ok(sent.every(([, payload]) => !payload.text?.startsWith('Old')));
+  const menus = sent.filter(([method]) => method === 'setMyCommands');
+  assert.equal(menus.length, 2);
+  for (const [, payload] of menus) assert.deepEqual(payload.commands, menuCommands());
+  assert.deepEqual({ ...await bot.sql('SELECT state,prompt FROM ai_jobs WHERE id=7').first() },
+    { state: 'expired', prompt: 'old question' });
+  assert.equal((await bot.sql("SELECT COUNT(*) AS n FROM outbox WHERE status='suppressed'").first()).n, 2);
+});
+
 test('owner AI entry remains in commands but is absent from the main menu', async () => {
   const { bot, ai } = aiFixture(); bot.aiOwner = 123;
   await bot.sql('INSERT INTO sessions(chat_id,state,updated_at) VALUES(?,?,?)',

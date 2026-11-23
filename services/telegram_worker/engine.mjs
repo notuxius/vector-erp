@@ -246,6 +246,10 @@ export class Engine {
   handle(message, callback) {
     if (callback) {
       const data = callback.data || '';
+      if (this.customer.aiPaused && /^(?:[a-z0-9]{8}\|)?erp:/.test(data)) {
+        this.actions.push(['answerCallbackQuery', { callback_query_id: callback.id, text: this.text('help_ai_paused') }]);
+        return this.actions;
+      }
       this.actions.push(['answerCallbackQuery', { callback_query_id: callback.id }]);
       if (data === this.s.last_submission?.callback) { this.send(this.text('already_saved', { number: this.s.last_submission.number })); return this.actions; }
       const split = data.indexOf('|'), revision = data.slice(0, split), action = data.slice(split + 1);
@@ -259,9 +263,11 @@ export class Engine {
     const command = text.split(' ')[0].split('@')[0].toLowerCase();
     if (['/start', '/menu', '/cancel'].includes(command) || text === this.label('home')) this.s.draft ? this.exitDraft() : this.menu();
     else if (command === '/help') {
-      this.send(this.text('help') + (this.customer.erp ? '\n\n' + this.text('help_ai') : ''));
+      const assistantHelp = this.customer.erp ? 'help_ai' : this.customer.aiPaused ? 'help_ai_paused' : '';
+      this.send(this.text('help') + (assistantHelp ? '\n\n' + this.text(assistantHelp) : ''));
       if (this.customer.staff) this.send(this.text('help_staff'));
     }
+    else if (this.customer.aiPaused && ['/ai', '/erp', '/usage'].includes(command)) this.send(this.text('help_ai_paused'));
     else if (['/status', '/news'].includes(command)) this.s.draft ? this.exitDraft() : this.menu(command.slice(1));
     else if ([this.label('back'), this.label('cancel')].includes(text) && (this.s.draft || this.s.profile_field)) this.action(text === this.label('back') ? 'back' : 'cancel');
     else if (message.voice || message.audio || message.video_note) {

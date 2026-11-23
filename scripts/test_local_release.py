@@ -100,6 +100,19 @@ class LocalReleaseTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 release.reserve_version()
 
+    def test_explicit_minor_release_replaces_ready_patch_and_advances_counter(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(release, "STATE", Path(tmp)), \
+                patch.object(release, "READY", Path(tmp) / "ready.json"), \
+                patch.object(release, "fingerprint", return_value="same"), patch.object(release, "deploy") as deploy:
+            record = {"version": "0.1.111", "source": "same", "images": {}}
+            release.READY.write_text(json.dumps(record))
+            (release.STATE / "version.json").write_text(json.dumps({"version": record["version"]}))
+            release.once("0.2.0")
+            deploy.assert_called_once_with("same", "0.2.0")
+            with self.assertRaisesRegex(RuntimeError, "must be newer"):
+                release.reserve_version("0.2.0")
+            self.assertEqual(release.reserve_version(), "0.2.1")
+
 
 if __name__ == "__main__":
     unittest.main()
