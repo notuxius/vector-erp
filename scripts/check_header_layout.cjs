@@ -31,6 +31,38 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         let page = await context.newPage();
         const errors = [];
         page.on('pageerror', e => { errors.push(e.stack || e.message); console.error(e.stack || e.message); });
+        await page.setViewportSize({ width: 1816, height: 900 });
+        await page.goto(`${base}/desk/selling`);
+        const dock = page.locator('#desk-dock');
+        const account = dock.locator('.dock-user-button');
+        await account.waitFor();
+        const search = dock.locator('.navbar-modal-search-mobile:visible');
+        const notifications = dock.locator('.sidebar-notification:visible');
+        for (const width of [1816, 768]) {
+            await page.setViewportSize({ width, height: 900 });
+            const modules = await dock.locator('.vector-dock-viewport').boundingBox();
+            assert(modules.width >= 40, `${width}px: module navigation is visible`);
+            for (const control of [search, notifications, account]) {
+                assert.equal(await control.count(), 1, `${width}px: each dock control appears once`);
+                const bounds = await control.boundingBox();
+                assert(bounds.x >= modules.x + modules.width - 1 && bounds.x + bounds.width <= width,
+                    `${width}px: dock controls fit alongside module navigation`);
+            }
+        }
+        await search.locator('.item-anchor').click();
+        await page.locator('#navbar-search').waitFor();
+        await page.keyboard.press('Escape');
+        await page.locator('#navbar-search').waitFor({ state: 'hidden' });
+        await notifications.locator('.item-anchor').click();
+        await page.locator('.sidebar-panel-notifications').waitFor();
+        await account.click();
+        await page.locator('.es-menu[data-state="open"]').waitFor();
+        console.log('PASS: Sales top dock, account menu access, Search and Notifications at 1816px and 768px.');
+        if (process.argv.includes('--dock-only')) {
+            assert.deepEqual(errors, []);
+            return;
+        }
+        await page.setViewportSize({ width: 1440, height: 900 });
         await page.goto(`${base}/desk/sales-taxes-and-charges-template`);
         const header = () => page.locator('.page-head:visible');
         await header().locator('.vector-navigation-breadcrumbs li:last-child').waitFor();

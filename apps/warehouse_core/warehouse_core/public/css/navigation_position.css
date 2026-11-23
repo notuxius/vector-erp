@@ -277,6 +277,12 @@ body:not(.dock-pinned) #desk-dock .dock-logo .vector-dashboard-link {
 /* The native page search placeholder must not duplicate the relocated control. */
 .page-head .standard-items-section > .navbar-modal-search-mobile { display: none; }
 
+/* Vector already moves Search and Notifications into its own action row. */
+#desk-dock .dock-utilities > :is(.navbar-modal-search-mobile, .sidebar-notification),
+#desk-dock .dock-utilities:not(:has(> :not(.navbar-modal-search-mobile, .sidebar-notification))) {
+    display: none;
+}
+
 @media (min-width: 768px) {
     body.vector-navigation-top.dock-active {
         --vector-top-height: 64px;
@@ -297,6 +303,13 @@ body:not(.dock-pinned) #desk-dock .dock-logo .vector-dashboard-link {
         border-radius: 0;
         box-shadow: none;
         transform: none;
+    }
+    body.vector-navigation-top #desk-dock .dock-utilities:not(:empty) {
+        flex-direction: row;
+        width: auto;
+        padding: 0;
+        margin: 0;
+        border: 0;
     }
     body.vector-navigation-top #desk-dock .dock-logo {
         width: auto;
