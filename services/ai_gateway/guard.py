@@ -4,7 +4,6 @@ Only this service holds the pilot API key. No retries, arbitrary models or tools
 See docs/ai-spending-control.uk.md for the budget/activation procedure.
 """
 from contextlib import contextmanager
-from datetime import datetime, timezone
 import json
 import re
 import sqlite3
@@ -15,13 +14,14 @@ USD = 1_000_000_000
 MODEL = "gpt-6-luna"
 MAX_INPUT = 1_050_000
 MAX_OUTPUT = 2048
-# Worst published long-context input (including cache writes) and output prices.
-# Reverified 2026-11-16: https://developers.openai.com/api/docs/models/gpt-6-luna
-# Reservations use the worst case. Settlement uses validated token details when
-# available; missing details retain the conservative estimate, never a discount.
-INPUT_RATE = 250
-OUTPUT_RATE = 750
-PRICE_VALID_UNTIL = datetime(2026, 11, 20, tzinfo=timezone.utc).timestamp()
+# Standard input, cached input, 30-minute cache writes, and output.
+SHORT_RATES = (100, 10, 125, 500)
+LONG_RATES = (200, 20, 250, 750)
+LONG_CONTEXT = 272_000
+INPUT_RATE = max(SHORT_RATES[:3] + LONG_RATES[:3])
+OUTPUT_RATE = max(SHORT_RATES[3], LONG_RATES[3])
+PRICE_VALIDITY = 48 * 3600
+PRICE_CONTRACT = json.dumps([MODEL, "standard", "30m", LONG_CONTEXT, SHORT_RATES, LONG_RATES])
 THRESHOLDS = (75, 95)
 
 
@@ -43,6 +43,8 @@ class Ledger:
                 CREATE TABLE IF NOT EXISTS policy (id INTEGER PRIMARY KEY, data TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS api_limits (
                     id INTEGER PRIMARY KEY CHECK (id=1), observed REAL NOT NULL, data TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS pricing_verification (
+                    contract TEXT PRIMARY KEY, checked REAL NOT NULL, verified INTEGER NOT NULL);
                 CREATE TABLE IF NOT EXISTS requests (
                     id TEXT PRIMARY KEY, period TEXT NOT NULL, reserved INTEGER NOT NULL,
                     actual INTEGER, state TEXT NOT NULL, created INTEGER NOT NULL);
@@ -80,6 +82,17 @@ class Ledger:
 
     def held(self, db):
         return db.execute("SELECT COALESCE(SUM(reserved),0) FROM requests WHERE state != 'settled'").fetchone()[0]
+
+    def record_pricing(self, checked, verified):
+        with self.transaction() as db:
+            db.execute("""INSERT INTO pricing_verification VALUES (?, ?, ?)
+                ON CONFLICT(contract) DO UPDATE SET checked=excluded.checked, verified=excluded.verified
+                WHERE excluded.checked >= pricing_verification.checked""", (PRICE_CONTRACT, checked, int(verified)))
+
+    def verified_pricing_at(self, db):
+        row = db.execute("SELECT checked FROM pricing_verification WHERE contract=? AND verified=1",
+                         (PRICE_CONTRACT,)).fetchone()
+        return row[0] if row else None
 
     def events(self, db, p):
         if p['allowance'] <= 0:
@@ -120,7 +133,8 @@ class Ledger:
             return 'usage_budget_not_configured'
         if require_enabled and not p['enabled']:
             return 'ai_disabled'
-        if self.clock() >= PRICE_VALID_UNTIL:
+        verified_at = self.verified_pricing_at(db)
+        if verified_at is None or not verified_at <= self.clock() < verified_at + PRICE_VALIDITY:
             return 'pricing_needs_verification'
         if db.execute("SELECT 1 FROM requests WHERE state='uncertain' LIMIT 1").fetchone():
             return 'unresolved_request'
@@ -193,9 +207,9 @@ class Ledger:
                 long = integer(lifetimes['ttl_12h_tokens'])
                 if long or short != written:
                     raise ValueError('Unapproved cache lifetime')
-            input_cost = (input_tokens - cached - written) * 100 + cached * 10 + written * 125
-            long_context = input_tokens > 272_000
-            amount = input_cost * (2 if long_context else 1) + output_tokens * (750 if long_context else 500)
+            regular_rate, cached_rate, write_rate, output_rate = LONG_RATES if input_tokens > LONG_CONTEXT else SHORT_RATES
+            amount = ((input_tokens - cached - written) * regular_rate + cached * cached_rate
+                      + written * write_rate + output_tokens * output_rate)
         with self.transaction() as db:
             row = db.execute("SELECT * FROM requests WHERE id=?", (request_id,)).fetchone()
             if not row or row['state'] != 'pending' or amount > row['reserved']:
@@ -243,6 +257,7 @@ class Ledger:
             if reason is None and (p['spent'] + self.held(db) + MAX_INPUT * INPUT_RATE + OUTPUT_RATE) * 100 > p['allowance'] * 95:
                 reason = 'next_request_would_cross_95_percent'
             observation = db.execute("SELECT observed, data FROM api_limits WHERE id=1").fetchone()
+            verified_at = self.verified_pricing_at(db)
             return {
                 'enabled': bool(p and p['enabled']), 'can_request': reason is None,
                 'block_reason': reason, 'cutoff_percent': 95, 'model': MODEL,
@@ -252,7 +267,8 @@ class Ledger:
                 'reserved_usd': self.held(db) / USD,
                 'cutoff_usd': p['allowance'] * 95 // 100 / USD if p else None,
                 'period': p['period'] if p else None,
-                'pricing_valid_until': PRICE_VALID_UNTIL,
+                'pricing_verified_at': verified_at,
+                'pricing_valid_until': verified_at + PRICE_VALIDITY if verified_at is not None else None,
                 'balance_refresh_required': False,
                 'api_limits': json.loads(observation['data']) if observation else {},
                 'api_limits_observed_at': observation['observed'] if observation else None,

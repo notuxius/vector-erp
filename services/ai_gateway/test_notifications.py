@@ -4,7 +4,7 @@ import tempfile
 import threading
 import unittest
 
-from guard import Ledger, USD, PRICE_VALID_UNTIL, Blocked
+from guard import Ledger, USD, PRICE_VALIDITY, Blocked
 from notifications import Notifier, DeliveryError
 
 
@@ -33,9 +33,10 @@ class FakeTelegram:
 class NotificationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.now = PRICE_VALID_UNTIL - 86400
+        self.now = 1_800_000_000
         self.path = str(Path(self.temp.name) / 'ledger.sqlite3')
         self.ledger = Ledger(self.path, lambda: self.now)
+        self.ledger.record_pricing(self.now - 86400, True)
         self.env = {'TELEGRAM_BOT_TOKEN': 'fake-test-token', 'TELEGRAM_STAFF_CHAT_ID': '12345',
                     'AI_TELEGRAM_ALERTS_ENABLED': 'true', 'AI_TELEGRAM_TESTS_ENABLED': 'true'}
         self.api = FakeTelegram()
@@ -114,7 +115,7 @@ class NotificationTests(unittest.TestCase):
     def test_unverified_pricing_blocks_without_notification(self):
         self.fund()
         self.ledger.enable()
-        self.now = PRICE_VALID_UNTIL + 1
+        self.now += PRICE_VALIDITY
         self.fund()
         self.notifier.sync()
         self.assertFalse(self.notifier.dispatch_one())

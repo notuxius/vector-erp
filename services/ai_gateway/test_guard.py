@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
-from guard import Blocked, Ledger, MAX_INPUT, MAX_OUTPUT, INPUT_RATE, OUTPUT_RATE, USD, PRICE_VALID_UNTIL
+from guard import Blocked, Ledger, MAX_INPUT, MAX_OUTPUT, INPUT_RATE, OUTPUT_RATE, USD, PRICE_VALIDITY
 from server import generate, usage_text
 
 
@@ -13,8 +13,9 @@ class SpendingGuardTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.path = str(Path(self.temp.name) / 'ledger.sqlite3')
-        self.now = PRICE_VALID_UNTIL - 86400
+        self.now = 1_800_000_000
         self.ledger = Ledger(self.path, lambda: self.now)
+        self.ledger.record_pricing(self.now - 86400, True)
 
     def tearDown(self):
         self.temp.cleanup()
@@ -270,7 +271,7 @@ class SpendingGuardTests(unittest.TestCase):
             self.ledger.reserve(100)
     def test_expired_pricing_blocks(self):
         self.enable()
-        self.now = PRICE_VALID_UNTIL + 1
+        self.now += PRICE_VALIDITY
         self.fund()
         with self.assertRaisesRegex(Blocked, 'pricing_needs_verification'):
             self.ledger.reserve(100)

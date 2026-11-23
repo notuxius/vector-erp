@@ -15,6 +15,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler, HTTPSHand
 
 from guard import Blocked, Ledger, MODEL
 from notifications import Notifier
+from pricing import monitor as monitor_pricing
 
 MAX_BODY = 140_000
 
@@ -207,6 +208,8 @@ def main():
     if args.command == 'serve':
         ledger.recover()
         threading.Thread(target=notifier.run, daemon=True, name='telegram-alerts').start()
+        threading.Thread(target=monitor_pricing, args=(ledger, notifier.stop),
+                         daemon=True, name='pricing-verification').start()
         try:
             ThreadingHTTPServer(('0.0.0.0', 8091), handler(ledger, notifier)).serve_forever()
         finally:

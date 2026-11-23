@@ -471,6 +471,7 @@ test('help explains the current menus and shows AI guidance only to the enabled 
   ).all()).results.map(row => JSON.parse(row.payload).text);
   assert.equal(ownerHelp.join(''), content.texts.help + '\n\n' + content.texts.help_ai);
   assert.ok(ownerHelp.join('').includes('\n\nВекторія ✦ ШІ-помічниця · лише для власника\n\n'));
+  assert.match(ownerHelp.join(''), /Шлюз автоматично поновлює перевірку тарифів/);
   assert.ok(ownerHelp.every(text => text.length <= 3500));
   assert.deepEqual((await state(bot)).draft, draft);
   assert.equal(await bot.sql("SELECT value FROM meta WHERE key='erp_input:123'").first(), null);
