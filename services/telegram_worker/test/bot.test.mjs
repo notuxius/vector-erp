@@ -207,6 +207,7 @@ test('every shared quick input queues its exact question once for an active owne
     if (method === 'deleteMessage') transcript.push(payload.message_id);
   } };
   await bot.dispatch(api);
+  assert.equal(transcript[0].split('\n')[0], 'Векторія ✦ ШІ-помічниця');
   for (const section of sections) {
     const selected = entries.filter(item => (item.kind === 'draft') === section.callback_data.includes(':draft:'));
     assert.equal(selected.length, 20);
@@ -463,10 +464,14 @@ test('help explains the current menus and shows AI guidance only to the enabled 
   await ai.process(message(123, '/ai'));
   const help = message(123, '/help');
   assert.equal(await ai.process(help), false);
+  const beforeHelp = (await bot.sql('SELECT MAX(id) AS id FROM outbox').first()).id;
   await bot.process(help);
-  const ownerHelp = await helpText(123);
-  assert.ok(ownerHelp.includes(content.texts.help_ai));
-  assert.ok(ownerHelp.length <= 3500);
+  const ownerHelp = (await bot.sql(
+    "SELECT payload FROM outbox WHERE method='sendMessage' AND chat_id=123 AND id>? ORDER BY id", beforeHelp
+  ).all()).results.map(row => JSON.parse(row.payload).text);
+  assert.equal(ownerHelp.join(''), content.texts.help + '\n\n' + content.texts.help_ai);
+  assert.ok(ownerHelp.join('').includes('\n\nВекторія ✦ ШІ-помічниця · лише для власника\n\n'));
+  assert.ok(ownerHelp.every(text => text.length <= 3500));
   assert.deepEqual((await state(bot)).draft, draft);
   assert.equal(await bot.sql("SELECT value FROM meta WHERE key='erp_input:123'").first(), null);
   assert.equal((await bot.sql('SELECT COUNT(*) AS n FROM ai_jobs').first()).n, 0);
@@ -482,6 +487,8 @@ test('help explains the current menus and shows AI guidance only to the enabled 
 
 test('owner AI entry remains in commands but is absent from the main menu', async () => {
   const { bot, ai } = aiFixture(); bot.aiOwner = 123;
+  await bot.sql('INSERT INTO sessions(chat_id,state,updated_at) VALUES(?,?,?)',
+    123, JSON.stringify({ command_menu_version: '17-ai' }), Date.now() / 1000).run();
   await bot.process(message(123,'/menu'));
   const ownerState = await state(bot,123);
   assert.equal(ownerState.buttons['erp:home'],undefined);
@@ -494,12 +501,13 @@ test('owner AI entry remains in commands but is absent from the main menu', asyn
   assert.equal(await bot.sql("SELECT value FROM meta WHERE key='erp_input:123'").first(),null);
   const ownerMenus=(await bot.sql("SELECT payload FROM outbox WHERE method='setMyCommands' AND chat_id=123").all()).results;
   assert.equal(ownerMenus.length, 2);
+  assert.deepEqual(ownerMenus.map(row => JSON.parse(row.payload).language_code).sort(), ['', 'uk']);
   for (const row of ownerMenus) {
-    const { commands, language_code } = JSON.parse(row.payload);
+    const { commands } = JSON.parse(row.payload);
     assert.deepEqual(commands.map(c => c.command), ['menu','ai','usage','help']);
-    assert.equal(commands[1].description, language_code === 'uk' ? 'Векторія ✦ ШІ-помічник' : 'Vectoria ✦ AI-assistant');
+    assert.equal(commands[1].description, 'ШІ-помічниця');
   }
-  assert.equal(erpKeyboard.inline_keyboard[0][0].text, 'Векторія ✦ ШІ-помічник');
+  assert.equal(erpKeyboard.inline_keyboard[0][0].text, 'Векторія ✦ ШІ-помічниця');
   await bot.process(message(999,'/menu'));
   assert.equal((await state(bot,999)).buttons['erp:home'],undefined);
   const customerMenus=(await bot.sql("SELECT payload FROM outbox WHERE method='setMyCommands' AND chat_id=999").all()).results;
@@ -551,7 +559,9 @@ async function complete(store, chatId = 123) {
 }
 
 test('all Python engine behavior is preserved, including existing saved drafts and callbacks', () => {
-  const run = spawnSync('python', [fileURLToPath(new URL('./python_cases.py', import.meta.url))], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+  const run = spawnSync(process.env.TELEGRAM_TEST_PYTHON || 'python',
+    [fileURLToPath(new URL('./python_cases.py', import.meta.url))], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
+  if (run.error) throw run.error;
   assert.equal(run.status, 0, run.stderr);
   const cases = JSON.parse(run.stdout); assert.ok(cases.length > 200);
   for (const [index, c] of cases.entries()) {

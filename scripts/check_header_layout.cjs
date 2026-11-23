@@ -21,7 +21,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         if (process.env.VECTOR_TEST_LOCAL_ASSETS) {
             for (const asset of ['css/navigation_breadcrumbs.css', 'css/navigation_position.css',
                 'js/navigation_position.js', 'js/navigation_breadcrumbs.js', 'js/navigation_mobile.js',
-                'js/navigation_resize.js', 'css/dock_labels.css']) {
+                'js/navigation_resize.js', 'css/dock_labels.css', 'css/interface_preferences.css']) {
                 await context.route(`**/assets/warehouse_core/${asset}*`, route => route.fulfill({
                     path: path.join(root, 'apps/warehouse_core/warehouse_core/public', asset),
                     contentType: asset.endsWith('.js') ? 'application/javascript' : 'text/css',
@@ -138,11 +138,14 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
                 await page.setViewportSize({ width, height: 900 });
                 check(await measure(), `top ${full ? 'full' : 'compact'} ${width}`);
             }
-            await page.setViewportSize({ width: 1440, height: 900 });
-            for (const sidebarWidth of [56, 128, 320, 480]) {
-                await page.evaluate(width => document.documentElement.style
-                    .setProperty('--vector-sidebar-width', `${width}px`), sidebarWidth);
-                check(await measure(), `top sidebar ${sidebarWidth}`);
+            for (const viewport of [1440, 1280, 1000, 768]) {
+                await page.setViewportSize({ width: viewport, height: 900 });
+                for (const sidebarWidth of [56, 100, 200, 320, 400]) {
+                    await page.evaluate(width => document.documentElement.style
+                        .setProperty('--vector-sidebar-width', `${width}px`), sidebarWidth);
+                    const m = await measure();
+                    check(m, `top sidebar ${sidebarWidth} at ${viewport}`);
+                }
             }
         }
         await page.setViewportSize({ width: 1098, height: 900 });
@@ -261,8 +264,44 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
                 check(await measure(), `${route} ${width}`);
             }
         }
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.goto(`${base}/desk/selling/sales-order`);
+        const toolbar = page.locator('.list-page-form:visible');
+        await toolbar.locator('.standard-filter-section > [data-fieldname="company"]').waitFor();
+        await page.evaluate(() => frappe.app.sidebar.open());
+        await page.waitForFunction(() => frappe.app.sidebar.sidebar_expanded
+            && document.querySelector('.body-sidebar').getAnimations()
+                .every(animation => animation.transitionProperty !== 'width'));
+        const measureFilters = () => toolbar.evaluate(el => {
+            const bounds = selector => el.querySelector(selector).getBoundingClientRect();
+            const fields = [...el.querySelectorAll('.standard-filter-section > .form-group')]
+                .filter(field => field.getClientRects().length).map(field => field.getBoundingClientRect());
+            const filter = bounds('.filter-selector');
+            const sort = bounds('.sort-selector');
+            return {
+                firstRow: fields.filter(field => Math.abs(field.top - fields[0].top) <= 1).length,
+                actionsBelow: filter.top >= Math.max(...fields.map(field => field.bottom)),
+                actionsTogether: filter.right <= sort.left && filter.top < sort.bottom && sort.top < filter.bottom,
+                fits: el.scrollWidth <= el.clientWidth + 1,
+            };
+        });
+        assert.equal((await measureFilters()).actionsBelow, false, 'wide list shares the first row');
+        await page.setViewportSize({ width: 960, height: 900 });
+        assert.deepEqual(await measureFilters(), {
+            firstRow: 3, actionsBelow: true, actionsTogether: true, fits: true,
+        }, 'narrow Sales Order list packs filters above Filter and Sort');
+        for (const [width, fields] of [[600, 3], [390, 2], [320, 2]]) {
+            await page.setViewportSize({ width, height: 900 });
+            await toolbar.locator('.mobile-id-filter > [data-fieldname="name"]').waitFor();
+            if (width === 600) await toolbar.locator('.filter-toggle').click();
+            assert.deepEqual(await measureFilters(), {
+                firstRow: fields, actionsBelow: false, actionsTogether: true, fits: true,
+            }, `expanded filters fit at ${width}px`);
+        }
+        await toolbar.locator('.filter-toggle').click();
+        assert.equal((await measureFilters()).firstRow, 0, 'mobile filter toggle still collapses the fields');
         assert.deepEqual(errors, []);
-        console.log('PASS: single-line breadcrumbs, shared utility/action rows, and visible controls at 320–1440px; top navigation and varying sidebar widths.');
+        console.log('PASS: breadcrumbs, header actions, navigation, and responsive list filters at 320–1440px.');
     } finally {
         await browser.close();
     }

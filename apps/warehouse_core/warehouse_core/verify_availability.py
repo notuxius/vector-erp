@@ -167,6 +167,20 @@ def transaction_checks():
         assert not find("' OR 1=1 --"), "SQL text must remain a search value"
         checks.append("Stable pagination, literal wildcards, bound query values")
 
+        # Put the only usable Bin beyond the old raw-row scan limit.
+        codes = [f"{prefix}-CAP-{index:04d}" for index in range(2001)]
+        frappe.db.bulk_insert("Item",
+            fields=["name", "item_code", "item_name", "item_group", "stock_uom", "disabled", "is_stock_item", "has_variants"],
+            values=((code, code, code, "Products", "Nos", 0, 1, 0) for code in codes))
+        frappe.db.bulk_insert("Bin",
+            fields=["name", "item_code", "warehouse", "actual_qty", "reserved_stock", "reserved_qty_for_production"],
+            values=((code, code, MAIN, 1, int(code != codes[-1]), int(code == codes[-1])) for code in codes))
+        for state in ("production", "free"):
+            result = stock.search({"query": prefix + "-CAP", "company": COMPANY, "stock_state": state})
+            assert [row["item_code"] for row in result["rows"]] == [codes[-1]], state
+            assert not result["refine_search"] and not result["has_more"]
+        checks.append("Quantity filters run before pagination across 2,001 Bins")
+
         user = frappe.get_doc({"doctype": "User", "email": prefix.lower() + "@example.test", "first_name": "Availability test",
             "enabled": 1, "send_welcome_email": 0, "user_type": "System User", "roles": [{"role": "Stock User"}]}).insert()
         for doctype, name in (("Warehouse", MAIN), ("Item", part.name), ("Company", COMPANY)):

@@ -6,9 +6,10 @@
  "autoname": "hash",
  "sort_field": "creation",
  "sort_order": "DESC",
- "field_order": ["category", "reported_by", "message", "context", "analysis", "request_key"],
+ "field_order": ["category", "status", "reported_by", "message", "context", "analysis", "request_key"],
  "fields": [
   {"fieldname": "category", "label": "Тип звернення", "fieldtype": "Data", "read_only": 1, "in_list_view": 1},
+  {"fieldname": "status", "label": "Статус", "fieldtype": "Select", "options": "Open\nIn Progress\nResolved", "default": "Open", "reqd": 1, "in_list_view": 1},
   {"fieldname": "reported_by", "label": "Відправник", "fieldtype": "Link", "options": "User", "read_only": 1, "in_list_view": 1},
   {"fieldname": "message", "label": "Повідомлення", "fieldtype": "Code", "read_only": 1},
   {"fieldname": "context", "label": "Контекст відправника", "fieldtype": "Code", "read_only": 1},

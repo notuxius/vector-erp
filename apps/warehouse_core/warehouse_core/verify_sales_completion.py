@@ -89,6 +89,8 @@ def run():
         credit.reload()
         assert flt(credit.outstanding_amount) < 0
         assert payment_status(sale, {credit.name}, {credit.name: credit}) == "Очікується повернення або залік коштів"
+        assert payment_status(sale, {credit.name}, {credit.name: frappe._dict(name=credit.name)}) == "Немає доступу до оплат"
+        assert payment_status(sale, {credit.name}, {credit.name: frappe._dict(outstanding_amount="*****")}) == "Немає доступу до оплат"
         pay("Sales Invoice", credit.name)
         assert state(sale)["conclusion"] == "Завершення потребує перевірки повернень"
         checks.append("Draft/submitted goods returns via original delivery; refund debt and refund remain reviewable")

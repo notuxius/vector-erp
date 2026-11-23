@@ -22,9 +22,19 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         page.setDefaultTimeout(30000);
         const errors = [];
         page.on("pageerror", e => errors.push(e.message));
+        const chartsApi = "**/api/method/warehouse_core.dashboard.get_overview_charts";
+        let releaseCharts;
+        const pausedCharts = new Promise(resolve => { releaseCharts = resolve; });
+        await page.route(chartsApi, async route => {
+            await pausedCharts;
+            await route.continue();
+        }, {times: 1});
         await page.goto(`${base}/desk/operations-overview`);
-        await page.locator(".vo-metric").first().waitFor();
-        assert.equal(await page.locator(".vo-metric").count(), 8);
+        await page.locator(".vo-domains .vo-metric").first().waitFor();
+        assert.equal(await page.locator(".vo-chart").count(), 0, "Cards load before the charts");
+        releaseCharts();
+        await page.locator(".vo-chart").first().waitFor();
+        assert.equal(await page.locator(".vo-domains .vo-metric").count(), 8);
         assert.deepEqual(await page.locator(".vo-domain h3").allTextContents(), ["Продажі", "Бухгалтерія", "Закупівлі", "Склад"]);
         assert.equal(new URL(page.url()).pathname, "/desk/operations-overview");
         assert.equal((await page.locator(".page-head:visible .vector-navigation-breadcrumbs").innerText()).trim(), "Огляд");
@@ -54,7 +64,23 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         assert.equal(await page.locator(".vector-overview > section").first().getAttribute("id"), "vo-attention");
         assert.equal(await page.evaluate(() => frappe.app.sidebar.current_module), "Operations Overview");
         assert.equal(Number(await page.locator("#vo-attention-count").innerText()),
-            data.cards.filter(c => ["overdue", "late_purchases"].includes(c.key)).reduce((sum, c) => sum + c.value, 0));
+            data.cards.filter(c => ["overdue", "late_purchases"].includes(c.key)).reduce((sum, c) => sum + c.value, 0) + data.support_count);
+        for (const status of ["Open", "In Progress"]) {
+            assert.equal(Number(await page.locator(`#vo-support [data-support-status="${status}"]`).innerText()), data.support_counts[status]);
+        }
+        assert.equal(await page.locator("#vo-support .vo-record").count(), data.support_tickets.length);
+        const supportColumns = await page.locator("#vo-support .vo-metric").evaluateAll(items => items.map(item => {
+            const rect = item.getBoundingClientRect();
+            return {x: rect.x, y: rect.y, width: rect.width};
+        }));
+        assert.equal(supportColumns.length, 2);
+        assert.equal(supportColumns[0].y, supportColumns[1].y);
+        assert(Math.abs(supportColumns[0].width - supportColumns[1].width) <= 1);
+        assert(supportColumns[1].x > supportColumns[0].x);
+        const supportBox = await page.locator("#vo-support").boundingBox();
+        const salesBox = await page.locator("#vo-sales").boundingBox();
+        assert(Math.abs(supportBox.width - salesBox.width) <= 1);
+        assert.equal(await page.locator("#vo-support .vo-panel-heading a").getAttribute("href"), "/desk/support-tickets");
         for (const key of ["accounting", "stock", "attention", "shortcuts", "attention"]) {
             await page.locator(`[data-overview-section="${key}"]`).click();
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -78,7 +104,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         await page.locator('[data-overview-section="accounting"]').focus();
         await page.keyboard.press("Enter");
         await page.reload();
-        await page.locator(".vo-metric").first().waitFor();
+        await page.locator(".vo-domains .vo-metric").first().waitFor();
+        await page.locator(".vo-chart").first().waitFor();
         await page.waitForFunction(() => document.querySelector('[data-overview-section="accounting"]')
             ?.getAttribute("aria-current") === "location");
         await page.locator('[data-overview-section="attention"]').click();
@@ -88,17 +115,21 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         assert.equal(data.chart_data.months, 6);
         assert.deepEqual(data.chart_data.charts.map(chart => chart.key), ["sales", "payments", "purchases", "stock"]);
         assert.equal(await page.locator(".vo-chart-canvas svg").count(), data.chart_data.charts.filter(chart => chart.has_data).length);
+        const stockText = await page.locator('[data-chart="stock"]').innerText();
         for (const months of [3, 12, 6]) {
-            const response = page.waitForResponse(r => r.url().includes("warehouse_core.dashboard.get_overview") && r.request().method() === "POST");
+            const response = page.waitForResponse(chartsApi);
             await page.locator(".vo-period-button:visible").click();
             const periodMenu = page.locator('.es-menu[data-state="open"]');
             assert.equal(await periodMenu.getByRole("menuitemradio", { checked: true }).count(), 1);
             await periodMenu.getByRole("menuitemradio", { name: months === 3 ? "3 місяці" : `${months} місяців`, exact: true }).click();
-            const chartResult = (await (await response).json()).message.chart_data;
+            const reply = await response;
+            assert.equal(Number(reply.request().postDataJSON().include_stock), 0);
+            const chartResult = (await reply.json()).message;
             await page.waitForFunction(() => document.querySelector(".vector-overview").getAttribute("aria-busy") === "false");
             assert.equal(chartResult.months, months);
             for (const chart of chartResult.charts.filter(chart => chart.key !== "stock")) assert.equal(chart.labels.length, months);
-            assert.deepEqual(chartResult.charts.find(chart => chart.key === "stock"), data.chart_data.charts.find(chart => chart.key === "stock"));
+            assert(!chartResult.charts.some(chart => chart.key === "stock"));
+            assert.equal(await page.locator('[data-chart="stock"]').innerText(), stockText);
         }
         await page.locator('[data-chart="sales"] summary').click();
         assert.equal(await page.locator('[data-chart="sales"] tbody tr').count(), 6);
@@ -114,8 +145,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         }
         await page.locator('[data-overview-section="attention"]').click();
         await page.screenshot({ path: path.join(dir, "desktop.png"), fullPage: true });
-        const href = await page.locator(".vo-metric").first().getAttribute("href");
-        await page.locator(".vo-metric").first().click();
+        const href = await page.locator(".vo-domains .vo-metric").first().getAttribute("href");
+        await page.locator(".vo-domains .vo-metric").first().click();
         await page.waitForFunction(() => window.cur_list?.doctype === "Sales Order");
         await page.waitForFunction(() => cur_list.filter_area?.get().some(filter =>
             filter[1] === "per_delivered" && filter[2] === "<" && Number(filter[3]) === 100));
@@ -123,10 +154,10 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         assert(filters.some(filter => filter[1] === "status" && filter[2] === "not in"), "Status drilldown filter missing");
         console.log("Drilldown:", href);
         await page.goto(`${base}/desk`);
-        await page.locator(".vo-metric").first().waitFor();
+        await page.locator(".vo-domains .vo-metric").first().waitFor();
         // Old warehouse bookmarks must become the shared homepage too.
         await page.goto(`${base}/desk/stock/operations-overview`);
-        await page.locator(".vo-metric").first().waitFor();
+        await page.locator(".vo-domains .vo-metric").first().waitFor();
         assert.equal(new URL(page.url()).pathname, "/desk/operations-overview");
         for (const workspace of ["selling", "accounting", "buying", "stock"]) {
             await page.locator(`.vo-domain a[href="/desk/${workspace}"]`).click();
@@ -134,7 +165,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             assert.notEqual(await page.evaluate(() => frappe.app.sidebar.current_module), "Operations Overview");
             assert.equal(await overviewItems.count(), 0);
             await page.locator("#desk-dock .vector-dashboard-link").click();
-            await page.locator(".vo-metric").first().waitFor();
+            await page.locator(".vo-domains .vo-metric").first().waitFor();
             assert.equal(new URL(page.url()).pathname, "/desk/operations-overview");
             assert.equal(await page.locator("#desk-dock .dock-items > .active").count(), 0);
             assert.equal(await page.locator(".body-sidebar:visible").count(), 1);
@@ -142,11 +173,11 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             assert.equal(await overviewItems.count(), 6);
         }
         await page.goto(`${base}/`);
-        await page.locator(".vo-metric").first().waitFor();
+        await page.locator(".vo-domains .vo-metric").first().waitFor();
         for (const width of [768, 390]) {
             await page.setViewportSize({ width, height: 844 });
             await page.reload();
-            await page.locator(".vo-metric").first().waitFor();
+            await page.locator(".vo-domains .vo-metric").first().waitFor();
             await page.screenshot({ path: path.join(dir, `${width}.png`), fullPage: true });
             const fits = await page.locator(".vector-overview").evaluate(el => {
                 const r = el.getBoundingClientRect();
@@ -170,10 +201,10 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         }
         assert.deepEqual(errors, []);
         // Browser-only fixtures exercise populated, negative and zero series without changing ERP records.
-        await context.route("**/api/method/warehouse_core.dashboard.get_overview", async route => {
+        await context.route(chartsApi, async route => {
             const response = await route.fetch();
             const json = await response.json();
-            for (const chart of json.message.chart_data.charts) {
+            for (const chart of json.message.charts) {
                 chart.has_data = true;
                 if (chart.key === "stock") chart.labels = ["Основний склад", "<b>Склад</b> & резерв"];
                 chart.datasets.forEach((dataset, index) => {
@@ -197,8 +228,11 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         assert.deepEqual(errors, []);
         // Browser-only restricted payloads verify full counts, zero and omitted
         // sections without creating records or changing user permissions.
-        await context.unroute("**/api/method/warehouse_core.dashboard.get_overview");
+        await context.unroute(chartsApi);
         const limited = JSON.parse(JSON.stringify(data));
+        delete limited.support_count;
+        delete limited.support_counts;
+        delete limited.support_tickets;
         limited.sections = limited.sections.filter(s => s.key === "sales");
         limited.cards = limited.cards.filter(c => c.key === "overdue");
         limited.cards[0].value = 17;
@@ -206,10 +240,13 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         limited.chart_data.charts = limited.chart_data.charts.filter(c => c.key === "sales");
         limited.links = limited.links.slice(0, 1);
         await context.route("**/api/method/warehouse_core.dashboard.get_overview", route =>
-            route.fulfill({ json: { message: limited } }));
+            route.fulfill({ json: { message: {...limited, chart_data: null} } }));
+        await context.route(chartsApi, route => route.fulfill({json: {message: limited.chart_data}}));
         await page.setViewportSize({ width: 1440, height: 1000 });
         await page.goto(`${base}/desk/operations-overview`);
         await page.waitForFunction(() => document.querySelector("#vo-attention-count")?.textContent.trim() === "17");
+        assert.equal(await page.locator("#vo-support").count(), 0);
+        assert.doesNotMatch(await page.locator("#vo-attention .vo-status").innerText(), /підтримку/);
         assert.deepEqual(await overviewItems.locator(".sidebar-item-label").allTextContents(),
             ["Потребує уваги", "Продажі", "Швидкий доступ"]);
         limited.cards[0].value = 0;
@@ -218,8 +255,34 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         limited.sections = limited.cards = limited.tables = limited.links = [];
         limited.chart_data.charts = [];
         await page.locator(".page-head:visible .primary-action").click();
-        await page.waitForFunction(() => document.querySelectorAll("[data-overview-section]").length === 0);
-        assert.equal(await page.locator("#vo-attention-count").count(), 0);
+        await page.waitForFunction(() => document.querySelectorAll("[data-overview-section]").length === 1);
+        assert.equal(await page.locator("#vo-support").count(), 0);
+        limited.support_count = 5;
+        limited.support_counts = {Open: 3, "In Progress": 2};
+        limited.support_tickets = [
+            {name: "TEST-NEW", message: '<script>alert("unsafe")</script>', status: "Open", creation: "2026-11-17 12:00:00"},
+            {name: "TEST-WORK", message: "Звернення в роботі", status: "In Progress", creation: "2026-11-17 11:00:00"},
+        ];
+        await page.locator(".page-head:visible .primary-action").click();
+        await page.waitForFunction(() => document.querySelector("#vo-attention-count")?.textContent.trim() === "5");
+        assert.deepEqual(await page.locator("#vo-support [data-support-status]").allTextContents(), ["3", "2"]);
+        assert.deepEqual(await page.locator("#vo-support .indicator-pill").allTextContents(), ["Нове", "У роботі"]);
+        assert.equal(await page.locator("#vo-support script").count(), 0);
+        assert.equal(await page.locator("#vo-support .vo-record").first().getAttribute("href"), "/desk/support-tickets?ticket=TEST-NEW");
+        for (const status of ["Open", "In Progress"]) {
+            await page.locator(`#vo-support [data-support-status="${status}"]`).click();
+            await page.locator(`.vector-support [data-status="${status}"][aria-pressed="true"]`).waitFor();
+            await page.evaluate(() => frappe.set_route("operations-overview"));
+            await page.locator("#vo-support:visible").waitFor();
+        }
+        await page.setViewportSize({width: 390, height: 844});
+        await page.waitForFunction(() => !frappe.app.sidebar.sidebar_expanded);
+        await page.locator("#vo-support").scrollIntoViewIfNeeded();
+        await page.locator("#vo-support").screenshot({path: path.join(dir, "support-mobile.png")});
+        assert(await page.locator("#vo-support").evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+        await page.locator("#vo-support .vo-panel-heading a").click();
+        await page.locator(".vector-support [data-status]").first().waitFor();
+        await page.locator('.vector-support [data-status=""][aria-pressed="true"]').waitFor();
         assert.deepEqual(errors, []);
         const guest = await browser.newContext();
         const denied = await guest.request.get(`${base}/api/method/warehouse_core.dashboard.get_overview`);

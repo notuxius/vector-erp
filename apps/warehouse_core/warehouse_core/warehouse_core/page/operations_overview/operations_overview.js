@@ -2,8 +2,11 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
     const page = frappe.ui.make_app_page({ parent: wrapper, title: __("Dashboard"), single_column: true });
     const $root = $('<div class="vector-overview">').appendTo(page.main);
     const escape = value => frappe.utils.escape_html(String(value ?? ""));
+    const icon = name => frappe.utils.icon(name, "sm", "", "", "mr-1", true);
     let requestId = 0;
     let selectedMonths = 6;
+    let overviewData;
+    let loadingOverview = false;
     let chartInstances = [];
     $(wrapper).addClass("vector-overview-page");
     const periodLabel = months => months === 3 ? "3 місяці" : `${months} місяців`;
@@ -18,7 +21,7 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                 if (selectedMonths === months) return;
                 selectedMonths = months;
                 updatePeriodButton();
-                refresh();
+                refresh(true);
             },
         })) }],
         on_open() {
@@ -67,10 +70,14 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
         const view = frappe.vector_overview_navigation.capture();
         destroyCharts();
         const chartData = data.chart_data;
+        const charts = chartData?.charts || [];
+        const sections = data.sections.filter(section => data.cards.some(card => card.section === section.key)
+            || charts.some(chart => chart.key === chartKeys[section.key]));
+        const showSupport = Boolean(data.support_counts);
         $root.html(`
-            ${data.tables.length ? `<section id="vo-attention" tabindex="-1" aria-labelledby="vo-attention-heading">
+            <section id="vo-attention" tabindex="-1" aria-labelledby="vo-attention-heading">
                 <h3 class="vo-section-heading" id="vo-attention-heading">Потребує уваги</h3>
-                <p class="vo-status">Прострочені замовлення клієнтів і постачальникам. У кожному списку — до 6 найдавніших записів.</p>
+                <p class="vo-status">Прострочені замовлення${showSupport ? " та невирішені звернення в підтримку" : ""}. У списках замовлень — до 6 найдавніших записів.</p>
                 <div class="vo-tables">
                 ${data.tables.map(table => `<article class="vo-panel">
                     <div class="vo-panel-heading"><h3>${escape(table.label)}</h3>
@@ -85,13 +92,32 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                     }).join("")}</div>` : `<div class="vo-empty"><span class="vo-empty-icon" aria-hidden="true">✓</span>
                         ${table.doctype === "Sales Order" ? "Прострочених відвантажень немає" : "Прострочених надходжень немає"}</div>`}
                 </article>`).join("")}
+                ${showSupport ? `<article class="vo-panel" id="vo-support">
+                    <div class="vo-panel-heading"><h3>Звернення в підтримку</h3>
+                        <a href="/desk/support-tickets">${icon("list")}Усі звернення</a></div>
+                    <div class="vo-metrics" aria-label="Звернення за статусом">
+                        ${[["Open", "Нові", "circle-dot"], ["In Progress", "У роботі", "clock"]].map(([status, label, glyph]) =>
+                            `<a class="vo-metric" href="/desk/support-tickets?status=${encodeURIComponent(status)}">
+                                <span class="vo-metric-label"><span>${icon(glyph)}${label}</span> <span aria-hidden="true">↗</span></span>
+                                <strong data-support-status="${status}">${escape(data.support_counts[status])}</strong></a>`).join("")}
+                    </div>
+                    <p class="vo-support-caption">До 6 найновіших невирішених звернень усіх користувачів</p>
+                    ${data.support_tickets.length ? `<div class="vo-records">${data.support_tickets.map(ticket =>
+                        `<a class="vo-record" href="/desk/support-tickets?ticket=${encodeURIComponent(ticket.name)}">
+                            <div><strong>${escape((ticket.message || ticket.category).slice(0, 180))}</strong>
+                                <span>${icon("file-text")}${escape(ticket.name)} · ${escape(frappe.datetime.str_to_user(ticket.creation))}</span></div>
+                            <span class="indicator-pill ${ticket.status === "Open" ? "orange" : "blue"}">${ticket.status === "Open" ? "Нове" : "У роботі"}</span>
+                        </a>`).join("")}</div>` : '<div class="vo-empty">Невирішених звернень немає</div>'}
+                </article>` : ""}
                 </div>
-            </section>` : ""}
+            </section>
             <div class="vo-status" role="status">Оновлено: ${escape(frappe.datetime.str_to_user(data.updated_at))} · Дані в межах вашого доступу</div>
-            <p class="vo-chart-range">Графіки: ${escape(frappe.datetime.str_to_user(chartData.start))} — ${escape(frappe.datetime.str_to_user(chartData.end))}. Запаси — поточний стан.</p>
-            ${chartData.message ? `<p class="vo-chart-notice" role="status">${escape(chartData.message)}</p>` : ""}
+            ${chartData ? `<p class="vo-chart-range">Графіки: ${escape(frappe.datetime.str_to_user(chartData.start))} — ${escape(frappe.datetime.str_to_user(chartData.end))}. Запаси — поточний стан.</p>` : ""}
+            ${data.chartError ? '<p class="vo-chart-notice" role="status">Не вдалося завантажити графіки. Спробуйте оновити дані.</p>'
+                : chartData?.message ? `<p class="vo-chart-notice" role="status">${escape(chartData.message)}</p>`
+                : !chartData ? '<p class="vo-chart-notice" role="status">Завантаження графіків…</p>' : ""}
             <section class="vo-domains" aria-label="Огляд напрямів">
-                ${data.sections.map(section => `<article class="vo-panel vo-domain vo-${escape(section.color)}" data-section="${escape(section.key)}" id="vo-${escape(section.key)}" tabindex="-1" aria-label="${escape(section.label)}">
+                ${sections.map(section => `<article class="vo-panel vo-domain vo-${escape(section.color)}" data-section="${escape(section.key)}" id="vo-${escape(section.key)}" tabindex="-1" aria-label="${escape(section.label)}">
                     <div class="vo-panel-heading"><h3>${escape(section.label)}</h3>
                         <a href="/desk/${escape(section.workspace)}">Відкрити розділ →</a></div>
                     <div class="vo-metrics" aria-label="${escape(section.label)}">
@@ -99,7 +125,7 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                     <span class="vo-metric-label">${escape(card.label)} <span aria-hidden="true">↗</span></span>
                     <strong>${escape(Number(card.value).toLocaleString("uk-UA"))}</strong>
                     <span class="vo-description">${escape(card.description)}</span>
-                </a>`).join("")}</div>${chartMarkup(chartData.charts.find(chart => chart.key === chartKeys[section.key]), chartData.currency)}</article>`).join("")}
+                </a>`).join("")}</div>${chartMarkup(charts.find(chart => chart.key === chartKeys[section.key]), chartData?.currency)}</article>`).join("")}
             </section>
             ${!data.cards.length ? '<p class="vo-empty">Для вашої ролі немає доступних операційних показників.</p>' : ""}
             ${data.links.length ? `<section class="vo-panel vo-shortcuts" id="vo-shortcuts" tabindex="-1" aria-label="Швидкий доступ"><div class="vo-panel-heading"><h3>Швидкий доступ</h3></div>
@@ -110,7 +136,7 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                         <span>${escape(link.description)}</span></a>`;
                 }).join("")}</div>
             </section>` : ""}`);
-        for (const chart of chartData.charts) {
+        for (const chart of charts) {
             const host = $root.find(`[data-chart="${chart.key}"] .vo-chart-canvas`)[0];
             if (!host) continue;
             const labels = chartLabels(chart);
@@ -127,35 +153,67 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                 },
             }));
         }
-        frappe.vector_overview_navigation.mount($root[0], data, view);
+        frappe.vector_overview_navigation.mount($root[0], {...data, sections}, view);
     }
-    async function refresh() {
+    async function refresh(chartsOnly = false) {
+        if (chartsOnly && (loadingOverview || !overviewData)) return;
         const current = ++requestId;
+        loadingOverview = !chartsOnly;
+        let waitingForCards = !chartsOnly;
+        let updatePeriod = false;
         $root.attr("aria-busy", "true");
         if (!$root.children().length) $root.html('<p class="vo-empty" role="status">Завантаження огляду…</p>');
-        else $root.find('.vo-status[role="status"]').text("Оновлення даних…");
+        else if (!chartsOnly) $root.find('.vo-status[role="status"]').text("Оновлення даних…");
         try {
-            const result = await frappe.call({
-                method: "warehouse_core.dashboard.get_overview",
-                args: { months: selectedMonths },
+            if (!chartsOnly) {
+                const {message} = await frappe.call({
+                    method: "warehouse_core.dashboard.get_overview",
+                    args: {include_charts: 0},
+                });
+                if (current !== requestId) return;
+                overviewData = {...message, chart_data: overviewData?.chart_data};
+                render(overviewData);
+                waitingForCards = false;
+            }
+            const previous = overviewData.chart_data;
+            const {message: chartData} = await frappe.call({
+                method: "warehouse_core.dashboard.get_overview_charts",
+                args: {months: selectedMonths, include_stock: Number(!chartsOnly || !previous)},
             });
-            if (current === requestId) render(result.message);
+            if (current !== requestId) return;
+            const stock = chartsOnly && previous?.currency === chartData.currency
+                && previous?.charts.find(chart => chart.key === "stock");
+            if (stock) chartData.charts.push(stock);
+            overviewData.chart_data = chartData;
+            overviewData.chartError = false;
+            updatePeriod = chartData.months !== selectedMonths;
+            if (!updatePeriod) render(overviewData);
         } catch (error) {
-            if (current === requestId) {
+            if (current !== requestId) return;
+            if (waitingForCards) {
+                overviewData = null;
                 destroyCharts();
-                $root.empty().append($("<div>", { class: "vo-empty", role: "alert",
-                    text: "Не вдалося завантажити огляд. Спробуйте оновити дані." }));
+                $root.html('<div class="vo-empty" role="alert">Не вдалося завантажити огляд. Спробуйте оновити дані.</div>');
                 frappe.vector_overview_navigation.mount($root[0], null);
+            } else {
+                overviewData.chartError = true;
+                render(overviewData);
             }
         } finally {
-            if (current === requestId) $root.attr("aria-busy", "false");
+            if (current === requestId) {
+                loadingOverview = false;
+                if (updatePeriod) refresh(true);
+                else $root.attr("aria-busy", "false");
+            }
         }
     }
-    page.set_primary_action("Оновити", refresh, "refresh");
+    page.set_primary_action("Оновити", () => refresh(), "refresh-cw").attr("aria-label", "Оновити");
     wrapper.refresh_overview = refresh;
     $(wrapper).on("hide.vectorCharts", () => {
         periodMenu.close("owner");
         ++requestId;
+        overviewData = null;
+        loadingOverview = false;
         destroyCharts();
         frappe.vector_overview_navigation.detach();
     });

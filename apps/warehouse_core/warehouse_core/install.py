@@ -120,6 +120,8 @@ def apply():
     localize_configuration()
     from warehouse_core.tutorial_media import apply as remove_tutorial_videos
     remove_tutorial_videos()
+    # Existing reports keep their content and start awaiting an explicit status update.
+    frappe.db.sql("UPDATE `tabVectoria Feedback` SET status='Open' WHERE status IS NULL OR status=''")
     frappe.clear_cache()
 
 

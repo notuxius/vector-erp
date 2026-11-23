@@ -8,6 +8,8 @@ COPY infra/patch_banking.py /tmp/patch_banking.py
 RUN python /tmp/patch_banking.py
 COPY infra/patch_trend_translations.py /tmp/patch_trend_translations.py
 RUN python /tmp/patch_trend_translations.py
+COPY infra/patch_desk_translations.py /tmp/patch_desk_translations.py
+RUN python /tmp/patch_desk_translations.py
 COPY --chown=frappe:frappe apps/warehouse_core /home/frappe/frappe-bench/apps/warehouse_core
 USER frappe
 RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps pypdf==6.15.0 defusedxml==0.7.1 openpyxl==3.1.5
@@ -20,3 +22,5 @@ RUN printf '%s\n' 'data["zones"]["Europe/Kyiv"] = data["zones"].pop("Europe/Kiev
         'data["links"]["Europe/Kiev"] = "Europe/Kyiv"' >> apps/frappe/frappe/utils/momentjs.py \
     && sed -i '/^ *"Europe\/Kiev",$/d' apps/frappe/frappe/geo/country_info.json \
     && env/bin/python -c 'from frappe.utils.momentjs import get_all_timezones; zones = get_all_timezones(); assert "Europe/Kiev" not in zones and "Europe/Kyiv" in zones'
+ARG VECTOR_ERP_RELEASE
+ENV VECTOR_ERP_RELEASE=${VECTOR_ERP_RELEASE}

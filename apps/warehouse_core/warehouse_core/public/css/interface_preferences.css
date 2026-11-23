@@ -1,3 +1,123 @@
+/* A shared reading width for all compact pages. */
+:root { --page-max-width: 1024px; }
+
+/* Constrain the shared content column, including lists, reports and custom pages. */
+body .page-container .layout-main-section-wrapper {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: 100%;
+    margin-inline: auto;
+}
+body:not(.full-width) .page-container:not([data-page-route="desktop"]) .layout-main-section-wrapper,
+body:not(.full-width) .page-container .desktop-container {
+    max-width: var(--page-max-width);
+    margin-inline: auto;
+}
+/* Workspace limits must not include a second, narrower content boundary. */
+body:not(.full-width) [data-page-route="Workspaces"] .layout-main { max-width: none; }
+
+/* Keep the result at the available width so only row height can trigger scrolling. */
+body:not(.full-width) .layout-main-section-wrapper.list-view:not(.disable-scrolling) .frappe-list .result-container .result {
+    display: block;
+}
+body:not(.full-width) .layout-main-section-wrapper.list-view:not(.disable-scrolling) .frappe-list .result .list-row-container {
+    width: 100%;
+}
+body:not(.full-width) .layout-main-section-wrapper.list-view:not(.disable-scrolling) :is(.list-row, .list-row-head) > .level-left {
+    min-width: 0;
+}
+
+.page-form.list-page-form .standard-filter-section > .form-group {
+    min-width: min(150px, 50%);
+}
+.page-form.list-page-form > .filter-section {
+    align-self: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 6px;
+    max-width: 100%;
+    margin-block: 8px;
+}
+.page-form.list-page-form .filter-section :is(.filter-selector, .sort-selector) > .btn-group {
+    margin: 0;
+}
+.page-form.list-page-form .filter-section .filter-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+@media (max-width: 767.98px) {
+    .page-form.list-page-form > .standard-filter-section { column-gap: 10px; }
+    .page-form.list-page-form .standard-filter-section > .form-group {
+        flex: 0 1 min(140px, 50% - 5px);
+        min-width: 0;
+    }
+    .page-form.list-page-form > .filter-section { align-self: stretch; }
+    .page-form.list-page-form .mobile-id-filter {
+        flex: 1 1 85px;
+        min-width: 0;
+        max-width: 140px;
+    }
+    .page-form.list-page-form .mobile-id-filter > .form-group { width: 100%; margin: 0; }
+}
+
+@media (min-width: 768px) {
+    /* Reserve room for a row of fields before placing Filter and Sort alongside it. */
+    .page-form.list-page-form > .standard-filter-section:has(> .form-group:nth-child(2)) {
+        flex-basis: min(300px, 100%);
+    }
+    .page-form.list-page-form > .standard-filter-section:has(> .form-group:nth-child(3)) {
+        flex-basis: min(450px, 100%);
+    }
+    .body-sidebar-container ~ .main-section {
+        --compact-sidebar-space: var(--sidebar-collapsed-width);
+    }
+    .body-sidebar-container.expanded ~ .main-section {
+        --compact-sidebar-space: var(--vector-sidebar-limit, 400px);
+        --compact-sidebar-gap: calc(var(--compact-sidebar-space) - var(--sidebar-width));
+    }
+    /* Keep the compact column stationary when each module fits its sidebar labels. */
+    body:not(.full-width) .page-container .page-content > .layout-main {
+        padding-inline-start: var(--compact-sidebar-gap, 0px);
+    }
+    body:not(.full-width) [data-page-route="support-tickets"] .page-content > .layout-main {
+        padding-inline-start: 0;
+    }
+    /* All apps hides the sidebar but shares the same content alignment. */
+    body:not(.full-width) [data-page-route="desktop"] .page-content > .layout-main {
+        padding-inline-start: var(--compact-sidebar-space, 0px);
+    }
+    body:not(.full-width) .page-container .page-content > .layout-main:has(> .list-view:not(.disable-scrolling)) {
+        padding-inline-start: clamp(0px, 100% - var(--page-max-width), var(--compact-sidebar-gap, 0px));
+    }
+    body:not(.full-width) .page-container .layout-main-section-wrapper.list-view:not(.disable-scrolling) {
+        --compact-list-column-width: 125px;
+        flex: 0 1 auto;
+        width: max-content;
+        max-width: none;
+    }
+    /* Supply the usual compact width to intrinsic sizing while allowing the flex item to shrink. */
+    body:not(.full-width) .layout-main-section-wrapper.list-view:not(.disable-scrolling)::before {
+        content: "";
+        display: block;
+        width: var(--page-max-width);
+        max-width: 100%;
+    }
+    body:not(.full-width) .layout-main-section-wrapper.list-view:not(.disable-scrolling) :is(.list-page-form, .no-result, .list-paging-area) {
+        contain: inline-size;
+    }
+    body:not(.full-width) .layout-main-section-wrapper.list-view:not(.disable-scrolling) .result .list-row-container .level-left > .list-row-col {
+        contain: inline-size;
+        contain-intrinsic-inline-size: var(--compact-list-column-width);
+        flex-basis: var(--compact-list-column-width);
+        /* Frappe sets saved column widths through an inline flex shorthand. */
+        flex-shrink: 1 !important;
+        min-width: 0;
+        margin-inline-end: min(15px, 1.5%);
+    }
+}
+
 /* Keep the native summary, keyboard handling and closed state on older browsers. */
 @supports selector(details::details-content) {
     @media (prefers-reduced-motion: no-preference) {

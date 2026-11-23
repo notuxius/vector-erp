@@ -42,7 +42,8 @@
             };
             this.set_secondary_action_label(__("Back"));
             this.set_secondary_action(leave);
-            this.get_secondary_btn().addClass("vector-pos-back");
+            this.get_secondary_btn().addClass("vector-pos-back").find(".es-button__label")
+                .before(frappe.utils.icon("arrow-left", "sm", "", "", "", true));
             this.get_close_btn().show().attr("aria-label", __("Close"));
             // Handle explicit cancellation only: native hide() also runs after Submit
             // and on browser navigation, neither of which should change the route.

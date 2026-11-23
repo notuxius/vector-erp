@@ -149,16 +149,22 @@ def _search(query, cloud=False, limit=20):
     require_user()
     if not isinstance(query, str) or len(query) > 4000:
         frappe.throw("Запит має містити не більше 4000 символів.")
+    if any(field.fieldname in ("title", "content") for field in frappe.get_meta(ARTICLE).get_masked_fields()):
+        return []
     words = tokens(query)
     if query.strip() and not words:
         return []
     filters = []
     if cloud:
         filters = [["status", "=", "Published"], ["cloud_allowed", "=", 1]]
-    alternatives = [[field, "like", f"%{word}%"] for word in words for field in ("title", "content")]
-    # ACL is in SQL before reading content. No unfiltered vector store or shared cache.
-    rows = frappe.get_list(ARTICLE, fields=["name"], filters=filters, or_filters=alternatives,
-                           order_by="modified desc", limit_page_length=200)
+    def candidates(extra=(), alternatives=None):
+        # Apply the article ACL before fetching any content used for ranking.
+        return frappe.get_list(ARTICLE, fields=["name", "title", "content"],
+            filters=filters + list(extra), or_filters=alternatives, order_by="modified desc, name desc",
+            limit_page_length=200)
+
+    query_title = query.strip().casefold()
+    rows = candidates([["title", "=", query.strip()]]) if query_title else []
     identifiers = []
     if cloud:
         identifiers = item_codes(query)
@@ -167,39 +173,51 @@ def _search(query, cloud=False, limit=20):
             identifiers.append(subject)
         identifiers = list(dict.fromkeys(term.casefold() for term in identifiers if term.strip()))[:12]
     if identifiers:
-        # A recent, generic result page can otherwise crowd out the exact model.
         exact = [[field, "like", f"%{term}%"] for term in identifiers for field in ("title", "content")]
-        preferred = frappe.get_list(ARTICLE, fields=["name"], filters=filters, or_filters=exact,
-                                    order_by="modified desc", limit_page_length=200)
-        found = {row.name for row in preferred}
-        rows = preferred + [row for row in rows if row.name not in found]
+        rows.extend(candidates(alternatives=exact))
+    alternatives = [[field, "like", f"%{word}%"] for word in words for field in ("title", "content")]
+    rows.extend(candidates(alternatives=alternatives or None))
+
     patterns = [exact_item(term) for term in identifiers]
-    matches = []
+    ranked = []
+    seen = set()
     for row in rows:
-        doc = frappe.get_doc(ARTICLE, row.name)
-        if not allowed(doc) or not frappe.has_permission(ARTICLE, doc=doc) or (cloud and (not current(doc) or not doc.cloud_allowed)):
+        if row.name in seen or "title" not in row or "content" not in row:
             continue
-        title, body = doc.title.casefold(), doc.content.casefold()
+        seen.add(row.name)
+        title, body = row.title.casefold(), (row.content or "").casefold()
         score = sum(5 * (word in title) + (word in body) for word in words)
         matched = [pattern for pattern in patterns if pattern.search(title) or pattern.search(body)]
+        ranked.append(((title == query_title, len(matched), score), row.name, matched))
+    ranked.sort(key=lambda item: item[0], reverse=True)
+
+    results = []
+    for _, name, matched in ranked:
+        # Load full documents only as needed to enforce record-level permissions.
+        doc = frappe.get_doc(ARTICLE, name)
+        if not allowed(doc) or not frappe.has_permission(ARTICLE, doc=doc) or (cloud and (not current(doc) or not doc.cloud_allowed)):
+            continue
+        content = doc.content or ""
+        body = content.casefold()
         pos = next((hit.start() for pattern in matched if (hit := pattern.search(body))),
                    next((body.find(word) for word in words if word in body), 0))
         start = max(0, pos - 140)
         if cloud:
-            start = min(start, max(0, len(doc.content) - 2400))
-        excerpt = doc.content[start:start + (2400 if cloud else 350)]
+            start = min(start, max(0, len(content) - 2400))
+        excerpt = content[start:start + (2400 if cloud else 350)]
         if matched and doc.name.startswith("KB-MTECH-catalog-"):
             # These articles contain one product per paragraph. Supply only matching entries.
-            entries = [entry for entry in doc.content.split("\n\n") if any(p.search(entry) for p in matched)]
+            entries = [entry for entry in content.split("\n\n") if any(p.search(entry) for p in matched)]
             if not entries:
                 continue
             excerpt = "\n\n".join(entries)[:2400]
-        matches.append(((len(matched), score), {"name": doc.name, "title": doc.title, "category": doc.category,
+        results.append({"name": doc.name, "title": doc.title, "category": doc.category,
             "status": doc.status, "revision": doc.revision, "modified": str(doc.modified),
             "cloud_allowed": bool(doc.cloud_allowed), "excerpt": excerpt,
-            "url": "/desk/knowledge-article/" + quote(doc.name, safe="")}))
-    matches.sort(key=lambda item: item[0], reverse=True)
-    return [row for _, row in matches[:limit]]
+            "url": "/desk/knowledge-article/" + quote(doc.name, safe="")})
+        if len(results) == limit:
+            break
+    return results
 
 
 @frappe.whitelist(methods=["GET"])

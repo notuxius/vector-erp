@@ -28,6 +28,40 @@
     order: 1;
 }
 
+.vector-error-feedback > [role="status"]:not(:empty) {
+    margin-bottom: 8px;
+}
+
+.vector-error-feedback-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vector-error-feedback-actions button[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .vector-error-feedback-actions {
+        flex-wrap: nowrap;
+    }
+
+    .vector-error-feedback-actions .btn {
+        min-height: 29px;
+        padding-inline: 6px !important;
+        font-size: 13px;
+    }
+
+    .vector-error-feedback-actions button { flex-shrink: 0; }
+    .vector-error-feedback-actions .vector-support-link { min-width: 0; }
+
+    .vector-error-feedback-actions .icon {
+        width: 12px;
+        height: 12px;
+    }
+}
+
 /* Shared by standard dialogs, settings panels, and nested popup scroll areas.
    Override the upstream mobile rule that hides the modal scrollbar. Leave
    overflow ownership intact so short dialogs do not acquire extra scrollbars. */

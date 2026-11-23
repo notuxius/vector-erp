@@ -22,10 +22,8 @@ from pathlib import Path as _Path
 # rendering adapter changes so existing browser sessions receive the new code.
 _ui_version = _sha256((_Path(__file__).parent / "public/js/uk_ui.js").read_bytes()).hexdigest()[:12]
 app_include_js = [f"/assets/warehouse_core/js/uk_ui.js?v={_ui_version}"]
-_shipping_version = _sha256((_Path(__file__).parent / "public/js/nova_poshta.js").read_bytes()).hexdigest()[:12]
-app_include_js.append(f"/assets/warehouse_core/js/nova_poshta.js?v={_shipping_version}")
 # Keep essential navigation separate from onboarding display customization.
-for _ui_asset in ("error_feedback", "interface_preferences", "chart_rendering", "styled_tooltips", "onboarding_labels", "navigation_logo", "user_navigation", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "page_appearance", "dialog_navigation", "pos_navigation", "list_updates"):
+for _ui_asset in ("inner_button_icons", "error_feedback", "interface_preferences", "chart_rendering", "styled_tooltips", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "page_appearance", "dialog_navigation", "pos_navigation", "list_updates"):
     _asset_version = _sha256((_Path(__file__).parent / f"public/js/{_ui_asset}.js").read_bytes()).hexdigest()[:12]
     app_include_js.append(f"/assets/warehouse_core/js/{_ui_asset}.js?v={_asset_version}")
 _tutorial_version = _sha256((_Path(__file__).parent / "public/js/tutorial_media.js").read_bytes()).hexdigest()[:12]
@@ -46,11 +44,15 @@ app_include_css.append(f"/assets/warehouse_core/css/interface_preferences.css?v=
 _settings_version = _sha256((_Path(__file__).parent / "public/js/settings_ui.js").read_bytes()).hexdigest()[:12]
 app_include_js.append(f"/assets/warehouse_core/js/settings_ui.js?v={_settings_version}")
 
-for _kind, _assets in (("js", app_include_js), ("css", app_include_css)):
-    _chat_version = _sha256((_Path(__file__).parent / f"public/{_kind}/ai_chat.{_kind}").read_bytes()).hexdigest()[:12]
-    _assets.append(f"/assets/warehouse_core/{_kind}/ai_chat.{_kind}?v={_chat_version}")
+_launcher_version = _sha256((_Path(__file__).parent / "public/js/ai_chat_launcher.js").read_bytes()).hexdigest()[:12]
+app_include_js.append(f"/assets/warehouse_core/js/ai_chat_launcher.js?v={_launcher_version}")
+_chat_css_version = _sha256((_Path(__file__).parent / "public/css/ai_chat.css").read_bytes()).hexdigest()[:12]
+app_include_css.append(f"/assets/warehouse_core/css/ai_chat.css?v={_chat_css_version}")
 
 doctype_js = {
+    "Delivery Note": "public/js/nova_poshta.js",
+    "Nova Poshta Settings": "public/js/nova_poshta.js",
+    "Nova Poshta Shipment": "public/js/nova_poshta.js",
     "Sales Order": "public/js/sales_completion.js",
     "Domain Settings": "public/js/domain_settings.js",
     "Item Variant Settings": "public/js/item_variant_settings.js",

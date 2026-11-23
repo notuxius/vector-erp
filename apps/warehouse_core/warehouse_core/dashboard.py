@@ -1,6 +1,7 @@
-"""Permission-aware operational homepage. All counts use the user's list permissions."""
+"""Operational homepage with list permissions and Administrator support counts."""
 import frappe
 from frappe.utils import nowdate, now_datetime
+from warehouse_core.dashboard_charts import get_charts
 
 
 def boot_session(bootinfo):
@@ -16,8 +17,7 @@ def website_home(user):
         return "desk/operations-overview"
 
 
-@frappe.whitelist()
-def get_overview(company=None, months=6):
+def permitted_companies(company):
     if frappe.session.user == "Guest" or frappe.get_cached_value(
         "User", frappe.session.user, "user_type"
     ) != "System User":
@@ -26,6 +26,18 @@ def get_overview(company=None, months=6):
                  if frappe.has_permission("Company", "read") else [])
     if company and company not in companies:
         frappe.throw("Немає доступу до компанії.", frappe.PermissionError)
+    return companies
+
+
+@frappe.whitelist()
+def get_overview_charts(company=None, months=6, include_stock: int = 1):
+    companies = permitted_companies(company)
+    return get_charts([company] if company else companies, months, include_stock=bool(include_stock))
+
+
+@frappe.whitelist()
+def get_overview(company=None, months=6, include_charts: int = 1):
+    companies = permitted_companies(company)
     today = nowdate()
     base = {"company": company or ["in", companies]}
     open_sales = {**base, "docstatus": 1, "per_delivered": ["<", 100],
@@ -94,10 +106,18 @@ def get_overview(company=None, months=6):
                    else frappe.get_doc("Report", target).is_permitted())
         if allowed:
             links.append(dict(label=label, kind=kind, target=target, description=description))
-    from warehouse_core.dashboard_charts import get_charts
-    charts = get_charts([company] if company else companies, months)
+    charts = get_charts([company] if company else companies, months) if include_charts else None
+    support = {}
+    if frappe.session.user == "Administrator":
+        statuses = ("Open", "In Progress")
+        counts = {status: frappe.db.count("Vectoria Feedback", {"status": status}) for status in statuses}
+        tickets = frappe.get_all("Vectoria Feedback",
+            filters={"status": ["in", statuses]}, fields=["name", "message", "category", "status", "creation"],
+            order_by="creation desc, name desc", limit_page_length=6)
+        support = dict(support_count=sum(counts.values()), support_counts=counts, support_tickets=tickets)
     chart_sections = {"sales": "sales", "payments": "accounting", "purchases": "purchasing", "stock": "stock"}
     return dict(companies=companies, company=company, date=today, chart_data=charts,
                 updated_at=str(now_datetime()), cards=cards, tables=tables, links=links,
-                sections=[section for section in sections if any(card["section"] == section["key"] for card in cards)
-                          or any(chart_sections[chart["key"]] == section["key"] for chart in charts["charts"])])
+                sections=[section for section in sections if charts is None
+                          or any(card["section"] == section["key"] for card in cards)
+                          or any(chart_sections[chart["key"]] == section["key"] for chart in charts["charts"])], **support)

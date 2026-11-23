@@ -25,9 +25,9 @@ frappe.ui.form.on("Knowledge Article", {
                 if (file.extracted_characters) detail.textContent += ` Додано символів: ${file.extracted_characters}.`;
                 row.append(detail); area.append(row);
             }
-            if (!response.message?.length) { const p = document.createElement("p"); p.textContent = "Захищених файлів ще немає."; area.append(p); }
+            if (!response.message?.length) { const p = document.createElement("p"); p.className = "text-center"; p.textContent = "Захищених файлів ще немає."; area.append(p); }
         });
-        if (frm.perm[0]?.write) frm.add_custom_button("Додати захищений файл", () => {
+        if (frm.perm[0]?.write) frappe.vector_add_inner_button(frm, "Додати захищений файл", "paperclip", () => {
             if (frm.is_dirty()) { frappe.msgprint("Спочатку збережіть зміни статті."); return; }
             const input = document.createElement("input"); input.type = "file"; input.accept = ".pdf,.docx,.xlsx,.txt,.md";
             input.onchange = async () => {

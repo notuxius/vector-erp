@@ -1,21 +1,40 @@
 """Read-only chart data, aggregated only after Frappe applies record permissions."""
-from collections import defaultdict
 from decimal import Decimal
 
 import frappe
 from frappe.utils import add_months, getdate, nowdate
+from pypika import CustomFunction
+from pypika.functions import Sum
+
+
+DateFormat = CustomFunction("DATE_FORMAT", ["value", "format"])
 
 
 def can_read(doctype, fields):
-    return frappe.has_permission(doctype, "read") and set(fields).issubset(
-        frappe.get_meta(doctype).get_permitted_fieldnames(user=frappe.session.user))
+    if not frappe.has_permission(doctype, "read"):
+        return False
+    meta = frappe.get_meta(doctype)
+    return set(fields).issubset(meta.get_permitted_fieldnames(user=frappe.session.user)) and not any(
+        field.fieldname in fields for field in meta.get_masked_fields())
 
 
 def number(value):
     return Decimal(str(value or 0))
 
 
-def get_charts(companies, months=6):
+def monthly_totals(doctype, filters, amounts, split_by=None):
+    table = frappe.qb.DocType(doctype)
+    period = DateFormat(table.posting_date, "%Y-%m")
+    groups = [period]
+    fields = [period.as_("month_key"), *(Sum(table[field]).as_(field) for field in amounts)]
+    if split_by:
+        groups.append(table[split_by])
+        fields.append(table[split_by])
+    return (frappe.qb.get_query(doctype, fields=fields, filters=filters, ignore_permissions=False)
+            .groupby(*groups).run(as_dict=True))
+
+
+def get_charts(companies, months=6, include_stock=True):
     if str(months) not in {"3", "6", "12"}:
         frappe.throw("Оберіть період: 3, 6 або 12 місяців.")
     months = int(months)
@@ -32,10 +51,8 @@ def get_charts(companies, months=6):
     filters = {"company": ["in", companies], "docstatus": 1, "posting_date": ["between", [str(start), str(today)]]}
 
     def series(rows, field):
-        values = defaultdict(Decimal)
-        for row in rows:
-            values[str(row.posting_date)[:7]] += number(row[field])
-        return [float(values[key]) for key in month_keys]
+        values = {row.month_key: number(row[field]) for row in rows}
+        return [float(values.get(key, 0)) for key in month_keys]
 
     for key, title, doctype, color in [
         ("sales", "Продажі за місяцями", "Sales Invoice", "#4b80d0"),
@@ -43,37 +60,33 @@ def get_charts(companies, months=6):
     ]:
         if not can_read(doctype, ["posting_date", "base_net_total"]):
             continue
-        rows = frappe.get_list(doctype, filters=filters, fields=["posting_date", "base_net_total"], limit_page_length=0)
+        rows = monthly_totals(doctype, filters, ["base_net_total"])
         result["charts"].append(dict(key=key, title=title, type="bar", labels=month_keys,
             datasets=[dict(name="Сума без податків", values=series(rows, "base_net_total"))],
             colors=[color], has_data=bool(rows),
             description="Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні."))
 
     if can_read("Payment Entry", ["posting_date", "payment_type", "base_received_amount", "base_paid_amount"]):
-        rows = frappe.get_list("Payment Entry", filters={**filters, "payment_type": ["in", ["Receive", "Pay"]]},
-            fields=["posting_date", "payment_type", "base_received_amount", "base_paid_amount"], limit_page_length=0)
+        rows = monthly_totals("Payment Entry", {**filters, "payment_type": ["in", ["Receive", "Pay"]]},
+            ["base_received_amount", "base_paid_amount"], split_by="payment_type")
         result["charts"].append(dict(key="payments", title="Надходження та виплати", type="bar", labels=month_keys,
             datasets=[dict(name="Надходження", values=series([row for row in rows if row.payment_type == "Receive"], "base_received_amount")),
                       dict(name="Виплати", values=series([row for row in rows if row.payment_type == "Pay"], "base_paid_amount"))],
             colors=["#449780", "#9270c3"], has_data=bool(rows),
             description="Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено."))
 
-    if can_read("Bin", ["warehouse", "item_code", "stock_value"]) and frappe.has_permission("Warehouse", "read") and frappe.has_permission("Item", "read"):
-        warehouses = frappe.get_list("Warehouse", filters={"company": ["in", companies], "is_group": 0}, pluck="name", limit_page_length=0)
-        totals = defaultdict(Decimal)
-        if warehouses:
-            rows = frappe.get_list("Bin", filters={"warehouse": ["in", warehouses]},
-                fields=["warehouse", "item_code", "stock_value"], limit_page_length=0)
-            # Item permissions can further narrow visible stock, even when a warehouse is readable.
-            codes = list({row.item_code for row in rows})
-            permitted = set()
-            for offset in range(0, len(codes), 400):
-                permitted.update(frappe.get_list("Item", filters={"name": ["in", codes[offset:offset + 400]]},
-                    pluck="name", limit_page_length=0))
-            for row in rows:
-                if row.item_code in permitted:
-                    totals[row.warehouse] += number(row.stock_value)
-        ranked = sorted(totals.items(), key=lambda row: (-abs(row[1]), row[0]))
+    if (include_stock and can_read("Bin", ["warehouse", "item_code", "stock_value"])
+            and frappe.has_permission("Warehouse", "read") and frappe.has_permission("Item", "read")):
+        warehouses = frappe.qb.get_query("Warehouse", fields=["name"],
+            filters={"company": ["in", companies], "is_group": 0}, ignore_permissions=False)
+        items = frappe.qb.get_query("Item", fields=["name"], ignore_permissions=False)
+        bins = frappe.qb.DocType("Bin")
+        totals = (frappe.qb.get_query("Bin", fields=[bins.warehouse, Sum(bins.stock_value).as_("total")],
+                    ignore_permissions=False)
+                  .where(bins.warehouse.isin(warehouses) & bins.item_code.isin(items))
+                  .groupby(bins.warehouse).run(as_dict=True))
+        ranked = sorted(((row.warehouse, number(row.total)) for row in totals),
+                        key=lambda row: (-abs(row[1]), row[0]))
         shown = ranked[:7]
         if len(ranked) > 7:
             shown.append(("Інші склади", sum((value for _, value in ranked[7:]), Decimal(0))))

@@ -1,0 +1,10 @@
+{
+ "doctype": "Page",
+ "name": "support-tickets",
+ "page_name": "support-tickets",
+ "module": "Warehouse Core",
+ "title": "Support tickets",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": []
+}

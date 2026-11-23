@@ -145,6 +145,11 @@ def main():
         match = re.search(r"frappe\.boot = (.*?);\s*frappe\._messages", html, re.S)
         assert match, "Desk boot data is missing"
         boot = json.loads(match[1])
+        if release := os.environ.get("VECTOR_ERP_RELEASE"):
+            assert boot["versions"]["warehouse_core"] == release, "Desk boot release is stale"
+            with opener.open(base + "/api/method/frappe.utils.change_log.get_versions", timeout=30) as response:
+                versions = json.load(response)["message"]
+            assert versions["warehouse_core"]["version"] == release, "About System release is stale"
         initial_html = html.split("<script type=\"text/javascript\">")[0]
         assert re.search(r'class="centered splash">\s*<img src="' + re.escape(logo) + '"', initial_html), \
             "Vector splash logo must be present before Desk JavaScript runs"
@@ -168,8 +173,19 @@ def main():
             assert company in rendered, f"Company name missing in {print_format}"
         if language in ("en", "uk"):
             product = "Вектор ERP" if language == "uk" else "Vector ERP"
-            assert boot["__messages"]["ERPNext"] == product, "Desk product branding is stale"
-            assert boot["__messages"]["Get to know ERPNext"] == (
+            if language == "uk":
+                match = re.search(r'<script src="(/api/method/warehouse_core\.desk_translations\.ukrainian\?v=([0-9a-f]{64}))"', html)
+                assert match and "__messages" not in boot, "Desk should load the Ukrainian catalog separately"
+                with opener.open(base + match[1], timeout=30) as response:
+                    catalog = response.read()
+                    assert "immutable" in response.headers["Cache-Control"]
+                prefix = b"frappe._messages = frappe.boot.__messages = "
+                assert catalog.startswith(prefix) and sha256(catalog).hexdigest() == match[2]
+                messages = json.loads(catalog.removeprefix(prefix).removesuffix(b";\n"))
+            else:
+                messages = boot["__messages"]
+            assert messages["ERPNext"] == product, "Desk product branding is stale"
+            assert messages["Get to know ERPNext"] == (
                 "Get to know Vector ERP" if language == "en" else "Знайомство з Вектор ERP"
             ), "Onboarding branding is stale"
         assert next(app for app in boot["app_data"] if app["app_name"] == "erpnext")["app_title"] == ("Вектор ERP" if language == "uk" else "Vector ERP")

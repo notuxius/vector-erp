@@ -1,0 +1,67 @@
+.vector-support tr[data-ticket] {
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Generate the highlight inside a cell so it does not create an anonymous table cell. */
+.vector-support tr[data-ticket]:is(:hover, :has(button:focus-visible)) > td:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--surface-gray-2);
+    border-radius: var(--radius);
+    pointer-events: none;
+}
+
+.vector-support-context {
+    margin-block: 16px;
+}
+
+.vector-support-context summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding-inline-end: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vector-support-context summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.vector-support-context summary::-webkit-details-marker {
+    display: none;
+}
+
+.vector-support-context summary > .icon {
+    flex: none;
+    margin: 0;
+}
+
+.vector-support-context summary > .vector-support-disclosure {
+    margin-inline-start: auto;
+}
+
+.vector-support-context:not([open]) .vector-support-disclosure {
+    transform: rotate(-90deg);
+}
+
+.vector-support-context pre {
+    margin: 4px 0 0;
+    padding: 10px 12px;
+    background: var(--control-bg);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.vector-support-dialog .frappe-control[data-fieldname="status"] .select-icon {
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+}

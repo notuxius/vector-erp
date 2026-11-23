@@ -44,7 +44,7 @@
                 const app = (frappe.boot.app_data || []).find(app =>
                     app.app_name === targetApp && app.on_apps_screen);
                 const route = app && frappe.app?.sidebar?.app_landing_route(app);
-                const insertLink = items => items.filter(item => !["vector-framework", "help"].includes(item.name))
+                const insertLink = items => items.filter(item => !["vector-framework", "vector-support", "help"].includes(item.name))
                     .flatMap(item => {
                         if (Array.isArray(item.options)) return [{ ...item, options: insertLink(item.options) }];
                         if (item.name === "reload" && helpItem) return [item, helpItem];
@@ -144,7 +144,7 @@
         const label = returnRoute ? __("Return", null, "Navigation") : isERP ? __("Dashboard") : __("All apps");
         // Use a real link in the dock, retaining native keyboard and new-tab behavior.
         const $home = $("#desk-dock .dock-logo .shell-header");
-        const active = isERP && frappe.get_route()?.[0] === "operations-overview";
+        const active = isERP && (sidebar.current_module === "Operations Overview" || frappe.get_route()?.[0] === "operations-overview");
         $home.attr({ href: route, "aria-label": label })
             .toggleClass("dock-item vector-dashboard-link", isERP || !!returnRoute)
             .toggleClass("vector-return-link", !!returnRoute)

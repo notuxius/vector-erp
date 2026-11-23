@@ -1,3 +1,29 @@
+.body-sidebar .vector-pinnable-row { position: relative; }
+.body-sidebar .vector-pinnable-row .item-anchor { padding-right: 32px; }
+.body-sidebar .vector-overview-pin {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    color: var(--ink-gray-5);
+    opacity: 0;
+}
+.body-sidebar .vector-overview-pin[aria-pressed="true"] { color: var(--ink-gray-9); opacity: .45; }
+.body-sidebar .vector-pinnable-row:hover > .vector-overview-pin,
+.body-sidebar .vector-pinnable-row:has(:focus-visible) > .vector-overview-pin { opacity: 1; }
+.body-sidebar .vector-overview-pin:hover,
+.body-sidebar .vector-overview-pin:focus-visible { background: var(--control-bg); }
+.body-sidebar [data-overview-key] .item-anchor { cursor: grab; }
+.body-sidebar .vector-overview-dragging { opacity: .35; }
+@media (hover: none) {
+    .body-sidebar .vector-overview-pin,
+    .body-sidebar .vector-overview-pin[aria-pressed="true"] { opacity: 1; }
+}
 /* A single horizontal module row, with the native module menu below it. */
 /* Return / Dashboard scrolls with the modules in every panel layout. */
 #desk-dock .vector-dock-viewport {

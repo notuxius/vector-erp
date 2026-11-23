@@ -95,6 +95,7 @@
 
     function applySidebar() {
         const limit = Math.min(panels.sidebar.preferred, maximum("sidebar"));
+        root.style.setProperty("--vector-sidebar-limit", `${limit}px`);
         apply("sidebar", fitSidebarText && textWidth ? Math.min(limit, textWidth) : limit);
         document.querySelectorAll(".vector-sidebar-width-controls").forEach(controls => {
             const slider = controls.querySelector('input[type="range"]');

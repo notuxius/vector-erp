@@ -35,7 +35,8 @@ def main():
         with session.open(base + "/desk", timeout=30) as response:
             html = response.read().decode()
         csrf = re.search(r'frappe\.csrf_token = "([^"]+)"', html).group(1)
-        assert "/js/ai_chat.js?v=" in html and "/css/ai_chat.css?v=" in html
+        assert "/js/ai_chat_launcher.js?v=" in html and "/css/ai_chat.css?v=" in html
+        assert not re.search(r'<script\s+src="[^"]*/js/ai_chat\.js\?', html)
         for kind in ("js", "css"):
             with session.open(base + f"/assets/warehouse_core/{kind}/ai_chat.{kind}", timeout=15) as response:
                 assert response.read() == (root / f"apps/warehouse_core/warehouse_core/public/{kind}/ai_chat.{kind}").read_bytes()

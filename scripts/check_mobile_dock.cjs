@@ -193,7 +193,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
             await opened(true);
         }
         await page.setViewportSize({ width: 600, height: 844 });
-        await page.evaluate(() => frappe.app.sidebar.close());
+        await page.waitForFunction(() => !frappe.app.sidebar.sidebar_expanded);
         const sidebarToggle = page.locator('.sidebar-toggle-btn:visible');
         await page.mouse.move(590, 800);
         await page.evaluate(() => document.activeElement?.blur());
@@ -238,14 +238,14 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         assert.deepEqual(errors, []);
     } catch (error) {
         console.error('Browser errors:', errors, 'URL:', page.url());
-        console.error('Navigation state:', await page.evaluate(() => ({
+        console.error('Navigation state:', await page.evaluate(() => window.frappe?.app?.sidebar ? ({
             expanded: frappe.app.sidebar.sidebar_expanded,
             dock: frappe.app.sidebar.dock.is_open,
             pinned: frappe.app.sidebar.dock.is_pinned,
             preference: frappe.boot.desk_settings.dock_mode,
             top: document.body.classList.contains('vector-navigation-top'),
             modal: !!document.querySelector(".modal.show, .modal.in, .es-menu[data-state='open']"),
-        })));
+        }) : null));
         await page.screenshot({ path: path.join(root, '.artifacts/workspace-chip-failure.png') }).catch(() => {});
         throw error;
     } finally {

@@ -19,7 +19,10 @@ MAX_TURNS = 5
 MAX_CONTEXT = 16000
 MEMORY_TTL = 30 * 60
 MAX_DEPENDENCIES = 30
-UNAVAILABLE = "ШІ тимчасово недоступний. Зверніться до адміністратора."
+UNAVAILABLE = "ШІ тимчасово недоступний. Зверніться в підтримку."
+_CHAT_ASSET_VERSION = hashlib.sha256(
+    (Path(__file__).parent / "public/js/ai_chat.js").read_bytes()
+).hexdigest()[:12]
 
 
 def require_desk_user():
@@ -34,6 +37,7 @@ def boot_session(bootinfo):
         "User", frappe.session.user, "user_type"
     ) == "System User"
     if bootinfo.vector_ai_chat:
+        bootinfo.vector_ai_chat_asset = f"/assets/warehouse_core/js/ai_chat.js?v={_CHAT_ASSET_VERSION}"
         prompts = Path(__file__).with_name("assistant_content") / "quick_inputs.json"
         bootinfo.vector_ai_quick_inputs = json.loads(prompts.read_text("utf-8"))
 
@@ -289,7 +293,7 @@ def knowledge_answer(message, mode, memory=None):
             "Answer questions, explain or summarize procedures, and draft requested text using only the supplied sources. "
             "For ERP usage questions use the verified local menu and field labels from the guide. Direct the user to the report for live orders or quantities. Label customer replies as drafts for human review. ")
     prompt = (
-        "You are Vectoria, the assistant inside Vector ERP. Your display names are Vectoria ✦ AI-assistant in English and Векторія ✦ ШІ-помічник in Ukrainian. Answer in Ukrainian unless asked otherwise. "
+        "You are Vectoria, the assistant inside Vector ERP. Your display names are Vectoria ✦ AI-assistant in English and Векторія ✦ ШІ-помічниця in Ukrainian. Answer in Ukrainian unless asked otherwise. "
         + task + "Cite factual statements with [1], [2], [3] corresponding to source numbers. "
         "You are a knowledge-base assistant, not a general-purpose assistant. "
         "Do not answer unrelated requests or supplement sources with outside knowledge or user-supplied claims. "

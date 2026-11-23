@@ -13,14 +13,16 @@
     };
     const sidebar = frappe.ui.Sidebar.prototype;
     // A page-owned shell uses the native panel, sizing, dock and mobile drawer.
-    // It exists only in this session; it is not a customizable database Sidebar.
+    // Its personal shortcuts and order are kept separately from database Sidebars.
     const shell = "Operations Overview";
     const definition = { name: shell, label: "Огляд", app: "erpnext",
         header_icon: "layout-dashboard", items: [], workspaces: [], vector_width_settings_only: true };
     frappe.boot.module_sidebars[shell] = definition;
     let root = null;
     let sections = [];
+    let sectionItems = [];
     let hasOverviewData = false;
+    let requestedOverviewData = false;
     let active = null;
     let selected = null;
     let frame = 0;
@@ -29,9 +31,18 @@
     sidebar.shell_for_current_route = function (route) {
         return route[0] === "operations-overview" ? shell : currentShell.call(this, route);
     };
+    const shellForRoute = sidebar.shell_for_route;
+    sidebar.shell_for_route = function (route) {
+        // Workspace routes normally override the requested shell. Honor Overview
+        // for its pins too, while explicit module navigation still leaves it.
+        if ((router.current_shell === shell || (!router.current_shell && this.current_module === shell && !router.is_jump))
+            && this.shell_can_show(shell, route)) return shell;
+        return shellForRoute.call(this, route);
+    };
     const canShow = sidebar.shell_can_show;
     sidebar.shell_can_show = function (name, route) {
-        return name === shell ? route[0] === "operations-overview" : canShow.call(this, name, route);
+        return name === shell ? route[0] === "operations-overview" || frappe.vector_overview_pins.matches(route)
+            : canShow.apply(this, arguments);
     };
     const landing = sidebar.module_landing_route;
     sidebar.module_landing_route = function (name) {
@@ -43,6 +54,11 @@
         paint();
     };
     const make = sidebar.make_sidebar;
+    const load = sidebar.load_sidebar_data;
+    sidebar.load_sidebar_data = function (...args) {
+        if (this.current_module === shell) definition.items = frappe.vector_overview_pins.arrange(sectionItems);
+        return load.apply(this, args);
+    };
     sidebar.make_sidebar = function (...args) {
         if (this.current_module === shell) this.items = this.items.filter(item => item.item.standard);
         const result = make.apply(this, args);
@@ -55,14 +71,21 @@
                 }
             }
             this.$items_container.find("a.item-anchor").each((index, anchor) => {
-                const key = definition.items[index].section_key;
+                const item = definition.items[index];
+                if (item.overview_group) return;
+                if (item.overview_pin) {
+                    if (!item.overview_external) anchor.removeAttribute("target");
+                    return;
+                }
+                const key = item.section_key;
+                anchor.setAttribute("href", `/desk/operations-overview#vo-${key}`);
                 anchor.removeAttribute("target");
                 anchor.dataset.overviewSection = key;
                 if (key === "attention") {
                     const suffix = anchor.querySelector(".sidebar-item-suffix");
                     suffix.id = "vo-attention-count";
                     suffix.classList.add("vo-attention-count");
-                    suffix.setAttribute("aria-label", `Прострочених замовлень: ${suffix.textContent}`);
+                    suffix.setAttribute("aria-label", `Записів, що потребують уваги: ${suffix.textContent}`);
                     anchor.setAttribute("aria-describedby", suffix.id);
                 }
                 anchor.addEventListener("click", event => {
@@ -73,11 +96,26 @@
                 });
             });
             paint();
+            // A bookmarked pin can be the first page opened in this session.
+            if (!isDashboard() && !hasOverviewData && !requestedOverviewData) {
+                requestedOverviewData = true;
+                frappe.call({ method: "warehouse_core.dashboard.get_overview",
+                    callback: result => setItems(result.message) });
+            }
         } else this.$items_container.removeAttr("aria-label");
+        frappe.vector_overview_pins.decorate(this, definition.items);
         return result;
     };
     function paint() {
-        if (!isDashboard() || frappe.app?.sidebar?.current_module !== shell) return;
+        const navigation = frappe.app?.sidebar;
+        if (navigation?.current_module !== shell) return;
+        navigation.$items_container.find(".active-sidebar").removeClass("active-sidebar");
+        navigation.$items_container.find("[aria-current]").removeAttr("aria-current");
+        if (!isDashboard()) {
+            highlight.call(navigation);
+            navigation.active_item?.find("a").attr("aria-current", "page");
+            return;
+        }
         document.querySelectorAll(".body-sidebar [data-overview-section]").forEach(anchor => {
             const selected = anchor.dataset.overviewSection === active;
             anchor.classList.toggle("active-sidebar", selected);
@@ -95,6 +133,11 @@
         return target.closest(".main-section") || document.scrollingElement;
     }
     function navigate(key) {
+        if (!isDashboard()) {
+            frappe.route_hash = `#vo-${key}`;
+            frappe.set_route("operations-overview");
+            return;
+        }
         const target = root?.querySelector(`#vo-${key}`);
         if (!isDashboard() || !target) return;
         active = key;
@@ -135,24 +178,29 @@
     }
     function setItems(data) {
         hasOverviewData = data != null;
-        const count = data?.cards.filter(card => ["overdue", "late_purchases"].includes(card.key))
-            .reduce((total, card) => total + Number(card.value), 0) || 0;
+        const count = (data?.cards.filter(card => ["overdue", "late_purchases"].includes(card.key))
+            .reduce((total, card) => total + Number(card.value), 0) || 0) + (data?.support_count || 0);
         sections = [
-            ...(data?.tables.length ? [{ key: "attention", label: "Потребує уваги", icon: "bell", count }] : []),
+            ...(data ? [{ key: "attention", label: "Потребує уваги", icon: "bell", count }] : []),
             ...(data?.sections || []).map(section => ({ ...section, icon: {
                 sales: "shopping-cart", accounting: "wallet", purchasing: "shopping-bag", stock: "package",
             }[section.key] })),
             ...(data?.links.length ? [{ key: "shortcuts", label: "Швидкий доступ", icon: "arrow-up-right" }] : [])];
-        definition.items = sections.map(section => ({ type: "Link", link_type: "URL",
+        sectionItems = sections.map(section => ({ type: "Link", link_type: "URL",
             url: `#vo-${section.key}`, label: section.label, icon: section.icon,
             section_key: section.key, suffix: section.count === undefined ? "" : String(section.count) }));
+        refresh();
+    }
+    function refresh() {
+        definition.items = frappe.vector_overview_pins.arrange(sectionItems);
         const navigation = frappe.app?.sidebar;
-        if (isDashboard() && navigation?.current_module === shell) {
+        if (navigation?.current_module === shell) {
             navigation.load_sidebar_data();
             navigation.make_sidebar();
         }
     }
     frappe.vector_overview_navigation = {
+        refresh,
         capture() {
             const target = root?.querySelector(`#vo-${active}`);
             return target ? { key: active, top: target.getBoundingClientRect().top } : null;
@@ -179,7 +227,6 @@
             cancelAnimationFrame(frame);
             frame = 0;
             root = null;
-            hasOverviewData = false;
             selected = null;
         },
     };
@@ -193,6 +240,6 @@
     window.addEventListener("resize", schedule);
     const activeEntry = sidebar.is_active_entry;
     sidebar.is_active_entry = function (...args) {
-        return isDashboard() ? false : activeEntry.apply(this, args);
+        return this.current_module === shell || isDashboard() ? false : activeEntry.apply(this, args);
     };
 })();

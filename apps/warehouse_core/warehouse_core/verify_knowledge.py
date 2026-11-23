@@ -73,6 +73,16 @@ class KnowledgeTests(unittest.TestCase):
         self.as_user("outsider")
         self.assertFalse(frappe.has_permission(kb.ARTICLE, doc=self.article.name))
 
+    def test_exact_title_outranks_newer_body_matches(self):
+        frappe.db.set_value(kb.ARTICLE, self.article.name, "modified", "2020-01-01")
+        frappe.db.bulk_insert(kb.ARTICLE, fields=["name", "title", "content", "status", "modified"],
+            values=((f"{self.suffix}-{index}", f"Note {index}", self.article.title, "Draft", nowdate())
+                    for index in range(200)))
+        with patch.object(frappe, "get_doc", wraps=frappe.get_doc) as load:
+            hits = kb.search(self.article.title)["articles"]
+        self.assertEqual(hits[0]["name"], self.article.name)
+        self.assertEqual(sum(call.args[0] == kb.ARTICLE for call in load.call_args_list if call.args), len(hits))
+
     def test_short_guide_keeps_opening_steps_for_a_late_match(self):
         self.article.content = "Відкрийте складську операцію. " + "Оберіть склад. " * 20 + self.suffix
         self.article.save()

@@ -5,7 +5,7 @@ frappe.pages["knowledge-base"].on_page_load = function (wrapper) {
         if (text) node.textContent = text; return node;
     };
     const root = make("div", "knowledge-base");
-    root.style.cssText = "padding:24px;max-width:1080px;margin:auto";
+    root.style.cssText = "padding:24px;margin:auto";
     const intro = make("p", "text-muted", "Інструкції, товари та внутрішні правила. Тут відображаються лише матеріали, до яких ви маєте доступ.");
     const form = make("form", "");
     form.style.cssText = "display:flex;gap:12px;margin:20px 0";
@@ -13,6 +13,7 @@ frappe.pages["knowledge-base"].on_page_load = function (wrapper) {
     input.placeholder = "Назва, товар або ключові слова…"; input.maxLength = 4000;
     input.setAttribute("aria-label", "Пошук у базі знань");
     const button = make("button", "btn btn-primary", "Знайти"); button.type = "submit";
+    button.insertAdjacentHTML("afterbegin", frappe.utils.icon("search", "sm", "", "", "mr-1", true));
     form.append(input, button);
     const state = make("p", "text-muted"); state.setAttribute("role", "status");
     const results = make("div", "knowledge-results");
@@ -20,12 +21,14 @@ frappe.pages["knowledge-base"].on_page_load = function (wrapper) {
     let sequence = 0;
     async function search() {
         const request = ++sequence;
+        state.classList.add("text-center");
         state.textContent = "Шукаємо…"; results.replaceChildren();
         try {
             const response = await frappe.call({method: "warehouse_core.knowledge.search", type: "GET", args: {query: input.value}});
             if (request !== sequence) return;
             const data = response.message;
-            if (data.can_edit) page.set_primary_action("Створити статтю", () => frappe.new_doc("Knowledge Article"), "add");
+            if (data.can_edit) page.set_primary_action("Створити статтю", () => frappe.new_doc("Knowledge Article"), "file-plus")
+                .attr("aria-label", "Створити статтю");
             state.textContent = data.articles.length ? `Знайдено статей: ${data.articles.length}` : "Статей не знайдено. Спробуйте інші ключові слова або зверніться до видавця бази знань.";
             for (const article of data.articles) {
                 const card = make("article", "");
@@ -36,6 +39,7 @@ frappe.pages["knowledge-base"].on_page_load = function (wrapper) {
                 card.append(link, make("p", "text-muted", `${article.category} · ${labels[article.status]} · Редакція ${article.revision} · ${article.cloud_allowed ? "Дозволено для ШІ" : "Лише локальний перегляд"}`), make("p", "", article.excerpt));
                 results.append(card);
             }
+            state.classList.toggle("text-center", !data.articles.length);
         } catch (_) { if (request === sequence) state.textContent = "Не вдалося завантажити статті. Спробуйте ще раз."; }
     }
     form.onsubmit = event => { event.preventDefault(); search(); };

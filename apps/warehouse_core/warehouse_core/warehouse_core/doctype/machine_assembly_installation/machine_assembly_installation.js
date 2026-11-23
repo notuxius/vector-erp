@@ -10,8 +10,8 @@ frappe.ui.form.on("Machine Assembly Installation", {
     refresh(frm) {
         if (frm.is_new() && !frm.doc.installed_at) frm.set_value("installed_at", frappe.datetime.now_datetime());
         if (frm.doc.docstatus === 1 && !frm.doc.removed_at && frm.perm[0]?.write) {
-            frm.add_custom_button("Зняти вузол", () => {
-                frappe.prompt([{fieldname: "reason", label: "Причина зняття", fieldtype: "Small Text", reqd: 1}],
+            frappe.vector_add_inner_button(frm, "Зняти вузол", "package-minus", () => {
+                const dialog = frappe.prompt([{fieldname: "reason", label: "Причина зняття", fieldtype: "Small Text", reqd: 1}],
                     async ({reason}) => {
                         await frappe.call({
                             method: "warehouse_core.warehouse_core.doctype.machine_assembly_installation.machine_assembly_installation.remove_assembly",
@@ -19,6 +19,8 @@ frappe.ui.form.on("Machine Assembly Installation", {
                         });
                         await frm.reload_doc();
                     }, "Зняття вузла", "Зафіксувати зняття");
+                dialog.get_primary_btn().find(".es-button__label")
+                    .before(frappe.utils.icon("package-minus", "sm", "", "", "", true));
             });
         }
         frm.set_intro("Запис пов’язує серійні номери. Витрату комплектуючих і випуск верстата оформлюйте складськими документами.", "blue");

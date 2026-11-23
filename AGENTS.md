@@ -2,10 +2,11 @@
 
 - Deploy ERP changes to the laptop first. After a change, wait for the local watcher or run `python scripts/local_release.py` on the running demo. Verify the changed behavior there and give the owner the local test URL and the release ID from `python scripts/local_release.py --candidate`. Wait for the owner's acceptance of that release before updating Contabo or publishing related Telegram changes. Promote the exact tested images following the README; a later edit needs a new local test.
 
-- Product name: **Vector ERP** in English, **Вектор ERP** in Ukrainian; Docker project and image: `vector-erp`. The internal Frappe package remains `warehouse_core`. The AI assistant is **Vectoria ✦ AI-assistant** in English and **Векторія ✦ ШІ-помічник** in Ukrainian.
+- Product name: **Vector ERP** in English, **Вектор ERP** in Ukrainian; Docker project and image: `vector-erp`. The internal Frappe package remains `warehouse_core`. The AI assistant is **Vectoria ✦ AI-assistant** in English and **Векторія ✦ ШІ-помічниця** in Ukrainian.
 
 - Use natural English for English app names, modules, role profiles, package names, and routes (for example, `Warehouse Core`, `warehouse_core`, and `warehouse-core`). Do not transliterate Ukrainian words into English identifiers.
 - Use Ukrainian normally in Ukrainian interface labels and client documentation.
+- Give every new or changed Vector ERP button an icon from the app's Lucide set that matches its action. Update the icon when the action changes, including alternate button states, and preserve accessible labels.
 - Keep the Telegram bot's `/help` current in the same change whenever user-facing menus, commands, workflows, AI capabilities, access, limits, or availability change. Update the shared help text in `services/telegram_bot/content.json`, preserve owner-only AI guidance, verify help against the actual behavior, and update the relevant Telegram documentation before deployment.
 - Use the app's styled tooltip component whenever a tooltip is needed; do not use browser-default `title` tooltips. The top-panel Search and Notifications buttons should have no tooltip; retain their accessible labels.
 - Keep the proper name MoySklad when referring to the source product and its external IDs. Legacy identifiers may remain only where needed for migration or existing persistent infrastructure.

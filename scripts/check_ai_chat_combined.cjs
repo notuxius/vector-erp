@@ -8,6 +8,13 @@ async function checkPanelFade(page) {
     const launcher = page.locator("#vector-ai-launcher");
     const panel = page.locator("#vector-ai-panel");
     await launcher.waitFor();
+    assert.equal(await panel.count(), 0);
+    assert.equal(await page.locator('script[src*="/js/ai_chat.js?"]').count(), 0);
+    const loaded = page.waitForResponse("**/assets/warehouse_core/js/ai_chat.js*");
+    await launcher.click();
+    assert.equal((await loaded).status(), 200);
+    await panel.getByRole("button", {name: "Закрити чат"}).click();
+    await panel.waitFor({state: "hidden"});
     const checkTransition = async (button, from, to) => {
         const sample = await button.evaluate(el => {
             el.click();
@@ -98,7 +105,12 @@ async function checkNewChat(page) {
     const reset = page.getByRole("button", {name: "Новий чат", exact: true});
     const input = page.locator("#vector-ai-input");
     const opacity = () => reset.evaluate(button => Number(getComputedStyle(button).opacity));
-    const idleOpacity = await opacity();
+    assert.ok(await reset.isDisabled());
+    await input.fill("/help");
+    assert.ok(await reset.isDisabled());
+    await input.press("Enter");
+    assert.ok(await page.locator(".vector-ai-message.is-assistant").isVisible());
+    assert.ok(await reset.isDisabled());
     for (const ok of [true, false]) {
         await page.route("**/api/method/warehouse_core.ai_chat.route", route => route.fulfill({
             json: {message: {requests: [{mode: "knowledge", message: "Перевірка"}]}},
@@ -110,20 +122,23 @@ async function checkNewChat(page) {
             await route.fulfill({json: {message: {ok, text: "Готово", message: "Помилка"}}});
         }, {times: 1});
         await input.fill("Перевірка");
+        assert.ok(await reset.isDisabled());
         const sending = page.waitForRequest("**/api/method/warehouse_core.ai_chat.send*");
         await input.press("Enter");
         await sending;
         await page.getByRole("button", {name: "Закрити чат"}).click();
         await page.locator("#vector-ai-launcher").click();
         assert.ok(await reset.isDisabled());
-        assert.ok(await opacity() < idleOpacity);
+        const disabledOpacity = await opacity();
         await reset.evaluate(button => button.click());
         assert.ok(await page.locator(".vector-ai-message.is-pending").isVisible());
         release();
         await page.locator(".vector-ai-message.is-pending").waitFor({state: "detached"});
         assert.ok(await reset.isEnabled());
+        assert.ok(await opacity() > disabledOpacity);
         await reset.click();
         assert.equal(await page.locator(".vector-ai-message").count(), 0);
+        assert.ok(await reset.isDisabled());
     }
 }
 
@@ -144,6 +159,25 @@ async function checkChatPopovers(page, motion) {
             }
         }, motion);
     }
+}
+
+async function checkInfoTooltip(page) {
+    const info = page.locator(".vector-ai-info");
+    const tooltip = page.locator('.es-tooltip[data-state="open"]').filter({hasText: "Кількості обчислює ERP"});
+    assert.equal(await info.evaluate(button => getComputedStyle(button).cursor), "pointer");
+    await info.click();
+    await tooltip.waitFor();
+    await info.click();
+    await tooltip.waitFor({state: "hidden"});
+    await info.press("Enter");
+    await tooltip.waitFor();
+    await info.press("Space");
+    await tooltip.waitFor({state: "hidden"});
+    await page.locator("#vector-ai-input").hover();
+    await info.hover();
+    await tooltip.waitFor();
+    await page.locator("#vector-ai-input").click();
+    await tooltip.waitFor({state: "hidden"});
 }
 
 async function checkConsecutiveQuestions(browser, base, cookies) {
@@ -224,7 +258,7 @@ async function main() {
         function fixture(args) {
             calls.push(args);
             const result = args.mode === "availability" ? {ok: true, text: "Перевірено в ERP", availability: stock}
-                : failKnowledge ? {ok: false, message: "ШІ тимчасово недоступний. Зверніться до адміністратора.", contact_admin: true, incident: "provider"}
+                : failKnowledge ? {ok: false, message: "ШІ тимчасово недоступний. Зверніться в підтримку.", contact_admin: true, incident: "provider"}
                     : {ok: true, text: "Умови гарантії [1]", sources: [{name: "warranty", title: "Гарантія", revision: 1}]};
             if (result.ok) result.conversation_id = tokens[args.mode];
             return result;
@@ -265,6 +299,7 @@ async function main() {
         await checkDisclosure(chart, true);
         await checkPanelFade(page);
         await page.locator("#vector-ai-launcher").click();
+        await checkInfoTooltip(page);
         await checkChatPopovers(page, true);
         await page.evaluate(() => frappe.vector_animations.set(false));
         await checkChatPopovers(page, false);
@@ -328,7 +363,7 @@ async function main() {
         assert.match(snapshot.build, /^[a-f0-9]{12}$/);
         assert.match(snapshot.viewport, /^\d+x\d+$/);
         assert.deepEqual(incidents[1], incidents[0]);
-        const reportLabel = "Надіслати адміністратору";
+        const reportLabel = "Надіслати в підтримку";
         assert.ok(await error.getByRole("button", {name: reportLabel}).isVisible());
         assert.equal(await error.locator("summary").count(), 0);
         assert.equal(await error.locator(".vector-stock-stamp").count(), 0);
@@ -337,8 +372,9 @@ async function main() {
         assert.equal(await reply.getByRole("button", {name: /^Повторити/}).count(), 0);
         assert.ok(await reply.getByRole("button", {name: reportLabel}).isVisible());
         assert.equal(await reply.locator(".vector-ai-follow-up").count(), 0);
-        const admin = page.locator(".vector-ai-compose-footer").getByRole("button", {name: "Надіслати адміністратору"});
+        const admin = page.locator(".vector-ai-compose-footer").getByRole("button", {name: "Написати в підтримку"});
         assert.ok((await admin.boundingBox()).x < (await send.boundingBox()).x);
+        assert.equal(await admin.locator("use").getAttribute("href"), "#icon-headset");
         const dialog = page.locator(".modal:visible").filter({has: page.getByRole("radiogroup", {name: "Тип звернення"})});
         const excerpt = dialog.locator('textarea[data-fieldname="context"]');
         const receipt = "MTECH-2";
@@ -355,6 +391,7 @@ async function main() {
         const popup = page.locator(".modal:visible");
         await popup.getByText(/Не вдалося підтвердити надсилання/).waitFor();
         assert.ok(await inlineReport.isEnabled());
+        assert.equal(await inlineReport.locator("use").getAttribute("href"), "#icon-send");
         await popup.locator(".btn-modal-close").click();
         await popup.waitFor({state: "hidden"});
         await inlineReport.click();
@@ -362,14 +399,15 @@ async function main() {
         const reload = popup.getByRole("button", {name: /^(Оновити|Reload)$/});
         async function checkReceipt() {
             await confirmation.waitFor();
-            assert.match(await confirmation.innerText(), /^✓ (Адміністратор отримав ваше звернення|The administrator received your report)\. MTECH-2$/);
+            assert.match(await confirmation.innerText(), /^✓ (Підтримка отримала ваше звернення|Support received your report)\. MTECH-2$/);
             assert.ok(await reload.isEnabled());
         }
         await checkReceipt();
         assert.ok((await popup.innerText()).includes(report.message));
         assert.deepEqual(attempts, [report, report]);
-        const sent = error.getByRole("button", {name: "✓ Надіслано адміністратору"});
+        const sent = error.getByRole("button", {name: "Надіслано в підтримку", exact: true});
         assert.ok(await sent.isDisabled());
+        assert.equal(await sent.locator("use").getAttribute("href"), "#icon-check");
         await popup.locator(".btn-modal-close").click();
         await popup.waitFor({state: "hidden"});
         assert.equal(await input.inputValue(), "Моя чернетка");
@@ -394,6 +432,7 @@ async function main() {
         await admin.press("Enter");
         const disclosure = dialog.getByText("Контекст для аналізу", {exact: true});
         await disclosure.waitFor();
+        assert.equal(await dialog.locator(".btn-modal-primary use").getAttribute("href"), "#icon-send");
         assert.equal(await dialog.getByRole("radio").count(), 2);
         assert.ok(await dialog.getByRole("radio", {name: "Пропозиція"}).isChecked());
         assert.ok(await excerpt.isHidden());
@@ -411,7 +450,14 @@ async function main() {
         assert.match(await excerpt.inputValue(), /Останній збій: .*provider/);
         assert.match(await excerpt.inputValue(), /ШІ тимчасово недоступний/);
         await dialog.locator('textarea[data-fieldname="message"]').fill("Моя пропозиція");
-        await excerpt.fill("");
+        const submittedContext = await excerpt.inputValue();
+        assert.equal(await excerpt.isEditable(), false);
+        await excerpt.focus();
+        await excerpt.press("ControlOrMeta+A");
+        await excerpt.press("Backspace");
+        assert.equal(await excerpt.inputValue(), submittedContext);
+        assert.equal(await dialog.locator(".text-muted.small.mt-2").innerText(),
+            "Підтримка отримає повідомлення та доданий контекст.");
         await disclosure.click();
         await dialog.locator(".btn-modal-primary").click();
         await dialog.waitFor({state: "hidden"});
@@ -420,7 +466,7 @@ async function main() {
         await popup.waitFor({state: "hidden"});
         assert.equal(report.message, "Моя пропозиція");
         assert.equal(report.category, "Пропозиція");
-        assert.ok(!report.context);
+        assert.equal(report.context, submittedContext);
         await admin.click();
         await dialog.getByRole("radio", {name: "Помилка"}).check();
         assert.equal(await dialog.locator('textarea[data-fieldname="message"]').inputValue(), "");
@@ -485,8 +531,13 @@ async function main() {
         assert.deepEqual(cleared.sort(), Object.values(tokens).sort());
         assert.equal(await page.locator(".vector-ai-message").count(), 0);
         const toggle = page.getByRole("button", {name: "Фільтри залишків"});
+        const library = page.getByRole("dialog").getByRole("link", {name: "База знань", exact: true});
         const filters = page.locator("#vector-stock-filters");
+        assert.equal(await library.getAttribute("href"), "/desk/knowledge-base");
         await toggle.click();
+        assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+        assert.ok((await filters.boundingBox()).y > (await toggle.boundingBox()).y);
+        assert.ok(await filters.evaluate(form => form.nextElementSibling.getAttribute("role") === "status"));
         await filters.getByLabel("Назва або артикул").fill("SERVO-1");
         await filters.getByRole("button", {name: "Показати залишки"}).click();
         await filters.waitFor({state: "hidden"});
@@ -508,6 +559,9 @@ async function main() {
             assert.equal(await toggle.isVisible(), true);
             for (const width of [1200, 441, 390, 320]) {
                 await page.setViewportSize({width, height: 800});
+                const [stockAction, libraryAction] = await Promise.all([toggle.boundingBox(), library.boundingBox()]);
+                assert.ok(stockAction.y === libraryAction.y && Math.abs(stockAction.width - libraryAction.width) < 1,
+                    `Stock filters and knowledge base should share a row at ${width}px`);
                 const captionFits = await modePicker.locator('span[aria-hidden="false"]').evaluate(caption => {
                     const range = document.createRange();
                     range.selectNodeContents(caption);
@@ -535,7 +589,7 @@ async function main() {
             const suggestions = page.locator(".vector-ai-suggestion");
             const catalog = require("../apps/warehouse_core/warehouse_core/assistant_content/quick_inputs.json");
             const prompts = catalog.filter(p => (p.kind === "draft") === (mode === "draft"));
-            assert.deepEqual(await suggestions.allTextContents(), prompts.map(p => p.label));
+            assert.deepEqual((await suggestions.allTextContents()).map(text => text.trim()), prompts.map(p => p.label));
             for (const {question: prompt, kind} of prompts) {
                 const before = calls.length;
                 await page.getByRole("button", {name: prompt, exact: true}).click();
@@ -552,12 +606,12 @@ async function main() {
                 if (prompt === prompts[0].question) {
                     const followUp = reply.locator(".vector-ai-follow-up");
                     const summary = followUp.locator("summary");
-                    assert.equal(await summary.textContent(), mode === "draft" ? "Готові звернення" : "Готові запитання");
+                    assert.equal((await summary.textContent()).trim(), mode === "draft" ? "Готові звернення" : "Готові запитання");
                     const beforeFollowUp = calls.length;
                     await checkDisclosure(followUp, true);
                     await summary.press("Enter");
                     await followUp.locator(".vector-ai-suggestion").first().waitFor();
-                    assert.deepEqual(await followUp.locator("button").allTextContents(), prompts.map(p => p.label));
+                    assert.deepEqual((await followUp.locator("button").allTextContents()).map(text => text.trim()), prompts.map(p => p.label));
                     assert.equal(calls.length, beforeFollowUp);
                     const next = prompts.find(p => p.kind === (mode === "draft" ? "draft" : "knowledge"));
                     await followUp.getByRole("button", {name: next.question, exact: true}).click();
@@ -571,7 +625,15 @@ async function main() {
             }
         }
         await checkConsecutiveQuestions(browser, base, await page.context().cookies());
-        console.log("Passed: consecutive questions, hourly limit, combined mode, live stock, replies, citations, follow-ups, reset, and all quick inputs in both modes. Paid calls: 0.");
+        await page.setViewportSize({width: 390, height: 800});
+        await input.fill("Чернетка в чаті");
+        await library.press("Enter");
+        await page.waitForURL(/\/desk\/(?:setup\/)?knowledge-base$/);
+        await page.locator(".knowledge-base").waitFor();
+        await page.locator("#vector-ai-panel").waitFor({state: "hidden"});
+        await page.locator("#vector-ai-launcher").click();
+        assert.equal(await input.inputValue(), "Чернетка в чаті");
+        console.log("Passed: stock filters, knowledge base navigation, consecutive questions, hourly limit, combined mode, live stock, replies, citations, follow-ups, reset, and all quick inputs in both modes. Paid calls: 0.");
     } finally {
         await browser.close();
     }

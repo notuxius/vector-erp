@@ -1,9 +1,10 @@
-"""Place operations in Stock and shared knowledge in Administration."""
+"""Place operations in Stock, and knowledge and support in Administration."""
 import frappe
 
 ADMINISTRATION_SECTIONS = (
     ("Знання та інструкції", "Page", (
         ("База знань", "knowledge-base"),
+        ("Звернення в підтримку", "support-tickets"),
     )),
 )
 
@@ -115,6 +116,13 @@ def _apply_sidebar(module, sections):
                                   if sidebar.sidebar_items[index].type == "Section Break"), len(sidebar.sidebar_items))
                 sidebar.sidebar_items.insert(insert_at, current)
                 changed = True
+    if module == "Setup":
+        knowledge = next(row for row in sidebar.sidebar_items if row.link_to == "knowledge-base")
+        support = next(row for row in sidebar.sidebar_items if row.link_to == "support-tickets")
+        if sidebar.sidebar_items.index(support) != sidebar.sidebar_items.index(knowledge) + 1:
+            sidebar.sidebar_items.remove(support)
+            sidebar.sidebar_items.insert(sidebar.sidebar_items.index(knowledge) + 1, support)
+            changed = True
     if changed:
         for index, item in enumerate(sidebar.sidebar_items, 1):
             item.idx = index
@@ -150,6 +158,8 @@ def verify():
         for module, customization in second_by_module.items():
             keys = [item_key(row) for row in customization.sidebar_items]
             assert len(keys) == len(set(keys)), f"Duplicate sidebar rows in {module}"
+        admin_links = [row.link_to for row in second_by_module["Setup"].sidebar_items]
+        assert admin_links.index("support-tickets") == admin_links.index("knowledge-base") + 1
         section = None
         for row in second.sidebar_items:
             if row.type == "Section Break":
@@ -173,6 +183,11 @@ def verify():
                 assert canonical[kind][target] == "Setup", target
         assert frappe.db.get_value("Workspace", "Warehouse Core", "is_hidden")
         assert {"frappe", "erpnext", "warehouse_core"}.issubset(frappe.get_installed_apps())
+        staff = frappe.db.get_value("User", {"enabled": 1, "user_type": "System User", "name": ["!=", "Administrator"]})
+        assert staff, "A non-administrator Desk user is needed"
+        frappe.set_user(staff)
+        staff_links = [row.get("link_to") for row in get_module_sidebars()["Setup"]["items"]]
+        assert staff_links.index("support-tickets") == staff_links.index("knowledge-base") + 1
         return {"ok": True, "destination": "Vector ERP / Stock", "knowledge_destination": "Vector ERP / Administration",
                 "moved_links": sum(len(entries) for _, _, entries in SECTIONS + ADMINISTRATION_SECTIONS),
                 "separate_shell_hidden": True, "repeatable": True, "records_and_roles_preserved": True}

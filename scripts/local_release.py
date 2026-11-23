@@ -4,6 +4,7 @@ import json
 import msvcrt
 import os
 from pathlib import Path
+import re
 import subprocess as sp
 import sys
 import tarfile
@@ -18,7 +19,7 @@ COMPOSE = DOCKER + ["compose", "-p", "vector-erp", "--env-file", ".env", "-f", "
 BRIDGE = ["-f", "compose.ai-telegram.yaml"]
 INPUTS = [".dockerignore", "compose.yaml", "compose.ai-telegram.yaml", "infra",
           "apps/warehouse_core", "services/ai_gateway", "services/telegram_ai_bridge",
-          "services/telegram_worker", "services/telegram_bot/content.json"]
+          "services/telegram_worker", "services/telegram_bot/content.json", "scripts/local_release.py"]
 ERP = ["backend", "frontend", "websocket", "scheduler", "queue-long", "queue-short"]
 IMAGES = ["vector-erp", "vector-erp-ai-gateway", "vector-erp-telegram-ai-bridge"]
 
@@ -55,9 +56,9 @@ def local_guard():
             and alerts["delivered"] > 0 and not alerts["worker_error"], "Local spending guard failed acceptance")
 
 
-def deploy(source):
-    def run(args):
-        sp.run(args, cwd=ROOT, check=True)
+def deploy(source, version):
+    def run(args, env=None):
+        sp.run(args, cwd=ROOT, check=True, env=env)
 
     bench = COMPOSE + ["exec", "-T", "backend", "bench", "--site", "frontend"]
     running = output(COMPOSE + ["ps", "--status", "running", "--services"]).splitlines()
@@ -70,7 +71,8 @@ def deploy(source):
     env = os.environ.copy()
     env["PATH"] = str(ROOT / ".venv/Scripts") + os.pathsep + env["PATH"]
     sp.run(["node", "--test", *sorted((worker / "test").glob("*.test.mjs"))], cwd=worker, env=env, check=True)
-    run(COMPOSE + BRIDGE + ["build", "backend", "ai-gateway", "telegram-ai-bridge"])
+    release_env = {**os.environ, "VECTOR_ERP_RELEASE": version}
+    run(COMPOSE + BRIDGE + ["build", "backend", "ai-gateway", "telegram-ai-bridge"], env=release_env)
     require(fingerprint() == source, "Sources changed during build; test the next build")
     run(bench + ["backup", "--with-files"])
     run(COMPOSE + ["exec", "-T", "ai-gateway", "python", "-c",
@@ -82,16 +84,16 @@ def deploy(source):
     require(output(DOCKER + ["inspect", "-f", "{{.State.ExitCode}}", migration]) == "0", "Site migration failed")
     require("warehouse_core" in output(bench + ["list-apps"]), "Warehouse Core is missing")
     run(bench + ["execute", "warehouse_core.verify.run"])
-    run([sys.executable, "scripts/check_local.py"])
+    run([sys.executable, "scripts/check_local.py"], env=release_env)
     local_guard()
     images = {name: platform_digest(name + ":0.1.0") for name in IMAGES}
     check_running(images)
     require(fingerprint() == source, "Sources changed during verification; test the next build")
     for name, digest in images.items():
-        tag = tested_tag(name, digest)
+        tag = tested_tag(name, version)
         run(DOCKER + ["tag", name + ":0.1.0", tag])
         require(platform_digest(tag) == digest, "Image changed while tagging")
-    record = {"source": source, "images": images}
+    record = {"version": version, "source": source, "images": images}
     READY.with_suffix(".tmp").write_text(json.dumps(record, indent=2), encoding="utf-8")
     READY.with_suffix(".tmp").replace(READY)
     print("Ready for local testing:", release_id(record), flush=True)
@@ -110,12 +112,26 @@ def check_running(images):
     require(rows == expected, "Running containers do not match the tested local release")
 
 
-def tested_tag(name, digest):
-    return name + ":tested-" + digest.split(":")[1][:16]
+def tested_tag(name, version):
+    return name + ":tested-" + version
 
 
 def release_id(record):
-    return hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()[:16]
+    version = record.get("version", "")
+    require(re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", version),
+            "No semantic release version; run python scripts/local_release.py")
+    return version
+
+
+def reserve_version():
+    # Persist before building so a failed deployment never reuses an image tag.
+    counter = STATE / "version.json"
+    previous = json.loads(counter.read_text()) if counter.exists() else {"version": "0.1.0"}
+    major, minor, patch = map(int, release_id(previous).split("."))
+    version = f"{major}.{minor}.{patch + 1}"
+    counter.with_suffix(".tmp").write_text(json.dumps({"version": version}), encoding="utf-8")
+    counter.with_suffix(".tmp").replace(counter)
+    return version
 
 
 def pack(approved):
@@ -125,7 +141,7 @@ def pack(approved):
     check_running(record["images"])
     tags = []
     for name, digest in record["images"].items():
-        tag = tested_tag(name, digest)
+        tag = tested_tag(name, release_id(record))
         require(platform_digest(tag) == digest, "Tested image changed")
         tags.append(tag)
     folder = STATE / approved
@@ -158,7 +174,7 @@ def once():
         source = fingerprint()
         if READY.exists():
             record = json.loads(READY.read_text())
-            if record["source"] == source:
+            if record["source"] == source and record.get("version"):
                 try:
                     check_running(record["images"])
                 except (RuntimeError, sp.CalledProcessError):
@@ -166,8 +182,9 @@ def once():
                 else:
                     print("Already deployed:", release_id(record))
                     return
+        version = reserve_version()
         READY.unlink(missing_ok=True)
-        deploy(source)
+        deploy(source, version)
 
 
 def watch():

@@ -1,0 +1,36 @@
+{% extends "frappe/www/404.html" %}
+
+{% block head %}
+<script>
+    {
+        const root = document.documentElement;
+        const themeMode = root.dataset.themeMode = "{{ theme_mode }}";
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const applyTheme = () => {
+            root.dataset.theme = themeMode === "automatic"
+                ? (systemTheme.matches ? "dark" : "light")
+                : themeMode;
+        };
+        applyTheme();
+        if (themeMode === "automatic") systemTheme.addEventListener("change", applyTheme);
+    }
+</script>
+{{ super() }}
+{% endblock %}
+
+{% block style %}
+{{ super() }}
+<style>
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+    }
+
+    #page-404 .error-page h4 {
+        color: var(--text-color);
+    }
+
+    #page-404 .error-page a.text-muted {
+        color: var(--text-muted) !important;
+    }
+</style>
+{% endblock %}

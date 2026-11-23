@@ -9,6 +9,6 @@ frappe.query_reports["Expected Production"] = {
             options: "Товари та склади\nВиробничі замовлення", default: "Товари та склади", reqd: 1 },
     ],
     onload(report) {
-        report.page.add_inner_button("Виробничі замовлення", () => frappe.set_route("List", "Work Order"));
+        frappe.vector_add_inner_button(report.page, "Виробничі замовлення", "factory", () => frappe.set_route("List", "Work Order"));
     },
 };

@@ -22,9 +22,15 @@ const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), 
             status: 502, contentType: "text/plain", body: "Bad Gateway", headers: {"X-Frappe-Request-Id": "test-request"},
         }));
         const reports = [];
-        await page.route("**/api/method/**.vectoria_feedback.error_received", route => {
+        await page.route("**/api/method/**.vectoria_feedback.error_received", async route => {
             const lookup = new URLSearchParams(route.request().postData());
-            return route.fulfill({json: {message: reports.length >= 3 && lookup.get("request") === "HTTP 502 · vector.test_failure"}});
+            if (reports.length >= 3 && lookup.get("request") === "HTTP 502 · vector.test_failure") {
+                await page.locator(".vector-error-feedback").getByRole("status")
+                    .filter({hasText: /Перевіряємо стан звернення|Checking report status/}).waitFor();
+                assert.equal(await page.locator(".vector-error-feedback button:visible").count(), 0);
+                return route.fulfill({json: {message: "MTECH-1"}});
+            }
+            return route.fulfill({json: {message: null}});
         });
         await page.route("**/api/method/**.vectoria_feedback.submit", route => {
             reports.push(Object.fromEntries(new URLSearchParams(route.request().postData())));
@@ -38,16 +44,30 @@ const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), 
         const serverError = await page.evaluate(() => __("Internal Server Error"));
         const button = area.getByRole("button");
         await button.waitFor();
+        assert.equal(await button.locator("use").getAttribute("href"), "#icon-triangle-alert");
         assert.equal((await area.textContent()).split(serverError).length - 1, 1);
         assert.equal(await area.locator("hr").count(), 0);
         assert.equal(reports.length, 0);
         await button.click();
-        await area.getByRole("status").filter({hasText: /автоматично|automatically/i}).waitFor();
+        const status = area.getByRole("status");
+        await status.filter({hasText: /^(Повторюємо надсилання автоматично|Retrying automatically)…$/}).waitFor();
+        await status.filter({hasText: /^✓ (Надішлемо звернення автоматично, щойно відновиться зв’язок|We’ll send your report automatically as soon as the connection is restored)\.$/}).waitFor();
         assert.equal(await button.isDisabled(), true);
-        await area.getByText(/MTECH-1/).waitFor();
-        assert.match(await area.getByRole("status").textContent(), /✓/);
+        await status.filter({hasText: /^✓ .*MTECH-1$/}).waitFor();
         const reload = area.getByRole("button", {name: /^(Оновити|Reload)$/});
+        const tickets = area.getByRole("link", {name: /Перейти до моїх звернень|Go to my support tickets/});
         assert.equal(await reload.isEnabled(), true);
+        assert.equal(await tickets.getAttribute("href"), "/desk/support-tickets");
+        assert.equal(await reload.locator("use").getAttribute("href"), "#icon-refresh-cw");
+        assert.equal(await tickets.locator("use").getAttribute("href"), "#icon-clipboard-list");
+        for (const width of [1280, 390]) {
+            await page.setViewportSize({width, height: 844});
+            const [message, first, second] = await Promise.all([status.boundingBox(), reload.boundingBox(), tickets.boundingBox()]);
+            assert.ok(first.y - (message.y + message.height) >= 8, "Space between status and actions");
+            assert.equal(first.x, message.x, "First action starts at the same left edge as the status");
+            assert.equal(second.y, first.y, "Actions share a row");
+            assert.ok(second.x - (first.x + first.width) >= 8, "Space between actions");
+        }
         assert.equal(reports.length, 3);
         assert.deepEqual(reports[1], reports[0]);
         assert.deepEqual(reports[2], reports[0]);
@@ -58,7 +78,7 @@ const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), 
         await Promise.all([page.waitForEvent("domcontentloaded"), reload.click()]);
         await page.waitForFunction(() => window.frappe?.app && window.frappe?.get_route_str()?.includes("operations-overview"));
         await page.evaluate(() => Promise.allSettled([frappe.call("vector.test_failure")]).then(() => null));
-        await area.getByRole("status").filter({hasText: /✓.*(уже отримав|already received)/i}).waitFor();
+        await area.getByRole("status").filter({hasText: /✓.*(вже отримала|already received).*MTECH-1/i}).waitFor();
         assert.equal(await button.count(), 1);
         assert.equal(await reload.isEnabled(), true);
         assert.equal(reports.length, 3);
@@ -67,7 +87,7 @@ const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), 
             frappe.msgprint([err, err]);
             frappe.msgprint("Information");
         });
-        const newReport = area.getByRole("button", {name: /Повідомити адміністратора|Report to administrator/});
+        const newReport = area.getByRole("button", {name: /Повідомити підтримку|Report to support/});
         await newReport.waitFor();
         assert.equal(await area.getByRole("button").count(), 2);
         assert.equal((await area.textContent()).split("Different error").length - 1, 1);
@@ -76,6 +96,6 @@ const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), 
         await newReport.click();
         await area.getByText(/відхилила|declined/i).waitFor();
         assert.equal(await newReport.isEnabled(), true);
-        console.log("PASS: automatic retries, confirmed checkmark, working reload, already-received state and distinct errors.");
+        console.log("PASS: retry and reconnect statuses, aligned actions on desktop and mobile, working reload, already-received state and distinct errors.");
     } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

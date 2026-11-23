@@ -15,13 +15,13 @@ frappe.ui.form.on("Serial No", {
             <td>${escape(row.position || "")}</td><td>${escape(frappe.datetime.str_to_user(row.installed_at))}</td></tr>`).join("");
         field.$wrapper.html(rows ? `<div class="table-responsive"><table class="table table-bordered">
             <thead><tr><th>Встановлення</th><th>Верстат</th><th>Вузол</th><th>Місце</th><th>Встановлено</th></tr></thead>
-            <tbody>${rows}</tbody></table></div>` : '<p class="text-muted">Чинних встановлень немає.</p>');
-        frm.add_custom_button("Історія вузлів", () => {
+            <tbody>${rows}</tbody></table></div>` : '<p class="text-muted text-center">Чинних встановлень немає.</p>');
+        frappe.vector_add_inner_button(frm, "Історія вузлів", "history", () => {
             frappe.route_options = {[data.filter_field]: serial};
             frappe.set_route("List", "Machine Assembly Installation");
         });
         if (frappe.model.can_create("Machine Assembly Installation")) {
-            frm.add_custom_button("Встановити вузол", () => frappe.new_doc("Machine Assembly Installation", {
+            frappe.vector_add_inner_button(frm, "Встановити вузол", "package-plus", () => frappe.new_doc("Machine Assembly Installation", {
                 company: frm.doc.company, [data.filter_field]: serial, installed_at: frappe.datetime.now_datetime(),
             }));
         }

@@ -1,4 +1,4 @@
-.vector-overview { padding: 24px; max-width: 1600px; margin: auto; container-type: inline-size; }
+.vector-overview { padding: 24px; margin: auto; container-type: inline-size; }
 .vector-overview-page .page-head .vector-appearance-button { margin-right: 0; }
 .vector-overview-page .page-head .vo-period-button { margin-right: auto; }
 @container (max-width: 479.98px) { .vo-period-button .vo-period-caption { display: none; } }
@@ -8,13 +8,13 @@
 .body-sidebar .vo-attention-count { margin-left: auto; min-width: 24px; padding: 1px 7px; border-radius: 12px; background: var(--subtle-fg); color: var(--text-color); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
 .vo-domains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .vo-panel.vo-domain { border-top: 3px solid var(--vo-accent); }
-.vo-domain .vo-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-.vo-domain .vo-metric { border: 0; border-radius: 0; padding-top: 6px; }
-.vo-domain .vo-metric + .vo-metric { border-left: 1px solid var(--border-color); }
+.vo-domain .vo-metrics, #vo-support .vo-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.vo-domain .vo-metric, #vo-support .vo-metric { border: 0; border-radius: 0; padding-top: 6px; }
+.vo-domain .vo-metric + .vo-metric, #vo-support .vo-metric + .vo-metric { border-left: 1px solid var(--border-color); }
 .vo-domain .vo-panel-heading h3 { font-size: 17px; }
 .vo-status { font-size: 12px; color: var(--text-muted); margin: 16px 0; }
 .vo-chart-range { color: var(--text-muted); font-size: 12px; margin: -6px 0 18px; }
-.vo-chart-notice { padding: 14px 18px; background: var(--subtle-fg); border-radius: 8px; }
+.vo-chart-notice { padding: 14px 18px; background: var(--subtle-fg); border-radius: 8px; text-align: center; }
 .vo-chart { border-top: 1px solid var(--border-color); margin: 0; padding: 20px 22px 14px; min-width: 0; }
 .vo-chart figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 14px; }
 .vo-chart figcaption > span { font-size: 12px; color: var(--text-muted); }
@@ -46,10 +46,12 @@
 .vo-panel-heading > a { flex-shrink: 0; font-size: 12px; color: var(--text-muted); }
 .vo-record { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 22px; border-top: 1px solid var(--border-color); color: var(--text-color); }
 .vo-record div { min-width: 0; }
-.vo-record strong, .vo-record span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vo-record strong, .vo-record > div > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vo-record strong { font-size: 13px; font-weight: 550; }
-.vo-record span, .vo-record time { font-size: 12px; color: var(--text-muted); }
+.vo-record > div > span, .vo-record time { font-size: 12px; color: var(--text-muted); }
 .vo-record time { flex-shrink: 0; }
+.vo-support-caption { padding: 8px 22px 14px; margin: 0; font-size: 12px; color: var(--text-muted); }
+#vo-support .indicator-pill { flex-shrink: 0; }
 .vo-empty { padding: 32px 22px; color: var(--text-muted); text-align: center; }
 .vo-empty-icon { display: block; font-size: 26px; margin-bottom: 12px; color: var(--text-muted); }
 .vo-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 10px 12px; }
@@ -62,5 +64,5 @@
 @media (max-width: 700px) { .vector-overview { padding: 12px; } .vo-tables, .vo-links { grid-template-columns: 1fr; } .vo-metric { padding: 16px; } .vo-panel-heading { flex-wrap: wrap; } }
 @container (max-width: 850px) { .vo-metrics, .vo-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vo-tables { grid-template-columns: 1fr; } }
 @container (max-width: 480px) { .vo-metrics, .vo-links { grid-template-columns: 1fr; } .vo-panel-heading { flex-wrap: wrap; } }
-@container (max-width: 900px) { .vo-domains { grid-template-columns: 1fr; } }
-@container (max-width: 480px) { .vo-domain .vo-metrics { grid-template-columns: 1fr; } .vo-domain .vo-metric { padding-top: 16px; } .vo-domain .vo-metric + .vo-metric { border-left: 0; border-top: 1px solid var(--border-color); } }
+@container (max-width: 1024px) { .vo-domains { grid-template-columns: 1fr; } #vo-support { grid-column: 1 / -1; } }
+@container (max-width: 480px) { .vo-domain .vo-metrics, #vo-support .vo-metrics { grid-template-columns: 1fr; } .vo-domain .vo-metric, #vo-support .vo-metric { padding-top: 16px; } .vo-domain .vo-metric + .vo-metric, #vo-support .vo-metric + .vo-metric { border-left: 0; border-top: 1px solid var(--border-color); } }

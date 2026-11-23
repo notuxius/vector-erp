@@ -22,7 +22,7 @@
         // Frappe can keep Stock open while following a link to a sales order.
         // Teach the menu path that actually lists the destination in that case.
         const modules = navigation.get_modules_linking(entity, kind);
-        if (modules.length && !modules.includes(shell)) shell = modules[0];
+        if (shell !== "Operations Overview" && modules.length && !modules.includes(shell)) shell = modules[0];
         const definition = frappe.boot.module_sidebars?.[shell];
         if (!definition) return items;
 

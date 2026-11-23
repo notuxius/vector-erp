@@ -30,6 +30,8 @@ fs.mkdirSync(path.join(root, '.artifacts/production-review'), {recursive: true})
             await frappe.query_report.refresh();
         });
         assert.ok(await page.getByText('Очікуваний випуск виробництва', {exact: true}).count());
+        assert.equal(await page.getByRole('button', {name: 'Виробничі замовлення', exact: true}).locator('use')
+            .getAttribute('href'), '#icon-factory');
         const filters = await page.evaluate(() => frappe.query_report.get_filter_values());
         assert.equal(filters.company, 'MTech');
         await page.evaluate(async () => {
@@ -45,7 +47,8 @@ fs.mkdirSync(path.join(root, '.artifacts/production-review'), {recursive: true})
         assert.ok(serial, 'The configured demo must contain a serial number');
         await page.evaluate(serial => frappe.set_route('Form', 'Serial No', serial), serial);
         await page.waitForFunction(serial => window.cur_frm?.doc?.name === serial, serial);
-        await page.getByRole('button', {name: 'Історія вузлів', exact: true}).waitFor();
+        assert.equal(await page.getByRole('button', {name: 'Історія вузлів', exact: true}).locator('use')
+            .getAttribute('href'), '#icon-history');
         assert.ok(await page.getByText('Чинних встановлень немає.', {exact: true}).count());
         const fields = await page.evaluate(() => Object.keys(cur_frm.fields_dict));
         for (const name of ['custom_manufacturer_serial_no', 'custom_technical_specifications', 'custom_installation_details', 'warranty_expiry_date']) {

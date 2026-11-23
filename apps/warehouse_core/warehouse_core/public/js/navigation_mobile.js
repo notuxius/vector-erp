@@ -226,7 +226,18 @@
         if (!dock.is_pinned) dock.close();
         sync(dock);
     }
-    mobile.addEventListener("change", refit);
+    mobile.addEventListener("change", () => {
+        const sidebar = frappe.app?.sidebar;
+        if (sidebar?.wrapper) {
+            // Enter mobile with a closed drawer without overwriting the desktop preference.
+            if (mobile.matches) sidebar.close();
+            else {
+                sidebar.load_expanded_state();
+                sidebar.apply_expanded_state();
+            }
+        }
+        refit();
+    });
     // Touch only: mouse hover and swipes starting inside page controls keep their
     // native behavior. Vertical scrolling and multi-touch never reveal the drawer.
     let gesture;

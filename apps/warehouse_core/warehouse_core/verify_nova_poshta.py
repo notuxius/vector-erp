@@ -67,6 +67,7 @@ def run():
                 "user_type": "System User", "roles": [{"role": "Stock User"}]}).insert()
             frappe.set_user(user.name)
             assert frappe.has_permission(shipment.doctype, "read", doc=shipment.name)
+            assert frappe.get_list(shipment.doctype, filters={"name": shipment.name})
             assert not frappe.has_permission("Nova Poshta Settings", "read", doc=COMPANY)
             frappe.set_user("Administrator")
             frappe.get_doc({"doctype": "User Permission", "user": user.name, "allow": "Warehouse",
@@ -78,6 +79,19 @@ def run():
             rejected(lambda: np.create_waybill(shipment.name), frappe.PermissionError)
             frappe.set_user("Administrator")
             checks.append("warehouse restrictions cover shipment reads, lists and creation; API settings private")
+
+            warehouses = [{"Ref": f"{index:08d}-1111-1111-1111-111111111111", "Description": str(index)} for index in range(50)]
+            warehouses[-1]["CategoryOfWarehouse"] = "Postomat"
+            post.return_value = response(warehouses, info={"totalCount": "50"})
+            result = np.lookup("warehouses", city=REF, company=COMPANY, include_paging=1)
+            assert len(result["rows"]) == 49 and not result["has_more"]
+            assert np.lookup("warehouses", city=REF, company=COMPANY) == result["rows"]
+            post.return_value = response(warehouses, info={"totalCount": 51})
+            assert np.lookup("warehouses", city=REF, company=COMPANY, include_paging=1)["has_more"]
+            post.side_effect = [response(warehouses), response()]
+            assert not np.lookup("warehouses", city=REF, company=COMPANY, include_paging=1)["has_more"]
+            assert post.call_args.kwargs["json"]["methodProperties"]["Page"] == 2
+            checks.append("directory pagination uses carrier totals or checks the next page and excludes parcel lockers")
 
             # First save succeeds externally, but the waybill response times out.
             post.side_effect = [response([{"Ref": REF, "ContactPerson": {"data": [{"Ref": REF}]}}]), requests.Timeout()]

@@ -4,6 +4,7 @@ import re
 from decimal import Decimal
 
 import frappe
+from pypika.functions import Coalesce
 from frappe.utils import now_datetime, get_system_timezone
 
 from warehouse_core.ai import AIUnavailable, generate_text
@@ -28,8 +29,10 @@ def require_access():
     require_desk_user()
     for doctype, fields in (("Company", ["name"]), ("Warehouse", WAREHOUSE_FIELDS),
                             ("Item", ITEM_FIELDS), ("Bin", BIN_FIELDS)):
+        meta = frappe.get_meta(doctype)
         if not frappe.has_permission(doctype, "read") or not (set(fields) - {"name"}).issubset(
-                frappe.get_meta(doctype).get_permitted_fieldnames(user=frappe.session.user)):
+                meta.get_permitted_fieldnames(user=frappe.session.user)) or any(
+                field.fieldname in fields for field in meta.get_masked_fields()):
             raise frappe.PermissionError("Немає доступу до потрібних даних залишків.")
 
 
@@ -195,60 +198,56 @@ def search(filters, after=None):
         filters["item_group"] = resolve(filters["item_group"], permitted("Item Group", ["name"]), "групу товарів")
     warehouse_map = {w.name: w for w in warehouses}
     term = filters["query"].replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
-    selected_items = None
-    if term or filters["item_group"]:
-        item_filters = {"disabled": 0, "is_stock_item": 1, "has_variants": 0}
-        if filters["item_group"]:
-            item_filters["item_group"] = filters["item_group"]
-        matches = frappe.get_list("Item", filters=item_filters, fields=ITEM_FIELDS,
-            or_filters=([["name", "like", f"%{term}%"], ["item_name", "like", f"%{term}%"]] if term else None),
-            order_by="name asc", limit_page_length=SCOPE_LIMIT + 1)
-        if len(matches) > SCOPE_LIMIT:
-            raise ValueError("Уточніть назву товару.")
-        selected_items = {i.name: i for i in matches if readable("Item", i)}
-    # Keyset pagination uses the last visible Bin ID, not a hidden-row count.
-    # Comparing and ordering in the DB avoids Python/SQL collation differences.
-    # The cursor is untrusted and never grants access.
+    item_filters = {"disabled": 0, "is_stock_item": 1, "has_variants": 0}
+    if filters["item_group"]:
+        item_filters["item_group"] = filters["item_group"]
+    item_terms = [["name", "like", f"%{term}%"], ["item_name", "like", f"%{term}%"]] if term else None
+    # The public cursor stays on the last visible Bin. Access is checked on each page.
     if after is not None and (not isinstance(after, str) or not after or len(after) > 140):
         raise ValueError("Некоректна сторінка залишків.")
-    rows, row_ids, exhausted, scanned = [], [], True, 0
-    if warehouses and selected_items != {}:
+    rows, row_ids, scanned, exhausted = [], [], 0, True
+    if warehouses:
+        bin_table = frappe.qb.DocType("Bin")
+        item_query = frappe.get_list("Item", fields=["name"], filters=item_filters,
+            or_filters=item_terms, limit_page_length=0, run=False)
         criteria = {"warehouse": ["in", list(warehouse_map)]}
-        if selected_items is not None:
-            criteria["item_code"] = ["in", list(selected_items)]
-        if filters["stock_state"] in ("in_stock", "free"):
+        state = filters["stock_state"]
+        if state in ("in_stock", "free"):
             criteria["actual_qty"] = [">", 0]
-        if after:
-            criteria["name"] = [">", after]
+        query = frappe.get_list("Bin", filters=criteria, fields=BIN_FIELDS,
+            order_by="name asc", limit_page_length=100, run=False).where(bin_table.item_code.isin(item_query))
+        if state == "free":
+            query = query.where(bin_table.actual_qty > Coalesce(bin_table.reserved_stock, 0))
+        if state == "production":
+            query = query.where((bin_table.reserved_qty_for_production > 0) |
+                                (bin_table.reserved_qty_for_production_plan > 0))
+        items = {}
+        cursor = after
         while scanned < 2000 and len(rows) <= PAGE_SIZE:
-            batch = frappe.get_list("Bin", filters=criteria, fields=BIN_FIELDS,
-                order_by="name asc", limit_start=scanned, limit_page_length=100)
+            page = query.where(bin_table.name > cursor) if cursor else query
+            batch = page.run(as_dict=True)
+            exhausted = len(batch) < 100
+            if not batch:
+                break
             scanned += len(batch)
-            item_filters = {"name": ["in", list({b.item_code for b in batch})],
-                            "disabled": 0, "is_stock_item": 1, "has_variants": 0}
-            if filters["item_group"]:
-                item_filters["item_group"] = filters["item_group"]
-            matches = frappe.get_list("Item", filters=item_filters, fields=ITEM_FIELDS,
-                or_filters=([["name", "like", f"%{term}%"], ["item_name", "like", f"%{term}%"]] if term else None),
-                limit_page_length=100) if batch else []
-            items = {i.name: i for i in matches if readable("Item", i)}
+            cursor = batch[-1].name
+            unknown = {row.item_code for row in batch} - items.keys()
+            if unknown:
+                items.update(dict.fromkeys(unknown))
+                for item in frappe.get_list("Item", filters={**item_filters, "name": ["in", list(unknown)]},
+                        or_filters=item_terms, fields=ITEM_FIELDS, limit_page_length=100):
+                    if readable("Item", item):
+                        items[item.name] = item
             for stock in batch:
-                if stock.item_code not in items or not readable("Bin", stock):
+                item = items[stock.item_code]
+                if item is None or not readable("Bin", stock):
                     continue
-                row = stock_row(stock, items[stock.item_code], warehouse_map[stock.warehouse])
-                if filters["stock_state"] == "free" and row["free_qty"] <= 0:
-                    continue
-                if filters["stock_state"] == "production" and row["production_demand"] + row["planned_demand"] <= 0:
-                    continue
-                rows.append(row)
+                rows.append(stock_row(stock, item, warehouse_map[stock.warehouse]))
                 row_ids.append(stock.name)
                 if len(rows) > PAGE_SIZE:
                     break
-            if len(batch) < 100:
+            if exhausted:
                 break
-            exhausted = False
-        else:
-            exhausted = False
     more = len(rows) > PAGE_SIZE
     shown = rows[:PAGE_SIZE]
     return {"rows": shown, "filters": filters, "has_more": more,

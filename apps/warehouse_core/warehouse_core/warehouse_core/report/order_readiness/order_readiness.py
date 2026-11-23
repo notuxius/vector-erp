@@ -1,6 +1,7 @@
 """Permission-aware operational snapshot. Never reserves stock or blocks shipment."""
 import json
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 
 import frappe
 from frappe.utils import flt, getdate, nowdate
@@ -69,11 +70,17 @@ def linked_documents(orders, company):
 
 
 def payment_status(order, links, invoices):
-    if not frappe.has_permission("Sales Invoice", "read") or any(name not in invoices for name in links):
+    if not frappe.has_permission("Sales Invoice", "read"):
         return "Немає доступу до оплат"
-    if any(flt(invoices[name].outstanding_amount) > 0.005 for name in links):
+    try:
+        balances = [Decimal(str(invoices[name].get("outstanding_amount"))) for name in links]
+    except (KeyError, InvalidOperation):
+        return "Немає доступу до оплат"
+    if any(not balance.is_finite() for balance in balances):
+        return "Немає доступу до оплат"
+    if any(balance > Decimal("0.005") for balance in balances):
         return "Очікується оплата"
-    if any(flt(invoices[name].outstanding_amount) < -0.005 for name in links):
+    if any(balance < Decimal("-0.005") for balance in balances):
         return "Очікується повернення або залік коштів"
     if links:
         return "Рахунки погашено" if flt(order.per_billed) >= 99.999 else "Виставлені рахунки погашено; решта не виставлена"

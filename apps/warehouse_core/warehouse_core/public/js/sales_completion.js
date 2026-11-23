@@ -31,7 +31,7 @@ frappe.ui.form.on("Sales Order", {
             </dl>
             <p>${escape(state.note)}</p>
             ${state.native_completed ? "<p>Стандартний статус цього документа означає відвантаження та виставлення рахунків; він не підтверджує отримання коштів.</p>" : ""}
-            <button type="button" class="btn btn-default btn-sm">Оновити перевірку</button>
+            <button type="button" class="btn btn-default btn-sm">${frappe.utils.icon("refresh-cw", "sm", "", "", "mr-1", true)}Оновити перевірку</button>
           </div>`);
         wrapper.find("button").on("click", () => frm.reload_doc());
         if (state.native_completed) {

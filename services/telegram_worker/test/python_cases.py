@@ -34,7 +34,9 @@ def capture(self, message, callback=None):
     return actions
 
 Engine.handle = capture
-result = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.defaultTestLoader.loadTestsFromModule(test_bot))
-assert result.wasSuccessful()
+log = io.StringIO()
+result = unittest.TextTestRunner(stream=log).run(unittest.defaultTestLoader.loadTestsFromModule(test_bot))
+if not result.wasSuccessful():
+    sys.exit(log.getvalue())
 sys.stdout.reconfigure(encoding="utf-8")
 print(json.dumps(cases, ensure_ascii=False))

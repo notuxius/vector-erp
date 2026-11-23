@@ -14,7 +14,7 @@ class CarrierError(Exception):
     """Safe error without response bodies, credentials or customer data."""
 
 
-def api(settings, model, method, properties):
+def api(settings, model, method, properties, *, with_info=False):
     key = settings.get_password("api_key", raise_exception=False)
     if not settings.enabled or not key:
         raise CarrierError("Увімкніть інтеграцію та збережіть API-ключ у налаштуваннях Нової пошти.")
@@ -28,7 +28,7 @@ def api(settings, model, method, properties):
     if not isinstance(result, dict) or result.get("success") is not True or not isinstance(result.get("data"), list):
         # Provider errors may echo PII or the API key. Do not expose raw responses.
         raise CarrierError("Нова пошта відхилила запит. Перевірте ключ, реквізити та дані відправлення в кабінеті перевізника.")
-    return result["data"]
+    return result if with_info else result["data"]
 
 
 def authorize(delivery_note, write=True):
@@ -71,7 +71,7 @@ def ref(value):
 
 
 @frappe.whitelist(methods=["POST"])
-def lookup(kind, query="", city="", counterparty="", delivery_note=None, company=None, page=1):
+def lookup(kind, query="", city="", counterparty="", delivery_note=None, company=None, page=1, include_paging=0):
     if delivery_note:
         company = authorize(delivery_note).company
     else:
@@ -90,12 +90,31 @@ def lookup(kind, query="", city="", counterparty="", delivery_note=None, company
     else:
         frappe.throw("Непідтримуваний довідник.")
     try:
-        rows = api(settings, model, method, props)
+        response = api(settings, model, method, props, with_info=True)
+        rows = response["data"]
+        choices = [{"value": row.get("Ref"), "label": row.get("Description") or " ".join(
+            str(row.get(k) or "") for k in ("LastName", "FirstName", "MiddleName")),
+            "phone": row.get("Phones") or ""} for row in rows if row.get("Ref") and row.get("CategoryOfWarehouse") != "Postomat"]
+        if not frappe.utils.cint(include_paging):
+            return choices
+        has_more = False
+        if rows and page < 1000:
+            info = response.get("info")
+            total = str(info.get("totalCount", "")) if isinstance(info, dict) else ""
+            total = int(total) if total.isascii() and total.isdecimal() else -1
+            limit = props.get("Limit")
+            if limit and total >= (page - 1) * limit + len(rows):
+                has_more = page * limit < total
+            elif not limit or len(rows) >= limit:
+                try:
+                    following = api(settings, model, method, {**props, "Page": page + 1})
+                    has_more = bool(following) and [row.get("Ref") for row in following] != [row.get("Ref") for row in rows]
+                except CarrierError:
+                    # An unavailable next page should not discard the current results.
+                    has_more = True
+        return {"rows": choices, "has_more": has_more}
     except CarrierError as exc:
         frappe.throw(str(exc))
-    return [{"value": row.get("Ref"), "label": row.get("Description") or " ".join(
-        str(row.get(k) or "") for k in ("LastName", "FirstName", "MiddleName")),
-        "phone": row.get("Phones") or ""} for row in rows if row.get("Ref") and row.get("CategoryOfWarehouse") != "Postomat"]
 
 
 def lock_shipment(name):

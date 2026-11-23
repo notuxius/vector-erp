@@ -1,13 +1,38 @@
 """Dashboard comparisons with temporary role fixtures; all changes roll back."""
 import uuid
+from collections import defaultdict
+from decimal import Decimal
+
 import frappe
-from warehouse_core.dashboard import get_overview
+from warehouse_core.dashboard import get_overview, get_overview_charts
+
+
+def check_financial_charts(companies, chart_data):
+    filters = {"company": ["in", companies], "docstatus": 1,
+               "posting_date": ["between", [chart_data["start"], chart_data["end"]]]}
+    sources = {
+        "sales": ("Sales Invoice", [("base_net_total", None)]),
+        "purchases": ("Purchase Invoice", [("base_net_total", None)]),
+        "payments": ("Payment Entry", [("base_received_amount", "Receive"), ("base_paid_amount", "Pay")]),
+    }
+    for chart in chart_data["charts"]:
+        if chart["key"] not in sources:
+            continue
+        doctype, amounts = sources[chart["key"]]
+        for dataset, (field, payment_type) in zip(chart["datasets"], amounts, strict=True):
+            criteria = {**filters, "payment_type": payment_type} if payment_type else filters
+            expected = defaultdict(Decimal)
+            for row in frappe.get_list(doctype, fields=["posting_date", field],
+                    filters=criteria, limit_page_length=0):
+                expected[str(row.posting_date)[:7]] += Decimal(str(row[field] or 0))
+            assert dataset["values"] == [float(expected[month]) for month in chart["labels"]], (doctype, dataset)
 
 
 def run():
     original = frappe.session.user
     users = frappe.get_all("User", filters={"enabled": 1, "user_type": "System User"}, pluck="name")
     checked = []
+    temporary_users = []
     try:
         frappe.set_user("Administrator")
         for role in ("Sales User", "Accounts User", "Purchase User", "Stock User", None):
@@ -16,11 +41,32 @@ def run():
                             "user_type": "System User", "send_welcome_email": 0,
                             "roles": [{"role": role}] if role else [{"role": "Desk User"}]}).insert()
             users.append(email)
+            temporary_users.append(email)
+        before_support = frappe.db.count("Vectoria Feedback", {"status": ["in", ["Open", "In Progress"]]})
+        fixtures = {}
+        for user in ("Administrator", temporary_users[-1]):
+            fixtures[user] = []
+            for status in ["Open", "In Progress"] * 4 + ["Resolved"]:
+                ticket = frappe.get_doc({"doctype": "Vectoria Feedback", "reported_by": user,
+                                        "category": "Помилка", "message": "Dashboard check", "status": status}).insert()
+                if status != "Resolved":
+                    fixtures[user].append(ticket.name)
         for user in users:
             frappe.set_user(user)
             data = get_overview()
+            assert get_overview(include_charts=0)["chart_data"] is None
+            assert get_overview_charts(include_stock=0)["charts"] == [
+                chart for chart in data["chart_data"]["charts"] if chart["key"] != "stock"]
+            if user == "Administrator":
+                assert data["support_count"] == before_support + 16
+                assert data["support_count"] == sum(data["support_counts"].values())
+                assert [row.name for row in data["support_tickets"]] == list(reversed(fixtures[temporary_users[-1]][-6:]))
+                assert all(row.status in ("Open", "In Progress") for row in data["support_tickets"])
+            else:
+                assert {"support_count", "support_counts", "support_tickets"}.isdisjoint(data)
             for company in [None, *data["companies"]]:
                 overview = get_overview(company)
+                check_financial_charts([company] if company else overview["companies"], overview["chart_data"])
                 returned = {card["doctype"] for card in overview["cards"]}
                 for doctype in ("Sales Order", "Sales Invoice", "Purchase Invoice", "Purchase Order", "Delivery Note", "Stock Entry"):
                     assert (doctype in returned) == bool(frappe.has_permission(doctype, "read")), (user, doctype)

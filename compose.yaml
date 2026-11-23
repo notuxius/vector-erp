@@ -38,6 +38,8 @@ services:
     build:
       context: .
       dockerfile: infra/Dockerfile
+      args:
+        VECTOR_ERP_RELEASE: ${VECTOR_ERP_RELEASE:-}
     image: vector-erp:0.1.0
     networks:
       - frappe_network
