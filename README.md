@@ -128,7 +128,7 @@ The first run downloads ERPNext, builds our app into the image, and creates the 
 - Username: `Administrator`
 - Password: `ADMIN_PASSWORD` in the local `.env` file
 - Site name inside containers: `frontend`
-- Local image: `vector-erp:0.1.0`. The Dockerfile pins the upstream image digest for ERPNext 16.50.0 and Frappe 16.52.0; the version tag alone has served different framework versions.
+- Local image: `vector-erp:0.1.0`. The Dockerfile pins the upstream image digest for ERPNext 16.60.0 and Frappe 16.60.2; the version tag alone has served different framework versions. Desk update notices are available to Administrator and users with the System Manager role.
 
 **Local testing and remote releases.** On the configured Windows demo, run `.\scripts\erp.ps1 autodeploy` once. The watcher starts now and at sign-in. The watcher needs Git, Node.js and Python with Kyiv time zone data (the project virtual environment includes it). While Docker Desktop and the demo are running, it checks the ERP app, infrastructure, Compose, gateway, relay, Telegram Worker and shared bot content every 20 seconds, including uncommitted edits. Two matching scans trigger one build. It backs up the site with files and the spending ledger, applies the local migration, and verifies login, installed code, rollback-only transactions and the spending guard. Only the VPS runs the live Telegram relay and enables AI spending.
 

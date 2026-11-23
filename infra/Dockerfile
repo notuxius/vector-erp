@@ -1,4 +1,4 @@
-FROM frappe/erpnext:v16.50.0@sha256:072fd4092b546477a0969cec3fe2d2104d743d879a084bd76b98d37d7a14f426
+FROM frappe/erpnext:v16.60.0@sha256:3847babae025dae001e638b7fc5503c944fd968216b3074e60edfcc240fb2db6
 USER root
 COPY infra/realtime_origin.conf /etc/nginx/conf.d/realtime_origin.conf
 RUN sed -i 's@proxy_set_header Origin .*;@proxy_set_header Origin $realtime_origin;@' /templates/nginx/frappe.conf.template
@@ -10,10 +10,13 @@ COPY infra/patch_trend_translations.py /tmp/patch_trend_translations.py
 RUN python /tmp/patch_trend_translations.py
 COPY infra/patch_desk_translations.py /tmp/patch_desk_translations.py
 RUN python /tmp/patch_desk_translations.py
+COPY infra/patch_update_notifications.py /tmp/patch_update_notifications.py
+RUN python /tmp/patch_update_notifications.py
 COPY --chown=frappe:frappe apps/warehouse_core /home/frappe/frappe-bench/apps/warehouse_core
 USER frappe
-RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps pypdf==6.15.0 defusedxml==0.7.1 openpyxl==3.1.5
+RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps defusedxml==0.7.1 openpyxl==3.1.5
 RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps -e /home/frappe/frappe-bench/apps/warehouse_core
+RUN env/bin/python -m pip check
 # The base image points sites/assets outside the shared sites volume. Include
 # the app asset link in every service image, including the Nginx frontend.
 RUN ln -s /home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/public /home/frappe/frappe-bench/assets/warehouse_core

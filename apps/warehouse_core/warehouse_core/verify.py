@@ -1,8 +1,10 @@
 """Real ERPNext integration checks, rolled back and restricted to the demo site."""
 import uuid
+from unittest.mock import patch
 
 import frappe
 from frappe.utils import flt, nowdate
+from frappe.utils.change_log import has_app_update_notifications, show_update_popup
 
 from warehouse_core.demo import COMPANY, MAIN, SECONDARY, CUSTOMER, SUPPLIER
 from warehouse_core.install import ROLE_PROFILES
@@ -50,6 +52,8 @@ def run():
         assert flt(invoice.outstanding_amount) == 0, "Invoice was not settled"
 
     try:
+        with patch.object(frappe.cache, "sismember", return_value=True):
+            assert has_app_update_notifications(), "Administrator lost access to update notices"
         item = frappe.get_doc({"doctype": "Item", "item_code": code, "item_name": code,
             "item_group": "Products", "stock_uom": "Nos", "is_stock_item": 1,
             "custom_moysklad_id": f"verify-{suffix}",
@@ -146,8 +150,16 @@ def run():
             assert not frappe.has_permission("User", "create"), f"{profile} can create users"
             assert not frappe.has_permission("User", "write", doc="Administrator"), f"{profile} can administer other users"
             assert not frappe.has_permission("Payment Entry", "submit"), f"{profile} can submit payments"
+            with (
+                patch.object(frappe.cache, "sismember", return_value=True),
+                patch.object(frappe.cache, "get_value", wraps=frappe.cache.get_value) as read_cache,
+            ):
+                assert not has_app_update_notifications(), f"{profile} can see queued update notices"
+                show_update_popup()
+                assert all(call.args != ("changelog-update-info",) for call in read_cache.call_args_list), profile
             frappe.set_user("Administrator")
         checks.append("Sales, purchasing and warehouse roles work without user administration or payment submission")
+        checks.append("Queued update notices are visible only to administrators")
     finally:
         frappe.set_user(original_user)
         frappe.db.rollback()

@@ -17,9 +17,10 @@ def extract(raw, suffix):
         return fallback
     try:
         with tempfile.TemporaryDirectory(prefix="knowledge-extract-") as cwd:
+            # openpyxl imports NumPy when installed. Keep BLAS within the worker's memory limit.
             result = subprocess.run([sys.executable, "-I", "-B", str(Path(__file__).with_name("knowledge_extraction_worker.py")), suffix],
                 input=raw, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=15, check=False,
-                cwd=cwd, env={"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"})
+                cwd=cwd, env={"LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "OPENBLAS_NUM_THREADS": "1"})
         if result.returncode or len(result.stdout) > 650_000:
             return fallback
         value = json.loads(result.stdout)

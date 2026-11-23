@@ -181,7 +181,9 @@ class ExtractionTests(unittest.TestCase):
     def test_timeout_and_no_inherited_secrets(self):
         with patch("warehouse_core.knowledge_extraction.subprocess.run", side_effect=subprocess.TimeoutExpired("parser", 15)) as run:
             self.assertEqual(extract(b"%PDF-synthetic", ".pdf")["status"], "Failed")
-            self.assertEqual(set(run.call_args.kwargs["env"]), {"LANG", "LC_ALL"})
+            self.assertEqual(run.call_args.kwargs["env"], {
+                "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8", "OPENBLAS_NUM_THREADS": "1",
+            })
             self.assertEqual(run.call_args.kwargs["timeout"], 15)
             self.assertIn("-I", run.call_args.args[0])
 
