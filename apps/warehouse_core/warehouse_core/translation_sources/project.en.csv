@@ -1,0 +1,677 @@
+ УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки., NOTE: there are orders with a postoperative number of semi-fabricates; they are not included and require separate checking.
+. Запаси — поточний стан.,The stock is the current state.
+3 місяці,3 months
+API-ключ,API-ключ
+Ctrl+Enter — новий рядок,Ctrl+Enter – a new line
+ERP відхилила звернення.,ERP refused the appeal.
+Enter — надіслати,Enter – send
+PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та повертають статтю до чернетки. Перевірте текст перед публікацією. Скановані зображення не розпізнаються.,PDF/DOCX/XLSX/TXT adds the drawn text here and returns the article to the chart. Check the text before publishing. Scanned images are not recognized.
+{0} ({1} КБ),{0} ({1} by KB)
+{0} · {1} · Редакція {2} · {3},{0} · {1} · Editorial {2} · {3}
+{0} · редакція {1},{0} · revision {1}
+{0} місяців,{0} Months
+{0}: вкажіть додатне {1}число.,{0}indicate the additional {1}The number.
+· Дані в межах вашого доступу,Data within your access
+· Результатів на сторінці:,Results on the page:
+Є аванс; рахунок не виставлено,There is an advance; the account is not presented
+Є виробнича потреба,There is a production need.
+Є вільний залишок,There is a free remainder.
+Є повернення — перевірте товар і кошти,There is a return – check the goods and funds
+Є фізично,It is physically
+Ідентифікатор навчального сценарію зайнятий іншим записом.,The educational scenario identificator is taken by another record.
+Ідентифікатор статті не можна змінювати.,The identity of the article cannot be changed.
+Ідентифікатор файлу не можна змінювати.,The file ID cannot be changed.
+Ім’я,The name I
+Інструкції,Instructions
+"Інструкції, товари та внутрішні правила. Тут відображаються лише матеріали, до яких ви маєте доступ.","Instructions, goods and internal rules. Here are displayed only the materials to which you have access."
+Інший документ ще обробляється. Повторіть завантаження за кілька секунд.,Another document is still being processed. Repeat the download in a few seconds.
+Інші склади,Other warehouses
+Історію встановлення вузлів не можна видаляти.,The history of the installation of nodes cannot be removed.
+Історія вузлів,History of nodes
+Історія заміни,History of Replacement
+Автора статті не можна змінювати.,The author of the article cannot be changed.
+Аналіз Codex,Codex analysis
+Аналіз має містити від 1 до 8000 символів.,"The analysis should contain from 1 to 8,000 characters."
+База знань,Knowledge base
+Без дати,Without dates
+Без післяплати. Оголошена вартість у гривнях; вага в кілограмах.,No postpayment. The cost is declared in pounds; weight in kilograms.
+Бракує,missed
+Бракує товару,Lack of goods
+Бухгалтерія,Accounting
+В архіві,in the archive
+"Вага, кг",Weight and kg
+"Вартість доставки, грн","Cost of delivery, UAH"
+Вартість запасів,Cost of reserves
+Вартість запасів за складами,Cost of stock
+Ваше повідомлення,Your message
+Ваші надіслані звернення та їхні поточні статуси.,Your addresses and their current status.
+Верстат,Verstappen
+Верстат TRAIN-CNC-1325,Train-CNC 1325 by Train
+Верстат або серійний вузол має бути складським товаром із серійним обліком.,Verstat or serial nodes must be a complex product with a serial calculation.
+Верстат і вузол мають бути різними серійними записами.,Verstat and nodes must be different series records.
+Верстат і вузол мають належати компанії встановлення.,Verstat and nodes must belong to the installation company.
+Верстат із серійним обліком,A series of accounts.
+Версія вебчату: {0},Web chat version: {0}
+Ви,You are
+Виберіть компанію та серійний номер верстата.,Select the company and serial number.
+Виберіть компанію.,Choose the company.
+Виберіть конкретні робочі ролі. Адміністратори та видавці вже мають доступ.,Select specific work roles. Administrators and publishers already have access.
+"Виберіть місто, відділення та контакт із довідника Нової пошти.","Select the city, department and contact from the New Mail directory."
+Виберіть платника та спосіб оплати доставки.,Choose the payer and the way to pay for delivery.
+"Виберіть проведене відвантаження без ТТН, яке не є поверненням.",Select a carried out with no TDN that is not a return.
+Вибраний {0} не знайдено серед доступних записів.,Selected {0} Not found among the available records.
+Вибрані файли,Selected files
+Вибрати,Choose
+Вибрати відділення,Choose the department
+Вибрати відправника,Choose the sender
+Вибрати контакт,Choose the contact
+Вибрати місто,Choose the city
+Вибір лінзи,Selection of lenses
+Вид,Viewed
+Видалити файл {0},Remove file {0}
+Виконавець,The Executive
+"Виконано — усі необхідні умови виконані, переважно товар відвантажено й повністю оплачено. За наявності повернення перевірте повернення товару та коштів. Погашення рахунків може включати залік або списання; відсутність документа повернення не підтверджує відсутність звернення клієнта. Ця перевірка не завершує замовлення автоматично.","Fulfilled - all the necessary conditions fulfilled, mostly the goods are retrieved and fully paid. In the presence of return, check the return of the goods and funds. The termination of the bills may include accounting or recording; the absence of the return document does not confirm the absence of the customer's return. This check does not complete the order automatically."
+Виконані роботи,Work done
+Виплати,Payment
+Випущено,Released
+Виробниче замовлення,Manufacturer Order
+Виробничих замовлень,Manufacturing orders
+Виробничі замовлення,Work orders
+Виробничі плани,Manufacturing plans
+Вирішено,Resolved
+Виставлені рахунки погашено; решта не виставлена,The accounts are paid; the rest are not paid.
+Витягнуто символів,Removed Symbols
+Вкажіть 14-значну ТТН з кабінету перевізника.,Enter a 14-significant TTN from the carrier's office.
+Вкажіть ТТН або підтвердьте її відсутність.,Enter the TNT or confirm its absence.
+Вкажіть назву до 180 символів і текст до 100 000 символів.,"Enter a name up to 180 characters and text up to 100,000 characters."
+Вкажіть назву та збережіть чернетку. Потім завантажте PDF/DOCX/XLSX/TXT — текст буде додано автоматично для перевірки.,Enter the name and save the chart. Then venture PDF/DOCX/XLSX/TXT — text will be added automatically to check.
+Вкажіть причину зняття.,Reveal the cause of removal.
+Вкажіть справжню 14-значну ТТН.,Show the real 14-significant TTN.
+Вкладення,Investment
+Вкладення недоступне.,The deposit is unavailable.
+Включити прострочені,Include the extended
+Вміст файлу,The file
+Внутрішні правила,Internal rules
+Внутрішній аналіз,Internal analysis
+Встановити вузол,Installing the nodes
+Встановлення,establishment
+Встановлення зафіксував,Installation is recorded
+Встановлено,established
+Встановлені вузли,Installed nodes
+Втрати процесу,Loss of process
+Вузол,The nodes
+Вузол уже встановлено. Спочатку зафіксуйте його зняття.,The nodus is already installed. first record its removal.
+Вузол із серійним обліком,A series with a series count.
+Входи DM542,Entrance of DM542
+Відбиток запиту,Requirements
+Відвантаження,Loaded
+Відвантаження до проведення,Departure to the event
+Відвантаження скасовано лише в ERP. Скасуйте ТТН окремо в кабінеті Нової пошти.,The download is cancelled only in ERP. Download the TDN separately in the New Mail office.
+"Відвантаження, що потребують уваги",The disadvantages that require attention
+Відвантажено повністю,fully downloaded
+Відвантажено та виставлено рахунки,Loans and accounts.
+Відвантажено частково,Partly downloaded
+Відділення,Separation
+Відділення відправника,Separation of the sender
+Відділення отримувача,Separation of recipient
+Відкрити відвантаження,Opening the Load
+Відкрити розділ →,Open the section
+Відповідальний,Responsible
+Відправлення,Delivery
+Відправлення до,Delivery to
+Відправник,The sender
+Відпустив(ла): ____________________ &nbsp;&nbsp; Отримав(ла): ____________________,I have left (la): ____________________ &nbsp;&nbsp; I received (la ) : ____________________
+Вільний залишок,Free remains
+Вільно від резервів,Free from reserves
+Габарити трубки,Toughened Laminates
+Гарантійне звернення,Guarantee of return
+Готова допомогти,Ready to Help
+Готовність до відправлення,Preparation for Delivery
+Готові запитання,Ready Questions
+Готові звернення,Ready to turn
+Готую відповідь…,Ready to answer...
+Графіки не об’єднують компанії з різними валютами.,Graphics do not combine companies with different currencies.
+Графіки:,The Graphics:
+Група,The group
+Група товарів,Group of goods
+Далі,further
+Дані графіка,Data Graphics
+Дані для гарантії,Data for Guarantee
+Дата,date
+Дата встановлення,Date of installation
+Дата встановлення не може передувати попередньому зняттю цього вузла.,The date of installation cannot be preceded by the previous extinction of this nod.
+Дата встановлення обов’язкова й не може бути в майбутньому.,The date is mandatory and cannot be in the future.
+Дата відправлення,Date of Delivery
+Дата відправлення не може бути в минулому.,The date of delivery cannot be in the past.
+Дата зняття,Date of removal
+Дата публікації,Date of publication
+Де вказати серійний номер шпиндельного вузла під час часткового приймання?,Where to specify the serial number of the spindle nodes during part-reception?
+Деталі операції,Details of Operation
+Джерела,The source
+Джерела та редакції,Sources and Editions
+Для бази знань використовуйте кнопку «Додати захищений файл» у статті.,"For the knowledge base, use the ""Add a protected file"" button in the article."
+Для вашої ролі немає доступних операційних показників.,There are no operating indicators available for your role.
+Для верстата виберіть товар із позначкою «Верстат із серійним обліком».,"For the verstat, select the product with the label ""Verstat with a serial account""."
+Для вузла виберіть товар із позначкою «Вузол із серійним обліком».,"For the nodes, select the item with the label ""Series with serial account""."
+Для навчальної бази знань спочатку налаштуйте роль {0}.,"For the knowledge base, set the role first. {0}."
+"Для нової ТТН потрібне проведене відвантаження без ТТН, яке не є поверненням.","For the new TDN, a carried out with no TDN is required, which is not a return."
+Для сервісного обслуговування верстата вкажіть серійний номер.,"For the service of the verstat, enter the serial number."
+Для іншої компанії створіть окремі налаштування.,Create separate settings for another company.
+"До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.","Up to 5 files per 4 MB. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."
+До 6 найновіших невирішених звернень усіх користувачів,Up to 6 latest unresolved reviews of all users
+До відправлення,to sending
+До звернення можна додати до 5 файлів.,You can add up to 5 files.
+До однієї статті можна додати не більше 10 файлів.,You can add no more than 10 files to one article.
+"Додайте повідомлення, контекст або файл.","Add a message, context or file."
+Додайте файл розміром понад 0 байтів і до 4 МБ.,Add a file of more than 0 bytes and up to 4 MB.
+Додано символів: {0}.,Characters added: {0}.
+Додати захищений файл,Add a protected file
+Додати файли,Adding files
+"Дозволені PDF, DOCX, XLSX, TXT та MD.","PDF, DOCX, XLSX, TXT and MD are permitted."
+Дозволити використання тексту в ШІ,Permit the use of the text
+Дозволяє передавати знайдені уривки до OpenAI. Вкладення не передаються. Без цієї позначки стаття доступна лише для локального перегляду та пошуку.,"It allows you to transfer the found errors to OpenAI. Deposits are not transferred. Without this label, the article is only available for local viewing and search."
+Документ,Documentation
+Достатньо за розрахунком,enough for calculation.
+Доступ до бази знань надається лише через список доступу статті.,Access to the knowledge base is provided only through the list of access to the article.
+Доступ можна надати лише активному працівнику.,Access can only be provided to an active employee.
+Доступ і публікація,Access and Publication
+Доступно за розрахунком,Available by calculation
+Діаметр посадки,The landing diameter
+Дія,Action
+Живлення DM542,Apartment of DM542
+Журнал ведеться автоматично.,The magazine is automatically published.
+З ERP · {0} · {1},with ERP {0} · {1}
+З чим допомогти?,With what to help?
+За цей період немає проведених документів.,There are no documents for this period.
+Завантаження графіків…,Download of graphics...
+Завантаження огляду…,Download the review...
+Завершення потребує перевірки повернень,The completion requires return checking.
+Завершену історію встановлення не можна скасувати.,The completed history of installation cannot be cancelled.
+Закрити чат,Close the chat
+Закупівлі,Purchases
+Закупівлі за місяцями,Purchases in Months
+Закупівлі та очікувані надходження,Purchases and expected arrivals
+Залишки та база знань,Bases and Knowledge
+"Залишки, інструкції з ERP і робочі процеси","Residues, ERP instructions and work processes"
+Залишок,The remains
+Залишок DM542,Receipt of DM542
+Залишок SBR16UU,The SBR16UU
+Залишок SERVO-1,The SERVO-1
+Замовлення,Ordered
+Замовлення до відвантаження,Order to remove
+Замовлення закрито — перевірте розрахунки та причину закриття,Order closed – check the calculations and the cause of closure
+Замовлення клієнтів,Order of Customers
+Замовлення покупців,Order of Buyers
+Замовлення постачальникам,Order to Suppliers
+Замовлення скасовано,Order cancelled
+Замовлено,ordered
+Заміна шпинделя,Replacement of Spindle
+Замінено реальним користувачем,Replaced by a real user
+Замість видалення переведіть статтю в архів.,"Instead of removing, translate the article into the archives."
+Запис пов’язує серійні номери. Витрату комплектуючих і випуск верстата оформлюйте складськими документами.,The recording connects serial numbers. The expenditure of the completion and the release of the verstat is compiled with the composition documents.
+Записи журналу не можна видаляти через інтерфейс.,Not to remove the journal records via the interface.
+Записи журналу операцій не можна видаляти.,The records of the journal of operations cannot be deleted.
+Записи журналу операцій не можна змінювати.,The records of the journal of operations cannot be changed.
+Записи журналу створюються лише під час проведення або скасування операцій.,Journal records are created only during the operation or cancellation.
+"Записів, що потребують уваги: {0}",Records that require attention: {0}
+Запит має містити не більше 4000 символів.,"The request must contain no more than 4,000 characters."
+Запит на чернетку або /usage для лімітів,Request for black or /usage for limits
+Запитай клієнта про модель лазерної головки й діаметр посадкового місця для лінзи.,Ask the customer about the model of the laser head and the diameter of the landing site for the lens.
+"Запитайте про наявність товару, умови гарантії чи порядок дій. Можна поєднати обидва питання в одному повідомленні.","Ask about the availability of the product, the conditions of the guarantee or the procedure of action. You can combine both questions in one message."
+Запитайте про товар або роботу у Вектор ERP,Ask about goods or work at Vector ERP
+Заплановано,Planned
+"Заповніть ім’я, прізвище отримувача та опис вантажу.","Please fill in the name, recipient name and cargo description."
+Зарезервовано фізично,Physically reserved
+Застосувати,Applied
+Зафіксувати зняття,Determine the removal
+Захищених файлів ще немає.,There are no protected files yet.
+Захищені файли,Protected files
+Зачекайте дві хвилини після запиту перед звіркою.,Wait for two minutes after the request before the crew.
+Зберегти статус,Save the status
+"Збережіть замовлення, щоб перевірити оплату та відвантаження.",Save your order to check the payment and downloads.
+Збережіть ключ із бізнес-кабінету Нової пошти. Він не передається до браузера.,Save the key from the Business Office New Mail. It is not transferred to the browser.
+"Збережіть компанію, API-ключ і прапорець «Увімкнено». Далі виберіть відправника, контакт, місто та відділення через меню «Нова пошта».","Save the company, the API key, and the flag ""Closed"". Then select the sender, contact, city and department through the ""New Mail"" menu."
+Зберігаємо файл і витягуємо текст…,We keep the file and draw the text.
+Звернення,Reverse
+Звернення {0} із {1},Reverse {0} with {1}
+Звернення в підтримку,Support tickets
+Звірити з кабінетом,Contact with the Cabinet
+Звірка з Новою поштою,The new post.
+Звірка потрібна лише для запиту з невідомим результатом.,The animal is only needed for an unknown result.
+"Звіт про збій містить операцію, режим, код помилки, час, версію вебчату, тип сторінки, розмір вікна й стан з’єднання.","The error report includes the operation, mode, error code, time, web chat version, page type, window size and connection status."
+"Зміна тексту, доступу або файлів зніме публікацію. Після збереження статтю потрібно опублікувати повторно.","A change in text, access or files will remove the publication. After the article is saved, it must be re-published."
+Змінено з,Changed from
+Знайдено записи {0} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.,Finded records {0} This scenario without the completion mark. Check them; there is no automatic re-recording.
+Знайдено статей: {0},Articles found: {0}
+Знайти,Find out
+Зняти вузол,Remove the nodes
+Зняти можна лише вузол із чинного проведеного встановлення.,Only the nodes can be removed from the current installation.
+Зняття вузла,Removal of nodes
+Зняття зафіксував,Removal is recorded
+Зняття не може передувати встановленню.,The removal cannot preduce the installation.
+З’єднання перервано. Запит не повторювався автоматично.,The connection was interrupted. the request was not repeated automatically.
+Каталог товарів і послуг,Catalog of goods and services
+Категорія,Category
+Клієнт,Customer
+Код ТТН,The TTN code
+Код відділення,Code of department
+Код відділення отримувача,The recipient’s code
+Код відправника,The sender code
+Код контакту,Contact Code
+Код міста,The City Code
+Код міста отримувача,City Code of the recipient
+Код статусу Нової пошти,Status of New Post
+Код товару,Code of goods
+Компанія,Company
+Компанія відправлення не відповідає відвантаженню.,The shipping company does not respond to the charging.
+Компанія має відповідати відвантаженню.,The company must respond to the load.
+Комплектація та видані комплектуючі,Completion and Released Completion
+Комплектація шафи,The closet
+Контакт відправника,Contact of the sender
+Контактна особа,Contact Persons
+Контекст відправника,Contest of the sender
+Контекст для аналізу,Context for Analysis
+Контроль виконання,Control of performance
+Контроль виконання замовлення,Control of the order
+Користувач,User
+Користувачі з доступом,Users with access
+"Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками.","For more complex questions, OpenAI receives a query, pre-filters or context knowledge base with permissible fractions."
+Кількість місць,Number of places
+Кількість проведених рахунків клієнтам із залишком до сплати,The number of accounts made to customers with the remainder to pay
+Кількість проведених рахунків постачальників із залишком до сплати,The number of accounts made by suppliers with the remainder to pay
+"Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.","Only available warehouses, without transit and marriage. Data is from ERP, not from temporary catalogue."
+Лінзи f-50 і f-75,Lines F-50 and F-75
+Максимальний розмір файлу — 5 МБ.,Maximum file size is 5 MB.
+Модель верстата,Model of Verstappen
+Монтаж і введення в експлуатацію,Installation and introduction to operation
+Мої звернення,My support tickets
+Місто,City
+Місто відправника,The Sender's City
+Місто отримувача,City of recipient
+Місце,place
+Місце встановлення,Place of Installation
+Місяць,The Month
+На перевірці,At the check
+На сайті є інша компанія; навчальні операції не створено.,There is another company on the site; educational operations are not created.
+На сьогодні,for today
+Надсилання…,The assignment...
+Надходження,Arrival
+Надходження та виплати,Arrival and Payment
+"Надходження, що потребують уваги",A source that requires attention
+Надісланий контекст,Envoyed context
+Надіслано,sent by
+Надіслано в підтримку,Send to support
+Надіслано контекст,Enrolled context
+Надіслати,Send to
+Надіслати в підтримку,Send to support
+Назад,Back to
+Назва,Name
+Назва або артикул,Name or article
+Назва або формат вкладення не підтримується.,The name or format of the deposit is not supported.
+Назва товару,Name of goods
+Назва файлу,Name of file
+"Назва, товар або ключові слова…","Name, product or keywords."
+Налаштування DM542,Settings DM542
+Налаштуйте Нову пошту для цієї компанії.,Set a new mail for this company.
+Написати в підтримку,Writing in support
+Наявність,Presence
+"Наявність, оплати та залишок до відправлення","Availability, payment and residues before shipping"
+Не вдалося відкрити помічницю. Спробуйте ще раз.,I didn’t get the help. try again.
+Не вдалося завантажити графіки. Спробуйте оновити дані.,I did not download the graphs. try to update the data.
+Не вдалося завантажити звернення. Натисніть «Оновити».,I did not download the address. click “Renew”.
+Не вдалося завантажити огляд. Спробуйте оновити дані.,I did not download the review. try to update the data.
+Не вдалося завантажити статті. Спробуйте ще раз.,I did not download the article. try again.
+Не вдалося завантажити фільтри. Відкрийте панель знову.,Not able to download the filters. Open the panel again.
+Не вдалося отримати відповідь.,I couldn’t get an answer.
+Не вдалося перевірити виконання. Оновіть замовлення.,I did not check the order.
+Не вдалося перевірити з’єднання. Відкрийте чат ще раз.,I didn’t check the connection. open the chat again.
+Не вдалося прочитати файл.,I couldn’t read the file.
+Не вдалося прочитати файл. Спробуйте ще раз.,I didn't read the file. try again.
+Не вдалося підготувати відповідь. Повторіть запит.,I did not answer. repeat the question.
+Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз.,I didn't confirm the post. Your text remained in form. Try again.
+"Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз.","You can't confirm the link. Press ""Send in support"" to try again."
+Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.,I did not confirm the link. Text and selected files remained in the form. Try again.
+Не вдалося розпізнати звернення. Відкрийте форму ще раз.,I did not recognize the address. open the form again.
+Не вказано склад,No storage
+Не відвантажено,Not loaded
+Не завершено: відвантаження не повне,Unfinished: the download is not complete
+Не завершено: є неврегульовані розрахунки,Unfinished: There are unregulated calculations
+"Не можна змінити тип товару, який має проведену історію встановлення вузлів.",You cannot change the type of product that has a history of nodes installation.
+Не налаштовано зв’язок із лімітом власника.,There is no connection with the owner’s limit.
+Не призначено,Not designated
+Не призначено відповідального,Not responsible
+Невирішених звернень немає,There are no unresolved movements.
+Некоректна назва файлу.,Wrong name of the file.
+Некоректна операція Векторії.,The wrong operation of Vector.
+Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію.,Wrong DOCX/XLSX or encrypted file. Enable the unencrypted copy.
+Некоректний PDF.,The wrong PDF.
+Некоректний код помилки Векторії.,Wrong error code of Vector.
+Некоректний стан статті.,The incorrect state of the article.
+Некоректний статус звернення.,Inappropriate status of appeal.
+Немає доступних компаній для побудови графіків.,There are no companies available to build graphs.
+Немає доступних розділів.,No available sections.
+Немає доступу для перевірки повернень,No access to checking returns
+Немає доступу до залишку,There is no access to the remains.
+Немає доступу до залишків.,There is no access to the remains.
+Немає доступу до компанії.,There is no access to the company.
+Немає доступу до оплат,No access to payments
+Немає доступу до потрібних даних залишків.,There is no access to the required data.
+Немає доступу.,There is no access.
+Немає запасів із ненульовою вартістю.,There are no reserves with non-zero value.
+Немає звернень для показу.,There is no appeal to show.
+Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.,The storage positions of the orders made on the date of shipping are incomplete. The list does not book or list the goods.
+Непідтримуваний довідник.,Untold the witness.
+Нова пошта,New Post
+"Нова пошта відхилила запит. Перевірте ключ, реквізити та дані відправлення в кабінеті перевізника.","New mail rejected the request. Check the key, the records and the shipping data in the shipping office."
+Нова пошта не повернула коректну відповідь. Перевірте зв’язок і кабінет перевізника.,The new mail did not return the correct answer. Check the contact and the carrier's office.
+Нова пошта не повернула номер ТТН. Звірте результат у кабінеті перевізника.,The new mail did not return the number of the TNT. see the result in the carrier's office.
+Нова пошта не повернула статус цієї ТТН.,The new post did not return the status of this TNT.
+Нове,New
+Новий чат,The new chat
+Нові,New
+Номер на виробі,Number of Products
+Номер навчального працівника,Number of educational staff
+Нічого не знайдено. Уточніть пошук.,Nothing is found.Contact the search.
+"Оберіть період: 3, 6 або 12 місяців.","Period: 3, 6 or 12 months."
+Обліковий запис бота має лише обмежений доступ для читання.,The bot record has only limited access to reading.
+Огляд,Overview
+Огляд напрямів,Operations overview
+"Оголошена вартість, грн","The price, UAH"
+Од. виміру,A. Dimension
+Оновити,renew
+Оновити залишки,Remaining the remains
+Оновити перевірку,Repeat the check
+Оновити статус ТТН,Renew the status of TTN
+Оновити ці залишки,Repeat the remains.
+Оновлення даних…,Updated data...
+Оновлено,Updated
+Оновлено:,Updated by:
+Операція доступна працівникам складу.,The operation is available to the staff.
+Опис вантажу,Description of cargo
+Оплата,Payment
+Оплата доставки,Payment of Delivery
+Опубліковано,Published
+Опублікував,Published
+Останнє відвантаження,The Last Load
+Останній збій: {0},Last error: {0}
+Отримувач — фізична особа,The holder is a physical person
+Очікувані надходження,Expected arrivals
+Очікується з виробництва,Expected from production
+Очікується за закупівлями,Expect for purchases
+Очікується оплата,Payment is expected
+Очікується повернення або залік коштів,Returns or cash count are expected.
+Очікується із закупівель,Expected from the purchase
+Пам’ятаю до 5 обмінів протягом 30 хв. Контекст і дозволені уривки надсилаються до OpenAI. Перевіряйте джерела.,I remember up to 5 exchanges for 30 minutes. Context and permitted fractions are sent to OpenAI. Check the sources.
+"Перевірка оплати, відвантаження та повернень…","Check payment, withdrawal and return."
+Перевірка переміщення,Inspection of Movement
+"Перевірте назву, формат і розмір файлу {0}.","Check the name, format and size of file {0}."
+Перевірте оплату та інші умови завершення,Check the payment and other terms of completion
+"Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).","Check the type of address, message (up to 4000 characters) and context (up to 8000)."
+Перевіряємо доступність…,Check the availability...
+Перевіряємо стан звернення…,We check the state of departure...
+Перед перевіркою або публікацією додайте текст статті чи завантажте PDF/DOCX/XLSX/TXT.,"Before checking or publishing, add the text of the article or venture PDF/DOCX/XLSX/TXT."
+Перед публікацією вкажіть користувачів або робочі ролі з доступом.,"Before publication, indicate users or work roles with access."
+Перейти до моїх звернень,Go to my turnover.
+Переміщення між складами,Moving between the warehouses
+"Переміщення, надходження та списання","Movement, arrival and recording"
+Період графіків,Period of Graphics
+Період графіків:,Period of graphics:
+Період графіків: {0},Period of graphics: {0}
+План відвантажень на день,Planning of the day
+Планова дата замовлення вже минула,Planning date of order has passed.
+Планова дата отримання замовлення вже минула,The date of receipt of the order has passed.
+Планове завершення,Plans of completion
+Платник доставки,Payment of Delivery
+Платіжні реквізити для друку,Payments for printing
+По батькові,by Father
+Повернення,Return of
+Повторюємо надсилання автоматично…,Repeat the message automatically.
+Повідом клієнту довжину й діаметр RECI W4 за карткою трубки.,Inform the customer the length and diameter of the RECI W4 on the tube card.
+Повідомити підтримку,Notify support
+Повідомлення,Notification
+Повідомлення (необов’язково),Notification (unnecessary)
+Повідомлення чату,Communication of Chat
+Пов’язаних документів повернення не знайдено,The returns documents are not found.
+Подання,Submission
+Покажи вільні залишки,Show free remains
+Покажи залишки,Show the remains
+Показати,Showing
+Показати залишки,Showing the remains
+Показати ще,Showing more
+Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків.,We show the ERP account. The MTech temporary catalog is not the source of residues.
+Помилка,Mistake
+Попроси клієнта звірити напругу живлення DM542 з паспортом конкретної модифікації.,Ask the customer to report the DM542 power voltage with a specific modification passport.
+Попроси клієнта надати дані для гарантійного звернення через бот MTech.,Requests the customer to provide data for guaranteed reference through the MTech bot.
+Попроси клієнта уточнити артикул і потрібну кількість для перевірки вільного залишку.,Ask the customer to specify the item and the amount required to check the free remains.
+Попроси клієнта уточнити модель і серійний номер верстата для звернення щодо заміни шпинделя.,Ask the customer to specify the model and serial number of the verstat to request the replacement of the spindle.
+Посадка лінзи,Landing of lens
+"Посилка по Україні, відділення → відділення, отримувач — фізична особа. Без післяплати, поштоматів і адресної доставки. Перевірте вагу та оголошену вартість у гривнях.","Shipping in Ukraine, department → department, recipient is a natural person. No postpayment, mailing and address delivery. Check the weight and announced cost in pounds."
+Посилка — відділення / відділення,Department / Division / Division
+"Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом.","Current accounting cost of available goods and warehouses; does not depend on the selected period. Up to 7 warehouses, the rest - together."
+"Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. Чернетки, зупинені, закриті й скасовані замовлення не враховуються. Очікування не збільшує фізичний залишок і не резервує товар. Залишки та закупівлі показані для всього товару на складі; порожні значення означають відсутній або недоступний складський запис. Для джерел очікування виберіть «Виробничі замовлення».","Current picture of available production orders: ordered minus was issued and the process loss. Cards, stopped, closed and cancelled orders are not considered. Expectations do not increase the physical remains and do not reserve the goods. Receivers and purchases are shown for the whole goods on the warehouse; empty values mean the missing or unavailable warehouse record. For expectation sources, select ""Made orders""."
+"Поточний стан, не історичний зріз. Кількості — у складських одиницях. Вільний залишок розподілено розрахунково між доступними вам позиціями до вибраної дати за датою відправлення, номером замовлення та рядком; чинні резерви враховано окремо. Фільтри не змінюють цей розрахунок. Це не резервування й не гарантія готовності. Оплата стосується пов’язаних рахунків у межах ваших прав і не блокує відвантаження. Відповідальні — користувачі, призначені в замовленні. Картки рахують унікальні замовлення у вибірці.","Current state, not historical cutting. Quantities are in stock units. Free remains are distributed in calculation between the positions available to you to the selected date by the date of shipping, order number and line; current reservations are calculated separately. Filters do not change this calculation. This is not a reservation and not a guarantee of readiness. Payment applies to the related accounts within your rights and does not block the download. Responsible are the users assigned in order. Cards count unique orders in the selection."
+Потреби та очікувані закупівлі,Requirements and expected purchases
+Потребує уваги,Needs attention
+Потрібен навчальний сервісний спеціаліст; спочатку виконайте demo.,You need a training service specialist; first perform a demo.
+Потрібен обліковий запис працівника.,Required an employee account.
+"Потрібне проведене відвантаження без ТТН, яке не є поверненням.","It is necessary to carry out a load without TDN, which is not a return."
+Потрібні права видавця бази знань.,Required rights of the knowledge base publisher.
+Потужність RECI W4,Power of RECI W4
+Пошук,Searching
+Пошук за назвою або номером,Search by name or number
+Пошук залишків за фільтрами,Search for filters
+Пошук у базі знань,Search in the knowledge base
+Пояснення резерву,Explanation of Reserve
+"Поясни клієнту за навчальною специфікацією TRAIN-CONTROL, скільки сервоприводів входить до однієї шафи.","Explain the client according to the TRAIN-CONTROL training specification, how many servers are included in one closet."
+Поясни клієнту порядок розгляду гарантійного звернення без обіцянок щодо рішення чи строку.,Explain to the customer the procedure for consideration of the guarantee reference without promises regarding the decision or deadline.
+"Поясни клієнту призначення входів керування STEP, DIR та ENABLE драйвера DM542 за карткою товару.","Clear the customer’s destination of the STEP, DIR and ENABLE driver DM542 control entries on the product card."
+Поясни клієнту розрахунок доступної кількості на навчальному прикладі SBR16UU.,Explain the customer's calculation of the available amount on the SBR16UU educational example.
+Поясни клієнту різницю між номінальною та піковою потужністю трубки RECI W4.,Explain the difference between the nominal and peak power of the RECI W4.
+Поясни клієнту різницю між фокусними відстанями лінз f-50 і f-75.,Explain the difference between the focus distances of the f-50 and f-75.
+"Поясни клієнту, чому однаковий діаметр лінз f-50 і f-75 ще не підтверджує взаємозамінність.",Explain the customer why the same diameter of the f-50 and f-75 lenses does not yet confirm interchangeability.
+"Поясни клієнту, що означає часткове надходження, на навчальному прикладі зі шпинделями.","Explain to the client what part entry means, on the educational example with spindles."
+"Поясни клієнту, як додати фото несправності до гарантійного звернення.",Explain to the customer how to add a photo of a failure to the guarantee address.
+"Поясни клієнту, як за серійним номером простежити заміну шпинделя на прикладі TRAIN-CNC-1325-001.",Tell the customer how to track the spindle replacement by serial number on the example of TRAIN-CNC-1325-001.
+Приймання товару,Reception of goods
+Примітка про встановлення,Note of Installation
+Причина зняття,Cause of removal
+Проведене встановлення змінюється лише дією «Зняти вузол».,"The setup is changed only by the action ""Take the nodes""."
+Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.,Payment documents are conducted in the currency of the company. Internal translations and journals are not included.
+Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.,Payments reduce the amount; the current month is until today.
+Продажі,Sales
+Продажі за місяцями,Sales in Months
+Продажі та строки відвантаження,Sales and Delivery Deadlines
+Пропозиція,Proposal
+Прострочених відвантажень немає,There are no extended downloads.
+Прострочених надходжень немає,There are no extended arrivals.
+Прострочено,extended
+Прострочені,extended
+Прострочені відвантаження,Extended Loading
+Прострочені замовлення та невирішені звернення в підтримку. У списках замовлень — до 6 найдавніших записів.,Delayed orders and unresolved support addresses. In orders lists - up to 6 oldest records.
+Прострочені замовлення. У списках замовлень — до 6 найдавніших записів.,In order lists - up to 6 oldest records.
+Прострочені надходження,Extended arrivals
+Прізвище,Name
+"Публікацію, доступ і передачу до ШІ налаштовує видавець.","Publication, access and transmission to the SI is set by the publisher."
+Публікація доступна лише видавцю.,The publication is only available to the publisher.
+Підготувати текст за затвердженими статтями,Preparing text according to approved articles
+Підготуй відповідь клієнту про максимальний струм обмотки для драйвера DM542.,Prepare the customer response for the maximum voltage stream for the DM542 driver.
+Підготуй чернетку відповіді клієнту про вибір між лінзами f-50 і f-75.,Prepar a black answer to the customer about the choice between the f-50 and f-75.
+Підготуй чернетку відповіді клієнту про подання гарантійного звернення.,Prepare the customer's response to the submission of the guarantee request.
+"Підготуй чернетку відповіді клієнту про різницю між фізичним і вільним залишком, без обіцянки відвантаження.","Prepare the customer's response on the difference between physical and free residues, without promise of recharge."
+Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.,I will prepare the customer's response according to approved articles. Check it before sending.
+Підтверджені замовлення з невідвантаженим залишком,Confirmed orders with untold remains
+Підтверджені замовлення з неотриманим залишком,Confirmed orders with unrecoverable remains
+Підтримка отримає повідомлення та доданий контекст.,The support will receive the message and the added context.
+Після запиту до перевізника дані відправлення заблоковані.,"After the request to the carrier, the shipping data is blocked."
+Рахунки до оплати постачальникам,Payments to suppliers
+Рахунки до отримання оплати,Accounts before receipt of payment
+Рахунки клієнтам,Accounts for Customers
+Рахунки погашено,Accounts disrupted
+Рахунки постачальників,Fact of Suppliers
+Рахунки та залишки до отримання оплати,Accounts and residues before receiving payment
+Рахунки та залишки до сплати,Accounts and remains to pay
+Рахунок не виставлено,The account is not presented
+Редагування статті недоступне.,The article is unavailable.
+Редакція,The editorial
+Режим,Regime
+Режим помічниці,Assistant regime
+Режим: {0},Mode: {0}
+Резерв SBR16UU,The SBR16UU
+Результат,Results
+Результат витягування,Results of drawing
+Результат запиту невідомий. Повторне створення заблоковано. Адміністратор має перевірити кабінет Нової пошти та виконати звірку.,The result of the request is unknown. Re-creation is blocked. The administrator must check the New Mail office and perform a signature.
+Результат попереднього запиту невідомий. Спочатку звірте його з кабінетом Нової пошти.,The result of the previous request is unknown. First contact it with the New Post Office.
+Репетицію виконують до створення сценарію; наявні навчальні дії не скидаються.,The training is carried out until the scenario is created; the available educational actions are not dismissed.
+Розгляд звернення,Consideration of appeal
+Розділи огляду,Overview sections
+"Розмір, байт","Size, byte"
+Розміри RECI W4,Size of RECI W4
+Розрахунки,calculations
+Розрахунок резерву,Calculation of Reserve
+Роль,Role of
+Ролі з доступом,Role of Access
+Сервіс і гарантія,Service and Guarantee
+Сервісний виїзд,Service Exit
+Серійний номер,serial number
+Серійний номер верстата,Serious Number of Verstata
+Серійний номер вузла,Series number of nodes
+Серійний номер має відповідати товару та компанії сервісного документа.,The serial number must correspond to the goods and the company of the service document.
+Серійні вузли та верстати,Serious nodes and verstats
+Склад,Storage
+Склад готової продукції,Storage of finished products
+Склад комплекту,Settings of Set
+Складська од. виміру,Complexity of. measurement
+Складські операції,Component Operations
+Складські операції до проведення,Operations before the operation
+Скільки сервоприводів потрібно для двох шаф TRAIN-CONTROL?,How many servers do you need for two TRAIN-CONTROL closets?
+Службові дані відправлення змінює лише інтеграція.,Service data shift only integration changes.
+Спочатку виберіть місто та збережіть документ.,"First, select the city and save the document."
+Спочатку виберіть і збережіть відправника.,First select and save the sender.
+Спочатку збережіть документ.,Keep the document first.
+Спочатку збережіть зміни статті.,Keep the changes to the article first.
+Спочатку налаштуйте навчальні склади MTech командою demo.,"First, set up the MTech teachings with the demo team."
+Спочатку увімкніть інтеграцію та збережіть API-ключ.,Start with the integration and save the API key.
+Спочатку узгодьте скасування з Новою поштою. ERP не скасовує ТТН автоматично.,First agree with the cancellation with the New Mail. ERP does not cancel the TNT automatically.
+Стан,state
+Стан витягування,state of removal
+Стан створення ТТН,State of creation of TTN
+Стан і ТТН заповнює інтеграція.,The state and TNT fills the integration.
+Стандартний статус цього документа означає відвантаження та виставлення рахунків; він не підтверджує отримання коштів.,The standard status of this document means the deployment and the issuance of accounts; it does not confirm the receipt of funds.
+Статей не знайдено. Спробуйте інші ключові слова або зверніться до видавця бази знань.,Try other keywords or contact the knowledge base publisher.
+Стаття,Article
+Стаття недоступна.,The article is unavailable.
+Статус,Status
+Статус Нової пошти,Status of New Post
+Статус змінює лише адміністратор.,The status changes only the administrator.
+Статус перевірено,Status verified
+Створення ТТН…,The creation of TTN...
+Створити ТТН,Create a TTN
+Створити справжню ТТН у кабінеті Нової пошти та передати дані отримувача?,Create a real TDN in the New Mail Office and transmit the recipient’s data?
+Створити статтю,Create a article
+Створити: Запит,New Request
+Сторінка,Page
+Сторінка: {0},Page: {0}
+Сторінки звернень,pages of appearance
+Сторінки результатів,Results pages
+Строк дії статті минув.,The period of entry has passed.
+Струм DM542,Stretch of DM542
+Субпідряд,Subsection
+Сума без податків,Sums without taxes
+Сумісність лінз,Compatibility of lenses
+Сценарій дозволено лише на налаштованому навчальному сайті MTech.,Scenario is permitted only on the MTech educational website.
+ТТН,Ttn
+ТТН Нової пошти,New Posts
+ТТН Нової пошти має містити 14 цифр.,The new mail must contain 14 numbers.
+ТТН змінено. Оновіть документ та повторіть перевірку.,Update the document and repeat the check.
+ТТН пов’язана з відправленням Нової пошти; її не можна замінити вручну.,The TNT is linked to the sending of the New Mail; it cannot be replaced manually.
+"ТТН створено. Відстеження доступне у відвантаженні. Друк, зміни й скасування ТТН — у бізнес-кабінеті Нової пошти.","TNT is created. Tracking is available in download. Print, change and cancellation of TNT is in the Business Cabinet of New Mail."
+ТТН із кабінету перевізника,TNT from the cabinet of the carrier
+Текст статті,Text of article
+Текстовий файл має бути в кодуванні UTF-8.,The text file must be in UTF-8.
+Телефон відправника,Telephone of the sender
+Телефон має бути українським номером у форматі +380XXXXXXXXX.,The phone must be the Ukrainian number in the format +380XXXXXXXXX.
+Телефон отримувача,Telephone receiver
+Термін,The term
+Технічні характеристики,Technical characteristics
+Тип документа,Type of document
+Тип звернення,Type of Conversion
+Товар,The goods
+"Товар може бути верстатом або серійним вузлом, але не обома одночасно.","The goods can be a verstat or a serial nod, but not both at the same time."
+Товари,The goods
+Товари в наявності,Goods in Presence
+Товари та залишки,Goods and remains
+Товари та склади,Goods and warehouses
+Трубка RECI W4,The Reci W4
+У роботі,in work
+У цьому кабінеті не знайдено ТТН з номером саме цього відправлення в полі клієнтського номера.,In this office there is no TNT with the number of this shipping in the field of customer number.
+Увімкнено,Arrested
+Увімкніть інтеграцію та збережіть API-ключ у налаштуваннях Нової пошти.,Unlock the integration and save the API key in the New Mail settings.
+Усього звернень: {0},All of the appeals: {0}
+Усього результатів:,All of the results:
+Усі,All
+Усі доступні групи,All available groups
+Усі доступні компанії,All available companies
+Усі доступні склади,All available storage
+Усі залишки,All remains
+"Усі залишки, включно з нульовими","All remains, including zero"
+Усі записи →,All records →
+Усі звернення,All of the appeals
+"Усі надіслані звернення. Відкрийте звернення, щоб змінити статус.",All addresses are sent. Open the address to change status.
+Уточнення наявності,Exactitude of Presence
+Файл додано раніше; текст не витягувався автоматично.,The file was added earlier; the text was not automatically drawn out.
+Файл збережено. Стаття — чернетка,File saved. article - black
+Файл зберігається разом зі статтею. За потреби архівуйте статтю.,The file is stored along with the article. for need archive the article.
+Файл недоступний.,The file is unavailable.
+Файл порожній або перевищує 5 МБ.,The file is empty or greater than 5 MB.
+Файли,Files
+Файли додаються лише через захищене завантаження у статті.,Files are added only through a protected download in the article.
+Фокусна відстань,Focus distance
+Фото несправності,Photo of misfortune
+Фізичний залишок,Physical remains
+Фізичний резерв,Physical Reserve
+Фізично,Physically
+Фільтр за статусом,Filter by status
+Фільтри залишків,Filters of remains
+Характеристики,characteristics
+Характеристики DM542,Features of DM542
+Хто створив запит,Who created the request
+Це звернення недоступне.,This is unavailable.
+Час (UTC): {0} · Екран: {1} · З’єднання браузера: {2},The time (UTC ) : {0} The screen: {1} • Connection of the browser: {2}
+Час запиту,Time of request
+Час операції,Time of Operation
+Часткове надходження,Partly arrival
+Чат доступний лише користувачам робочого простору.,The chat is only available to users of the work space.
+Чернетка,The Black
+Чернетка відповіді клієнту,Black Reply to Customer
+Чернетка — замовлення не проведено,The order is not made.
+"Чернетки видаткових накладних, без повернень","The cost of the charges, without returns"
+"Чернетки переміщень, надходжень і списань","Chronicles of shifts, arrivals and lists"
+Чи є RECIW4 на складі та яка номінальна потужність цієї лазерної трубки?,Is there RECIW4 in stock and what is the nominal power of this laser tube?
+Чим відрізняються фокусувальні лінзи f-50 і f-75?,What are the differences between f-50 and f-75?
+Чинна до,Acts to
+Чинних встановлень немає.,There are no operational installations.
+ШІ недоступний. Артикул і фільтри можна перевірити без ШІ.,It is not available. Items and filters can be checked without it.
+ШІ тимчасово недоступний.,It is temporarily unavailable.
+Швидкий доступ,Fast access
+Шукаємо…,We are looking...
+Що перевірити в лазерній головці перед вибором лінзи f-50 або f-75?,What to check in the laser head before choosing the f-50 or f-75 lens?
+Що є в наявності?,What is in presence?
+Щоденний список для комірника,Daily list for the room
+Я перевірив кабінет: ТТН не створено,I checked the cabin: TTN was not created
+Як вибрати струм і поділ кроку перемикачами DM542?,How to choose the current and step sharing by DM542 switchers?
+Як оформити переміщення товару між складами на прикладі DM542?,How to make the shift of goods between warehouses on the example of DM542?
+Як оформити часткове приймання шпинделів у навчальній закупівлі?,How do I form part-time spindles in a school purchase?
+Як перевірити залишки DM542 на обох складах після навчального переміщення?,How to check the DM542 remains on both warehouses after a school move?
+Як помічниця обробляє дані,How the Assistant Processes Data
+Як простежити заміну шпинделя у верстаті TRAIN-CNC-1325-001?,How to track the spindle replacement in the TRAIN-CNC-1325-001 version?
+Як розрахувати вільний залишок у прикладі з резервом SBR16UU?,How to calculate the free remains in an example with the SBR16UU reserve?
+Яка довжина й діаметр лазерної трубки RECI W4?,What is the length and diameter of the RECI W4 laser tube?
+Який струм і які входи керування в драйвера DM542?,What is the current and what is the control input in the DM542 driver?
+виробнича потреба,Production needs
+міс.,The Miss.
+усі залишки,All remains
+є вільний залишок,There is a free remainder.
+є фізично,It is physically
+"✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.","We send the contact automatically, as soon as the connection is restored."
+✓ Підтримка вже отримала це звернення.,The support has already received this appeal.
+✓ Підтримка отримала ваше звернення.,Support has received your call.

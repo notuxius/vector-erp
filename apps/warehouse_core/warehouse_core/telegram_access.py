@@ -18,4 +18,4 @@ def restrict_api():
         and frappe.form_dict.get('mode') in ('availability', 'knowledge', 'draft'))
     # Frappe's legacy cmd dispatch must not override the checked request path.
     if not allowed or 'cmd' in frappe.form_dict:
-        frappe.throw('Обліковий запис бота має лише обмежений доступ для читання.', frappe.PermissionError)
+        frappe.throw(frappe._('Обліковий запис бота має лише обмежений доступ для читання.'), frappe.PermissionError)

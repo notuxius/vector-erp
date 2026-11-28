@@ -9,7 +9,7 @@ from warehouse_core.knowledge import publisher
 
 def publish():
     if not publisher():
-        frappe.throw("Потрібні права видавця бази знань.", frappe.PermissionError)
+        frappe.throw(frappe._("Потрібні права видавця бази знань."), frappe.PermissionError)
     entries = json.loads((Path(__file__).with_name("assistant_content") / "erp_guides.json").read_text("utf-8"))
     # Serialize imports and preserve every editorial decision on an existing article.
     frappe.db.get_value("DocType", "Knowledge Article", "name", for_update=True)

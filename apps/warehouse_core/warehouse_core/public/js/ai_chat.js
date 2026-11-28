@@ -23,9 +23,9 @@
     const header = make("div", "vector-ai-header");
     const heading = make("h2", "vector-ai-heading", assistantName);
     heading.id = "vector-ai-heading";
-    const reset = frappe.ui.button({label: "Новий чат", icon: "message-square-plus"})[0];
+    const reset = frappe.ui.button({label: __("Новий чат"), icon: "message-square-plus"})[0];
     const info = frappe.ui.button({
-        icon: "info", css_class: "vector-ai-info", attrs: {"aria-label": "Як помічниця обробляє дані"},
+        icon: "info", css_class: "vector-ai-info", attrs: {"aria-label": __("Як помічниця обробляє дані")},
     })[0];
     const infoTip = new frappe.ui.Tooltip(info, {side: "bottom", align: "end", text_align: "start"});
     let infoWasOpen;
@@ -41,12 +41,12 @@
         infoWasOpen = undefined;
     };
     const close = frappe.ui.button({
-        icon: "x", variant: "ghost", css_class: "vector-ai-close", attrs: {"aria-label": "Закрити чат"},
+        icon: "x", variant: "ghost", css_class: "vector-ai-close", attrs: {"aria-label": __("Закрити чат")},
     })[0];
     header.append(heading, info, reset, close);
     const modes = make("div", "vector-ai-modes");
     const picker = make("div", "vector-ai-mode-picker");
-    const modeLabel = make("label", "vector-ai-mode-label", "Режим помічниці");
+    const modeLabel = make("label", "vector-ai-mode-label", __("Режим помічниці"));
     modeLabel.id = "vector-ai-mode-label";
     modeLabel.htmlFor = "vector-ai-mode";
     const mode = make("button", "vector-ai-mode-trigger");
@@ -63,8 +63,8 @@
         mode.setAttribute("aria-expanded", String(open));
     }
     for (const [value, name, description, glyph] of [
-        ["assistant", "Залишки та база знань", "Залишки, інструкції з ERP і робочі процеси", "layers"],
-        ["draft", "Чернетка відповіді клієнту", "Підготувати текст за затвердженими статтями", "file-pen-line"],
+        ["assistant", __("Залишки та база знань"), __("Залишки, інструкції з ERP і робочі процеси"), "layers"],
+        ["draft", __("Чернетка відповіді клієнту"), __("Підготувати текст за затвердженими статтями"), "file-pen-line"],
     ]) {
         const option = make("button", "vector-ai-mode-option");
         option.type = "button";
@@ -99,21 +99,21 @@
         if (!menu.hidden && !picker.contains(event.target)) expandModes(false);
         if (!info.contains(event.target)) infoTip.hide();
     });
-    const library = make("a", "", "База знань");
+    const library = make("a", "", __("База знань"));
     library.href = "/desk/knowledge-base";
     library.insertAdjacentHTML("afterbegin", icon("book-open", ""));
     library.insertAdjacentHTML("beforeend", icon("arrow-right", ""));
     library.onclick = event => {
         if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) hide();
     };
-    const filterToggle = make("button", "vector-stock-toggle", "Фільтри залишків");
+    const filterToggle = make("button", "vector-stock-toggle", __("Фільтри залишків"));
     filterToggle.type = "button";
     filterToggle.insertAdjacentHTML("afterbegin", icon("sliders-horizontal", ""));
     filterToggle.insertAdjacentHTML("beforeend", icon("chevron-down", ""));
     const modeActions = make("div", "vector-ai-mode-actions");
     modeActions.append(filterToggle, library);
     modes.append(modeLabel, picker, modeActions);
-    const state = make("div", "vector-ai-state", "Перевіряємо доступність…");
+    const state = make("div", "vector-ai-state", __("Перевіряємо доступність…"));
     state.setAttribute("role", "status");
     const stockForm = make("div", "vector-stock-filters");
     stockForm.id = "vector-stock-filters";
@@ -127,8 +127,8 @@
     filterToggle.onclick = () => setFiltersExpanded(stockForm.hidden);
     const stockFields = make("div", "vector-stock-fields");
     const controls = {};
-    for (const [key, caption] of [["query", "Назва або артикул"], ["company", "Компанія"],
-        ["warehouse", "Склад"], ["item_group", "Група товарів"], ["stock_state", "Показати"]]) {
+    for (const [key, caption] of [["query", __("Назва або артикул")], ["company", __("Компанія")],
+        ["warehouse", __("Склад")], ["item_group", __("Група товарів")], ["stock_state", __("Показати")]]) {
         const wrapper = make("label", "", caption);
         const field = make(key === "query" ? "input" : "select", "form-control");
         field.id = `vector-stock-${key}`;
@@ -141,46 +141,46 @@
         if (empty) { const option = make("option", "", empty); option.value = ""; field.append(option); }
         rows.forEach(([value, label]) => { const option = make("option", "", label); option.value = value; field.append(option); });
     }
-    choices(controls.company, [], "Усі доступні компанії");
-    choices(controls.warehouse, [], "Усі доступні склади");
-    choices(controls.item_group, [], "Усі доступні групи");
-    choices(controls.stock_state, [["in_stock", "Є фізично"], ["free", "Є вільний залишок"],
-        ["production", "Є виробнича потреба"], ["all", "Усі залишки, включно з нульовими"]]);
-    const stockSearch = make("button", "btn btn-default btn-sm", "Показати залишки", "package-search"); stockSearch.type = "button";
-    const stockHelp = make("p", "vector-stock-help", "Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків.");
+    choices(controls.company, [], __("Усі доступні компанії"));
+    choices(controls.warehouse, [], __("Усі доступні склади"));
+    choices(controls.item_group, [], __("Усі доступні групи"));
+    choices(controls.stock_state, [["in_stock", __("Є фізично")], ["free", __("Є вільний залишок")],
+        ["production", __("Є виробнича потреба")], ["all", __("Усі залишки, включно з нульовими")]]);
+    const stockSearch = make("button", "btn btn-default btn-sm", __("Показати залишки"), "package-search"); stockSearch.type = "button";
+    const stockHelp = make("p", "vector-stock-help", __("Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків."));
     stockForm.append(stockFields, stockSearch, stockHelp);
     const log = make("div", "vector-ai-messages");
     log.setAttribute("role", "log");
-    log.setAttribute("aria-label", "Повідомлення чату");
+    log.setAttribute("aria-label", __("Повідомлення чату"));
     log.setAttribute("aria-live", "polite");
     const welcome = make("div", "vector-ai-welcome");
     welcome.append(make("div", "vector-ai-welcome-mark"),
-        make("h3", "", "З чим допомогти?"),
+        make("h3", "", __("З чим допомогти?")),
         make("p", "vector-ai-intro", ""));
     const suggestions = make("div", "vector-ai-suggestions");
     welcome.append(suggestions);
     log.append(welcome);
     const form = make("form", "vector-ai-form");
-    const label = make("label", "sr-only", "Ваше повідомлення");
+    const label = make("label", "sr-only", __("Ваше повідомлення"));
     label.htmlFor = "vector-ai-input";
     const input = make("textarea", "form-control vector-ai-input");
     input.id = "vector-ai-input";
     input.rows = 3;
     input.maxLength = 4000;
     const footer = make("div", "vector-ai-compose-footer");
-    const hint = make("span", "", "Enter — надіслати");
-    hint.append(document.createElement("br"), "Ctrl+Enter — новий рядок");
-    const submit = make("button", "btn btn-primary btn-sm", "Надіслати", "send");
+    const hint = make("span", "", __("Enter — надіслати"));
+    hint.append(document.createElement("br"), __("Ctrl+Enter — новий рядок"));
+    const submit = make("button", "btn btn-primary btn-sm", __("Надіслати"), "send");
     submit.type = "submit";
-    const feedback = make("button", "btn btn-default btn-sm", "Написати в підтримку", "headset");
+    const feedback = make("button", "btn btn-default btn-sm", __("Написати в підтримку"), "headset");
     feedback.type = "button";
-    feedback.setAttribute("aria-label", "Написати в підтримку");
+    feedback.setAttribute("aria-label", __("Написати в підтримку"));
     feedback.onclick = () => openFeedback();
     footer.append(hint, feedback, submit);
     form.append(label, input, footer);
     panel.append(header, modes, stockForm, state, log, form);
     document.body.append(panel);
-    frappe.vector_tooltip?.(close, "Закрити чат");
+    frappe.vector_tooltip?.(close, __("Закрити чат"));
     let busy = false, available = false, checking = false, optionsReady = false;
     let hasSentQuestion = false;
     let quotaResetAt = 0, quotaTimer, quotaRequest = 0;
@@ -191,26 +191,26 @@
         return [...crypto.getRandomValues(new Uint8Array(16))].map(n => n.toString(16).padStart(2, "0")).join("");
     }
     function outageReportButton(result, chatMode, time) {
-        const label = "Надіслати в підтримку";
+        const label = __("Надіслати в підтримку");
         const button = make("button", "btn btn-default btn-sm vector-ai-report", label, "send");
         button.type = "button";
         const requestId = feedbackRequestId();
         button.onclick = async () => {
             if (button.disabled) return;
             button.disabled = true;
-            setAction(button, "loader-circle", "Надсилання…");
+            setAction(button, "loader-circle", __("Надсилання…"));
             try {
                 const {message: receipt} = await frappe.call({method: feedbackApi + "submit", type: "POST",
                     args: {category: "Помилка", message: result.message, request_id: requestId,
                         context: [time, chatMode, result.incident].filter(Boolean).join(" · ")},
                     silent: true, error: () => {}});
                 if (typeof receipt !== "string" || !receipt.trim()) throw new Error();
-                setAction(button, "check", "Надіслано в підтримку");
+                setAction(button, "check", __("Надіслано в підтримку"));
                 frappe.vector_feedback_received(receipt, result.message);
             } catch {
                 button.disabled = false;
                 setAction(button, "send", label);
-                frappe.msgprint("Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз.");
+                frappe.msgprint(__("Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз."));
             }
         };
         return button;
@@ -223,40 +223,40 @@
             .map(el => el.textContent.trim())].filter(Boolean).join("\n").slice(0, 1100)).join("\n");
         const env = diagnostics();
         const stock = rows.findLast(row => row.querySelector(".vector-stock-stamp"));
-        const context = ["Сторінка: " + location.pathname.split("/").slice(0, 3).join("/"),
-            "Режим: " + mode.querySelector('[aria-hidden="false"]').textContent,
-            `Час (UTC): ${env.observed_at} · Екран: ${env.viewport} · З’єднання браузера: ${env.connection}`,
-            env.build && "Версія вебчату: " + env.build, widget.lastIncident && "Останній збій: " + widget.lastIncident,
+        const context = [__("Сторінка: {0}", [location.pathname.split("/").slice(0, 3).join("/")]),
+            __("Режим: {0}", [mode.querySelector('[aria-hidden="false"]').textContent]),
+            __("Час (UTC): {0} · Екран: {1} · З’єднання браузера: {2}", [env.observed_at, env.viewport, env.connection]),
+            env.build && __("Версія вебчату: {0}", [env.build]), widget.lastIncident && __("Останній збій: {0}", [widget.lastIncident]),
             stock && [".vector-stock-stamp", ".vector-stock-scope"].map(s => stock.querySelector(s)?.textContent).filter(Boolean).join("\n"),
             excerpt].filter(Boolean).join("\n");
         const requestId = feedbackRequestId();
         const files = [];
         const extensions = ".png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.log,.csv,.docx,.xlsx,.zip".split(",");
         const dialog = new frappe.ui.Dialog({
-            title: "Написати в підтримку",
+            title: __("Написати в підтримку"),
             fields: [
-                {fieldname: "message", fieldtype: "Small Text", label: "Повідомлення (необов’язково)",
+                {fieldname: "message", fieldtype: "Small Text", label: __("Повідомлення (необов’язково)"),
                     default: original},
                 {fieldname: "review", fieldtype: "HTML", options: `
-                    <div class="d-flex mb-3" role="radiogroup" aria-label="Тип звернення">
-                        <label class="mr-3"><input type="radio" name="${requestId}" value="Пропозиція" checked> Пропозиція</label>
-                        <label><input type="radio" name="${requestId}" value="Помилка"> Помилка</label>
+                    <div class="d-flex mb-3" role="radiogroup" aria-label="${frappe.utils.escape_html(__("Тип звернення"))}">
+                        <label class="mr-3"><input type="radio" name="${requestId}" value="Пропозиція" checked> ${frappe.utils.escape_html(__("Пропозиція"))}</label>
+                        <label><input type="radio" name="${requestId}" value="Помилка"> ${frappe.utils.escape_html(__("Помилка"))}</label>
                     </div>
-                    <details class="vector-disclosure"><summary>${icon("file-text")}Контекст для аналізу</summary>
-                        <textarea class="form-control mt-2" data-fieldname="context" aria-label="Контекст для аналізу" rows="4" readonly></textarea>
+                    <details class="vector-disclosure"><summary>${icon("file-text")}${frappe.utils.escape_html(__("Контекст для аналізу"))}</summary>
+                        <textarea class="form-control mt-2" data-fieldname="context" aria-label="${frappe.utils.escape_html(__("Контекст для аналізу"))}" rows="4" readonly></textarea>
                     </details>
-                    <p class="text-muted small mt-2">Підтримка отримає повідомлення та доданий контекст.</p>
-                    <button type="button" class="btn btn-default btn-sm vector-support-choose" aria-describedby="attachments-${requestId}">${icon("paperclip")}Додати файли</button>
+                    <p class="text-muted small mt-2">${frappe.utils.escape_html(__("Підтримка отримає повідомлення та доданий контекст."))}</p>
+                    <button type="button" class="btn btn-default btn-sm vector-support-choose" aria-describedby="attachments-${requestId}">${icon("paperclip")}${frappe.utils.escape_html(__("Додати файли"))}</button>
                     <input type="file" hidden multiple accept="${extensions.join(",")}">
-                    <p id="attachments-${requestId}" class="text-muted small mt-1 mb-1">До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.</p>
+                    <p id="attachments-${requestId}" class="text-muted small mt-1 mb-1">${frappe.utils.escape_html(__("До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."))}</p>
                     <p class="vector-support-file-status small mb-0" role="status"></p>
-                    <ul class="list-unstyled mb-0 vector-support-files" aria-label="Вибрані файли"></ul>`},
+                    <ul class="list-unstyled mb-0 vector-support-files" aria-label="${frappe.utils.escape_html(__("Вибрані файли"))}"></ul>`},
             ],
-            primary_action_label: "Надіслати в підтримку",
+            primary_action_label: __("Надіслати в підтримку"),
             primary_action: async values => {
                 const message = (values.message || "").trim();
                 if (!message && !contextInput.value.trim() && !files.length) {
-                    frappe.msgprint("Додайте повідомлення, контекст або файл.");
+                    frappe.msgprint(__("Додайте повідомлення, контекст або файл."));
                     return;
                 }
                 dialog.disable_primary_action();
@@ -286,9 +286,9 @@
                 } catch (error) {
                     reportFailure("feedback", error);
                     if (files.length) {
-                        fileStatus.textContent = "Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.";
+                        fileStatus.textContent = __("Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.");
                     } else {
-                        frappe.msgprint("Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз.");
+                        frappe.msgprint(__("Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз."));
                     }
                     return;
                 } finally {
@@ -315,7 +315,7 @@
                 const row = make("li", "d-flex align-items-center mt-1");
                 const remove = make("button", "btn btn-default btn-sm ml-2", "", "x");
                 remove.type = "button";
-                remove.setAttribute("aria-label", "Видалити файл " + file.name);
+                remove.setAttribute("aria-label", __("Видалити файл {0}", [file.name]));
                 remove.onclick = () => {
                     files.splice(index, 1);
                     fileStatus.textContent = "";
@@ -332,14 +332,14 @@
             const selected = [...fileInput.files];
             fileInput.value = "";
             if (files.length + selected.length > 5) {
-                fileStatus.textContent = "До звернення можна додати до 5 файлів.";
+                fileStatus.textContent = __("До звернення можна додати до 5 файлів.");
                 return;
             }
             for (const file of selected) {
                 const extension = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
                 if (!extensions.includes(extension) || file.name.length > 180 || /[/\\\x00-\x1f]/.test(file.name)
                     || !file.size || file.size > 4 * 1024 * 1024) {
-                    fileStatus.textContent = "Перевірте назву, формат і розмір файлу " + file.name + ".";
+                    fileStatus.textContent = __("Перевірте назву, формат і розмір файлу {0}.", [file.name]);
                     return;
                 }
             }
@@ -351,16 +351,16 @@
     function syncMode() {
         const combined = mode.value === "assistant";
         welcome.querySelector(".vector-ai-intro").textContent = combined
-            ? "Запитайте про наявність товару, умови гарантії чи порядок дій. Можна поєднати обидва питання в одному повідомленні."
-            : "Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.";
+            ? __("Запитайте про наявність товару, умови гарантії чи порядок дій. Можна поєднати обидва питання в одному повідомленні.")
+            : __("Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.");
         infoTip.set_text((combined
-            ? "Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками."
-            : "Пам’ятаю до 5 обмінів протягом 30 хв. Контекст і дозволені уривки надсилаються до OpenAI. Перевіряйте джерела.")
-            + " Звіт про збій містить операцію, режим, код помилки, час, версію вебчату, тип сторінки, розмір вікна й стан з’єднання.");
-        input.placeholder = combined ? "Запитайте про товар або роботу у Вектор ERP" : "Запит на чернетку або /usage для лімітів";
+            ? __("Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками.")
+            : __("Пам’ятаю до 5 обмінів протягом 30 хв. Контекст і дозволені уривки надсилаються до OpenAI. Перевіряйте джерела."))
+            + " " + __("Звіт про збій містить операцію, режим, код помилки, час, версію вебчату, тип сторінки, розмір вікна й стан з’єднання."));
+        input.placeholder = combined ? __("Запитайте про товар або роботу у Вектор ERP") : __("Запит на чернетку або /usage для лімітів");
         renderSuggestions(suggestions);
-        state.textContent = combined ? (available ? "Готова допомогти" : "ШІ недоступний. Артикул і фільтри можна перевірити без ШІ.")
-            : available ? "Готова допомогти" : "ШІ тимчасово недоступний.";
+        state.textContent = combined ? (available ? __("Готова допомогти") : __("ШІ недоступний. Артикул і фільтри можна перевірити без ШІ."))
+            : available ? __("Готова допомогти") : __("ШІ тимчасово недоступний.");
     }
     function renderSuggestions(list) {
         list.replaceChildren();
@@ -369,9 +369,10 @@
             prompt => (prompt.kind === "draft") === (mode.value === "draft")
         );
         prompts.forEach(({label, question, kind}) => {
-            const button = make("button", "vector-ai-suggestion", label, icons[kind]); button.type = "button";
-            button.setAttribute("aria-label", question);
-            button.onclick = () => sendMessage(question, kind === "knowledge" ? {mode: "knowledge"} : {});
+            const caption = __(question);
+            const button = make("button", "vector-ai-suggestion", __(label), icons[kind]); button.type = "button";
+            button.setAttribute("aria-label", caption);
+            button.onclick = () => sendMessage(question, kind === "knowledge" ? {mode: "knowledge"} : {}, caption);
             list.append(button);
         });
     }
@@ -379,7 +380,7 @@
         if (!suggestions.childElementCount) return;
         const picker = make("details", "vector-ai-follow-up vector-disclosure");
         picker.name = "vector-ai-follow-ups";
-        const summary = make("summary", "", mode.value === "draft" ? "Готові звернення" : "Готові запитання", "list");
+        const summary = make("summary", "", mode.value === "draft" ? __("Готові звернення") : __("Готові запитання"), "list");
         const list = make("div", "vector-ai-suggestions");
         picker.append(summary, list);
         picker.ontoggle = () => {
@@ -392,7 +393,7 @@
     }
     function warehouseChoices() {
         choices(controls.warehouse, warehouseOptions.filter(w => !controls.company.value || w.company === controls.company.value)
-            .map(w => [w.name, w.name]), "Усі доступні склади");
+            .map(w => [w.name, w.name]), __("Усі доступні склади"));
     }
     controls.company.onchange = warehouseChoices;
     async function loadOptions() {
@@ -403,15 +404,15 @@
             optionsReady = data.ok;
             if (optionsReady) {
                 const old = Object.fromEntries(Object.entries(controls).map(([k, v]) => [k, v.value]));
-                choices(controls.company, data.companies.map(v => [v, v]), "Усі доступні компанії");
+                choices(controls.company, data.companies.map(v => [v, v]), __("Усі доступні компанії"));
                 controls.company.value = data.companies.includes(old.company) ? old.company : "";
                 warehouseOptions = data.warehouses; warehouseChoices();
                 if ([...controls.warehouse.options].some(o => o.value === old.warehouse)) controls.warehouse.value = old.warehouse;
-                choices(controls.item_group, data.groups.map(v => [v, v]), "Усі доступні групи");
+                choices(controls.item_group, data.groups.map(v => [v, v]), __("Усі доступні групи"));
                 if (data.groups.includes(old.item_group)) controls.item_group.value = old.item_group;
-                stockHelp.textContent = "Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.";
-            } else { stockHelp.textContent = data?.message || "Немає доступу до залишків."; }
-        } catch (error) { reportFailure("options", error); optionsReady = false; stockHelp.textContent = "Не вдалося завантажити фільтри. Відкрийте панель знову."; }
+                stockHelp.textContent = __("Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.");
+            } else { stockHelp.textContent = data?.message || __("Немає доступу до залишків."); }
+        } catch (error) { reportFailure("options", error); optionsReady = false; stockHelp.textContent = __("Не вдалося завантажити фільтри. Відкрийте панель знову."); }
         update();
     }
     async function clearChat() {
@@ -471,11 +472,11 @@
             if (typeof response.message?.available !== "boolean") throw new Error("Invalid status");
             autoReport("status", response.message.incident);
             available = response.message?.available === true;
-            state.textContent = response.message?.message || "ШІ тимчасово недоступний.";
+            state.textContent = response.message?.message || __("ШІ тимчасово недоступний.");
         } catch (error) {
             reportFailure("status", error);
             available = false;
-            state.textContent = "Не вдалося перевірити з’єднання. Відкрийте чат ще раз.";
+            state.textContent = __("Не вдалося перевірити з’єднання. Відкрийте чат ще раз.");
         } finally {
             checking = false;
             syncMode();
@@ -520,7 +521,7 @@
         welcome.remove();
         const row = make("div", `vector-ai-message is-${kind}`);
         row.dataset.time = new Date().toISOString();
-        row.append(make("div", "vector-ai-speaker", kind === "user" ? "Ви" : kind === "assistant" ? assistantName : "Повідомлення"),
+        row.append(make("div", "vector-ai-speaker", kind === "user" ? __("Ви") : kind === "assistant" ? assistantName : __("Повідомлення")),
             make("div", "vector-ai-text", text));
         log.append(row);
         log.scrollTop = log.scrollHeight;
@@ -541,36 +542,36 @@
         }
     });
     function renderStock(row, data) {
-        row.append(make("p", "vector-stock-stamp", `З ERP · ${data.checked_at} · ${data.timezone}`));
-        const labels = {query: "Пошук", company: "Компанія", warehouse: "Склад", item_group: "Група", stock_state: "Вид"};
-        const states = {in_stock: "є фізично", free: "є вільний залишок", all: "усі залишки", production: "виробнича потреба"};
+        row.append(make("p", "vector-stock-stamp", __("З ERP · {0} · {1}", [data.checked_at, data.timezone])));
+        const labels = {query: __("Пошук"), company: __("Компанія"), warehouse: __("Склад"), item_group: __("Група"), stock_state: __("Вид")};
+        const states = {in_stock: __("є фізично"), free: __("є вільний залишок"), all: __("усі залишки"), production: __("виробнича потреба")};
         row.append(make("p", "vector-stock-scope", Object.entries(data.filters).filter(([, v]) => v)
             .map(([k, v]) => `${labels[k]}: ${k === "stock_state" ? states[v] : v}`).join(" · ")));
-        const format = value => new Intl.NumberFormat("uk-UA", {maximumFractionDigits: 9}).format(value);
+        const format = value => new Intl.NumberFormat(frappe.boot.lang.replaceAll("_", "-"), {maximumFractionDigits: 9}).format(value);
         data.rows.forEach(item => {
             const card = make("article", "vector-stock-card");
             const unit = __(item.stock_uom);
             const link = make("a", "vector-stock-name", item.item_name); link.href = "/desk/item/" + encodeURIComponent(item.item_code);
             card.append(link, make("p", "vector-stock-location", `${item.item_code} · ${item.company} · ${item.warehouse}`));
             const metrics = make("dl", "vector-stock-metrics");
-            for (const [key, label] of [["actual_qty", "Фізично"], ["reserved_stock", "Фізичний резерв"], ["free_qty", "Вільно від резервів"]]) {
+            for (const [key, label] of [["actual_qty", __("Фізично")], ["reserved_stock", __("Фізичний резерв")], ["free_qty", __("Вільно від резервів")]]) {
                 const cell = make("div", ""); cell.append(make("dt", "", label), make("dd", "", `${format(item[key])} ${unit}`)); metrics.append(cell);
             }
             card.append(metrics, make("p", "vector-stock-status", item.status));
-            const details = make("details", "vector-stock-demand vector-disclosure"); details.append(make("summary", "", "Потреби та очікувані закупівлі", "package"));
-            for (const [key, label] of [["production_demand", "Виробничі замовлення"], ["planned_demand", "Виробничі плани"],
-                ["sales_demand", "Замовлення покупців"], ["subcontract_demand", "Субпідряд"], ["ordered_qty", "Очікується за закупівлями"]]) {
+            const details = make("details", "vector-stock-demand vector-disclosure"); details.append(make("summary", "", __("Потреби та очікувані закупівлі"), "package"));
+            for (const [key, label] of [["production_demand", __("Виробничі замовлення")], ["planned_demand", __("Виробничі плани")],
+                ["sales_demand", __("Замовлення покупців")], ["subcontract_demand", __("Субпідряд")], ["ordered_qty", __("Очікується за закупівлями")]]) {
                 details.append(make("p", "", `${label}: ${format(item[key])} ${unit}`));
             }
             card.append(details); row.append(card);
         });
         row.append(make("p", "vector-stock-help", data.notice));
         if (data.has_more) {
-            const more = make("button", "btn btn-default btn-sm vector-stock-more", "Показати ще", "plus"); more.type = "button";
-            more.onclick = () => sendMessage("Показати ще", {mode: "availability", next_page: 1}); row.append(more);
+            const more = make("button", "btn btn-default btn-sm vector-stock-more", __("Показати ще"), "plus"); more.type = "button";
+            more.onclick = () => sendMessage("Показати ще", {mode: "availability", next_page: 1}, __("Показати ще")); row.append(more);
         }
-        const refresh = make("button", "btn btn-default btn-sm vector-stock-refresh", "Оновити ці залишки", "refresh-cw"); refresh.type = "button";
-        refresh.onclick = () => sendMessage("Оновити залишки", {mode: "availability", availability_filters: data.filters});
+        const refresh = make("button", "btn btn-default btn-sm vector-stock-refresh", __("Оновити ці залишки"), "refresh-cw"); refresh.type = "button";
+        refresh.onclick = () => sendMessage("Оновити залишки", {mode: "availability", availability_filters: data.filters}, __("Оновити залишки"));
         row.append(refresh);
     }
     async function assistantPlan(message, extra, routingMode) {
@@ -595,30 +596,30 @@
             return result;
         } catch (error) {
             reportFailure("send", error, args.mode);
-            return {ok: false, message: "З’єднання перервано. Запит не повторювався автоматично."};
+            return {ok: false, message: __("З’єднання перервано. Запит не повторювався автоматично.")};
         }
     }
     function renderSources(row, sources) {
         if (!sources?.length) return;
         const list = make("div", "vector-ai-sources");
-        list.append(make("strong", "", "Джерела"));
+        list.append(make("strong", "", __("Джерела")));
         sources.forEach((source, index) => {
-            const link = make("a", "", "[" + (index + 1) + "] " + source.title + " · редакція " + source.revision);
+            const link = make("a", "", `[${index + 1}] ${__("{0} · редакція {1}", [source.title, source.revision])}`);
             link.href = "/desk/knowledge-article/" + encodeURIComponent(source.name);
             list.append(link);
         });
         row.append(list);
     }
-    async function sendMessage(message, extra = {}) {
+    async function sendMessage(message, extra = {}, caption = message) {
         const stockAction = extra.mode === "availability";
         const usage = !stockAction && /^\/(usage|help)$/i.test(message.trim());
         if (busy || !message || (!usage && (Date.now() < quotaResetAt || (!stockAction && mode.value === "draft" && !available)))) return;
         busy = true;
         log.querySelectorAll(".vector-ai-follow-up[open]").forEach(picker => { picker.open = false; });
         update();
-        addMessage("user", message);
+        addMessage("user", caption);
         if (!stockAction) input.value = "";
-        const pending = addMessage("pending", "Готую відповідь…");
+        const pending = addMessage("pending", __("Готую відповідь…"));
         let question = message;
         const routingMode = previousMode;
         let failed = false;
@@ -639,8 +640,12 @@
             hasSentQuestion = true;
             const choice = message.trim().toLowerCase().replace(/[.!?]+$/u, "");
             if (clarificationSubject && !Object.keys(extra).length) {
-                if (["залишки", "залишок", "наявність"].includes(choice)) question = "залишки: " + clarificationSubject;
-                if (["характеристики", "база знань"].includes(choice)) question = "знання: " + clarificationSubject + " — характеристики";
+                if (["залишки", "залишок", "наявність", "остатки", "остаток", "наличие", "stock"].includes(choice)) {
+                    question = "залишки: " + clarificationSubject;
+                }
+                if (["характеристики", "база знань", "база знаний", "specifications"].includes(choice)) {
+                    question = "знання: " + clarificationSubject + " — характеристики";
+                }
             }
             const planned = await assistantPlan(question, extra, routingMode);
             if (planned.message) {
@@ -653,11 +658,11 @@
                 const row = addMessage("assistant", clarification);
                 const choices = make("div", "vector-ai-choices");
                 row.append(choices);
-                for (const [label, prompt, glyph] of [["Залишок", "залишки: " + message, "package-search"],
-                    ["Характеристики", "знання: " + message + " — характеристики", "book-open"]]) {
+                for (const [label, prompt, glyph] of [[__("Залишок"), "залишки: " + message, "package-search"],
+                    [__("Характеристики"), "знання: " + message + " — характеристики", "book-open"]]) {
                     const button = make("button", "btn btn-default btn-sm vector-ai-choice", label, glyph);
                     button.type = "button";
-                    button.onclick = () => sendMessage(prompt);
+                    button.onclick = () => sendMessage(prompt, {}, label);
                     choices.append(button);
                 }
                 return;
@@ -694,9 +699,9 @@
             const row = addMessage(succeeded ? "assistant" : "error", "");
             results.forEach((result, index) => {
                 if (results.length > 1 || requests[index].mode === "knowledge") {
-                    row.append(make("strong", "", requests[index].mode === "availability" ? "Товари та залишки" : "База знань"));
+                    row.append(make("strong", "", requests[index].mode === "availability" ? __("Товари та залишки") : __("База знань")));
                 }
-                row.append(make("p", "vector-ai-text", result.ok ? result.text : result.message || "Не вдалося отримати відповідь."));
+                row.append(make("p", "vector-ai-text", result.ok ? result.text : result.message || __("Не вдалося отримати відповідь.")));
                 if (!result.ok && result.contact_admin) {
                     row.append(outageReportButton(result, requests[index].mode, row.dataset.time));
                 }
@@ -711,7 +716,7 @@
             if (!succeeded) void refreshStatus();
         } catch (error) {
             reportFailure(operation, error);
-            addMessage("error", "Не вдалося підготувати відповідь. Повторіть запит.");
+            addMessage("error", __("Не вдалося підготувати відповідь. Повторіть запит."));
         } finally {
             pending.remove();
             const row = log.lastElementChild;
@@ -729,7 +734,7 @@
         return sendMessage("Пошук залишків за фільтрами", {
             mode: "availability",
             availability_filters: Object.fromEntries(Object.entries(controls).map(([key, field]) => [key, field.value]))
-        });
+        }, __("Пошук залишків за фільтрами"));
     };
     syncMode();
     update();

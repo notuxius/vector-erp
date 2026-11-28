@@ -1,7 +1,7 @@
 /* Localize POS metadata choices without changing field names or option keys. */
 frappe.ui.form.on("POS Settings", {
     async get_invoice_fields(frm) {
-        if (frappe.boot.lang !== "uk" || !frm.doc.invoice_type) return;
+        if (!["uk", "ru"].includes(frappe.boot.lang) || !frm.doc.invoice_type) return;
         const invoiceType = frm.doc.invoice_type;
         await frappe.model.with_doctype(invoiceType);
         if (frm.doc.invoice_type !== invoiceType) return;
@@ -28,7 +28,7 @@ frappe.ui.form.on("POS Settings", {
     },
 
     async add_search_options(frm) {
-        if (frappe.boot.lang !== "uk") return;
+        if (!["uk", "ru"].includes(frappe.boot.lang)) return;
         await frappe.model.with_doctype("Item");
         const fields = new Map(frappe.get_meta("Item").fields.map((df) => [df.fieldname, df]));
         const labelFor = (value) => {

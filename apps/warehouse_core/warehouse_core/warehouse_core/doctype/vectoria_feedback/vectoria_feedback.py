@@ -91,26 +91,26 @@ def save_report(request_key, user, category, message, context, attachments=()):
 def submit(category: str, message: str = "", context: str = "", request_id: str = ""):
     user = require_desk_user()
     if category not in ("Помилка", "Пропозиція", "Повідомлення") or len(message) > 4000 or len(context) > 8000:
-        frappe.throw("Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).")
+        frappe.throw(frappe._("Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000)."))
     try:
         token = uuid.UUID(request_id).hex
     except ValueError:
-        frappe.throw("Не вдалося розпізнати звернення. Відкрийте форму ще раз.")
+        frappe.throw(frappe._("Не вдалося розпізнати звернення. Відкрийте форму ще раз."))
     files = frappe.request.files.getlist("attachments") if frappe.request else []
     if len(files) > 5:
-        frappe.throw("До звернення можна додати до 5 файлів.")
+        frappe.throw(frappe._("До звернення можна додати до 5 файлів."))
     attachments = []
     for file in files:
         filename = file.filename or ""
         if (len(filename) > 180 or PurePath(filename).suffix.lower() not in ATTACHMENT_EXTENSIONS
                 or any(char in "/\\" or ord(char) < 32 for char in filename)):
-            frappe.throw("Назва або формат вкладення не підтримується.")
+            frappe.throw(frappe._("Назва або формат вкладення не підтримується."))
         content = file.stream.read(MAX_ATTACHMENT_SIZE + 1)
         if not 0 < len(content) <= MAX_ATTACHMENT_SIZE:
-            frappe.throw("Додайте файл розміром понад 0 байтів і до 4 МБ.")
+            frappe.throw(frappe._("Додайте файл розміром понад 0 байтів і до 4 МБ."))
         attachments.append((filename, content))
     if not (message.strip() or context.strip() or attachments):
-        frappe.throw("Додайте повідомлення, контекст або файл.")
+        frappe.throw(frappe._("Додайте повідомлення, контекст або файл."))
     key = "VF-" + hashlib.sha256(f"{user}:{token}".encode()).hexdigest()[:20]
     return save_report(key, user, category, message, context, attachments)
 
@@ -129,13 +129,13 @@ def report_error(operation: str, mode: str, code: str, diagnostics: str = ""):
         "stock_plan": "ШІ повернув некоректні фільтри пошуку залишків.",
     }
     if operation not in operations or mode not in {"assistant", "draft", "availability", "knowledge"}:
-        frappe.throw("Некоректна операція Векторії.")
+        frappe.throw(frappe._("Некоректна операція Векторії."))
     if code in reasons:
         reason = reasons[code]
     elif code.isascii() and code.isdigit() and len(code) == 3 and (500 <= int(code) <= 599 or code in {"404", "408"}):
         reason = f"ERP повернула HTTP {code}."
     else:
-        frappe.throw("Некоректний код помилки Векторії.")
+        frappe.throw(frappe._("Некоректний код помилки Векторії."))
     signature = f"auto:{user}:{int(time.time()) // 3600}:{operation}:{mode}:{code}"
     name = "VF-" + hashlib.sha256(signature.encode()).hexdigest()[:20]
     context = [f"Вебчат Векторії · операція: {operation} · режим: {mode} · код: {code}"]
@@ -166,7 +166,7 @@ def tickets(status: str = "", start: int = 0):
     user = require_desk_user()
     admin = user == "Administrator"
     if status and status not in STATUSES:
-        frappe.throw("Некоректний статус звернення.")
+        frappe.throw(frappe._("Некоректний статус звернення."))
     start = max(0, frappe.utils.cint(start))
     filters = {} if admin else {"reported_by": user}
     counts = {value: frappe.db.count("Vectoria Feedback", {**filters, "status": value}) for value in STATUSES}
@@ -182,7 +182,7 @@ def tickets(status: str = "", start: int = 0):
 def read_ticket(name, user):
     doc = frappe.get_doc("Vectoria Feedback", name)
     if user != "Administrator" and doc.reported_by != user:
-        frappe.throw("Це звернення недоступне.", frappe.PermissionError)
+        frappe.throw(frappe._("Це звернення недоступне."), frappe.PermissionError)
     return doc
 
 
@@ -203,7 +203,7 @@ def download_attachment(name: str):
     user = require_desk_user()
     attachment = frappe.get_doc("File", name)
     if attachment.attached_to_doctype != "Vectoria Feedback" or not attachment.is_private:
-        frappe.throw("Вкладення недоступне.", frappe.PermissionError)
+        frappe.throw(frappe._("Вкладення недоступне."), frappe.PermissionError)
     read_ticket(attachment.attached_to_name, user)
     return Response(attachment.get_content(encodings=[]), mimetype="application/octet-stream", headers={
         "Content-Disposition": "attachment; filename*=UTF-8''" + quote(attachment.file_name, safe=""),
@@ -215,9 +215,9 @@ def download_attachment(name: str):
 @frappe.whitelist(methods=["POST"])
 def update_status(name: str, status: str):
     if require_desk_user() != "Administrator":
-        frappe.throw("Статус змінює лише адміністратор.", frappe.PermissionError)
+        frappe.throw(frappe._("Статус змінює лише адміністратор."), frappe.PermissionError)
     if status not in STATUSES:
-        frappe.throw("Некоректний статус звернення.")
+        frappe.throw(frappe._("Некоректний статус звернення."))
     doc = frappe.get_doc("Vectoria Feedback", name, for_update=True)
     doc.status = status
     doc.save()
@@ -232,7 +232,7 @@ def pending():
 
 def record_analysis(name: str, analysis: str):
     if not isinstance(analysis, str) or not analysis.strip() or len(analysis) > 8000:
-        frappe.throw("Аналіз має містити від 1 до 8000 символів.")
+        frappe.throw(frappe._("Аналіз має містити від 1 до 8000 символів."))
     report = frappe.get_doc("Vectoria Feedback", name, for_update=True)
     if not report.analysis:
         report.db_set("analysis", analysis.strip())

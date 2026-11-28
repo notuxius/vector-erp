@@ -33,7 +33,7 @@ def require_access():
         if not frappe.has_permission(doctype, "read") or not (set(fields) - {"name"}).issubset(
                 meta.get_permitted_fieldnames(user=frappe.session.user)) or any(
                 field.fieldname in fields for field in meta.get_masked_fields()):
-            raise frappe.PermissionError("Немає доступу до потрібних даних залишків.")
+            raise frappe.PermissionError(frappe._("Немає доступу до потрібних даних залишків."))
 
 
 def readable(doctype, row):
@@ -78,7 +78,7 @@ def resolve(value, rows, label):
     if matches:
         raise ValueError(f"Уточніть {label} у фільтрах: знайдено кілька доступних варіантів.")
     # Do not distinguish an inaccessible identifier from a nonexistent one.
-    raise frappe.PermissionError(f"Вибраний {label} не знайдено серед доступних записів.")
+    raise frappe.PermissionError(frappe._("Вибраний {0} не знайдено серед доступних записів.").format(label))
 
 
 def scopes(filters):

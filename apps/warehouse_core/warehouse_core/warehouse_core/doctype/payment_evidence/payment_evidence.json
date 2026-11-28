@@ -1,0 +1,103 @@
+{
+ "doctype": "DocType",
+ "name": "Payment Evidence",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "allow_rename": 0,
+ "track_changes": 1,
+ "field_order": [
+  "company",
+  "sales_invoice",
+  "provider_invoice",
+  "currency",
+  "amount",
+  "provider_status",
+  "verification_status",
+  "checked_at",
+  "checked_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "label": "Sales Invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "provider_invoice",
+   "label": "Monobank Invoice ID",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "provider_status",
+   "label": "Provider Status",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verification_status",
+   "label": "Verification Status",
+   "fieldtype": "Select",
+   "options": "Payment Verified\nPending\nNeeds Review",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_at",
+   "label": "Checked At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "checked_by",
+   "label": "Checked By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1
+  }
+ ],
+ "title_field": "provider_invoice",
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

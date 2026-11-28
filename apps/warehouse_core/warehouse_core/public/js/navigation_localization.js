@@ -1,7 +1,7 @@
 // Navigation editors load on demand and render raw labels in their list/preview.
 // Translate only the rendered text so saving preserves labels and route identities.
 (() => {
-    if (frappe.boot.lang !== "uk") return;
+    if (!["uk", "ru"].includes(frappe.boot.lang)) return;
 
     // List breadcrumbs use the DocType description as an untranslated hover title.
     const list = frappe.views.BaseList.prototype;

@@ -6,6 +6,9 @@ ADMINISTRATION_SECTIONS = (
         ("База знань", "knowledge-base"),
         ("Звернення в підтримку", "support-tickets"),
     )),
+    ("Automation", "DocType", (
+        ("Automation Settings", "Automation Settings"),
+    )),
 )
 
 SECTIONS = (
@@ -13,11 +16,13 @@ SECTIONS = (
         ("Журнал операцій", "Warehouse Operation Log"),
         ("Налаштування Нової пошти", "Nova Poshta Settings"),
         ("Відправлення Нової пошти", "Nova Poshta Shipment"),
+        ("Packing Sessions", "Packing Session"),
         ("Встановлення серійних вузлів", "Machine Assembly Installation"),
     )),
     ("Звіти операцій", "Report", (
         ("Готовність замовлень до відправлення", "Order Readiness"),
         ("Щоденний список для комірника", "Daily Dispatch List"),
+        ("Return Intake Queue", "Return Intake Queue"),
         ("Історія сервісу верстата", "Machine Service History"),
         ("Очікуваний випуск виробництва", "Expected Production"),
     )),
@@ -27,6 +32,7 @@ SECTION_ICONS = {
     "Знання та інструкції": "book-open",
     "Відправлення та контроль": "truck",
     "Звіти операцій": "sheet",
+    "Automation": "settings",
 }
 
 

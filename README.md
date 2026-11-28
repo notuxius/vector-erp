@@ -8,9 +8,10 @@ Vector ERP is a local business management system powered by ERPNext, with a Ukra
 
 The **MTech Telegram bot** runs on Cloudflare Workers + D1 at `https://mtech-telegram-bot.notuxius.workers.dev`, using Telegram webhooks and a durable notification queue. Its source is in `services/telegram_worker`; shared Ukrainian content remains in `services/telegram_bot/content.json`. Run `npm test` in the Worker directory for behavioral parity, transaction, concurrency, and webhook checks. The Python simulator remains available with `python -m services.telegram_bot simulate`. The former Docker poller is stopped; do not start it while the cloud webhook is active. See the [Ukrainian setup and operations guide](docs/telegram-bot.uk.md).
 
-Vectoria is paused by default in Desk and in the Telegram Worker. Flow is the AI
-chat on the laptop demo. Telegram continues to handle customer requests and
-deliver spending alerts. See the [archived pilot and restoration steps](docs/telegram-ai-pilot.uk.md).
+Vectoria is paused by default in Desk and in the Telegram Worker. The deployed
+ERP keeps its existing Desk and Telegram integration and offers the read-only
+Flow pilot to System Managers. Telegram continues to handle customer requests
+and deliver spending alerts. See the [pilot and restoration steps](docs/telegram-ai-pilot.uk.md).
 The owner's **Вектор ERP** menu provides separate buttons for direct stock,
 product search, AI questions, and knowledge questions. Search/AI buttons accept
 the next message without a command prefix; customer drafts remain separate.
@@ -19,6 +20,7 @@ The **Адміністрування / Administration** module contains administ
 
 ## Available now
 
+- Shared Automation Settings for manufacturing planning, Commerce, customer messaging, and scoped agent tools. See the [automation implementation plan](docs/commerce-automation-plan.uk.md) and [Ukraine integrations roadmap](docs/ukraine-integrations-plan.uk.md).
 - Products, services, units, groups, prices, customers, suppliers, contacts, and warehouses.
 - Purchase order → receipt → supplier invoice → payment.
 - Sales order → delivery → customer invoice → payment.
@@ -132,6 +134,8 @@ The first run downloads ERPNext, builds our app into the image, and creates the 
 
 Test at [the local dashboard](http://localhost:8080/desk/operations-overview). Get the verified semantic release version with `python scripts/local_release.py --candidate`. Versions start at `0.1.1` and the patch number increases automatically for each changed deployment (`0.1.2`, `0.1.3`, …); an unchanged, healthy deployment keeps its version. Release-script changes also trigger verification. The persistent counter is `.artifacts/local-release/version.json`: preserve it alongside release records when moving the laptop environment. Failed attempts consume a number but have no verified release ID; inspect `.artifacts/local-release/deploy.log`, fix the issue or run `python scripts/local_release.py` to retry. The watcher leaves a stopped demo stopped. To disable it, remove **Vector ERP local deploy** from the Windows Startup folder and sign out.
 
+**Interface language.** Open your profile menu and go to **Settings → Preferences → Change Language**. Select **Українська**, **Русский**, or **English** and save. Vector ERP reloads the current page and saves the choice to your account. The website sign-in page uses the site's default language.
+
 For a release that needs a minor or major bump, run `python scripts/local_release.py --version MAJOR.MINOR.PATCH` on the laptop, using a version newer than the current counter. The **About System** dialog shows the semantic release version in the **Vector ERP** row. The release build embeds that version in the ERP image and verifies it before publishing a candidate. Tag stable releases as `vMAJOR.MINOR.PATCH` after approval.
 
 After the owner accepts that version, use `python scripts/local_release.py --pack RELEASE_ID` (for example, `--pack 0.1.1`) to export the **tested images**, their digests and the matching ERP and Telegram Worker sources into `.artifacts/local-release/RELEASE_ID/`. Tested image tags use the same version, such as `vector-erp:tested-0.1.1`; `release.json` records the version and original source/image digests for integrity checks. The `0.1.0` Compose tags remain mutable runtime aliases, not release identifiers. A stale version is rejected. On Contabo (`vector-erp-vps6`, project `/opt/vector-erp`):
@@ -170,11 +174,13 @@ Only the web interface is published, bound to `127.0.0.1`. This is a local evalu
 
 ## Implementation approach
 
-On sites configured with the supervised Flow service, users with Flow access
-can open its panel on the current Desk page with **Open Flow** at the bottom
-right. Flow also has a [standalone page on the laptop](http://localhost:8080/flow). The existing
+On the laptop, users with Flow access can open its panel on the current Desk
+page with **Open Flow** at the bottom right or visit the
+[standalone page](http://localhost:8080/flow). Production System Managers can
+open the [standalone Flow pilot](https://erp.mtech.com.ua/flow). Both pilots use
+the guarded GPT-6 Luna model and a read-only warehouse agent. The existing
 [Knowledge Base](http://localhost:8080/desk/knowledge-base) continues to use its
-article permissions. The laptop Flow pilot uses the guarded GPT-6 Luna model.
+article permissions.
 All model calls must pass through the internal spending gateway.
 See [AI spending control](docs/ai-spending-control.uk.md) and the
 [archived Vectoria chat guide](docs/ai-chat.uk.md).

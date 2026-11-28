@@ -60,8 +60,7 @@
             for (const [index, button] of buttons.entries()) {
                 button.hidden = !overflow;
                 const label = sideways
-                    ? (frappe.boot.lang === "uk" ? ["Прокрутити ліворуч", "Прокрутити праворуч"][index]
-                        : ["Scroll left", "Scroll right"][index])
+                    ? (index === 0 ? __("Scroll left") : __("Scroll right"))
                     : __(index === 0 ? "Scroll up" : "Scroll down");
                 frappe.vector_tooltip(button, label);
                 button.setAttribute("aria-label", label);

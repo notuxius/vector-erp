@@ -1,0 +1,119 @@
+{
+ "doctype": "DocType",
+ "name": "Packing Session",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "autoname": "hash",
+ "title_field": "sales_order",
+ "field_order": [
+  "sales_order",
+  "company",
+  "warehouse",
+  "status",
+  "delivery_note",
+  "confirmed_by",
+  "confirmed_at",
+  "packing_progress",
+  "plan",
+  "scans"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_order",
+   "label": "Sales Order",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Sales Order",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company"
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "Warehouse",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Warehouse",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Packing\nReady to Dispatch\nDelivery Draft\nDispatched\nShipment Cancelled",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "delivery_note",
+   "label": "Delivery Note",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Delivery Note",
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "confirmed_by",
+   "label": "Confirmed By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "confirmed_at",
+   "label": "Confirmed At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "packing_progress",
+   "label": "Packing Progress",
+   "fieldtype": "HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan",
+   "label": "Packing Quantities",
+   "fieldtype": "Code",
+   "read_only": 1,
+   "hidden": 1,
+   "options": "JSON",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "scans",
+   "label": "Packing Scan History",
+   "fieldtype": "Code",
+   "read_only": 1,
+   "hidden": 1,
+   "options": "JSON",
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Stock User",
+   "read": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

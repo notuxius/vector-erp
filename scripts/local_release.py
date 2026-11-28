@@ -19,7 +19,9 @@ COMPOSE = DOCKER + ["compose", "-p", "vector-erp", "--env-file", ".env", "-f", "
 BRIDGE = ["-f", "compose.ai-telegram.yaml"]
 INPUTS = [".dockerignore", "compose.yaml", "compose.ai-telegram.yaml", "infra",
           "apps/warehouse_core", "services/ai_gateway", "services/telegram_ai_bridge",
-          "services/telegram_worker", "services/telegram_bot/content.json", "scripts/local_release.py"]
+          "services/telegram_worker", "services/telegram_bot/content.json", "scripts/local_release.py",
+          "scripts/test_commerce_inputs.py", "scripts/check_automation_ui.cjs",
+          "scripts/check_new_page_translations.cjs"]
 ERP = ["backend", "frontend", "websocket", "scheduler", "queue-long", "queue-short"]
 IMAGES = ["vector-erp", "vector-erp-ai-gateway", "vector-erp-telegram-ai-bridge"]
 
@@ -86,7 +88,19 @@ def deploy(source, version):
     require("warehouse_core" in output(bench + ["list-apps"]), "Warehouse Core is missing")
     run(bench + ["execute", "warehouse_core.localization.verify_upgrade"])
     run(bench + ["execute", "warehouse_core.verify.run"])
+    run(bench + ["execute", "warehouse_core.verify_automation.run"])
+    run(bench + ["execute", "warehouse_core.verify_packing.run"])
+    run(bench + ["execute", "warehouse_core.verify_cod_reconciliation.run"])
+    run(bench + ["execute", "warehouse_core.verify_returns.run"])
+    run(bench + ["execute", "warehouse_core.verify_loyalty.run"])
+    run([sys.executable, "scripts/test_commerce_inputs.py"])
     run([sys.executable, "scripts/check_local.py"], env=release_env)
+    bundled_node = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
+    if (bundled_node / "playwright").is_dir():
+        browser_env = {**release_env, "NODE_PATH": str(bundled_node)}
+        run(["node", "scripts/check_automation_ui.cjs"], env=browser_env)
+        run(["node", "scripts/check_new_page_translations.cjs"], env=browser_env)
+        run(["node", "apps/warehouse_core/tests/check_loyalty_ui.cjs"], env=browser_env)
     local_guard()
     images = {name: platform_digest(name + ":0.1.0") for name in IMAGES}
     check_running(images)

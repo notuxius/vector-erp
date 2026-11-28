@@ -1,6 +1,6 @@
 /* Ukrainian settings presentation. Stored configuration keys never change. */
 (() => {
-    if (frappe.boot.lang !== "uk" || frappe.ui.form.vectorSettingsUkrainian) return;
+    if (!["uk", "ru"].includes(frappe.boot.lang) || frappe.ui.form.vectorSettingsUkrainian) return;
     frappe.ui.form.vectorSettingsUkrainian = true;
 
     frappe.boot.translated_doctypes = [...new Set([

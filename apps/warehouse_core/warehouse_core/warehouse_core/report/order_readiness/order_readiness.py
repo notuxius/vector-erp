@@ -17,21 +17,21 @@ def columns():
     def col(name, label, kind="Data", width=160, options=None):
         return dict(fieldname=name, label=label, fieldtype=kind, width=width, options=options)
     return [
-        col("sales_order", "Замовлення", "Link", 180, "Sales Order"),
-        col("customer_name", "Клієнт", width=180),
-        col("delivery_date", "Дата відправлення", "Date", 125),
-        col("due_status", "Термін"), col("stock_status", "Наявність", width=210),
-        col("payment_status", "Оплата", width=250),
-        col("responsible", "Відповідальний", width=220),
-        col("item_code", "Товар", "Link", 170, "Item"),
-        col("item_name", "Назва товару", width=200),
-        col("warehouse", "Склад", "Link", 180, "Warehouse"),
-        col("remaining_qty", "До відправлення", "Float", 130),
-        col("stock_uom", "Складська од. виміру", width=140),
-        col("actual_qty", "Фізичний залишок", "Float", 140),
-        col("available_qty", "Доступно за розрахунком", "Float", 175),
-        col("shortage_qty", "Бракує", "Float", 100),
-        col("delivery_note", "Останнє відвантаження", "Link", 190, "Delivery Note"),
+        col("sales_order", frappe._("Замовлення"), "Link", 180, "Sales Order"),
+        col("customer_name", frappe._("Клієнт"), width=180),
+        col("delivery_date", frappe._("Дата відправлення"), "Date", 125),
+        col("due_status", frappe._("Термін")), col("stock_status", frappe._("Наявність"), width=210),
+        col("payment_status", frappe._("Оплата"), width=250),
+        col("responsible", frappe._("Відповідальний"), width=220),
+        col("item_code", frappe._("Товар"), "Link", 170, "Item"),
+        col("item_name", frappe._("Назва товару"), width=200),
+        col("warehouse", frappe._("Склад"), "Link", 180, "Warehouse"),
+        col("remaining_qty", frappe._("До відправлення"), "Float", 130),
+        col("stock_uom", frappe._("Складська од. виміру"), width=140),
+        col("actual_qty", frappe._("Фізичний залишок"), "Float", 140),
+        col("available_qty", frappe._("Доступно за розрахунком"), "Float", 175),
+        col("shortage_qty", frappe._("Бракує"), "Float", 100),
+        col("delivery_note", frappe._("Останнє відвантаження"), "Link", 190, "Delivery Note"),
     ]
 
 
@@ -92,7 +92,7 @@ def payment_status(order, links, invoices):
 def execute(filters=None):
     filters = frappe._dict(filters or {})
     if not filters.company:
-        frappe.throw("Виберіть компанію.")
+        frappe.throw(frappe._("Виберіть компанію."))
     frappe.has_permission("Sales Order", "read", throw=True)
     frappe.get_doc("Company", filters.company).check_permission("read")
     cutoff, today = getdate(filters.date or nowdate()), getdate(nowdate())
@@ -191,7 +191,7 @@ def execute(filters=None):
         ("Бракує товару", "Red", lambda row: row["stock_status"] == "Бракує товару"),
         ("Очікується оплата", "Orange", lambda row: row["payment_status"] == "Очікується оплата"),
     )]
-    message = ("Поточний стан, не історичний зріз. Кількості — у складських одиницях. "
+    message = frappe._("Поточний стан, не історичний зріз. Кількості — у складських одиницях. "
         "Вільний залишок розподілено розрахунково між доступними вам позиціями до вибраної дати "
         "за датою відправлення, номером замовлення та рядком; чинні резерви враховано окремо. "
         "Фільтри не змінюють цей розрахунок. Це не резервування й не гарантія готовності. "

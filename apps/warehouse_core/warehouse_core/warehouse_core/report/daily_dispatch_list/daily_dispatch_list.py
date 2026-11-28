@@ -1,22 +1,23 @@
 """Outstanding stock order lines due for dispatch, without exposing prices."""
 import frappe
+from frappe import _
 from frappe.utils import cint, flt, getdate, nowdate
 
 
 def execute(filters=None):
     filters = frappe._dict(filters or {})
     if not filters.company:
-        frappe.throw("Виберіть компанію.")
+        frappe.throw(frappe._("Виберіть компанію."))
     frappe.has_permission("Sales Order", "read", throw=True)
     columns = [
-        {"fieldname": "sales_order", "label": "Замовлення", "fieldtype": "Link", "options": "Sales Order", "width": 170},
-        {"fieldname": "customer_name", "label": "Клієнт", "fieldtype": "Data", "width": 180},
-        {"fieldname": "delivery_date", "label": "Дата відправлення", "fieldtype": "Date", "width": 120},
-        {"fieldname": "item_code", "label": "Код товару", "fieldtype": "Link", "options": "Item", "width": 150},
-        {"fieldname": "item_name", "label": "Товар", "fieldtype": "Data", "width": 220},
-        {"fieldname": "warehouse", "label": "Склад", "fieldtype": "Link", "options": "Warehouse", "width": 180},
-        {"fieldname": "qty", "label": "До відправлення", "fieldtype": "Float", "width": 130},
-        {"fieldname": "uom", "label": "Од. виміру", "fieldtype": "Data", "width": 100},
+        {"fieldname": "sales_order", "label": frappe._("Замовлення"), "fieldtype": "Link", "options": "Sales Order", "width": 170},
+        {"fieldname": "customer_name", "label": frappe._("Клієнт"), "fieldtype": "Data", "width": 180},
+        {"fieldname": "delivery_date", "label": frappe._("Дата відправлення"), "fieldtype": "Date", "width": 120},
+        {"fieldname": "item_code", "label": frappe._("Код товару"), "fieldtype": "Link", "options": "Item", "width": 150},
+        {"fieldname": "item_name", "label": frappe._("Товар"), "fieldtype": "Data", "width": 220},
+        {"fieldname": "warehouse", "label": frappe._("Склад"), "fieldtype": "Link", "options": "Warehouse", "width": 180},
+        {"fieldname": "qty", "label": frappe._("До відправлення"), "fieldtype": "Float", "width": 130},
+        {"fieldname": "uom", "label": frappe._("Од. виміру"), "fieldtype": "Data", "width": 100},
     ]
     date = getdate(filters.date or nowdate())
     line = frappe.qb.DocType("Sales Order Item")
@@ -47,4 +48,20 @@ def execute(filters=None):
             "delivery_date": row.delivery_date, "item_code": row.item_code, "item_name": row.item_name,
             "warehouse": row.warehouse, "qty": flt(row.qty) - flt(row.delivered_qty), "uom": frappe._(row.uom)})
     data.sort(key=lambda row: (row["delivery_date"], row["sales_order"], row["item_code"]))
-    return columns, data, "Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар."
+    if frappe.has_permission("Packing Session", "read") and frappe.has_permission("Delivery Note", "create"):
+        from warehouse_core.packing import OPEN
+
+        columns.append({"fieldname": "packing", "label": _("Packing"), "fieldtype": "Data", "width": 155})
+        sessions = {}
+        for order_names in range(0, len(orders), 500):
+            names = list(orders)[order_names:order_names + 500]
+            for session in frappe.get_list("Packing Session", filters={"sales_order": ["in", names], "status": ["in", OPEN]},
+                                            fields=["sales_order", "warehouse", "status"], limit_page_length=0):
+                sessions[session.sales_order, session.warehouse] = session.status
+        shown = set()
+        for row in data:
+            key = row["sales_order"], row["warehouse"]
+            if key not in shown:
+                row["packing"] = sessions.get(key, "Pack")
+                shown.add(key)
+    return columns, data, frappe._("Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.")

@@ -9,5 +9,5 @@ class NovaPoshtaSettings(Document):
             self.sender_phone = phone(self.sender_phone)
         previous = self.get_doc_before_save()
         if previous and previous.company != self.company:
-            frappe.throw("Для іншої компанії створіть окремі налаштування.")
+            frappe.throw(frappe._("Для іншої компанії створіть окремі налаштування."))
 

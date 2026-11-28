@@ -224,7 +224,7 @@ def main():
                 "Quality Review report did not return columns and results"
         for name, filters, columns in [
             ("Order Readiness", {"company": "MTech"}, 16),
-            ("Daily Dispatch List", {"company": "MTech", "include_overdue": 1}, 8),
+            ("Daily Dispatch List", {"company": "MTech", "include_overdue": 1}, 9),
             ("Machine Service History", {"company": "MTech", "serial_no": "CNC-SN-001"}, 6),
         ]:
             url = base + "/api/method/frappe.desk.query_report.run?" + urllib.parse.urlencode(

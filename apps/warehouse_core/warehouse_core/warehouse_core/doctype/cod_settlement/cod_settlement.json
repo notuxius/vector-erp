@@ -1,0 +1,100 @@
+{
+ "doctype": "DocType",
+ "name": "COD Settlement",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "title_field": "waybill",
+ "field_order": [
+  "company",
+  "delivery_note",
+  "sales_invoice",
+  "waybill",
+  "expected_gross",
+  "expected_fee",
+  "bank_reference",
+  "reviewed_by",
+  "reviewed_at",
+  "review_signature",
+  "last_tracking_attempt"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company"
+  },
+  {
+   "fieldname": "delivery_note",
+   "label": "Delivery Note",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Delivery Note",
+   "unique": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "label": "Sales Invoice",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Sales Invoice"
+  },
+  {
+   "fieldname": "waybill",
+   "label": "Waybill",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_gross",
+   "label": "Expected COD Amount",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "expected_fee",
+   "label": "Expected Payout Fee",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "bank_reference",
+   "label": "Bank Statement Reference",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "Reviewed At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_signature",
+   "label": "Review Signature",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "last_tracking_attempt",
+   "label": "Last Tracking Attempt",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "permissions": []
+}

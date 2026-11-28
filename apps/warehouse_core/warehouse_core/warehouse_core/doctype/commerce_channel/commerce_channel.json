@@ -1,0 +1,156 @@
+{
+ "doctype": "DocType",
+ "name": "Commerce Channel",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "field_order": [
+  "channel_name",
+  "provider",
+  "api_token",
+  "company",
+  "warehouse",
+  "selling_price_list",
+  "mode",
+  "automatic_sync",
+  "sync_start_date",
+  "sync_user",
+  "last_sync_at",
+  "last_sync_count",
+  "sync_issue",
+  "sync_state"
+ ],
+ "fields": [
+  {
+   "fieldname": "channel_name",
+   "label": "Channel Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "provider",
+   "label": "Order Source",
+   "fieldtype": "Select",
+   "options": "Vector CSV\nProm.ua",
+   "default": "Vector CSV",
+   "reqd": 1
+  },
+  {
+   "fieldname": "api_token",
+   "label": "Seller API Token",
+   "fieldtype": "Password",
+   "permlevel": 1,
+   "depends_on": "eval:doc.provider == 'Prom.ua'"
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "Warehouse",
+   "fieldtype": "Link",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "selling_price_list",
+   "label": "Selling Price List",
+   "fieldtype": "Link",
+   "options": "Price List",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mode",
+   "label": "Automation Mode",
+   "fieldtype": "Select",
+   "options": "Off\nSuggest\nAutomatic",
+   "default": "Off",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "automatic_sync",
+   "label": "Import Prom.ua Orders Automatically",
+   "fieldtype": "Check",
+   "depends_on": "eval:doc.provider == 'Prom.ua'",
+   "default": "0"
+  },
+  {
+   "fieldname": "sync_start_date",
+   "label": "Import Changes Since (UTC)",
+   "fieldtype": "Date",
+   "depends_on": "eval:doc.provider == 'Prom.ua' && doc.automatic_sync",
+   "mandatory_depends_on": "eval:doc.provider == 'Prom.ua' && doc.automatic_sync"
+  },
+  {
+   "fieldname": "sync_user",
+   "label": "Import User",
+   "fieldtype": "Link",
+   "options": "User",
+   "depends_on": "eval:doc.provider == 'Prom.ua' && doc.automatic_sync",
+   "mandatory_depends_on": "eval:doc.provider == 'Prom.ua' && doc.automatic_sync"
+  },
+  {
+   "fieldname": "last_sync_at",
+   "label": "Last Successful Import",
+   "fieldtype": "Datetime",
+   "depends_on": "eval:doc.provider == 'Prom.ua'",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_sync_count",
+   "label": "Orders in Last Import",
+   "fieldtype": "Int",
+   "depends_on": "eval:doc.provider == 'Prom.ua'",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sync_issue",
+   "label": "Import Issue",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sync_state",
+   "label": "Import Checkpoint",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  }
+ ],
+ "autoname": "hash",
+ "title_field": "channel_name",
+ "show_title_field_in_link": 1
+}

@@ -77,13 +77,13 @@ def get_completion_check(sales_order):
         # other orders. No data here establishes every client completion condition.
         conclusion = "Перевірте оплату та інші умови завершення"
     return {
-        "shipment": shipment,
+        "shipment": frappe._(shipment),
         "delivered_percent": delivered,
-        "payment": payment,
-        "returns": returns,
-        "conclusion": conclusion,
+        "payment": frappe._(payment),
+        "returns": frappe._(returns),
+        "conclusion": frappe._(conclusion),
         "native_completed": order.status == "Completed",
-        "note": (
+        "note": frappe._(
             "Виконано — усі необхідні умови виконані, переважно товар відвантажено й повністю оплачено. "
             "За наявності повернення перевірте повернення товару та коштів. "
             "Погашення рахунків може включати залік або списання; відсутність документа повернення "

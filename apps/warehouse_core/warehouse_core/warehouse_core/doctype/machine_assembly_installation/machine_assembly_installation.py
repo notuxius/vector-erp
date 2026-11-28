@@ -7,19 +7,19 @@ from frappe.utils import get_datetime, now_datetime
 class MachineAssemblyInstallation(Document):
     def validate(self):
         if self.machine_serial == self.assembly_serial:
-            frappe.throw("Верстат і вузол мають бути різними серійними записами.")
+            frappe.throw(frappe._("Верстат і вузол мають бути різними серійними записами."))
         machine = frappe.get_doc("Serial No", self.machine_serial)
         assembly = frappe.get_doc("Serial No", self.assembly_serial)
         for serial in (machine, assembly):
             serial.check_permission("read")
             if serial.company != self.company:
-                frappe.throw("Верстат і вузол мають належати компанії встановлення.")
+                frappe.throw(frappe._("Верстат і вузол мають належати компанії встановлення."))
         if not frappe.db.get_value("Item", machine.item_code, "custom_is_machine"):
-            frappe.throw("Для верстата виберіть товар із позначкою «Верстат із серійним обліком».")
+            frappe.throw(frappe._("Для верстата виберіть товар із позначкою «Верстат із серійним обліком»."))
         if not frappe.db.get_value("Item", assembly.item_code, "custom_is_serialized_assembly"):
-            frappe.throw("Для вузла виберіть товар із позначкою «Вузол із серійним обліком».")
+            frappe.throw(frappe._("Для вузла виберіть товар із позначкою «Вузол із серійним обліком»."))
         if not self.installed_at or get_datetime(self.installed_at) > now_datetime():
-            frappe.throw("Дата встановлення обов’язкова й не може бути в майбутньому.")
+            frappe.throw(frappe._("Дата встановлення обов’язкова й не може бути в майбутньому."))
         # Read-only form fields must also be protected against direct API writes.
         if self.docstatus == 0:
             self.installed_by = None
@@ -37,9 +37,9 @@ class MachineAssemblyInstallation(Document):
             where assembly_serial=%s and docstatus=1 and name!=%s for update""",
             (self.assembly_serial, self.name), as_dict=True)
         if any(not row.removed_at for row in previous):
-            frappe.throw("Вузол уже встановлено. Спочатку зафіксуйте його зняття.")
+            frappe.throw(frappe._("Вузол уже встановлено. Спочатку зафіксуйте його зняття."))
         if any(get_datetime(row.removed_at) > get_datetime(self.installed_at) for row in previous):
-            frappe.throw("Дата встановлення не може передувати попередньому зняттю цього вузла.")
+            frappe.throw(frappe._("Дата встановлення не може передувати попередньому зняттю цього вузла."))
         self.installed_by = frappe.session.user
 
     def before_update_after_submit(self):
@@ -47,23 +47,23 @@ class MachineAssemblyInstallation(Document):
         old = frappe.db.get_value(self.doctype, self.name,
                                   ["removed_at", "removed_by", "removal_reason"], as_dict=True, for_update=True)
         if not self.flags.record_removal or old.removed_at:
-            frappe.throw("Проведене встановлення змінюється лише дією «Зняти вузол».")
+            frappe.throw(frappe._("Проведене встановлення змінюється лише дією «Зняти вузол»."))
         if not self.removal_reason or not self.removal_reason.strip():
-            frappe.throw("Вкажіть причину зняття.")
+            frappe.throw(frappe._("Вкажіть причину зняття."))
         self.removed_at = now_datetime()
         self.removed_by = frappe.session.user
         if get_datetime(self.removed_at) < get_datetime(self.installed_at):
-            frappe.throw("Зняття не може передувати встановленню.")
+            frappe.throw(frappe._("Зняття не може передувати встановленню."))
 
     def before_cancel(self):
         self.lock_assembly()
         removed_at = frappe.db.get_value(self.doctype, self.name, "removed_at", for_update=True)
         if removed_at:
-            frappe.throw("Завершену історію встановлення не можна скасувати.")
+            frappe.throw(frappe._("Завершену історію встановлення не можна скасувати."))
 
     def on_trash(self):
         if self.docstatus != 0:
-            frappe.throw("Історію встановлення вузлів не можна видаляти.")
+            frappe.throw(frappe._("Історію встановлення вузлів не можна видаляти."))
 
 
 @frappe.whitelist()
@@ -71,7 +71,7 @@ def remove_assembly(name, reason):
     doc = frappe.get_doc("Machine Assembly Installation", name)
     doc.check_permission("write")
     if doc.docstatus != 1 or doc.removed_at:
-        frappe.throw("Зняти можна лише вузол із чинного проведеного встановлення.")
+        frappe.throw(frappe._("Зняти можна лише вузол із чинного проведеного встановлення."))
     doc.flags.record_removal = True
     doc.removal_reason = str(reason or "").strip()
     doc.save()

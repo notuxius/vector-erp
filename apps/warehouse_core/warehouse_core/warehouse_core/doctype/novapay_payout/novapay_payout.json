@@ -1,0 +1,76 @@
+{
+ "doctype": "DocType",
+ "name": "NovaPay Payout",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "title_field": "reference",
+ "field_order": [
+  "company",
+  "reference",
+  "waybill",
+  "paid_on",
+  "gross",
+  "fee",
+  "net",
+  "correction_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company"
+  },
+  {
+   "fieldname": "reference",
+   "label": "Payout Reference",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "waybill",
+   "label": "Waybill",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "paid_on",
+   "label": "Payout Date",
+   "fieldtype": "Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross",
+   "label": "Payout Gross",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "fee",
+   "label": "Payout Fee",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "net",
+   "label": "Payout Net",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "correction_count",
+   "label": "Payout Corrections",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": []
+}

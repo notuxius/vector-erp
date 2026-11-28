@@ -1,4 +1,4 @@
-# Ukrainian interface catalog
+# Vector ERP interface catalogs
 
 `../translations/uk.csv` is generated data, containing a GPL-3.0-or-later
 derived translation catalog. The application code's MIT license does not
@@ -59,8 +59,9 @@ consistently. Billing means issuing an invoice, not receiving payment. Use
 with a `Pricing Rule` context override. Dates, codes, Python examples, document
 identifiers and user-entered values must not be translated as prose.
 
-`coverage.json` measures the installed `main.pot` catalogs plus the additional
-source messages in `supplemental_sources.json` and `navigation_sources.json`.
+`coverage.json` and `coverage.ru.json` measure the Ukrainian and Russian
+catalogs against the installed `main.pot` files, the app's source tree, and
+the additional messages in `supplemental_sources.json` and `navigation_sources.json`.
 It also scans installed Dashboard Chart JSON files for `empty_state_message`,
 which the chart renderer translates dynamically but the gettext catalogs omit.
 All 44 chart descriptions in the installed version have Ukrainian translations
@@ -71,8 +72,11 @@ The supplemental set excludes compiled-bundle duplicates, test/demo component
 examples, naming series, known identifiers and already translated messages.
 `keep_english.json` documents deliberately unchanged technical strings,
 product names, code, document-number formats, and other non-language content.
-This is string coverage, not a claim of linguistic perfection or visual
-verification of every screen. User-entered data is not translated or renamed.
+Russian uses the pinned upstream `ru.po` catalogs as its base. The
+`completed.*.csv` and `project.*.csv` overlays include offline machine
+translations for gaps and reviewed wording for the usual ERP screens.
+The audit checks placeholders and HTML tags and reports preserved technical
+terms separately. User-entered data keeps its original text.
 
 Public `/login` and `/update-password` pages use the site language before
 rendering their native templates, so English browser headers or old guest
@@ -107,16 +111,20 @@ Regenerate explicitly in the matching ERP image:
 ```powershell
 docker compose --project-name vector-erp exec -T backend bench --site frontend execute warehouse_core.localization.build
 docker compose --project-name vector-erp cp backend:/home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/translations/uk.csv apps/warehouse_core/warehouse_core/translations/uk.csv
+docker compose --project-name vector-erp cp backend:/home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/translations/ru.csv apps/warehouse_core/warehouse_core/translations/ru.csv
+docker compose --project-name vector-erp cp backend:/home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/translations/en.csv apps/warehouse_core/warehouse_core/translations/en.csv
 docker compose --project-name vector-erp cp backend:/home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/translation_sources/coverage.json apps/warehouse_core/warehouse_core/translation_sources/coverage.json
+docker compose --project-name vector-erp cp backend:/home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/translation_sources/coverage.ru.json apps/warehouse_core/warehouse_core/translation_sources/coverage.ru.json
 .\scripts\erp.ps1 start
 docker compose --project-name vector-erp exec -T backend bench --site frontend execute warehouse_core.localization.verify
 ```
 
 Deploy edited source files in the image before regenerating. Generation is
 never performed by install/migrate hooks and requires no network service.
-On every Frappe or ERPNext upgrade, review new and changed pages in Ukrainian
-and English, including standalone apps. Run `bench --site frontend execute
-warehouse_core.localization.translation_gaps` in the matching image. Add
+On every Frappe or ERPNext upgrade, review new and changed pages in Ukrainian,
+Russian and English, including standalone apps. Run `bench --site frontend execute
+warehouse_core.localization.translation_gaps` in the matching image and repeat
+with `--kwargs '{"language":"ru"}'`. Add
 translations at their source and regenerate the catalogs. The release check
 compares the installed versions and generated dictionary, and rejects new
 untranslated entries. The `missing` list in `coverage.json` records existing

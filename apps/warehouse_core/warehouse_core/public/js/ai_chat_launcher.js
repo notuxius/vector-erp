@@ -104,7 +104,7 @@
             script.remove();
             launcher.removeAttribute("aria-busy");
             autoReport("render", "widget");
-            frappe.show_alert({message: "Не вдалося відкрити помічницю. Спробуйте ще раз.", indicator: "red"});
+            frappe.show_alert({message: __("Не вдалося відкрити помічницю. Спробуйте ще раз."), indicator: "red"});
         };
         script.onerror = failed;
         script.onload = () => {

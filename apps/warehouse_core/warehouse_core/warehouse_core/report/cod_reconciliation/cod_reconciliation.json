@@ -1,0 +1,6 @@
+{
+ "doctype": "Report", "name": "COD Reconciliation", "report_name": "COD Reconciliation",
+ "ref_doctype": "Sales Invoice", "report_type": "Script Report", "is_standard": "Yes",
+ "module": "Warehouse Core", "disabled": 0, "prepared_report": 0,
+ "roles": [{"role": "Accounts User"}, {"role": "Accounts Manager"}, {"role": "System Manager"}]
+}

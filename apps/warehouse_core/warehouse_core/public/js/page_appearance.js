@@ -51,7 +51,7 @@
         if (!page.standard_actions?.length || page.vector_appearance) return;
         const dropdown = new frappe.ui.Dropdown({
             button: {
-                label: frappe.boot.lang === "uk" ? "Вигляд" : __("Appearance"),
+                label: __("Appearance", null, "Page action"),
                 icon: "sliders-horizontal",
                 css_class: "vector-appearance-button",
             },

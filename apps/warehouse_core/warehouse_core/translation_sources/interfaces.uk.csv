@@ -823,3 +823,335 @@ truncated,скорочено
 Amending,Внесення змін
 Cancelling,Скасування
 Submitting,Проведення
+Automation,Автоматизація
+Commerce Channel,Канал продажів
+Commerce Channels,Канали продажів
+Commerce Order,Імпортоване замовлення
+Commerce Order Inbox,Черга імпортованих замовлень
+Channel Name,Назва каналу
+Automation Mode,Режим автоматизації
+Manufacturing Material Planning,Планування матеріалів для виробництва
+Enable Commerce,Увімкнути канали продажів
+Suggest,Пропонувати
+External Order ID,Зовнішній номер замовлення
+Needs Review,Потребує розгляду
+Draft Created,Чернетку створено
+Order Accepted,Замовлення прийнято
+Review Reason,Причина розгляду
+Processed By,Опрацював
+Order Source Data,Вихідні дані замовлення
+Source Work Order,Вихідне виробниче замовлення
+Import Orders from CSV,Імпортувати замовлення з CSV
+CSV Order Data,Дані замовлень у форматі CSV
+Use the Vector CSV template and paste up to 500 item rows.,Скористайтеся шаблоном CSV Вектор ERP і вставте до 500 рядків товарів.
+Import Orders,Імпортувати замовлення
+Orders in the inbox: {0},Замовлень у черзі: {0}
+Prepare Draft Order,Підготувати чернетку замовлення
+Run Automatic Order Rule,Запустити автоматичне опрацювання
+Prepare Material Request,Підготувати потребу в закупівлі
+No purchase shortage is due for this work order.,"Для цього виробничого замовлення немає нестачі, що потребує закупівлі."
+Enable manufacturing material planning before preparing a request.,"Увімкніть планування матеріалів для виробництва, перш ніж готувати потребу."
+Choose an open submitted work order.,Виберіть відкрите проведене виробниче замовлення.
+Set a source warehouse for every purchased component.,Укажіть склад-джерело для кожного закуповуваного компонента.
+Choose an active warehouse for this company.,Виберіть активний склад цієї компанії.
+Choose an active selling price list.,Виберіть активний прайс-лист продажу.
+The selling price list must use the company currency.,Прайс-лист продажу має бути у валюті компанії.
+Create a new channel to change the company or warehouse.,"Створіть новий канал, щоб змінити компанію або склад."
+Invalid import size.,Неприпустимий обсяг імпорту.
+The CSV header must match the Vector order template.,Заголовок CSV має відповідати шаблону замовлень Вектор ERP.
+Invalid order data on CSV row {0}.,Некоректні дані замовлення у рядку {0} файлу CSV.
+The CSV contains no orders.,У файлі CSV немає замовлень.
+Read the CSV template and check the file format.,Перевірте формат файлу за шаблоном CSV.
+Source order changed after a Sales Order was created.,Дані джерела змінилися після створення замовлення клієнта.
+ERPNext could not validate the order. Check permissions and order details.,ERPNext не зміг перевірити замовлення. Перевірте права доступу й дані замовлення.
+Enable the commerce channel before processing orders.,Увімкніть торгівлю й канал перед опрацюванням замовлень.
+The source customer does not match a Vector customer.,Клієнта з джерела не знайдено серед клієнтів Вектор ERP.
+The source delivery date is in the past.,Дата доставки з джерела вже минула.
+A source item is missing or disabled.,Товар із джерела відсутній або вимкнений.
+This item requires manual order review.,Замовлення з цим товаром потребує ручної перевірки.
+Enable ERPNext stock reservation for automatic orders.,Увімкніть резервування запасів ERPNext для автоматичного опрацювання замовлень.
+There is insufficient available stock to reserve the order.,"Недостатньо вільного запасу, щоб зарезервувати замовлення."
+"An item, quantity, or price differs from the source order.","Товар, кількість або ціна відрізняються від замовлення з джерела."
+The order total differs from the source total.,Сума замовлення відрізняється від суми в джерелі.
+ERPNext could not reserve the full order quantity.,ERPNext не зміг зарезервувати повну кількість замовлення.
+Enable Agent Access,Увімкнути доступ для агентів
+This account is limited to the Vector agent API.,Доступ цього облікового запису обмежено API агентів Вектор ERP.
+Enable agent access in Automation Settings.,Увімкніть доступ для агентів у налаштуваннях автоматизації.
+Use a dedicated Vector Agent account.,Скористайтеся окремим обліковим записом агента Вектор ERP.
+Your account cannot read this module.,Ваш обліковий запис не має права читати цей модуль.
+Enter a valid record reference.,Укажіть дійсне посилання на запис.
+Enable Customer Messaging,Увімкнути повідомлення клієнтів
+Messaging Channels,Канали повідомлень
+Messaging Channel,Канал повідомлень
+Messaging Provider,Сервіс повідомлень
+Provider Account ID,Ідентифікатор облікового запису сервісу
+Webhook Verification Token,Токен перевірки вебхука
+Vector Message,Повідомлення у Вектор ERP
+Conversation ID,Ідентифікатор розмови
+Sender Name,Ім’я відправника
+Customer Messages,Повідомлення клієнтів
+Create a new channel to change this messaging account.,"Створіть новий канал, щоб змінити обліковий запис сервісу повідомлень."
+WhatsApp requires a phone number ID and webhook verification token.,Для WhatsApp потрібні ідентифікатор номера телефону й токен перевірки вебхука.
+Order Source,Джерело замовлень
+Seller API Token,Токен API продавця
+Fetch Prom.ua Orders,Отримати замовлення Prom.ua
+Choose a CSV channel for this import.,Виберіть канал CSV для цього імпорту.
+Configure a Prom.ua channel and read-only seller token.,Налаштуйте канал Prom.ua й токен продавця з доступом для читання.
+"Prom.ua order retrieval failed. Check the connection, token, and permissions.","Не вдалося отримати замовлення Prom.ua. Перевірте з’єднання, токен і права доступу."
+The channel changed during retrieval. Run the import again.,Канал змінився під час завантаження. Запустіть імпорт повторно.
+Review the Prom.ua order before preparing a draft.,Перевірте замовлення Prom.ua перед підготовкою чернетки.
+This marketplace order cannot be prepared in its current status.,Неможливо підготувати замовлення маркетплейсу з поточним статусом.
+Select the customer and delivery date for this marketplace order.,Виберіть клієнта й дату доставки для цього замовлення маркетплейсу.
+The marketplace order has no items.,У замовленні маркетплейсу немає товарів.
+A marketplace quantity or amount requires review.,Перевірте кількість або суму з маркетплейсу.
+Use Suggest mode to review imported Prom.ua orders.,Використовуйте режим «Пропонувати» для перевірки імпортованих замовлень Prom.ua.
+"Create a new channel to change the order source, company, or warehouse.","Створіть новий канал, щоб змінити джерело замовлень, компанію або склад."
+Monobank Account,Обліковий запис monobank
+Monobank Accounts,Облікові записи monobank
+Payment Evidence,Підтвердження оплати
+Merchant API Token,Токен API продавця
+Monobank Invoice ID,Ідентифікатор рахунка monobank
+Provider Status,Статус у провайдера
+Verification Status,Стан перевірки
+Payment Verified,Оплату підтверджено
+Checked At,Час перевірки
+Checked By,Перевірив
+Enable Payment Verification,Увімкнути перевірку оплат
+Verify Monobank Payment,Перевірити оплату через monobank
+Enter the monobank merchant token.,Уведіть токен продавця monobank.
+Create a new monobank account to change the company.,"Створіть новий обліковий запис monobank, щоб змінити компанію."
+Enable payment verification in Automation Settings.,Увімкніть перевірку оплат у налаштуваннях автоматизації.
+Enter a valid monobank invoice ID.,Уведіть дійсний ідентифікатор рахунка monobank.
+Configure an enabled monobank account for this company.,Налаштуйте активний обліковий запис monobank для цієї компанії.
+Monobank could not verify this invoice ID. Check the account and try again.,monobank не зміг перевірити цей рахунок. Перевірте обліковий запис і спробуйте ще раз.
+The payment account changed during verification. Run the check again.,Обліковий запис змінився під час перевірки. Запустіть перевірку повторно.
+This provider invoice is linked to another ERP invoice.,Рахунок провайдера вже пов’язано з іншим рахунком Вектор ERP.
+Choose a submitted UAH sales invoice for payment verification.,Виберіть проведений рахунок продажу в гривні для перевірки оплати.
+"The provider reference, amount, or currency does not match the ERP invoice.","Номер, сума або валюта в даних провайдера не відповідає рахунку Вектор ERP."
+Monobank returned an invalid payment status.,monobank повернув недійсний статус оплати.
+Import Prom.ua Orders Automatically,Автоматично імпортувати замовлення Prom.ua
+Import Changes Since (UTC),Імпортувати зміни з дати (UTC)
+Import User,Користувач для імпорту
+Last Successful Import,Останній успішний імпорт
+Orders in Last Import,Замовлень в останньому імпорті
+Import Issue,Проблема імпорту
+Import Checkpoint,Контрольна точка імпорту
+Choose an enabled user for scheduled imports.,Виберіть активного користувача для планового імпорту.
+Choose an enabled System Manager for scheduled imports.,Виберіть активного системного адміністратора для планового імпорту.
+Choose an import start date that is today or earlier.,Виберіть сьогоднішню або ранішу дату початку імпорту.
+Keep the import start date after the first scheduled import.,Після першого планового імпорту дата початку фіксується.
+Scheduled imports require a Prom.ua channel.,Для планового імпорту потрібен канал Prom.ua.
+Source Cancelled,Скасовано в джерелі
+The marketplace cancelled this order.,Маркетплейс скасував це замовлення.
+The marketplace cancelled this order. Review the linked Sales Order.,Маркетплейс скасував це замовлення. Перевірте пов’язане замовлення клієнта.
+Order Profitability,Прибутковість замовлення
+Order Direct Cost,Пряма витрата замовлення
+Order Direct Costs,Прямі витрати замовлення
+Direct Cost Type,Вид прямої витрати
+Cost Reference,Номер документа або виплати
+Marketplace Commission,Комісія маркетплейсу
+Payment Processing,Еквайринг
+Packaging,Пакування
+Choose a submitted Sales Order for this direct cost.,Виберіть проведене замовлення клієнта для цієї витрати.
+Enter a direct cost greater than zero.,Уведіть суму прямої витрати більшу за нуль.
+Enter an invoice or payout reference for this cost.,Уведіть номер рахунка або виплати для цієї витрати.
+Cancel and amend this direct cost to record a correction.,"Скасуйте та виправте цю пряму витрату, щоб внести зміни."
+Post a Sales Invoice for this order to see its profitability.,"Проведіть рахунок продажу, щоб переглянути прибутковість цього замовлення."
+Review the order's linked invoices before calculating profitability.,Перевірте пов’язані рахунки перед розрахунком прибутковості.
+A linked invoice combines orders or contains unallocated items.,Пов’язаний рахунок об’єднує кілька замовлень або містить нерозподілені позиції.
+A linked invoice has incomplete revenue or stock cost data.,У пов’язаному рахунку бракує даних про виручку або собівартість.
+Net Invoiced Revenue,Виручка за рахунками після повернень
+Recorded Direct Costs,Зареєстровані прямі витрати
+Contribution After Recorded Costs,Дохід після зареєстрованих прямих витрат
+Contribution Margin,Маржинальність після прямих витрат
+Direct costs are included when submitted for this order.,У розрахунок входять проведені прямі витрати за цим замовленням.
+Packing Session,Сесія пакування
+Packing Sessions,Сесії пакування
+Packing,Пакування
+Ready to Dispatch,Готово до відправлення
+Delivery Draft,Чернетка відвантаження
+Dispatched,Відправлено
+Shipment Cancelled,Відвантаження скасовано
+Confirmed By,Підтвердив
+Confirmed At,Час підтвердження
+Packing Progress,Хід пакування
+Packing Quantities,Кількості для пакування
+Packing Scan History,Історія сканування
+Packing is available to warehouse staff.,Пакування доступне працівникам складу.
+Choose an open submitted sales order.,Виберіть відкрите проведене замовлення клієнта.
+This order has no stock items to pack at this warehouse.,У цьому замовленні немає складських товарів для пакування на вибраному складі.
+Use the standard Delivery Note for batch-tracked items.,Для товарів із партійним обліком використовуйте штатне відвантаження.
+Packing is locked after the delivery draft is prepared.,Пакування заблоковано після підготовки чернетки відвантаження.
+Choose an open line in this packing session.,Виберіть відкриту позицію цієї сесії пакування.
+Enter a packing quantity within the outstanding quantity.,Укажіть кількість для пакування в межах залишку до відвантаження.
+A serial-tracked item must be packed in whole units.,Товар із серійним обліком потрібно пакувати цілими одиницями.
+Undo scans before reducing the quantity below what was packed.,"Скасуйте скани, перш ніж зменшувати кількість нижче запакованої."
+Keep at least one item in this shipment.,Залиште принаймні одну позицію в цьому відвантаженні.
+Scan or enter an item barcode or serial number.,Відскануйте або введіть штрихкод товару чи серійний номер.
+This barcode does not match a packable item.,Цей штрихкод не відповідає товару для пакування.
+This serial number has already been packed.,Товар із цим серійним номером уже запаковано.
+This item is outside the packing plan for this warehouse.,Цього товару немає в плані пакування на вибраному складі.
+Scan the individual serial number for this item.,Відскануйте індивідуальний серійний номер цього товару.
+This barcode has no valid stock unit conversion.,Для цього штрихкоду немає дійсного коефіцієнта перерахунку в складську одиницю.
+That scan would exceed the quantity left to pack.,"Цей скан перевищить кількість, яку ще потрібно запакувати."
+This serial number is unavailable or reserved for another order line.,Цей серійний номер недоступний або зарезервований для іншої позиції замовлення.
+This warehouse does not have enough available stock for those scans.,На вибраному складі недостатньо доступного запасу для цих сканів.
+There are no packing scans to undo.,Немає сканів пакування для скасування.
+The sales order changed. Check the packing quantities.,Замовлення змінилося. Перевірте кількості для пакування.
+Complete the packing scans before preparing a delivery.,Завершіть сканування перед підготовкою відвантаження.
+This delivery must match the confirmed packing session.,Відвантаження має відповідати підтвердженій сесії пакування.
+The delivery serial numbers must match the packing scans.,Серійні номери у відвантаженні мають відповідати сканам пакування.
+Submit the Delivery Note before preparing a waybill.,Проведіть відвантаження перед підготовкою ТТН.
+Choose a submitted delivery without a waybill.,Виберіть проведене відвантаження без ТТН.
+Pack Order,Пакувати замовлення
+Resume Packing,Продовжити пакування
+Open Delivery Note,Відкрити відвантаження
+Prepare Nova Poshta Draft,Підготувати чернетку Нової пошти
+Scan Package Items,Сканувати товари пакунка
+Change Packing Quantity,Змінити кількість для пакування
+Undo Last Scan,Скасувати останній скан
+Prepare Delivery Draft,Підготувати чернетку відвантаження
+Planned Quantity,Запланована кількість
+Packed Quantity,Запакована кількість
+Quantity Left to Pack,Залишок до пакування
+Scan Serial Number,Скануйте серійний номер
+Barcode or Serial Number,Штрихкод або серійний номер
+Record Scan,Записати скан
+Packed {0} × {1} {2}.,Запаковано {0} × {1} {2}.
+Quantity in Stock Units,Кількість у складських одиницях
+Apply Quantity,Застосувати кількість
+COD Reconciliation,Звірка післяплати
+Enable COD Reconciliation,Увімкнути звірку післяплати
+Refresh COD Tracking Automatically,Автоматично оновлювати відстеження післяплати
+COD Settlement,Звірка відправлення з післяплатою
+NovaPay Payout,Виплата NovaPay
+Waybill,ТТН
+Nova Poshta Status,Статус Нової пошти
+Expected COD Amount,Очікувана сума післяплати
+Expected Payout Fee,Очікувана комісія за виплату
+Bank Statement Reference,Номер операції в банківській виписці
+Reviewed By,Хто перевірив
+Reviewed At,Час перевірки
+Review Signature,Ідентифікатор перевірених виплат
+Last Tracking Attempt,Остання спроба відстеження
+Payout Reference,Ідентифікатор виплати
+Payout References,Ідентифікатори виплат
+Payout Date,Дата виплати
+Payout Gross,Сума виплати до комісії
+Payout Fee,Комісія за виплату
+Payout Net,Сума виплати після комісії
+COD Payment Status,Статус післяплати
+Enable COD Reconciliation in Automation Settings.,Увімкніть звірку післяплати в налаштуваннях автоматизації.
+Choose a NovaPay CSV of at most 500 KB.,Виберіть CSV-файл NovaPay розміром до 500 КБ.
+"Use the columns reference, waybill, paid_on, gross, fee, net in that order.","Розташуйте стовпці в такому порядку: reference, waybill, paid_on, gross, fee, net."
+"Import at most 2,000 NovaPay payout rows at a time.",За один раз можна імпортувати до 2 000 рядків виплат NovaPay.
+Invalid NovaPay payout on CSV line {0}.,Некоректні дані виплати NovaPay в рядку {0} CSV-файлу.
+The NovaPay CSV contains no payout rows.,CSV-файл NovaPay не містить рядків із виплатами.
+Choose a submitted delivery with a valid Nova Poshta waybill and its linked UAH sales invoice.,Виберіть проведену видаткову накладну з дійсною ТТН Нової пошти та пов’язаний з нею проведений рахунок у гривнях.
+Enter the expected payout amount and fee in UAH.,Вкажіть очікувану суму та комісію у гривнях.
+The expected payout must be positive and the fee cannot exceed it.,"Очікувана сума має бути більшою за нуль, а комісія не може перевищувати її."
+This delivery already has a COD registration with different terms.,Для цього відправлення вже зареєстровано післяплату з іншими умовами.
+This waybill is already registered to another delivery.,Цю ТТН вже зареєстровано для іншого відправлення.
+The registered COD amounts exceed the sales invoice total.,Зареєстровані суми післяплати перевищують суму рахунку.
+A payout with the same reference and waybill already has different values.,Для виплати з таким ідентифікатором і ТТН вже збережено інші дані.
+"The delivery, waybill, or linked invoice has changed.","Видаткова накладна, ТТН або пов’язаний рахунок змінилися."
+Awaiting Payout,Очікується виплата
+The parcel is delivered and no payout has been imported.,"Посилку доставлено, дані про виплату ще не імпортовано."
+No Payout Recorded,Виплату не зареєстровано
+"At least one payout has a gross, fee, and net mismatch.",Принаймні в одній виплаті сума до комісії не дорівнює сумі після комісії та самій комісії.
+The payout gross differs from the expected amount.,Сума виплати до комісії відрізняється від очікуваної.
+The payout fee differs from the expected fee.,Комісія за виплату відрізняється від очікуваної.
+Nova Poshta has not confirmed delivery of this parcel.,Нова пошта ще не підтвердила вручення цієї посилки.
+Reconciled,Звірено
+Ready for Review,Готово до перевірки
+Enter the bank statement reference used to verify the payout.,"Вкажіть номер операції з банківської виписки, за якою звірили виплату."
+Register this delivery for COD reconciliation first.,Спочатку зареєструйте це відправлення для звірки післяплати.
+Only matching payouts awaiting review can be confirmed.,"Підтвердити можна лише виплати, які збігаються з очікуваними сумами й очікують перевірки."
+No COD delivery is registered for this waybill.,За цією ТТН не зареєстровано відправлення з післяплатою.
+Select a company first.,Спочатку виберіть компанію.
+Register COD Delivery,Зареєструвати відправлення з післяплатою
+Import NovaPay CSV,Імпортувати CSV NovaPay
+Confirm COD Reconciliation,Підтвердити звірку післяплати
+NovaPay CSV File,CSV-файл NovaPay
+Imported {0} payouts. Duplicates skipped: {1}.,Імпортовано виплат: {0}. Пропущено повторів: {1}.
+Show Exceptions Only,"Лише випадки, що потребують уваги"
+Enable Return Intake,Увімкнути приймання повернень
+Enable Return Intake in Automation Settings.,Увімкніть приймання повернень у налаштуваннях автоматизації.
+Return Intake,Приймання повернення
+Return Intake Queue,Черга повернень
+Original Delivery Note,Початкова видаткова накладна
+Stock Return,Складське повернення
+Receiving Warehouse,Склад приймання
+Return Disposition,Рішення щодо повернення
+Return Progress,Хід приймання повернення
+Return Scan History,Історія сканування повернення
+Restock,Повернути в наявність
+Inspection,Огляд
+Stock Return Status,Статус складського повернення
+Accounting Status,Статус розрахунків
+Receive Return,Прийняти повернення
+Scan Return Waybill,Сканувати ТТН повернення
+Available to Return,Доступно для повернення
+Received Quantity,Прийнята кількість
+Open Stock Return,Відкрити складське повернення
+Scan Returned Items,Сканувати повернені товари
+Prepare Stock Return,Підготувати складське повернення
+Open Credit Note,Відкрити кредит-ноту
+Prepare Credit Note,Підготувати кредит-ноту
+Received {0} × {1} {2}.,Прийнято {0} × {1} {2}.
+Choose an original submitted Delivery Note.,Виберіть початкову проведену видаткову накладну.
+Select a company and scan a valid 14-digit waybill.,Виберіть компанію й відскануйте дійсну 14-значну ТТН.
+The waybill did not identify one delivery. Select the original Delivery Note.,За ТТН не вдалося однозначно знайти відправлення. Виберіть початкову видаткову накладну.
+This delivery has no items available for scan-to-return.,"У цій накладній немає товарів, доступних для повернення зі скануванням."
+Review Invoice Links,Перевірити зв’язки з рахунками
+No Linked Invoice,Пов’язаного рахунку немає
+Invoice Balance Due,Є залишок до сплати
+No Invoice Balance Due,Немає залишку до сплати
+The stock return draft has already been prepared.,Чернетку складського повернення вже підготовлено.
+This serial number has already been scanned for return.,Цей серійний номер уже відскановано для повернення.
+"This scan does not match an item, serial number, or quantity eligible for return.","Сканування не відповідає товару, серійному номеру або доступній кількості для повернення."
+There are no open return scans to undo.,"Немає сканувань повернення, які можна скасувати."
+Choose restocking or inspection for these goods.,Виберіть повернення в наявність або направлення на огляд.
+Scan the received goods before preparing a return.,Відскануйте прийняті товари перед підготовкою повернення.
+Choose a separate warehouse for goods awaiting inspection.,"Виберіть окремий склад для товарів, що очікують огляду."
+Return availability changed. Review the scanned items.,Доступна кількість для повернення змінилася. Перевірте відскановані товари.
+The return draft must match the scanned receipt.,Чернетка повернення має відповідати відсканованим товарам.
+Submit the stock return before preparing a credit note.,Проведіть складське повернення перед підготовкою кредит-ноти.
+Review the linked invoices in Accounting before issuing a credit.,Перевірте пов’язані рахунки в бухгалтерії перед оформленням кредит-ноти.
+Review the existing credit draft for this invoice first.,Спочатку перевірте наявну чернетку кредит-ноти для цього рахунку.
+The received quantity exceeds what can be credited on the linked invoice.,"Прийнята кількість перевищує кількість, яку можна зарахувати за пов’язаним рахунком."
+The credit draft must match the received goods.,Чернетка кредит-ноти має відповідати прийнятим товарам.
+Stock Return Draft,Чернетка складського повернення
+Goods Received,Товари прийнято
+Return Cancelled,Повернення скасовано
+Receiving Return,Приймання триває
+Awaiting Return,Очікується повернення
+Credit Draft,Чернетка кредит-ноти
+Credit Posted,Кредит-ноту проведено
+Credit Cancelled,Кредит-ноту скасовано
+This channel is not in Automatic mode. Prepare a draft for review.,Канал не працює в автоматичному режимі. Підготуйте чернетку для перевірки.
+Review the latest source order in Commerce before submitting this Sales Order.,Перевірте актуальні дані джерела в торгівлі перед проведенням цього замовлення.
+The source order changed again. Reload it and review the latest version.,Дані джерела знову змінилися. Оновіть сторінку й перевірте актуальну версію.
+Only an unsubmitted commerce draft can be discarded.,Видалити можна лише непроведену чернетку замовлення.
+Discard or cancel the Sales Order before resolving a marketplace cancellation.,Перед завершенням перевірки скасування видаліть чернетку або скасуйте замовлення на продаж.
+Mark Source Change Reviewed,Позначити зміну джерела перевіреною
+Confirm that you compared the latest source data with the linked Sales Order.,"Підтвердьте, що звірили актуальні дані джерела з пов’язаним замовленням на продаж."
+Discard Commerce Draft,Видалити чернетку замовлення
+Discard this unsubmitted Sales Order so you can process the latest source data?,"Видалити цю непроведену чернетку, щоб опрацювати актуальні дані джерела?"
+Only an unsubmitted delivery draft can be reopened.,Відновити сканування можна лише для непроведеної чернетки видаткової накладної.
+Reopen Scans,Відновити сканування
+Discard the draft and reopen scans? The scan history will be kept.,Видалити чернетку й відновити сканування? Історія сканування збережеться.
+Sales Order invoice found. Review its credit manually.,Знайдено рахунок із замовлення на продаж. Перевірте кредит за цим рахунком вручну.
+Refund or Allocation Pending,Очікується повернення коштів або залік
+Credit Settled,Розрахунки за кредитом завершено
+Credit Settlement,Розрахунки за кредитом
+Open Linked Invoice,Відкрити пов’язаний рахунок
+Total received for {0} is {1} {2}.,Усього прийнято для {0} — {1} {2}.
+Payout Corrections,Виправлення виплати
+Upload a CSV with exactly one corrected payout row.,Завантажте CSV з одним виправленим рядком виплати.
+Import the original payout before correcting it.,Перед виправленням імпортуйте початковий рядок виплати.
+Enter a correction reason of up to 500 characters.,Вкажіть причину виправлення довжиною до 500 символів.
+Correction noted as {0}. Previous values were {1}.,Причина виправлення — {0}. Попередні значення — {1}.
+Correction Reason,Причина виправлення
+Correct COD Terms,Виправити умови післяплати
+Correct NovaPay Payout,Виправити виплату NovaPay

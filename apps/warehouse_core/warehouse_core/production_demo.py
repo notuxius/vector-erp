@@ -46,12 +46,12 @@ INSTALL_NAMES = ["TRAIN-INSTALL-FRAME", "TRAIN-INSTALL-CONTROL", "TRAIN-INSTALL-
 def authorize():
     frappe.only_for("System Manager")
     if not frappe.conf.get("warehouse_demo") or not frappe.db.exists("Company", COMPANY):
-        frappe.throw("Сценарій дозволено лише на налаштованому навчальному сайті MTech.")
+        frappe.throw(frappe._("Сценарій дозволено лише на налаштованому навчальному сайті MTech."))
     if frappe.db.exists("Company", {"name": ["!=", COMPANY]}):
-        frappe.throw("На сайті є інша компанія; навчальні операції не створено.")
+        frappe.throw(frappe._("На сайті є інша компанія; навчальні операції не створено."))
     for warehouse in (MAIN, SECONDARY, PRODUCTION):
         if not frappe.db.exists("Warehouse", {"name": warehouse, "company": COMPANY, "is_group": 0}):
-            frappe.throw("Спочатку налаштуйте навчальні склади MTech командою demo.")
+            frappe.throw(frappe._("Спочатку налаштуйте навчальні склади MTech командою demo."))
 
 
 def submit(doctype, name, **values):
@@ -102,7 +102,7 @@ def _seed():
     if frappe.db.get_value("Comment", MARKER, "name", for_update=True):
         marker = frappe.get_doc("Comment", MARKER)
         if marker.reference_doctype != "Company" or marker.reference_name != COMPANY or NOTE not in marker.content:
-            frappe.throw("Ідентифікатор навчального сценарію зайнятий іншим записом.")
+            frappe.throw(frappe._("Ідентифікатор навчального сценарію зайнятий іншим записом."))
         return summary()
     expected = {"Item": list(ITEMS), "BOM": list(BOMS), "Work Order": list(WORKS),
                 "Stock Entry": STOCK_NAMES, "Machine Assembly Installation": INSTALL_NAMES,
@@ -110,7 +110,7 @@ def _seed():
                 "Serial No": [MACHINE, FRAME, "TRAIN-FRAME-002", CONTROL, OLD_SPINDLE, CURRENT_SPINDLE, SPARE_SPINDLE]}
     for doctype, names in expected.items():
         if frappe.db.exists(doctype, {"name": ["in", names]}):
-            frappe.throw(f"Знайдено записи {doctype} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.")
+            frappe.throw(frappe._("Знайдено записи {0} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.").format(doctype))
 
     started = add_days(nowdate(), -7)
     built = add_days(nowdate(), -5)
@@ -186,7 +186,7 @@ def _seed():
                  f"Заміна {OLD_SPINDLE}; складські документи {returned.name}, {issue.name}.")
     person = frappe.db.get_value("Sales Person", {"is_group": 0}, "name")
     if not person:
-        frappe.throw("Потрібен навчальний сервісний спеціаліст; спочатку виконайте demo.")
+        frappe.throw(frappe._("Потрібен навчальний сервісний спеціаліст; спочатку виконайте demo."))
     submit("Maintenance Visit", "TRAIN-SERVICE-001", company=COMPANY, customer=CUSTOMER,
         mntc_date=nowdate(), completion_status="Fully Completed", maintenance_type="Unscheduled",
         purposes=[{"item_code": "TRAIN-CNC-1325", "serial_no": MACHINE, "service_person": person,
@@ -215,7 +215,7 @@ def rehearse():
     """Verify the fresh seed, ledger quantities and rerun safety, then roll it back."""
     authorize()
     if frappe.db.exists("Comment", MARKER):
-        frappe.throw("Репетицію виконують до створення сценарію; наявні навчальні дії не скидаються.")
+        frappe.throw(frappe._("Репетицію виконують до створення сценарію; наявні навчальні дії не скидаються."))
     try:
         first = _seed()
         assert first["created"]

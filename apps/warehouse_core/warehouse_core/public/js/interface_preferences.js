@@ -53,6 +53,29 @@
     const make = frappe.ui.Dialog.prototype.make;
     let settingsHeadersInstalled = false;
     frappe.ui.Dialog.prototype.make = function (...args) {
+        const language = this.fields?.length === 1 && this.fields[0];
+        if (language?.fieldname === "language" && language.options === "Language"
+            && this.title === __("Change Language") && this.primary_action) {
+            const preferred = new Map([["uk", "Українська"], ["ru", "Русский"], ["en", "English"]]);
+            const options = new Map(Object.entries(frappe.boot.lang_dict || {}).map(([name, code]) => [code, name]));
+            const current = language.default || frappe.boot.sysdefaults.language || frappe.boot.lang;
+            if (!options.has(current)) options.set(current, current);
+            language.fieldtype = "Select";
+            language.default = current;
+            language.options = [...preferred, ...[...options].filter(([code]) => !preferred.has(code))]
+                .map(([value, name]) => ({value, label: frappe.utils.escape_html(name)}));
+            const save = this.primary_action;
+            this.primary_action = async function (values) {
+                await save.call(this, values);
+                const url = new URL(location.href);
+                url.searchParams.delete("_lang");
+                location.assign(url.href);
+            };
+            const result = make.apply(this, args);
+            this.get_primary_btn().find(".es-button__label")
+                .before(frappe.utils.icon("check", "sm", "", "", "mr-1", true));
+            return result;
+        }
         const items = this.tabs?.flatMap(group => group.items || []);
         if (items && frappe.ui.SettingsDialogPanel && !settingsHeadersInstalled) {
             // Settings hides the modal's close button and rebuilds its panel header on view changes.
@@ -117,7 +140,6 @@
             const render = appearance.render;
             appearance.render = function (panel) {
                 render.call(this, panel);
-                const uk = frappe.boot.lang === "uk";
                 // Desktop navigation is always pinned at the top.
                 panel.body.find(".dock-preview-rail, .dock-preview-tray")
                     .closest(".theme-card-wrapper").parent().remove();
@@ -126,10 +148,8 @@
                 const fields = panel.add_fields([
                     {
                         fieldtype: "Switch", fieldname: "vector_animations",
-                        label: uk ? "Анімації інтерфейсу" : "Interface animations",
-                        description: uk
-                            ? "Анімації типово ввімкнено, якщо в системі не вибрано зменшення руху. Ваш вибір діє одразу в цьому браузері. Ефекти наведення на кнопки залишаються активними."
-                            : "Animations are on by default unless your system requests reduced motion. Your choice applies immediately in this browser. Button hover effects stay active.",
+                        label: __("Interface animations"),
+                        description: __("Animations are on by default unless your system requests reduced motion. Your choice applies immediately in this browser. Button hover effects stay active."),
                         default: enabled() ? 1 : 0,
                     },
                 ]);

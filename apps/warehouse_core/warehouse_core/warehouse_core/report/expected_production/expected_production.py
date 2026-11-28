@@ -12,24 +12,24 @@ def column(name, label, kind="Data", options=None, width=160):
 def execute(filters=None):
     filters = frappe._dict(filters or {})
     if not filters.company:
-        frappe.throw("Виберіть компанію.")
+        frappe.throw(frappe._("Виберіть компанію."))
     frappe.has_permission("Work Order", "read", throw=True)
     frappe.get_doc("Company", filters.company).check_permission("read")
     detailed = filters.view == "Виробничі замовлення"
-    base = [column("item_code", "Товар", "Link", "Item"), column("item_name", "Назва товару", width=210),
-            column("warehouse", "Склад готової продукції", "Link", "Warehouse", 200),
-            column("stock_uom", "Складська од. виміру")]
-    columns = ([column("work_order", "Виробниче замовлення", "Link", "Work Order", 190)] + base + [
-        column("status", "Статус"), column("planned_end_date", "Планове завершення", "Datetime", width=180),
-        column("qty", "Замовлено", "Float"), column("produced_qty", "Випущено", "Float"),
-        column("process_loss_qty", "Втрати процесу", "Float"),
-        column("expected_qty", "Очікується з виробництва", "Float", width=190),
+    base = [column("item_code", frappe._("Товар"), "Link", "Item"), column("item_name", frappe._("Назва товару"), width=210),
+            column("warehouse", frappe._("Склад готової продукції"), "Link", "Warehouse", 200),
+            column("stock_uom", frappe._("Складська од. виміру"))]
+    columns = ([column("work_order", frappe._("Виробниче замовлення"), "Link", "Work Order", 190)] + base + [
+        column("status", frappe._("Статус")), column("planned_end_date", frappe._("Планове завершення"), "Datetime", width=180),
+        column("qty", frappe._("Замовлено"), "Float"), column("produced_qty", frappe._("Випущено"), "Float"),
+        column("process_loss_qty", frappe._("Втрати процесу"), "Float"),
+        column("expected_qty", frappe._("Очікується з виробництва"), "Float", width=190),
     ] if detailed else base + [
-        column("actual_qty", "Фізичний залишок", "Float"),
-        column("reserved_stock", "Зарезервовано фізично", "Float", width=180),
-        column("ordered_qty", "Очікується із закупівель", "Float", width=190),
-        column("expected_qty", "Очікується з виробництва", "Float", width=190),
-        column("order_count", "Виробничих замовлень", "Int", width=180),
+        column("actual_qty", frappe._("Фізичний залишок"), "Float"),
+        column("reserved_stock", frappe._("Зарезервовано фізично"), "Float", width=180),
+        column("ordered_qty", frappe._("Очікується із закупівель"), "Float", width=190),
+        column("expected_qty", frappe._("Очікується з виробництва"), "Float", width=190),
+        column("order_count", frappe._("Виробничих замовлень"), "Int", width=180),
     ])
     warehouses = set(frappe.get_list("Warehouse", filters={"company": filters.company, "is_group": 0},
                                      pluck="name", limit_page_length=0))
@@ -91,11 +91,11 @@ def execute(filters=None):
                 row[field] = flt(stock[field]) if stock else None
             data.append(row)
     data.sort(key=lambda row: (row["item_code"], row["warehouse"], row.get("work_order", "")))
-    message = ("Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. "
+    message = frappe._("Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. "
                "Чернетки, зупинені, закриті й скасовані замовлення не враховуються. "
                "Очікування не збільшує фізичний залишок і не резервує товар. "
                "Залишки та закупівлі показані для всього товару на складі; порожні значення означають "
                "відсутній або недоступний складський запис. Для джерел очікування виберіть «Виробничі замовлення».")
     if skipped:
-        message += " УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки."
+        message += frappe._(" УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки.")
     return columns, data, message

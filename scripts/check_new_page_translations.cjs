@@ -27,8 +27,26 @@ const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8
             await page.goto(base + desk);
             await page.waitForFunction(() => typeof window.frappe?.db?.set_value === "function");
         };
-        const setDeskLanguage = language => page.evaluate(value =>
-            frappe.db.set_value("User", "Administrator", "language", value), language);
+        const setDeskLanguage = async language => {
+            await page.evaluate(async () => {
+                await frappe.require("user_settings_dialog.bundle.js");
+                await frappe.ui.show_user_settings("preferences");
+            });
+            const panel = page.locator(".settings-dialog-panel:visible");
+            await panel.getByRole("button", {name: await page.evaluate(() => __("Change Language")), exact: true}).click();
+            const dialog = page.locator(".modal.show:not(.settings-dialog-wrapper)").last();
+            const selection = dialog.locator('[data-fieldname="language"] select');
+            await selection.waitFor();
+            assert.deepEqual(await selection.locator("option").evaluateAll(options => options.slice(0, 3)
+                .map(option => option.value)), ["uk", "ru", "en"]);
+            assert.deepEqual(await selection.locator("option").allTextContents().then(options => options.slice(0, 2)),
+                ["Українська", "Русский"]);
+            await selection.selectOption(language);
+            const save = dialog.getByRole("button", {name: await page.evaluate(() => __("Save")), exact: true});
+            assert.equal(await save.locator('use[href="#icon-check"]').count(), 1);
+            await Promise.all([page.waitForNavigation(), save.click()]);
+            await page.waitForFunction(lang => frappe.boot?.lang === lang && document.documentElement.lang === lang, language);
+        };
         const verifyFlowPanel = async (name, composer, keyboard = false) => {
             const launcher = page.getByRole("button", { name, exact: true });
             await launcher.waitFor();
@@ -53,25 +71,30 @@ const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8
         const originalLanguage = await page.evaluate(async () =>
             (await frappe.db.get_value("User", "Administrator", "language")).message.language);
         try {
-            for (const [lang, createApp, heading, search, openFlow, composer, paused] of [
-                ["en", "New App", "Studio", "Search", "Open Flow", /^Ask .+…$/, "Vectoria is paused."],
-                ["uk", "Новий застосунок", "Студія", "Пошук", "Відкрити Потік", /^Запитайте .+…$/, "Векторію призупинено."],
+            for (const [lang, createApp, heading, search, openFlow, composer, paused, empty, name, submit, validation, settings, steps] of [
+                ["en", "New App", "Studio", "Search", "Open Flow", /^Ask .+…$/, "Vectoria is paused.",
+                    "No matching apps found", "App Name", "Create", /App Name must be lowercase/, /^Settings/, "Show each step separately"],
+                ["uk", "Новий застосунок", "Студія", "Пошук", "Відкрити Потік", /^Запитайте .+…$/, "Векторію призупинено.",
+                    "Застосунків за запитом не знайдено", "Назва застосунку", "Створити", /Назва застосунку має бути в нижньому регістрі/, /^Налаштування/, "Показувати кожен крок окремо"],
+                ["ru", "Новое приложение", "Студия", "Поиск", "Открыть Flow", /^Спросите .+…$/, "Вектория приостановлена.",
+                    "Приложения по запросу не найдены", "Название приложения", "Создать", /Название приложения должно быть в нижнем регистре/, /^Настройки/, "Показывать каждый шаг отдельно"],
             ]) {
                 await openDesk();
                 await setDeskLanguage(lang);
+                await page.getByRole("heading", {level: 3, name: {
+                    en: "Needs attention", uk: "Потребує уваги", ru: "Требует внимания",
+                }[lang], exact: true}).waitFor();
                 await visit("/studio", lang);
                 await page.getByRole("heading", { name: heading, exact: true }).waitFor();
                 const studioSearch = page.getByPlaceholder(search, { exact: true });
                 await studioSearch.fill("vector-erp-release-no-match");
-                await page.getByText(lang === "uk" ? "Застосунків за запитом не знайдено" : "No matching apps found", { exact: true }).waitFor();
+                await page.getByText(empty, { exact: true }).waitFor();
                 await studioSearch.clear();
                 await page.getByRole("button", { name: createApp, exact: true }).click();
                 const dialog = page.getByRole("dialog", { name: createApp });
-                await dialog.getByLabel(lang === "uk" ? "Назва застосунку" : "App Name", { exact: true }).fill("Invalid App Name!");
-                await dialog.getByRole("button", { name: lang === "uk" ? "Створити" : "Create", exact: true }).click();
-                await dialog.getByText(lang === "uk"
-                    ? /Назва застосунку має бути в нижньому регістрі/
-                    : /App Name must be lowercase/).waitFor();
+                await dialog.getByLabel(name, { exact: true }).fill("Invalid App Name!");
+                await dialog.getByRole("button", { name: submit, exact: true }).click();
+                await dialog.getByText(validation).waitFor();
                 await visit(desk, lang);
                 await verifyFlowPanel(openFlow, composer);
                 const legacy = await context.request.get(`${base}/api/method/warehouse_core.ai_chat.status?_lang=${lang}`);
@@ -81,12 +104,14 @@ const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8
                 await visit("/flow", lang);
                 await page.getByPlaceholder(composer).waitFor();
                 await page.getByRole("button", { name: /^Flow(?: Flow)?$/ }).click();
-                await page.getByRole("menuitem", { name: lang === "uk" ? /^Налаштування/ : /^Settings/ }).click();
+                await page.getByRole("menuitem", { name: settings }).click();
                 await page.getByRole("dialog").getByRole("switch", {
-                    name: lang === "uk" ? "Показувати кожен крок окремо" : "Show each step separately", exact: true,
+                    name: steps, exact: true,
                 }).waitFor();
             }
 
+            await openDesk();
+            await setDeskLanguage("uk");
             await visit("/desk/build", "uk");
             await page.locator("#desk-dock").getByRole("button", { name: "Студія", exact: true }).waitFor();
             for (const width of [1816, 390]) {
@@ -95,11 +120,11 @@ const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8
             }
         } finally {
             await openDesk();
-            await setDeskLanguage(originalLanguage);
+            await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), originalLanguage);
         }
 
         assert.deepEqual(errors.filter(message => message !== "/api/method/frappe.client.insert ValidationError"), []);
-        console.log("PASS: Studio search and validation, Flow in Desk and standalone settings, and paused Vectoria in Ukrainian and English.");
+        console.log("PASS: language picker, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
     } finally {
         await browser.close();
     }

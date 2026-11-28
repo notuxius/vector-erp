@@ -1,7 +1,7 @@
 frappe.query_reports["Machine Service History"] = {
     filters: [
-        {fieldname: "company", label: "Компанія", fieldtype: "Link", options: "Company", reqd: 1,
+        {fieldname: "company", label: __("Компанія"), fieldtype: "Link", options: "Company", reqd: 1,
             default: frappe.defaults.get_user_default("Company")},
-        {fieldname: "serial_no", label: "Серійний номер", fieldtype: "Link", options: "Serial No", reqd: 1}
+        {fieldname: "serial_no", label: __("Серійний номер"), fieldtype: "Link", options: "Serial No", reqd: 1}
     ]
 };

@@ -25,7 +25,7 @@ def desk_user(user=None):
 
 def require_user():
     if not desk_user():
-        frappe.throw("Потрібен обліковий запис працівника.", frappe.PermissionError)
+        frappe.throw(frappe._("Потрібен обліковий запис працівника."), frappe.PermissionError)
 
 
 def publisher(user=None):
@@ -121,22 +121,22 @@ def parent_query(table, field, user=None):
 def reject_standard_attachment(doc, method=None):
     old = doc.get_doc_before_save()
     if doc.attached_to_doctype in (ARTICLE, ATTACHMENT) or (old and old.attached_to_doctype in (ARTICLE, ATTACHMENT)):
-        frappe.throw("Для бази знань використовуйте кнопку «Додати захищений файл» у статті.")
+        frappe.throw(frappe._("Для бази знань використовуйте кнопку «Додати захищений файл» у статті."))
 
 
 def reject_share(doc, method=None):
     if doc.share_doctype in (ARTICLE, ATTACHMENT, "Knowledge Query Log"):
-        frappe.throw("Доступ до бази знань надається лише через список доступу статті.", frappe.PermissionError)
+        frappe.throw(frappe._("Доступ до бази знань надається лише через список доступу статті."), frappe.PermissionError)
 
 
 def _get_article(name, write=False):
     require_user()
     # Same error for missing and forbidden records, without leaking their titles.
     if not isinstance(name, str) or not frappe.db.exists(ARTICLE, name):
-        frappe.throw("Стаття недоступна.", frappe.PermissionError)
+        frappe.throw(frappe._("Стаття недоступна."), frappe.PermissionError)
     doc = frappe.get_doc(ARTICLE, name)
     if not allowed(doc, write=write) or not frappe.has_permission(ARTICLE, "write" if write else "read", doc=doc):
-        frappe.throw("Стаття недоступна.", frappe.PermissionError)
+        frappe.throw(frappe._("Стаття недоступна."), frappe.PermissionError)
     return doc
 
 
@@ -148,7 +148,7 @@ def tokens(query):
 def _search(query, cloud=False, limit=20):
     require_user()
     if not isinstance(query, str) or len(query) > 4000:
-        frappe.throw("Запит має містити не більше 4000 символів.")
+        frappe.throw(frappe._("Запит має містити не більше 4000 символів."))
     if any(field.fieldname in ("title", "content") for field in frappe.get_meta(ARTICLE).get_masked_fields()):
         return []
     words = tokens(query)
@@ -240,33 +240,33 @@ def attachments(article):
 def upload(article, filename, data):
     doc = _get_article(article, write=True)
     if not isinstance(filename, str) or not 1 <= len(filename) <= 180 or any(c in filename for c in "/\\\r\n\x00"):
-        frappe.throw("Некоректна назва файлу.")
+        frappe.throw(frappe._("Некоректна назва файлу."))
     suffix = PurePath(filename).suffix.lower()
     if suffix not in (".pdf", ".txt", ".md", ".docx", ".xlsx"):
-        frappe.throw("Дозволені PDF, DOCX, XLSX, TXT та MD.")
+        frappe.throw(frappe._("Дозволені PDF, DOCX, XLSX, TXT та MD."))
     if not isinstance(data, str) or len(data) > (MAX_FILE * 4 // 3 + 4):
-        frappe.throw("Максимальний розмір файлу — 5 МБ.")
+        frappe.throw(frappe._("Максимальний розмір файлу — 5 МБ."))
     try:
         raw = base64.b64decode(data, validate=True)
     except (ValueError, binascii.Error):
-        frappe.throw("Не вдалося прочитати файл.")
+        frappe.throw(frappe._("Не вдалося прочитати файл."))
     if not raw or len(raw) > MAX_FILE:
-        frappe.throw("Файл порожній або перевищує 5 МБ.")
+        frappe.throw(frappe._("Файл порожній або перевищує 5 МБ."))
     if suffix == ".pdf" and not raw.startswith(b"%PDF-"):
-        frappe.throw("Некоректний PDF.")
+        frappe.throw(frappe._("Некоректний PDF."))
     if suffix in (".docx", ".xlsx") and not raw.startswith(b"PK\x03\x04"):
-        frappe.throw("Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію.")
+        frappe.throw(frappe._("Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію."))
     if suffix in (".txt", ".md"):
         try:
             raw.decode("utf-8-sig")
         except UnicodeDecodeError:
-            frappe.throw("Текстовий файл має бути в кодуванні UTF-8.")
+            frappe.throw(frappe._("Текстовий файл має бути в кодуванні UTF-8."))
     from warehouse_core.knowledge_extraction import extract
     if suffix in (".pdf", ".docx", ".xlsx", ".txt"):
         # One resource-limited parser per site; no accumulation of 512 MB child processes.
         lock = frappe.cache.lock(frappe.cache.make_key("knowledge-document-extraction"), timeout=30)
         if not lock.acquire(blocking=False):
-            frappe.throw("Інший документ ще обробляється. Повторіть завантаження за кілька секунд.")
+            frappe.throw(frappe._("Інший документ ще обробляється. Повторіть завантаження за кілька секунд."))
         try:
             extracted = extract(raw, suffix)
         finally:
@@ -277,7 +277,7 @@ def upload(article, filename, data):
     frappe.db.get_value(ARTICLE, article, "name", for_update=True)
     doc = _get_article(article, write=True)
     if frappe.db.count(ATTACHMENT, {"article": article}) >= 10:
-        frappe.throw("До однієї статті можна додати не більше 10 файлів.")
+        frappe.throw(frappe._("До однієї статті можна додати не більше 10 файлів."))
     text = extracted["text"]
     if text:
         addition = f"\n\n---\nДжерело: {filename}\n{text}"
@@ -304,7 +304,7 @@ def upload(article, filename, data):
 def download(name):
     require_user()
     if not isinstance(name, str) or not frappe.db.exists(ATTACHMENT, name):
-        frappe.throw("Файл недоступний.", frappe.PermissionError)
+        frappe.throw(frappe._("Файл недоступний."), frappe.PermissionError)
     item = frappe.get_doc(ATTACHMENT, name)
     _get_article(item.article)
     frappe.local.response.update({"filename": item.file_name, "filecontent": base64.b64decode(item.payload),

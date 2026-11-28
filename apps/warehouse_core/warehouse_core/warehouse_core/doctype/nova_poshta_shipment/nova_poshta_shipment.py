@@ -10,19 +10,19 @@ class NovaPoshtaShipment(Document):
         delivery = authorize(self.delivery_note)
         if self.is_new():
             if delivery.docstatus != 1 or delivery.is_return or delivery.custom_nova_poshta_ttn:
-                frappe.throw("Виберіть проведене відвантаження без ТТН, яке не є поверненням.")
+                frappe.throw(frappe._("Виберіть проведене відвантаження без ТТН, яке не є поверненням."))
             self.company = delivery.company
             if self.state != "Draft" or any(self.get(key) for key in MANAGED if key != "state"):
-                frappe.throw("Стан і ТТН заповнює інтеграція.")
+                frappe.throw(frappe._("Стан і ТТН заповнює інтеграція."))
         else:
             frappe.db.get_value(self.doctype, self.name, "name", for_update=True)
             previous = frappe.get_doc(self.doctype, self.name)
             if previous.state != "Draft":
-                frappe.throw("Після запиту до перевізника дані відправлення заблоковані.")
+                frappe.throw(frappe._("Після запиту до перевізника дані відправлення заблоковані."))
             if any(previous.get(key) != self.get(key) for key in (*MANAGED, "delivery_note", "company")):
-                frappe.throw("Службові дані відправлення змінює лише інтеграція.")
+                frappe.throw(frappe._("Службові дані відправлення змінює лише інтеграція."))
         if self.company != delivery.company:
-            frappe.throw("Компанія має відповідати відвантаженню.")
+            frappe.throw(frappe._("Компанія має відповідати відвантаженню."))
         if self.recipient_phone:
             self.recipient_phone = phone(self.recipient_phone)
 

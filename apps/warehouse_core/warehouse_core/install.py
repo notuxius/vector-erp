@@ -58,9 +58,13 @@ CARDS = [
 def apply():
     from warehouse_core.report_fixes import apply as apply_report_fixes
     from warehouse_core.knowledge_setup import apply as apply_knowledge
+    from warehouse_core.loyalty import install_fields as install_loyalty_fields
 
     migrate_legacy_names()
     apply_knowledge()
+    install_loyalty_fields()
+    if not frappe.db.exists("Role", "Vector Agent"):
+        frappe.get_doc({"doctype": "Role", "role_name": "Vector Agent"}).insert(ignore_permissions=True)
     create_custom_fields({doctype: [{
         "fieldname": "custom_moysklad_id",
         "label": "MoySklad ID",
@@ -71,6 +75,11 @@ def apply():
         "print_hide": 1,
         "insert_after": "amended_from" if frappe.get_meta(doctype).has_field("amended_from") else None,
     }] for doctype in SOURCE_DOCTYPES})
+    create_custom_fields({"Material Request": [{
+        "fieldname": "custom_automation_work_order", "label": "Source Work Order",
+        "fieldtype": "Link", "options": "Work Order", "unique": 0, "search_index": 1, "no_copy": 1,
+        "read_only": 1, "print_hide": 1, "insert_after": "schedule_date",
+    }]})
     for name, roles in ROLE_PROFILES.items():
         if not frappe.db.exists("Role Profile", name):
             profile = frappe.get_doc({"doctype": "Role Profile", "name": name, "role_profile": name,

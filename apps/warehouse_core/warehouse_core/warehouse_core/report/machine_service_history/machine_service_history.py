@@ -4,15 +4,15 @@ import frappe
 def execute(filters=None):
     filters = frappe._dict(filters or {})
     if not filters.company or not filters.serial_no:
-        frappe.throw("Виберіть компанію та серійний номер верстата.")
+        frappe.throw(frappe._("Виберіть компанію та серійний номер верстата."))
     frappe.has_permission("Maintenance Visit", "read", throw=True)
     columns = [
-        {"fieldname": "visit", "label": "Сервісний виїзд", "fieldtype": "Link", "options": "Maintenance Visit", "width": 180},
-        {"fieldname": "date", "label": "Дата", "fieldtype": "Date", "width": 110},
-        {"fieldname": "customer", "label": "Клієнт", "fieldtype": "Data", "width": 180},
-        {"fieldname": "item_code", "label": "Верстат", "fieldtype": "Link", "options": "Item", "width": 150},
-        {"fieldname": "service_person", "label": "Виконавець", "fieldtype": "Data", "width": 150},
-        {"fieldname": "work_done", "label": "Виконані роботи", "fieldtype": "Data", "width": 350},
+        {"fieldname": "visit", "label": frappe._("Сервісний виїзд"), "fieldtype": "Link", "options": "Maintenance Visit", "width": 180},
+        {"fieldname": "date", "label": frappe._("Дата"), "fieldtype": "Date", "width": 110},
+        {"fieldname": "customer", "label": frappe._("Клієнт"), "fieldtype": "Data", "width": 180},
+        {"fieldname": "item_code", "label": frappe._("Верстат"), "fieldtype": "Link", "options": "Item", "width": 150},
+        {"fieldname": "service_person", "label": frappe._("Виконавець"), "fieldtype": "Data", "width": 150},
+        {"fieldname": "work_done", "label": frappe._("Виконані роботи"), "fieldtype": "Data", "width": 350},
     ]
     names = frappe.get_all("Maintenance Visit Purpose", filters={"serial_no": filters.serial_no}, pluck="parent")
     if not names:

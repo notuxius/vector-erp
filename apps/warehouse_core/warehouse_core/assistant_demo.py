@@ -38,7 +38,7 @@ def seed():
     frappe.db.get_value("Company", COMPANY, "name", for_update=True)
     for role in READERS:
         if not frappe.db.exists("Role", role):
-            frappe.throw(f"Для навчальної бази знань спочатку налаштуйте роль {role}.")
+            frappe.throw(frappe._("Для навчальної бази знань спочатку налаштуйте роль {0}.").format(role))
     created = kept = 0
     for filename in ("catalog.json", "examples.json"):
         for entry in json.loads((CONTENT / filename).read_text("utf-8")):

@@ -4,8 +4,7 @@
     const setupPaging = list.setup_paging_area;
     const getCount = list.get_count_str;
     const count = new Intl.NumberFormat(frappe.boot.lang);
-    const uk = frappe.boot.lang === "uk";
-    const totalLabel = total => uk ? `Усього записів: ${count.format(total)}` : `Total records: ${count.format(total)}`;
+    const totalLabel = total => __("Total records: {0}", [count.format(total)]);
     let subscribedList;
 
     list.setup_paging_area = function () {
@@ -30,7 +29,7 @@
         if (!rows.length) return "";
         if (this.count_without_children) return nativeCount;
         if (rows.length === total) return totalLabel(total);
-        return uk ? `Показано 1–${count.format(rows.length)} із ${count.format(total)}` : `Showing 1–${count.format(rows.length)} of ${count.format(total)}`;
+        return __("Showing 1–{0} of {1}", [count.format(rows.length), count.format(total)]);
     };
 
     function setupStockCounts() {
@@ -45,7 +44,7 @@
             if (!summary.length) {
                 summary = $('<p class="vector-stock-row-count text-muted px-3 mb-0" role="status">').insertBefore(more);
             }
-            const shown = uk ? `Показано записів: ${count.format(loaded)}` : `Records shown: ${count.format(loaded)}`;
+            const shown = __("Records shown: {0}", [count.format(loaded)]);
             summary.text(loaded ? (more.hasClass("hidden") ? totalLabel(loaded) : shown) : "").toggle(loaded > 0);
         };
         dashboard.render.vectorRowCount = true;

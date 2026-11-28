@@ -1,0 +1,124 @@
+{
+ "doctype": "DocType",
+ "name": "Loyalty Transaction",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "allow_rename": 0,
+ "field_order": [
+  "company",
+  "card",
+  "event_type",
+  "amount",
+  "receipt_type",
+  "receipt",
+  "sale",
+  "earn_rate",
+  "basis",
+  "quantities",
+  "event_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "card",
+   "label": "Loyalty Card",
+   "fieldtype": "Link",
+   "options": "Loyalty Card",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "event_type",
+   "label": "Loyalty Event",
+   "fieldtype": "Select",
+   "options": "Earn\nReverse Earning\nCancel Earning\nRestore Earning",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "Bonus Amount",
+   "fieldtype": "Currency",
+   "options": "UAH",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "receipt_type",
+   "label": "Receipt Type",
+   "fieldtype": "Link",
+   "options": "DocType",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt",
+   "label": "Receipt",
+   "fieldtype": "Dynamic Link",
+   "options": "receipt_type",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sale",
+   "label": "Original Loyalty Transaction",
+   "fieldtype": "Link",
+   "options": "Loyalty Transaction",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "earn_rate",
+   "label": "Earning Rate",
+   "fieldtype": "Percent",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "basis",
+   "label": "Earning Basis",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantities",
+   "label": "Returned Quantities",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "event_key",
+   "label": "Loyalty Event Key",
+   "fieldtype": "Data",
+   "unique": 1,
+   "hidden": 1,
+   "reqd": 1,
+   "read_only": 1
+  }
+ ],
+ "autoname": "hash",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1
+  }
+ ]
+}

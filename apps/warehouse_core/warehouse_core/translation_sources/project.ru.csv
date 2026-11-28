@@ -1,0 +1,1114 @@
+ УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки., ВНИМАНИЕ: есть заказы с послеоперационным счетом полуфабрикатов; они не включены и требуют отдельной проверки.
+. Запаси — поточний стан.,Запасы — текущее состояние.
+3 місяці,3 месяца
+A linked invoice combines orders or contains unallocated items.,Связанный счёт сочетает заказы или содержит нераспределенные предметы.
+A linked invoice has incomplete revenue or stock cost data.,Соблюдаемая фактура имеет неполные данные о доходах или расходах акций.
+A payout with the same reference and waybill already has different values.,Платеж с той же референцией и waybill уже имеет разные значения.
+A serial-tracked item must be packed in whole units.,Серийно отслеженный элемент должен быть упакован в целые единицы.
+API-ключ,API-ключ
+Administration,Администрирование
+All Warehouses,Все склады
+All Warehouses,Все склады,Warehouse
+All apps,Все приложения
+Animations are on by default unless your system requests reduced motion. Your choice applies immediately in this browser. Button hover effects stay active.,"Анимации работают по умолчанию, если ваш систем не требует сокращенного движения. Ваш выбор применяется сразу в этом браузере."
+App Name,Название приложения
+"App Name must be lowercase, with hyphens instead of spaces or punctuation.",Название приложения должно быть в нижнем регистре. Используйте дефисы вместо пробелов и знаков препинания.
+Appearance,Вид,Page action
+Appearance,Внешний вид
+Applies immediately for you in this browser.,Применяется непосредственно для вас в этом браузере.
+Apply Quantity,Применять количество
+Ask {0}…,Спросите {0}…
+Automation Mode,Режим автоматизации
+Automation Settings,Настройки автоматизации
+Available to Return,Доступно к возврату
+Awaiting Payout,Ожидание платежа
+Bank Statement Reference,Положение о банковской декларации
+Barcode or Serial Number,Баркод или серийный номер
+COD Reconciliation,Сверка наложенных платежей
+COD Settlement,Расчёт по наложенному платежу
+COD Settlements,Расчёты по наложенным платежам
+CSV Order Data,CSV Данные заказа
+Cancel and amend this direct cost to record a correction.,Отменить и изменить эту прямую стоимость для записи коррекции.
+Change Language,Изменить язык
+Change Packing Quantity,Изменить количество к упаковке
+Channel Name,Название канала
+Checked At,Проверяем на
+Checked By,Проверяем по
+Choose a CSV channel for this import.,Выберите канал CSV для этого импорта.
+Choose a NovaPay CSV of at most 500 KB.,Выберите CSV NovaPay с максимальным объемом до 500 КБ.
+Choose a separate warehouse for goods awaiting inspection.,"Выберите отдельный склад для товаров, ожидающих проверки."
+Choose a submitted Sales Order for this direct cost.,Выберите поставленный заказ по продаже за эту прямую стоимость.
+Choose a submitted UAH sales invoice for payment verification.,Выберите представленный счёт продажи UAH для проверки платежа.
+Choose a submitted delivery with a valid Nova Poshta waybill and its linked UAH sales invoice.,Выберите поставленную доставку с валидным билетом Nova Poshta и его связанным с ней счетом продаж UAH.
+Choose a submitted delivery without a waybill.,Выберите поставленную доставку без билета.
+Choose an active selling price list.,Выберите активный список цен на продажу.
+Choose an active warehouse for this company.,Выберите активный склад для этой компании.
+Choose an enabled System Manager for scheduled imports.,Выберите активированный системный менеджер для запланированных импортов.
+Choose an enabled user for scheduled imports.,Выберите уполномоченного пользователя для запланированного импорта.
+Choose an import start date that is today or earlier.,"Выберите дату начала импорта, которая является сегодня или ранее."
+Choose an open line in this packing session.,Выберите открытую линию в этой сессии упаковки.
+Choose an open submitted sales order.,Выберите открытый представленный заказ по продажам.
+Choose an open submitted work order.,Выберите открытый представленный заказ работы.
+Choose an original submitted Delivery Note.,Выберите оригинальную запись доставки.
+Choose restocking or inspection for these goods.,Выберите реставрацию или инспекцию на эти товары.
+Close app dock,Приложение Док
+Collapse sidebar,Раскол страницы
+Commerce Channel,Канал торговли
+Commerce Channels,Торговые каналы
+Commerce Order,Заказ из канала торговли
+Commerce Order Inbox,Торговые заказы Inbox
+Complete the packing scans before preparing a delivery.,Заполните сканирование упаковки перед подготовкой доставки.
+Configure a Prom.ua channel and read-only seller token.,Настройка Prom.ua канала и токен-продавца.
+Configure an enabled monobank account for this company.,Настройка аккаунта в монобанке для этой компании.
+Confirm COD Reconciliation,Подтверждение согласия
+Confirm that you compared the latest source data with the linked Sales Order.,"Потвърдите, что вы сравнили последние источничные данные с связанным заказом продаж."
+Confirmed At,подтверждается в
+Confirmed By,подтверждается от
+Contribution After Recorded Costs,Взносы после зафиксированных расходов
+Contribution Margin,Маргинальный вклад
+Conversation ID,Идентификация разговора
+Correct COD Terms,Правильные условия кода
+Correct NovaPay Payout,Правильный платеж NovaPay
+Correction Reason,коррекция причина
+Correction noted as {0}. Previous values were {1}.,Коррекция отмечается как {0}Предыдущие ценности были {1}.
+Cost Reference,Стоимость ссылки
+Could not open the sidebar editor. Please refresh the page.,"Вы не можете открыть страничный редактор. пожалуйста, обновляйте страницу."
+Could not save overview shortcuts in this browser.,Нельзя сохранить обзорные сокращения в этом браузере.
+"Create a new channel to change the order source, company, or warehouse.","Создайте новый канал, чтобы изменить источник заказа, компанию или склад."
+Create a new channel to change this messaging account.,"Создайте новый канал, чтобы изменить этот счет сообщения."
+Create a new monobank account to change the company.,"Создайте новый монобанковский счет, чтобы изменить компанию."
+Credit Settled,Кредит распределен
+Ctrl+Enter — новий рядок,Ctrl+Enter — новый строк
+Customer Messages,Послания клиента
+DM542,DM542
+Daily Dispatch List,Ежедневный список отгрузок
+Delivery Draft,План доставки
+Direct Cost Type,Тип прямых затрат
+Direct costs are included when submitted for this order.,Включены прямые расходы при подаче на этот заказ.
+Discard Commerce Draft,Дискард торгового плана
+Discard or cancel the Sales Order before resolving a marketplace cancellation.,Отменить или отменить Заказ о продаже до решения отмены рынка.
+Discard the draft and reopen scans? The scan history will be kept.,Откройте проект и снова открывайте сканирование? история сканирования будет сохранена.
+Discard this unsubmitted Sales Order so you can process the latest source data?,"Отменить этот несанкционированный заказ продаж, чтобы вы могли обрабатывать последние источничные данные?"
+Dispatched,Переданный
+Dock,Док
+Domains,Доменные
+Draft Created,Проект создан
+ERP відхилила звернення.,ERP отклоняет зверство.
+ERPNext Integrations,Интеграции Вектор ERP
+Enable Agent Access,Доступ агента
+Enable COD Reconciliation,Умение согласования COD
+Enable COD Reconciliation in Automation Settings.,Удаление COD в настройках автоматизации.
+Enable Commerce,Способствует торговле
+Enable Customer Messaging,Позволяет клиентам сообщение
+Enable Payment Verification,Возможность проверки платежей
+Enable Return Intake,Возможность возвращения
+Enable Return Intake in Automation Settings.,Возможность возвращения в настройки автоматизации.
+Enable agent access in Automation Settings.,Доступ агента в настройках автоматизации.
+Enable manufacturing material planning before preparing a request.,Возможность планирования производства материалов перед подготовкой запроса.
+Enable payment verification in Automation Settings.,Уверенность платежей в настройках автоматизации.
+Enable the commerce channel before processing orders.,Включите торговый канал перед обработкой заказов.
+English,English
+Enter a correction reason of up to 500 characters.,Введите коррекционную причину до 500 символов.
+Enter a direct cost greater than zero.,Введите прямую стоимость выше нуля.
+Enter a packing quantity within the outstanding quantity.,Введите количество упаковки в пределах выдающегося количества.
+Enter a valid monobank invoice ID.,Введите валидный идентификатор счета монобанка.
+Enter a valid record reference.,Введите валидную запись.
+Enter an invoice or payout reference for this cost.,Введите счета или платежную ссылку на эту стоимость.
+Enter the bank statement reference used to verify the payout.,"Введите ссылку на банковскую декларацию, используемую для проверки платежа."
+Enter the expected payout amount and fee in UAH.,Введите ожидаемую сумму оплаты и сборы в UAH.
+Enter the monobank merchant token.,Введите токен торговца монобанком.
+Enter — надіслати,Вход — отправленный
+Expand sidebar,Расширение страниц
+Expected COD Amount,Ожидаемая сумма COD
+Expected Payout Fee,Ожидаемые платежные платежи
+Expected Production,Ожидаемый выпуск
+External Order ID,Идентификация внешнего заказа
+Failed to save,Не удалось спасти
+Fetch Prom.ua Orders,Фетч Prom.ua Заказания
+Finished Goods,Готовая продукция
+Finished Goods,Готовая продукция,Warehouse
+"Fit width to the widest text, up to the selected maximum","Подходит ширина к широчайшему тексту, до выбранного максимального"
+Flow,Flow
+Flow Settings,Настройки Flow
+Frappe Studio,Студия Frappe
+Goods In Transit,Товары в пути
+Goods In Transit,Товары в пути,Warehouse
+Guest,Гость
+Import Changes Since (UTC),Изменения в импорте с (UTC)
+Import Checkpoint,Ввоз Checkpoint
+Import Issue,Проблема импорта
+Import NovaPay CSV,Использование NovaPay CSV
+Import Orders,Импортные заказы
+Import Orders from CSV,Импортные заказы из CSV
+Import Prom.ua Orders Automatically,Импорт Prom.ua Заказать автоматически
+Import User,Импорт пользователя
+"Import at most 2,000 NovaPay payout rows at a time.",Импортируйте более 2000 рядков платежей NovaPay одновременно.
+Import the original payout before correcting it.,"Импортируйте первоначальный платеж, прежде чем его исправить."
+Imported {0} payouts. Duplicates skipped: {1}.,Импортирован {0} Повторные выплаты. дублированные пересеченные: {1}.
+Inspection,Инспекция
+Interface animations,Анимации интерфейса
+Invalid NovaPay payout on CSV line {0}.,Инвалид NovaPay Pay on CSV Line {0}.
+Invoice Balance Due,Счет баланс должен быть
+Keep at least one item in this shipment.,Сохраняйте хотя бы один товар в этом отправлении.
+Keep the import start date after the first scheduled import.,Сохраняйте дату начала импорта после первого запланированного импорта.
+Knowledge Access Role,Роль доступа к знаниям
+Knowledge Access User,Знание доступа пользователя
+Knowledge Article,Статья базы знаний
+Knowledge Attachment,Знание присоединения
+Knowledge Base,База знаний
+Knowledge Editor,Знаний редактор
+Knowledge Publisher,Издатель знаний
+Knowledge Query Log,Знание Query Log
+"Language, timezone and notification preferences.","Язык, часовой пояс и уведомления."
+Last Successful Import,Последний успешный импорт
+Last Tracking Attempt,Последний поисковой попыт
+Legal,Legal
+Legal,Legal,Print Settings
+Locale,Язык и регион
+Machine Assembly Installation,Машины монтаж монтаж
+Machine Service History,История обслуживания станка
+Manufacturing Material Planning,Планирование производства материалов
+Mark Source Change Reviewed,Марк Источник Изменение Reviewed
+Marketplace Commission,Комиссия по рынку
+Material Planning,Планирование материалов
+Maximum sidebar width (px),Максимальная ширина боковой ленты (px)
+Maximum: {0} px · Current: {1} px,Максимальный : {0} px · текущий: {1} px
+Merchant API Token,Торговый токен API
+Messaging Channel,Канал сообщений
+Messaging Channels,Каналы сообщений
+Messaging Provider,Послание провайдер
+Monobank Account,Счет Monobank
+Monobank Accounts,Счет Monobank
+Monobank Invoice ID,Монобанк счета ID
+Monobank could not verify this invoice ID. Check the account and try again.,Monobank не смог проверить этот идентификатор счета. проверите счет и попробуйте снова.
+Monobank returned an invalid payment status.,Monobank вернул недействительный статус оплаты.
+MoySklad ID,Идентификация MoySklad
+Needs Review,Рецензия нужны
+Net Invoiced Revenue,Чистый счетенный доход
+New App,Новое приложение
+No COD delivery is registered for this waybill.,Никакой COD доставки не зарегистрировано для этого waybill.
+No Invoice Balance Due,Нет баланса счетов
+No Linked Invoice,Нет связанных счетов
+No matching apps found,Приложения по запросу не найдены
+No purchase shortage is due for this work order.,Никакой недостаток покупки не обусловлен этим рабочим заказом.
+No records found,Никаких записей не найдено
+NonCash,Непокупка
+Nova Poshta Settings,Настройки Новой почты
+Nova Poshta Shipment,Отправление Новой почты
+NovaPay CSV File,Файлы CSV
+NovaPay Payout,Выплата NovaPay
+Only an unsubmitted commerce draft can be discarded.,Можно отменить только несубъективный торговый проект.
+Only an unsubmitted delivery draft can be reopened.,Можно открыть только неопределенный проект доставки.
+Only matching payouts awaiting review can be confirmed.,Можно подтвердить только соответствующие платежи в ожидании обзора.
+Open Credit Note,Открытая кредитная запись
+Open Delivery Note,Открытая доставка нота
+Open Flow,Открыть Flow
+Open Linked Invoice,Открытые связанные счеты
+Open Stock Return,Возвращение открытых акций
+Open the app dock,Откройте приложение Dock
+Operations Overview,Обзор работы
+Order Accepted,Заказ принят
+Order Direct Cost,Прямые затраты по заказу
+Order Direct Costs,Заказать прямые расходы
+Order Item,Заказ предмета
+Order Profitability,Рентабельность заказа
+Order Readiness,Готовность к отгрузке
+Order Source,Источник заказа
+Order Source Data,Заказать источник данных
+Orders in Last Import,Заказ в последнем импорте
+Orders in the inbox: {0},Заказания в Inbox: {0}
+Original Delivery Note,Оригинальное Доставка Нота
+PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та повертають статтю до чернетки. Перевірте текст перед публікацією. Скановані зображення не розпізнаються.,PDF/DOCX/XLSX/TXT добавляют витягнутий текст сюди и повертают статтю до чернетки. Переверите текст перед публикацией. Сканированные изображения не разпизнаются.
+Pack Order,Упаковать заказ
+Packaging,упаковка
+Packed {0} × {1} {2}.,упакован {0} × {1} {2}.
+Packing,Упаковка
+Packing Progress,Ход упаковки
+Packing Quantities,Количество к упаковке
+Packing Scan History,История сканирования при упаковке
+Packing Session,Сеанс упаковки
+Packing Sessions,Сеансы упаковки
+Packing is available to warehouse staff.,Упаковка доступна сотрудникам склада.
+Packing is locked after the delivery draft is prepared.,Упаковка блокируется после создания черновика отгрузки.
+Payment Evidence,Подтверждение оплаты
+Payment Processing,Обработка платежей
+Payment Verified,Платеж проверен
+Payout Corrections,Платежные корректировки
+Payout Date,Дата оплаты
+Payout Fee,Платежные платежи
+Payout Gross,Платеж Gross
+Payout Net,Платеж в сети
+Payout Reference,Референт платежей
+Pin to Overview,Пин к обзору
+Pinned,Закреплено
+Pinned,Закреплено,Overview navigation
+Platform,Платформа
+Post a Sales Invoice for this order to see its profitability.,"Поставьте счета по продажам для этого заказа, чтобы увидеть его прибыльность."
+Preferences,Настройки
+Prepare Credit Note,Подготовьте кредитную запись
+Prepare Delivery Draft,Подготовка проекта доставки
+Prepare Draft Order,Подготовка проекта заказа
+Prepare Material Request,Подготовка материала запроса
+Prepare Nova Poshta Draft,Подготовка нового проекта Poshta
+Prepare Stock Return,Подготовка к возврату акций
+Processed By,Обработка с
+Prom.ua,Пром.ua
+Provider Account ID,Идентификация учетной записи провайдера
+Provider Status,Статус поставщика
+Quantity in Stock Units,Количество в акционерных единицах
+Read the CSV template and check the file format.,Прочитайте шаблон CSV и проверите формат файла.
+Ready to Dispatch,Готовы к выпуску
+Receive Return,Получить возвращение
+Receiving Warehouse,Получить склад
+Record Scan,Сканирование рекордов
+Recorded Direct Costs,Регистрируемые прямые расходы
+Records shown: {0},Показано записей: {0}
+Refresh COD Tracking Automatically,Открытие COD автоматически отслеживается
+Refund or Allocation Pending,Возврат или выделение на долг
+Register COD Delivery,Регистрация COD Delivery
+Register this delivery for COD reconciliation first.,Регистрируйте эту доставку для COD примирения в первую очередь.
+Reopen Scans,Открыть сканирование
+Request Key,Запрошенный ключ
+Restock,Реставрация
+Resume Packing,Продолжить упаковку
+Return,Возврат
+Return,Назад,Navigation
+Return Disposition,Возвращение распоряжения
+Return Intake,Приём возврата
+Return Intake Queue,Очередь приёма возвратов
+Return Progress,Возвращение прогресса
+Return Reason,Причина возврата
+Return Scan History,История сканирования возвращения
+Return availability changed. Review the scanned items.,Изменена доступность возвращения. пересмотреть сканированные предметы.
+Return to MTech ERP,Возвращение к MTech ERP
+Review Invoice Links,Рецензия на счета ссылки
+Review Reason,Обзор причины
+Review Signature,Обзор подписки
+Review the existing credit draft for this invoice first.,Сначала пересмотрите существующий кредитный проект на эту счётку.
+Review the latest source order in Commerce before submitting this Sales Order.,"Проверьте последний источник заказа в торговле, прежде чем отправить этот заказ по продаже."
+Review the linked invoices in Accounting before issuing a credit.,Проверьте связанные счеты в бухгалтерском учете перед выдачей кредита.
+Review the order's linked invoices before calculating profitability.,Проверьте связанные счеты заказа перед расчетом прибыльности.
+Reviewed At,Ревизированы в
+Reviewed By,Рецензировано по
+Run Automatic Order Rule,Правило автоматического заказа
+SBR16UU,SBR16UU
+SERVO-1,SERVO-1
+SHA-256,SHA-256
+Sales Order invoice found. Review its credit manually.,Продажа заказа счета найдена. пересмотреть его кредит вручную.
+Scan Package Items,Сканирование пакетов
+Scan Return Waybill,Сканирование Return Waybill
+Scan Returned Items,Сканирование возвращенных предметов
+Scan Serial Number,Сканирование серийного номера
+Scan or enter an item barcode or serial number.,Сканировать или ввести бар-код или серийный номер.
+Scan the individual serial number for this item.,Сканирование индивидуального серийного номера для этого элемента.
+Scan the received goods before preparing a return.,Сканировать полученные товары перед подготовкой возвращения.
+Scheduled imports require a Prom.ua channel.,Планированный импорт требует Prom.ua канала.
+Scroll down,Скачать Down
+Scroll left,Прокрутить влево
+Scroll right,Прокрутить вправо
+Select a company and scan a valid 14-digit waybill.,Выберите компанию и сканируйте валидную 14-цифровую ленту.
+Select a company first.,Выберите компанию в первую очередь.
+Seller API Token,Продавцы API Token
+Set a source warehouse for every purchased component.,Настройка источника для каждого приобретенного компонента.
+Settings,Настройки
+Shipment Cancelled,Судно отменено
+Show Exceptions Only,Покажите исключения только
+Show each step separately,Показывать каждый шаг отдельно
+Showing 1–{0} of {1},Показано 1–{0} из {1}
+Source Cancelled,Источник отменено
+Source Work Order,Источник трудового порядка
+Start Packing,Начать упаковку
+Stock Return,Акции возвращаются
+Stores,Складские запасы
+Stores,Складские запасы,Warehouse
+Studio,Студия
+Submit the Delivery Note before preparing a waybill.,Поставьте запись доставки перед подготовкой билета.
+Submit the stock return before preparing a credit note.,Представьте возврат акций перед подготовкой кредитной ноты.
+Suggest,Предложение
+TRAIN-CNC-1325,TRAIN-CNC-1325
+Telegram,Телеграмма
+That scan would exceed the quantity left to pack.,"Этот сканирование превысило бы количество, оставшееся для упаковки."
+The NovaPay CSV contains no payout rows.,NovaPay CSV не содержит платежных строк.
+The channel changed during retrieval. Run the import again.,Канал изменился во время восстановления. запустить импорт снова.
+The credit draft must match the received goods.,Кредитный проект должен соответствовать полученным товарам.
+The delivery serial numbers must match the packing scans.,Серийные номера доставки должны соответствовать сканерам упаковки.
+The expected payout must be positive and the fee cannot exceed it.,"Ожидаемая выплата должна быть положительной, а плата не может превышать ее."
+The payment account changed during verification. Run the check again.,"Счет оплаты изменился во время проверки, проверка снова проходит."
+"The provider reference, amount, or currency does not match the ERP invoice.","Референт, сумма или валюта поставщика не соответствуют счету ERP."
+The received quantity exceeds what can be credited on the linked invoice.,"Полученная сумма превышает то, что может быть кредитовано на связанном счету."
+The registered COD amounts exceed the sales invoice total.,Зарегистрированные суммы COD превышают общий объем продаж.
+The return draft must match the scanned receipt.,Проект возвращения должен соответствовать сканируемому поступлению.
+The sales order changed. Check the packing quantities.,"Продажа изменилась, проверьте количество упаковки."
+The selling price list must use the company currency.,В продажном ценовом списке должна быть использована валюта компании.
+The source order changed again. Reload it and review the latest version.,Источник заказа снова изменился. перезагрузить его и пересмотреть последнюю версию.
+The stock return draft has already been prepared.,На сегодняшний день проект акций уже подготовлен.
+The waybill did not identify one delivery. Select the original Delivery Note.,Уведомление о доставке не идентифицировало одной доставки. Выберите оригинальную запись доставки.
+There are no open return scans to undo.,Открытых сканировок возвращения в undo нет.
+There are no packing scans to undo.,Не существует сканирования упаковки для undo.
+This account is limited to the Vector agent API.,Этот аккаунт ограничен API вектора агента.
+This barcode does not match a packable item.,Этот баркод не соответствует упакованному предмету.
+This barcode has no valid stock unit conversion.,Этот баркод не имеет действительной конверсии акций.
+This channel is not in Automatic mode. Prepare a draft for review.,Этот канал не находится в режиме Автоматический. Подготовить проект для обзора.
+This delivery already has a COD registration with different terms.,Эта доставка уже имеет регистрацию COD с разными условиями.
+This delivery has no items available for scan-to-return.,"Данная доставка не содержит предметов, доступных для сканирования-назад."
+This delivery must match the confirmed packing session.,Эта доставка должна соответствовать подтвержденной сессии упаковки.
+This item is outside the packing plan for this warehouse.,Этот товар находится за пределами плана упаковки для этого склада.
+This order has no stock items to pack at this warehouse.,"У этого заказа нет запасных предметов, которые можно упаковать в этом складе."
+This provider invoice is linked to another ERP invoice.,Данная счета поставщика связана с другой счетом ERP.
+"This scan does not match an item, serial number, or quantity eligible for return.","Данное сканирование не соответствует предмету, серийному числу или количеству, подлежащему возврату."
+This serial number has already been packed.,Этот серийный номер уже упакован.
+This serial number has already been scanned for return.,Этот сериальный номер уже скенирован для возвращения.
+This serial number is unavailable or reserved for another order line.,Этот серийный номер недоступен или резервирован для другой линии заказа.
+This warehouse does not have enough available stock for those scans.,Этот склад не имеет достаточного количества наличных запасов для этих сканировок.
+This waybill is already registered to another delivery.,Этот waybill уже зарегистрирован на другую доставку.
+Total received for {0} is {1} {2}.,В общей сложности получается для {0} Это {1} {2}.
+Total records: {0},Всего записей: {0}
+Uncertain,Неопределенный
+Undo Last Scan,Последнее сканирование
+Undo scans before reducing the quantity below what was packed.,"Undo сканируют, прежде чем уменьшить количество ниже того, что было упаковано."
+Unpin from Overview,Unpin из обзора
+Upload a CSV with exactly one corrected payout row.,Загрузить CSV с одним корректированным платежным строком.
+Use Suggest mode to review imported Prom.ua orders.,Используйте режим предложения для пересмотра импортируемых заказов Prom.ua.
+Use a dedicated Vector Agent account.,Используйте специальный векторный агент.
+Use the Vector CSV template and paste up to 500 item rows.,Используйте шаблон Vector CSV и поместите до 500 строк элементов.
+"Use the columns reference, waybill, paid_on, gross, fee, net in that order.","Используйте ссылку на колонны, waybill, paid_on, грубый, налог, сеть в этом порядке."
+Use the standard Delivery Note for batch-tracked items.,Используйте стандартную запись доставки для отслеживаемых предметов.
+Vector CSV,Вектор CSV
+Vector ERP,Вектор ERP
+Vector Message,Сообщение Вектор ERP
+Vectoria AI Assistant,ИИ-помощница Вектория
+Vectoria Feedback,Вектория Feedback
+Vectoria is paused.,Вектория приостановлена.
+Vectoria uses the articles you can access to explain how to work in Vector ERP. You can also ask about stock. Use /usage to see how many questions you have left and when you can ask again.,"Vectoria использует статьи, к которым вы можете получить доступ, чтобы объяснить, как работать в Vector ERP. Вы также можете спросить о запасе. Используйте /используйте, чтобы увидеть, сколько вопросов вы оставили и когда вы можете спросить снова."
+Vectoria ✦ AI-assistant,Вектория ✦ ИИ-помощница
+Verification Status,Проверка статуса
+Verify Monobank Payment,Проверьте платеж Monobank
+Viber,Вибер
+Warehouse Core,Склад
+Warehouse Operation Log,Операционный журнал складов
+Waybill,ТТН
+Webhook Verification Token,Webhook Verification Токен
+WhatsApp requires a phone number ID and webhook verification token.,WhatsApp требует идентификатора номера телефона и токена верификации webhook.
+Work In Progress,Незавершённое производство
+Work In Progress,Незавершённое производство,Warehouse
+Your account cannot read this module.,Ваш аккаунт не может прочитать этот модуль.
+{0} ({1} КБ),{0} ({1} КБ)
+{0} · {1} · Редакція {2} · {3},{0} · {1} · Редакция {2} · {3}
+{0} · редакція {1},{0} · редакция {1}
+{0} місяців,{0} Месяц
+{0}: вкажіть додатне {1}число.,{0}Укажите дополнительное {1}число.
+· Дані в межах вашого доступу,· Данные в пределах вашего доступа
+· Результатів на сторінці:,· Результаты на странице:
+Є аванс; рахунок не виставлено,Есть аванс; счет не выдан
+Є виробнича потреба,Есть потребность в производстве
+Є вільний залишок,Есть свободный остаток.
+Є повернення — перевірте товар і кошти,Есть возвращение — проверьте товар и средства
+Є фізично,Это физически
+Ідентифікатор навчального сценарію зайнятий іншим записом.,Идентификатор учебного сценария занят другим записью.
+Ідентифікатор статті не можна змінювати.,Идентификатор статьи нельзя менять.
+Ідентифікатор файлу не можна змінювати.,Идентификатор файла нельзя менять.
+Ім’я,Имя «Я»
+Інструкції,Инструкции
+"Інструкції, товари та внутрішні правила. Тут відображаються лише матеріали, до яких ви маєте доступ.","Инструкции, товары и внутренние правила. Здесь отображаются только материалы, к которым вы имеете доступ."
+Інший документ ще обробляється. Повторіть завантаження за кілька секунд.,Другой документ еще обрабатывается. Повторите загрузку за несколько секунд.
+Інші склади,Другие склады
+Історію встановлення вузлів не можна видаляти.,Историю установки узлов нельзя удалить.
+Історія вузлів,История узлов
+Історія заміни,История замены
+Автора статті не можна змінювати.,Автор статьи не может быть изменен.
+Аналіз Codex,Анализ Codex
+Аналіз має містити від 1 до 8000 символів.,Анализ должен содержать от 1 до 8000 символов.
+База знань,База знаний
+Без дати,Без даты
+Без післяплати. Оголошена вартість у гривнях; вага в кілограмах.,Без послеплаты. Объявленная стоимость в гривнях; вес в килограммах.
+Бракує,Не хватает
+Бракує товару,Не хватает товара
+Бухгалтерія,Бухгалтерия
+В архіві,В архиве
+"Вага, кг","Вес, кг"
+"Вартість доставки, грн","Стоимость доставки, грн"
+Вартість запасів,Стоимость запасов
+Вартість запасів за складами,Стоимость запасов по складам
+Ваше повідомлення,Ваше сообщение
+Ваші надіслані звернення та їхні поточні статуси.,Ваши отправленные обращения и их текущие статусы.
+Верстат,Верстат
+Верстат TRAIN-CNC-1325,Верстат TRAIN-CNC-1325
+Верстат або серійний вузол має бути складським товаром із серійним обліком.,Верстат или серийный узл должен быть сложным товаром с серийным вычислением.
+Верстат і вузол мають бути різними серійними записами.,Верстат и узл должны быть разными серийными записями.
+Верстат і вузол мають належати компанії встановлення.,Верстат и узл должны принадлежать компании установки.
+Верстат із серійним обліком,Верстат с серийным счетом
+Версія вебчату: {0},Версия веб-чата: {0}
+Ви,Вы
+Виберіть компанію та серійний номер верстата.,Выберите компанию и серийный номер верстата.
+Виберіть компанію.,Выберите компанию.
+Виберіть конкретні робочі ролі. Адміністратори та видавці вже мають доступ.,Выберите конкретные рабочие роли. Администраторы и издатели уже имеют доступ.
+"Виберіть місто, відділення та контакт із довідника Нової пошти.","Выберите город, отдел и контакт из руководства Новая почта."
+Виберіть платника та спосіб оплати доставки.,Выберите платника и способ оплаты доставки.
+"Виберіть проведене відвантаження без ТТН, яке не є поверненням.","Выберите выполненное отгрузку без ТТН, которое не является возвратом."
+Вибраний {0} не знайдено серед доступних записів.,Выбранный {0} Не найдено среди доступных записей.
+Вибрані файли,Выбранные файлы
+Вибрати,Выберите
+Вибрати відділення,Выберите отделение
+Вибрати відправника,Выберите отправителя
+Вибрати контакт,Выберите контакт
+Вибрати місто,Выберите город
+Вибір лінзи,Выбор линзы
+Вид,Вид
+Видалити файл {0},Удалить файл {0}
+Видаткова накладна,Расходная накладная
+Виконавець,Исполнитель
+"Виконано — усі необхідні умови виконані, переважно товар відвантажено й повністю оплачено. За наявності повернення перевірте повернення товару та коштів. Погашення рахунків може включати залік або списання; відсутність документа повернення не підтверджує відсутність звернення клієнта. Ця перевірка не завершує замовлення автоматично.","выполнено - все необходимые условия выполнены, преимущественно товар отгружен и полностью оплачен. При наличии возврата проверьте возврат товара и средств. Отключение счетов может включать счет или переписку; отсутствие документа возврата не подтверждает отсутствие обращения клиента. Эта проверка не завершает заказ автоматически."
+Виконані роботи,выполненные работы
+Виплати,выплаты
+Випущено,выпущен
+Виробниче замовлення,Производитель заказа
+Виробничих замовлень,Производительские заказы
+Виробничі замовлення,Производственные заказы
+Виробничі плани,Производительские планы
+Вирішено,Решены
+Виставлені рахунки погашено; решта не виставлена,Выставленные счета погашены; остальные не выставлены
+Витягнуто символів,Вытянуты символы
+Вкажіть 14-значну ТТН з кабінету перевізника.,Введите 14-значную ТТН из кабинета перевозчика.
+Вкажіть ТТН або підтвердьте її відсутність.,Введите ТТН или подтвердите ее отсутствие.
+Вкажіть назву до 180 символів і текст до 100 000 символів.,Введите название до 180 символов и текст до 100 000 символов.
+Вкажіть назву та збережіть чернетку. Потім завантажте PDF/DOCX/XLSX/TXT — текст буде додано автоматично для перевірки.,Введите название и сохраните чертеж. Затем завантажте PDF/DOCX/XLSX/TXT — текст будет добавлен автоматически для проверки.
+Вкажіть причину зняття.,Укажите причину снятия.
+Вкажіть справжню 14-значну ТТН.,Покажите настоящий 14-значный ТТН.
+Вкладення,Вклад
+Вкладення недоступне.,Вклад недоступен.
+Включити прострочені,Включить простроченные
+Вміст файлу,Включение файла
+Внутрішні правила,Внутренние правила
+Внутрішній аналіз,Внутренний анализ
+Встановити вузол,Установить узел
+Встановлення,Установление
+Встановлення зафіксував,Установление зафиксировано
+Встановлено,Установлено
+Встановлені вузли,Установленные узлы
+Втрати процесу,Потеря процесса
+Вузол,Вузоль
+Вузол уже встановлено. Спочатку зафіксуйте його зняття.,Узл уже установлен. Сначала зафиксируйте его удаление.
+Вузол із серійним обліком,Узл с серийным вычислением
+Входи DM542,Вход DM542
+Відбиток запиту,Отсутствие запроса
+Відвантаження,Отгрузка
+Відвантаження до проведення,Отгрузки к проведению
+Відвантаження скасовано лише в ERP. Скасуйте ТТН окремо в кабінеті Нової пошти.,Скачать удалено только в ERP. Скачать ТТН отдельно в кабинете Новой почты.
+"Відвантаження, що потребують уваги","Отгрузки, требующие внимания"
+Відвантажено повністю,Отгружено полностью
+Відвантажено та виставлено рахунки,Отгружены и выставлены счета
+Відвантажено частково,Отгружен частично
+Відділення,Отделение
+Відділення відправника,Отделение отправителя
+Відділення отримувача,Отделение получателя
+Відкрити відвантаження,Открыть отгрузку
+Відкрити розділ →,Открыть раздел →
+Відповідальний,Ответственный
+Відправлення,Отправка
+Відправлення до,Отправление к
+Відправник,Отправник
+Відпустив(ла): ____________________ &nbsp;&nbsp; Отримав(ла): ____________________,Отпустил(а): ____________________ &nbsp;&nbsp; Получил(а): ____________________
+Вільний залишок,Свободный остаток
+Вільно від резервів,Свободно от резервов
+Габарити трубки,Габарит трубы
+Гарантійне звернення,Гарантийное обращение
+Готова допомогти,Готов помочь
+Готовність до відправлення,Готовность к отправке
+Готові запитання,Готовые вопросы
+Готові звернення,Готовые обращения
+Готую відповідь…,Готовый ответ...
+Графіки не об’єднують компанії з різними валютами.,Графики не объединяют компании с разными валютами.
+Графіки:,Графики :
+Група,Группа
+Група товарів,Группа товаров
+Далі,Далее
+Дані графіка,Данные графики
+Дані для гарантії,Данные для гарантии
+Дата,Дата
+Дата встановлення,Дата установки
+Дата встановлення не може передувати попередньому зняттю цього вузла.,Дата установки не может предшествовать предыдущему снятю этого узла.
+Дата встановлення обов’язкова й не може бути в майбутньому.,Дата установки обязательна и не может быть в будущем.
+Дата відправлення,Дата отправки
+Дата відправлення не може бути в минулому.,Дата отправки не может быть в прошлом.
+Дата зняття,Дата снятия
+Дата публікації,Дата публикации
+Де вказати серійний номер шпиндельного вузла під час часткового приймання?,Где указать сериальный номер шпиндельного узла во время частичного приема?
+Деталі операції,Детали операции
+Джерела,Источник
+Джерела та редакції,Источники и редакции
+Для бази знань використовуйте кнопку «Додати захищений файл» у статті.,Для базы знаний используйте кнопку «Добавить защищенный файл» в статье.
+Для вашої ролі немає доступних операційних показників.,Для вашей роли нет доступных операционных показателей.
+Для верстата виберіть товар із позначкою «Верстат із серійним обліком».,Для верстата выберите товар с обозначением «Верстат с серийным счетом».
+Для вузла виберіть товар із позначкою «Вузол із серійним обліком».,Для узла выберите товар с обозначением «Узол с серийным счетом».
+Для навчальної бази знань спочатку налаштуйте роль {0}.,Для учебной базы знаний сначала настроить роль {0}.
+"Для нової ТТН потрібне проведене відвантаження без ТТН, яке не є поверненням.","Для новой ТТН требуется проведено отгрузку без ТТН, которое не является возвратом."
+Для сервісного обслуговування верстата вкажіть серійний номер.,Для сервисного обслуживания верстата введите сериальный номер.
+Для іншої компанії створіть окремі налаштування.,Для другой компании создайте отдельные настройки.
+"До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.","До 5 файлов по 4 Мб. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."
+До 6 найновіших невирішених звернень усіх користувачів,До 6 последних нерешенных обращений всех пользователей
+До відправлення,До отправки
+До звернення можна додати до 5 файлів.,К обращению можно добавить до 5 файлов.
+До однієї статті можна додати не більше 10 файлів.,К одной статье можно добавить не более 10 файлов.
+"Додайте повідомлення, контекст або файл.","Добавьте сообщение, контекст или файл."
+Додайте файл розміром понад 0 байтів і до 4 МБ.,Добавьте файл размером свыше 0 байтов и до 4 Мб.
+Додано символів: {0}.,Добавлено символов: {0}.
+Додати захищений файл,Добавить защищенный файл
+Додати файли,Добавить файлы
+"Дозволені PDF, DOCX, XLSX, TXT та MD.","Допустимы PDF, DOCX, XLSX, TXT и MD."
+Дозволити використання тексту в ШІ,Допустить использование текста в ШИ
+Дозволяє передавати знайдені уривки до OpenAI. Вкладення не передаються. Без цієї позначки стаття доступна лише для локального перегляду та пошуку.,Это позволяет передавать найденные отклонения в OpenAI. Вклады не передаются. Без этой маркировки статья доступна только для локального просмотра и поиска.
+Документ,Документ
+Достатньо за розрахунком,Достаточно для расчета
+Доступ до бази знань надається лише через список доступу статті.,Доступ к базе знаний предоставляется только через список доступа статьи.
+Доступ можна надати лише активному працівнику.,Доступ может быть предоставлен только активному работнику.
+Доступ і публікація,Доступ и публикация
+Доступно за розрахунком,Доступно по расчету
+Діаметр посадки,Диаметр посадки
+Дія,Действие
+Живлення DM542,Жилье DM542
+Журнал ведеться автоматично.,Журнал проводится автоматически.
+З ERP · {0} · {1},с ERP {0} · {1}
+З чим допомогти?,С чем помочь?
+За цей період немає проведених документів.,За этот период нет проведённых документов.
+Завантаження графіків…,Загрузка графиков...
+Завантаження огляду…,Загрузка обзора...
+Завершення потребує перевірки повернень,Завершение требует проверки возвращения
+Завершену історію встановлення не можна скасувати.,Завершенную историю установки нельзя отменить.
+Закрити,Закрыть
+Закрити чат,Закрыть чат
+Закупівлі,Закупки
+Закупівлі за місяцями,Покупки за месяцы
+Закупівлі та очікувані надходження,Покупки и ожидаемые поступления
+Залишки та база знань,Залишки и база знаний
+"Залишки, інструкції з ERP і робочі процеси","Отзывы, инструкции по ERP и рабочие процессы"
+Залишок,Остаток
+Залишок DM542,Залишок DM542
+Залишок SBR16UU,Обыкновенный SBR16UU
+Залишок SERVO-1,Обыкновенный SERVO-1
+Замовлення,Заказ
+Замовлення до відвантаження,Заказы к отгрузке
+Замовлення до відправлення,Заказы к отправке
+Замовлення закрито — перевірте розрахунки та причину закриття,Заказ закрыт – проверьте расчеты и причину закрытия
+Замовлення клієнтів,Заказ клиента
+Замовлення покупців,Заказ покупателей
+Замовлення постачальникам,Заказ поставщикам
+Замовлення скасовано,Заказ отменён
+Замовлено,Заказано
+Заміна шпинделя,Замена шпинделя
+Замінено реальним користувачем,Заменить реальным пользователем
+Замість видалення переведіть статтю в архів.,Вместо удаления переведите статью в архивы.
+Запис пов’язує серійні номери. Витрату комплектуючих і випуск верстата оформлюйте складськими документами.,Запись связывает серийные номера. Расходы комплектующих и выпуск верстата оформляйте складскими документами.
+Записи журналу не можна видаляти через інтерфейс.,Записи журнала нельзя удалять через интерфейс.
+Записи журналу операцій не можна видаляти.,Записи журнала операций нельзя удалять.
+Записи журналу операцій не можна змінювати.,Записи журнала операций нельзя менять.
+Записи журналу створюються лише під час проведення або скасування операцій.,Записи журнала создаются только во время проведения или отмены операций.
+"Записів, що потребують уваги: {0}","Записи, которые требуют внимания: {0}"
+Запит має містити не більше 4000 символів.,Запрос должен содержать не более 4000 символов.
+Запит на чернетку або /usage для лімітів,Запрос на чернетку или /usage для лимитов
+Запитай клієнта про модель лазерної головки й діаметр посадкового місця для лінзи.,Спросите клиента о модели лазерной головы и диаметре посадного места для линзы.
+"Запитайте про наявність товару, умови гарантії чи порядок дій. Можна поєднати обидва питання в одному повідомленні.","Спросите о наличии товара, условиях гарантии или порядке действий. Можно объединить оба вопроса в одном сообщении."
+Запитайте про товар або роботу у Вектор ERP,Спросите о товаре или работе в Вектор ERP
+Заплановано,Планировано
+"Заповніть ім’я, прізвище отримувача та опис вантажу.","Введите имя, фамилию получателя и описание груза."
+Зарезервовано фізично,Зарегистрирован физически
+Застосувати,Применить
+Зафіксувати зняття,Зарегистрировать снятие
+Захищених файлів ще немає.,Защищенных файлов пока нет.
+Захищені файли,Защищенные файлы
+Зачекайте дві хвилини після запиту перед звіркою.,Постарайтесь ждать 2 минуты после запроса перед звером.
+Зберегти статус,Сохранить статус
+"Збережіть замовлення, щоб перевірити оплату та відвантаження.","Сохраните заказ, чтобы проверить оплату и отгрузку."
+Збережіть ключ із бізнес-кабінету Нової пошти. Він не передається до браузера.,Сохраните ключ из бизнес-кабинета Новая почта. Он не передается в браузер.
+"Збережіть компанію, API-ключ і прапорець «Увімкнено». Далі виберіть відправника, контакт, місто та відділення через меню «Нова пошта».","Сохраните компанию, API-ключ и флаг «Включено». Далее выберите отправителя, контакт, город и отделение через меню «Новая почта»."
+Зберігаємо файл і витягуємо текст…,Сохраним файл и вытягиваем текст...
+Звернення,Обращение
+Звернення {0} із {1},Обращения {0} из {1}
+Звернення в підтримку,Обращения в поддержку
+Звірити з кабінетом,Зверить с кабинетом
+Звірка з Новою поштою,Звезда с новой почтой
+Звірка потрібна лише для запиту з невідомим результатом.,Зверь нужна только для запроса с неизвестным результатом.
+"Звіт про збій містить операцію, режим, код помилки, час, версію вебчату, тип сторінки, розмір вікна й стан з’єднання.","Отчёт о сбое содержит операцию, режим, код ошибки, время, версию веб-чата, тип страницы, размер окна и состояние соединения."
+"Зміна тексту, доступу або файлів зніме публікацію. Після збереження статтю потрібно опублікувати повторно.","Изменение текста, доступа или файлов снимает публикацию. После сохранения статьи нужно публиковать повторно."
+Змінено з,Изменена с
+Знайдено записи {0} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.,Найдены записи {0} Этот сценарий без маркировки завершения. Проверьте их; автоматического перезаписи нет.
+Знайдено статей: {0},Найдены статьи: {0}
+Знайти,Найти
+Зняти вузол,Убрать узел
+Зняти можна лише вузол із чинного проведеного встановлення.,Можно удалить только узлы из действующего проведенного установки.
+Зняття вузла,Удаление узла
+Зняття зафіксував,Снятие зафиксировано
+Зняття не може передувати встановленню.,Удаление не может предшествовать установке.
+З’єднання перервано. Запит не повторювався автоматично.,«Соединение прервано. запрос не повторялся автоматически.
+Каталог товарів і послуг,Каталог товаров и услуг
+Категорія,Категория
+Клієнт,Клиент
+Код ТТН,Код ТТН
+Код відділення,Код отдела
+Код відділення отримувача,Код отдела получателя
+Код відправника,Код отправителя
+Код контакту,Код контакта
+Код міста,Код города
+Код міста отримувача,Код города получателя
+Код статусу Нової пошти,Код статуса Новой почты
+Код товару,Код товара
+Компанія,Компании
+Компанія відправлення не відповідає відвантаженню.,Компания отправки не отвечает отгрузке.
+Компанія має відповідати відвантаженню.,Компания должна отвечать отгрузке.
+Комплектація та видані комплектуючі,Комплектация и выданные комплектуючи
+Комплектація шафи,Комплект шкафы
+Контакт відправника,Контакт отправителя
+Контактна особа,Контактная особа
+Контекст відправника,Контекст отправителя
+Контекст для аналізу,Контекст для анализа
+Контроль виконання,Контроль выполнения
+Контроль виконання замовлення,Контроль выполнения заказа
+Користувач,Пользователь
+Користувачі з доступом,Пользователи с доступом
+"Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками.","Для более сложных вопросов OpenAI получает запрос, предварительные фильтры или контекст базы знаний с разрешенными отклонениями."
+Кількість місць,Количество мест
+Кількість проведених рахунків клієнтам із залишком до сплати,Количество проведенных счетов клиентам с остатком до уплаты
+Кількість проведених рахунків постачальників із залишком до сплати,Количество проведенных счетов поставщиков с остатком до уплаты
+"Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.","Лишь доступные склады, без транзита и брака. Данные — из ERP, не из временного каталога."
+Лінзи f-50 і f-75,Линзы f-50 и f-75
+Максимальний розмір файлу — 5 МБ.,Максимальный размер файла — 5 МБ.
+Модель верстата,Модель верстата
+Монтаж і введення в експлуатацію,Монтаж и введение в эксплуатацию
+Мої звернення,Мои обращения
+Місто,Город
+Місто відправника,Город отправителя
+Місто отримувача,Город получателя
+Місце,Место
+Місце встановлення,Место установки
+Місяць,Месяц
+На перевірці,На проверке
+На сайті є інша компанія; навчальні операції не створено.,На сайте есть другая компания; учебные операции не созданы.
+На сьогодні,На сегодня
+Надсилання…,Название...
+Надходження,Выход
+Надходження та виплати,Прибытие и выплаты
+"Надходження, що потребують уваги","Изобретение, которое требует внимания"
+Надісланий контекст,Отправленный контекст
+Надіслано,Послано
+Надіслано в підтримку,Послано в поддержку
+Надіслано контекст,Отправлено контекст
+Надіслати,Посылать
+Надіслати в підтримку,Послать в поддержку
+Назад,Назад
+Назва,Название
+Назва або артикул,Название или статья
+Назва або формат вкладення не підтримується.,Название или формат вставки не поддерживается.
+Назва товару,Название товара
+Назва файлу,название файла
+"Назва, товар або ключові слова…","Название, товар или ключевые слова."
+Налаштування DM542,Настройка DM542
+Налаштуйте Нову пошту для цієї компанії.,Установите новую почту для этой компании.
+Написати в підтримку,Написать в поддержку
+Наявність,Наличие
+"Наявність, оплати та залишок до відправлення","Наличие, оплата и остаток до отправки"
+Не вдалося відкрити помічницю. Спробуйте ще раз.,Не удалось открыть помощника. попробуйте еще раз.
+Не вдалося завантажити графіки. Спробуйте оновити дані.,Не удалось загрузить графики. Попробуйте обновить данные.
+Не вдалося завантажити звернення. Натисніть «Оновити».,Не удалось загрузить обратную связь. Нажмите «Оновлять».
+Не вдалося завантажити огляд. Спробуйте оновити дані.,Не удалось загрузить обзор. Попробуйте обновлять данные.
+Не вдалося завантажити статті. Спробуйте ще раз.,Не удалось загрузить статью. попробуйте еще раз.
+Не вдалося завантажити фільтри. Відкрийте панель знову.,Фильтры не удается загрузить. Откройте панель снова.
+Не вдалося отримати відповідь.,Не удалось получить ответ.
+Не вдалося перевірити виконання. Оновіть замовлення.,Не удалось проверить исполнение.Оновьте заказ.
+Не вдалося перевірити з’єднання. Відкрийте чат ще раз.,Не удалось проверить соединение. Откройте чат еще раз.
+Не вдалося прочитати файл.,Не смогли прочитать файл.
+Не вдалося прочитати файл. Спробуйте ще раз.,Не смогли прочитать файл. попробуйте еще раз.
+Не вдалося підготувати відповідь. Повторіть запит.,Ответа не удалось подготовить.Повторяйте запрос.
+Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз.,Не удалось подтвердить сообщение. Ваш текст остался в форме. Попробуйте еще раз.
+"Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз.","Не удалось подтвердить сообщение. Нажмите «Послать в поддержку», чтобы попробовать еще раз."
+Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.,Текст и выбранные файлы остались в форме. Попробуйте еще раз.
+Не вдалося розпізнати звернення. Відкрийте форму ще раз.,Не удалось распознать обратную связь. Откройте форму еще раз.
+Не вказано склад,Не указано склад
+Не відвантажено,Не отгружено
+Не завершено: відвантаження не повне,Не завершено: отгрузка не полная
+Не завершено: є неврегульовані розрахунки,Не завершено: есть нерегулируемые расчеты
+"Не можна змінити тип товару, який має проведену історію встановлення вузлів.","Нельзя менять тип товара, который имеет прошедшую историю установки узлов."
+Не налаштовано зв’язок із лімітом власника.,Не устанавливается связь с лимитом владельца.
+Не призначено,Не назначен
+Не призначено відповідального,Не назначен ответственный
+Невирішених звернень немає,Нерешенных поворотов нет
+Некоректна назва файлу.,Неправильное название файла.
+Некоректна операція Векторії.,Неправильная операция Вектории.
+Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію.,Неправильный DOCX/XLSX или зашифрованный файл. Завершите разрешенную нешифрованную копию.
+Некоректний PDF.,Неправильный PDF.
+Некоректний код помилки Векторії.,Неправильный код ошибки Вектории.
+Некоректний стан статті.,Неправильное состояние статьи.
+Некоректний статус звернення.,Неправильный статус обращения.
+Немає доступних компаній для побудови графіків.,Нет доступных компаний для построения графиков.
+Немає доступних розділів.,Нет доступных разделов.
+Немає доступу для перевірки повернень,Нет доступа к проверке возвращения
+Немає доступу до залишку,Нет доступа к остаткам
+Немає доступу до залишків.,Нет доступа к остаткам.
+Немає доступу до компанії.,Нет доступа к компании.
+Немає доступу до оплат,Нет доступа к оплате
+Немає доступу до потрібних даних залишків.,Нет доступа к необходимым данным остатков.
+Немає доступу.,Нет доступа.
+Немає запасів із ненульовою вартістю.,Нет запасов с ненулевой стоимостью.
+Немає звернень для показу.,Нет поводов для показа.
+Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.,Неполно загружены складовые позиции выполненных заказов по дате отправки. Список не резервирует и не перечисляет товар.
+Непідтримуваний довідник.,Неподдерживаемый доказчик.
+Нова пошта,Новая почта
+"Нова пошта відхилила запит. Перевірте ключ, реквізити та дані відправлення в кабінеті перевізника.","Новая почта отклонила запрос. Проверьте ключ, реквизиты и данные отправки в кабинете перевозчика."
+Нова пошта не повернула коректну відповідь. Перевірте зв’язок і кабінет перевізника.,Новая почта не вернула правильного ответа. Проверьте связь и кабинет перевозчика.
+Нова пошта не повернула номер ТТН. Звірте результат у кабінеті перевізника.,Новая почта не вернула номер ТТН. Зверите результат в кабинете перевозчика.
+Нова пошта не повернула статус цієї ТТН.,Новая почта не вернула статус этой ТТН.
+Нове,Новый
+Новий чат,Новый чат
+Нові,Новые
+Номер на виробі,Номер на изделие
+Номер навчального працівника,Номер учебного работника
+Нічого не знайдено. Уточніть пошук.,Ничего не найдено.Уточнете поиск.
+"Оберіть період: 3, 6 або 12 місяців.","Период: 3, 6 или 12 месяцев."
+Обліковий запис бота має лише обмежений доступ для читання.,Бот-регистрация имеет ограниченный доступ к чтению.
+Огляд,Обзор
+Огляд напрямів,Обзор направлений
+"Оголошена вартість, грн","Объявленная стоимость, грн"
+Од. виміру,От. измерение
+Оновити,Обновить
+Оновити залишки,Обновление остатков
+Оновити перевірку,Обновить проверку
+Оновити статус ТТН,Обновление статуса ТТН
+Оновити ці залишки,Обновить эти остатки
+Оновлення даних…,Обновление данных...
+Оновлено,Обновлено
+Оновлено:,Обновлено :
+Операція доступна працівникам складу.,Операция доступна сотрудникам складов.
+Опис вантажу,Описание груза
+Оплата,Оплата
+Оплата доставки,Оплата доставки
+Опубліковано,Опубликовано
+Опублікував,Опубликовал
+Останнє відвантаження,Последний отгрузка
+Останній збій: {0},Последний сбой: {0}
+Отримувач — фізична особа,Защитник — физическое лицо
+Очікувані надходження,Ожидаемый вход
+Очікується з виробництва,Ожидается из производства
+Очікується за закупівлями,Ожидается за покупками
+Очікується оплата,Ожидается оплата
+Очікується повернення або залік коштів,Ожидается возврат или зачет средств.
+Очікується із закупівель,Ожидается с покупки
+Пам’ятаю до 5 обмінів протягом 30 хв. Контекст і дозволені уривки надсилаються до OpenAI. Перевіряйте джерела.,Я помню до 5 обмен в течение 30 минут Контекст и разрешенные отрывки отправляются в OpenAI.
+"Перевірка оплати, відвантаження та повернень…","Проверка оплаты, отгрузки и возврата..."
+Перевірка переміщення,Проверка перемещения
+"Перевірте назву, формат і розмір файлу {0}.","Проверьте имя, формат и размер файла {0}."
+Перевірте оплату та інші умови завершення,Проверьте оплату и другие условия завершения
+"Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).","Проверьте тип обращения, сообщение (до 4000 символов) и контекст (до 8000)."
+Перевіряємо доступність…,Проверяем доступность...
+Перевіряємо стан звернення…,Проверяем состояние обращения...
+Перед перевіркою або публікацією додайте текст статті чи завантажте PDF/DOCX/XLSX/TXT.,Перед проверкой или публикацией добавьте текст статьи или завантажте PDF/DOCX/XLSX/TXT.
+Перед публікацією вкажіть користувачів або робочі ролі з доступом.,Перед публикацией укажите пользователей или рабочие роли с доступом.
+Перейти до моїх звернень,Перейти к моим обращениям
+Переміщення між складами,Перемещение между складами
+"Переміщення, надходження та списання","Перемещение, прибытие и запись"
+Період графіків,Период графиков
+Період графіків:,Период графиков:
+Період графіків: {0},Период графиков: {0}
+План відвантажень на день,План отгрузки на день
+Планова дата замовлення вже минула,Планная дата заказа уже прошла.
+Планова дата отримання замовлення вже минула,Планная дата получения заказа уже прошла.
+Планове завершення,Планы завершения
+Платник доставки,Плательщик доставки
+Платіжні реквізити для друку,Платежные реквизиты для печати
+По батькові,По отцу
+Повернення,Возвращение
+Повторюємо надсилання автоматично…,Повторяем сообщение автоматически.
+Повідом клієнту довжину й діаметр RECI W4 за карткою трубки.,Показать клиенту длину и диаметр RECI W4 по карте трубы.
+Повідомити підтримку,Познакомьтесь с поддержкой
+Повідомлення,Сообщение
+Повідомлення (необов’язково),Объявление (необязательно)
+Повідомлення чату,Сообщение чата
+Пов’язаних документів повернення не знайдено,Связанных документов возвращения не найдено
+Подання,Предложение
+Покажи вільні залишки,Показать свободные остатки
+Покажи залишки,Показать остатки
+Показати,Показать
+Показати залишки,Показать остатки
+Показати ще,Показать еще
+Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків.,Показать расчет ERP. Временный каталог MTech не является источником остатков.
+Помилка,Ошибка
+Попроси клієнта звірити напругу живлення DM542 з паспортом конкретної модифікації.,Попросите клиента отвести напряжение питания DM542 с паспортом конкретной модификации.
+Попроси клієнта надати дані для гарантійного звернення через бот MTech.,Попросите клиента предоставить данные для гарантийного обращения через бот MTech.
+Попроси клієнта уточнити артикул і потрібну кількість для перевірки вільного залишку.,Попросите клиента уточнить статью и необходимое количество для проверки свободного остатка.
+Попроси клієнта уточнити модель і серійний номер верстата для звернення щодо заміни шпинделя.,Попросите клиента уточнить модель и серийный номер верстата для обращения относительно замены шпинделя.
+Посадка лінзи,Посадка линзы
+"Посилка по Україні, відділення → відділення, отримувач — фізична особа. Без післяплати, поштоматів і адресної доставки. Перевірте вагу та оголошену вартість у гривнях.","Посылка по Украине, отделение → отделение, получатель — физическое лицо. Без послеплаты, почтоматов и адресной доставки. Проверьте вес и объявленную стоимость в гривнях."
+Посилка — відділення / відділення,Отдел / Отдел / Отдел
+"Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом.","Текущая учетная стоимость доступных товаров и складов; не зависит от выбранного периода. До 7 складов, остальные - вместе."
+"Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. Чернетки, зупинені, закриті й скасовані замовлення не враховуються. Очікування не збільшує фізичний залишок і не резервує товар. Залишки та закупівлі показані для всього товару на складі; порожні значення означають відсутній або недоступний складський запис. Для джерел очікування виберіть «Виробничі замовлення».","Проточный образ доступных производственных заказов: заказанный минус выпущен и потери процесса. Чернетки, остановленные, закрытые и отменены заказы не учитываются. ожидание не увеличивает физический остаток и не резервирует товар. Остатки и покупки отображаются для всего товара на складе; пустые значения означают отсутствующий или недоступный складский запис. Для источников ожидания выберите «Производители заказов»."
+"Поточний стан, не історичний зріз. Кількості — у складських одиницях. Вільний залишок розподілено розрахунково між доступними вам позиціями до вибраної дати за датою відправлення, номером замовлення та рядком; чинні резерви враховано окремо. Фільтри не змінюють цей розрахунок. Це не резервування й не гарантія готовності. Оплата стосується пов’язаних рахунків у межах ваших прав і не блокує відвантаження. Відповідальні — користувачі, призначені в замовленні. Картки рахують унікальні замовлення у вибірці.","Потокное состояние, не историческое резюме. Количество — в складских единицах. Свободный остаток распределяется расчетным образом между доступными вам позициями до выбранной даты по дате отправки, номером заказа и строком; действующие резервы расчетны отдельно. Фильтры не изменят этот расчет. Это не резервирование и не гарантия готовности. Платеж относится к связанным счетам в пределах ваших прав и не блокирует отгрузки. Ответственные — пользователи, назначенные в заказе. Карты рассчитывают уникальные заказы в выбранном."
+Потреби та очікувані закупівлі,Потребности и ожидаемые покупки
+Потребує уваги,Требует внимания
+Потрібен навчальний сервісний спеціаліст; спочатку виконайте demo.,Требуется учебный сервисный специалист; сначала выполните демо.
+Потрібен обліковий запис працівника.,Нужен учетный запис работника.
+"Потрібне проведене відвантаження без ТТН, яке не є поверненням.","Необходимо проведено отгрузку без ТТН, которое не является возвратом."
+Потрібні права видавця бази знань.,Нужны права издателя базы знаний.
+Потужність RECI W4,Мощность RECI W4
+Пошук,Поиск
+Пошук за назвою або номером,Поиск по имени или номеру
+Пошук залишків за фільтрами,Поиск остатков по фильтрам
+Пошук у базі знань,Поиск в базе знаний
+Пояснення резерву,Объяснение резерва
+"Поясни клієнту за навчальною специфікацією TRAIN-CONTROL, скільки сервоприводів входить до однієї шафи.","Укажите клиенту по учебной спецификации TRAIN-CONTROL, сколько сервоприводов входит в одну шкафу."
+Поясни клієнту порядок розгляду гарантійного звернення без обіцянок щодо рішення чи строку.,Укажите клиенту порядок рассмотрения гарантийного обращения без обещаний относительно решения или срока.
+"Поясни клієнту призначення входів керування STEP, DIR та ENABLE драйвера DM542 за карткою товару.","Укажите клиенту назначение входов управления STEP, DIR и ENABLE драйвера DM542 по карте товара."
+Поясни клієнту розрахунок доступної кількості на навчальному прикладі SBR16UU.,Объясните клиенту расчет доступной количества на учебном примере SBR16UU.
+Поясни клієнту різницю між номінальною та піковою потужністю трубки RECI W4.,Поясните клиенту разницу между номинальной и пиковой мощностью трубы RECI W4.
+Поясни клієнту різницю між фокусними відстанями лінз f-50 і f-75.,Поясните клиенту разницу между фокусными расстояниями линз f-50 и f-75.
+"Поясни клієнту, чому однаковий діаметр лінз f-50 і f-75 ще не підтверджує взаємозамінність.","Расскажите клиенту, почему одинаковый диаметр линз f-50 и f-75 еще не подтверждает взаимозаменяемость."
+"Поясни клієнту, що означає часткове надходження, на навчальному прикладі зі шпинделями.","Поясните клиенту, что означает частичное поступление, на учебном примере с шпинделями."
+"Поясни клієнту, як додати фото несправності до гарантійного звернення.","Укажите клиенту, как добавить фото ошибки к гарантийному обращению."
+"Поясни клієнту, як за серійним номером простежити заміну шпинделя на прикладі TRAIN-CNC-1325-001.","Поясните клиенту, как по серийному номеру проследить замену шпинделя на примере TRAIN-CNC-1325-001."
+Приймання товару,Прием товара
+Примітка про встановлення,Примечание о установке
+Причина зняття,Причина снятия
+Проведене встановлення змінюється лише дією «Зняти вузол».,Проведенное установление меняется только действием «Убрать узлы».
+Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.,Проведены платежные документы в валюте компании. Внутренние переводы и журнальные проводки не включены.
+Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.,Проведённые счета без налогов. Возвраты уменьшают сумму. Данные за текущий месяц приведены на сегодня.
+Продажі,Продажи
+Продажі за місяцями,Продажи за месяцы
+Продажі та строки відвантаження,Продажи и сроки отгрузки
+Пропозиція,Предложение
+Прострочених відвантажень немає,Просроченных отгрузок нет
+Прострочених надходжень немає,Просроченных поступлений нет.
+Прострочено,Просроченный
+Прострочені,Просроченные
+Прострочені відвантаження,Просроченные отгрузки
+Прострочені замовлення,Просроченные заказы
+Прострочені замовлення та невирішені звернення в підтримку. У списках замовлень — до 6 найдавніших записів.,Просроченные заказы и нерешенные обращения в поддержку. В списках заказов - до 6 старейших записей.
+Прострочені замовлення. У списках замовлень — до 6 найдавніших записів.,В списках заказов - до 6 старейших записей.
+Прострочені надходження,Просроченные поступления
+Прізвище,Название
+"Публікацію, доступ і передачу до ШІ налаштовує видавець.","Публикацию, доступ и передачу к ШИ устанавливает издатель."
+Публікація доступна лише видавцю.,Публикация доступна только издателю.
+Підготувати текст за затвердженими статтями,Подготовка текста по утвержденным статьям
+Підготуй відповідь клієнту про максимальний струм обмотки для драйвера DM542.,Подготовьте ответ клиента о максимальном струме оболочки для драйвера DM542.
+Підготуй чернетку відповіді клієнту про вибір між лінзами f-50 і f-75.,Подготовьте чернетку ответа клиента о выборе между линзами f-50 и f-75.
+Підготуй чернетку відповіді клієнту про подання гарантійного звернення.,Подготовьте чернетку ответа клиента о предоставлении гарантийного обращения.
+"Підготуй чернетку відповіді клієнту про різницю між фізичним і вільним залишком, без обіцянки відвантаження.","Подготовьте чернетку ответа клиенту о разнице между физическим и свободным остатком, без обещания отгрузки."
+Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.,Подготавливаю ответ клиента по утвержденным статьям. Проверьте его перед отправлением.
+Підтверджені замовлення з невідвантаженим залишком,Подтвержденные заказы с неотъемлемым остатком
+Підтверджені замовлення з неотриманим залишком,Подтвержденные заказы с неотъемлемым остатком
+Підтримка отримає повідомлення та доданий контекст.,Поддержка получит сообщение и добавленный контекст.
+Після запиту до перевізника дані відправлення заблоковані.,После запроса в перевозчика данные отправки заблокированы.
+Рахунки до оплати постачальникам,Рачуны до оплаты поставщикам
+Рахунки до отримання оплати,Рачуны до получения оплаты
+Рахунки клієнтам,Расчеты клиентам
+Рахунки погашено,Счеты погашены
+Рахунки постачальників,Счеты поставщиков
+Рахунки та залишки до отримання оплати,Расчеты и остатки до получения оплаты
+Рахунки та залишки до сплати,Счеты и остатки до уплаты
+Рахунок на оплату №,Счёт на оплату №
+Рахунок не виставлено,Счет не выдан
+Редагування статті недоступне.,Редактирование статьи недоступно.
+Редакція,Редакция
+Режим,Режим
+Режим помічниці,Режим Помощника
+Режим: {0},Режим: {0}
+Резерв SBR16UU,Резерв SBR16UU
+Результат,Результат
+Результат витягування,Результат вытягивания
+Результат запиту невідомий. Повторне створення заблоковано. Адміністратор має перевірити кабінет Нової пошти та виконати звірку.,Результат запроса неизвестный. Повторное создание заблокировано. Администратор должен проверить кабинет Новой почты и выполнить завеску.
+Результат попереднього запиту невідомий. Спочатку звірте його з кабінетом Нової пошти.,Результат предыдущего запроса неизвестный. Сначала свяжите его с кабинетом Новой почты.
+Репетицію виконують до створення сценарію; наявні навчальні дії не скидаються.,Репетицию выполняют до создания сценария; имеющиеся учебные мероприятия не откладываются.
+Розгляд звернення,Рассмотрим обращение
+Розділи огляду,Разделы обзора
+"Розмір, байт","Размер, байт"
+Розміри RECI W4,Размеры RECI W4
+Розрахунки,Расчеты
+Розрахунок резерву,Расчет резерва
+Роль,Роль
+Ролі з доступом,Роли с доступом
+Русский,Русский
+СКАСОВАНО,ОТМЕНЕНО
+Сервіс і гарантія,Сервис и гарантия
+Сервісний виїзд,Сервисный выезд
+Серійний номер,Серийный номер
+Серійний номер верстата,Серийный номер верстата
+Серійний номер вузла,Серийный номер узла
+Серійний номер має відповідати товару та компанії сервісного документа.,Серийный номер должен соответствовать товару и компании сервисного документа.
+Серійні вузли та верстати,Серийные узлы и верстаты
+Склад,Склад
+Склад готової продукції,Склад готовой продукции
+Склад комплекту,Склад комплекта
+Складська од. виміру,Сложная от. измерение
+Складські операції,Складские операции
+Складські операції до проведення,Складские операции к проведению
+Скільки сервоприводів потрібно для двох шаф TRAIN-CONTROL?,Сколько сервоприводов нужно для двух шкафов TRAIN-CONTROL?
+Службові дані відправлення змінює лише інтеграція.,Официальные данные отправки меняет только интеграция.
+Спочатку виберіть місто та збережіть документ.,Сначала выберите город и сохраните документ.
+Спочатку виберіть і збережіть відправника.,Сначала выберите и сохраните отправителя.
+Спочатку збережіть документ.,Сначала сохраните документ.
+Спочатку збережіть зміни статті.,Сначала сохраните изменения статьи.
+Спочатку налаштуйте навчальні склади MTech командою demo.,Сначала настроить учебные склады MTech командой демо.
+Спочатку увімкніть інтеграцію та збережіть API-ключ.,Сначала включите интеграцию и сохраните API-ключ.
+Спочатку узгодьте скасування з Новою поштою. ERP не скасовує ТТН автоматично.,Сначала согласите отказ с Новой почтой. ERP не отменяет ТТН автоматически.
+Стан,Стан
+Стан витягування,Стан вытягивания
+Стан створення ТТН,Стан создания ТТН
+Стан і ТТН заповнює інтеграція.,Стан и ТТН заполняют интеграцию.
+Стандартний статус цього документа означає відвантаження та виставлення рахунків; він не підтверджує отримання коштів.,Стандартный статус этого документа означает отгрузку и выставку счетов; он не подтверждает получение средств.
+Статей не знайдено. Спробуйте інші ключові слова або зверніться до видавця бази знань.,Попробуйте другие ключевые слова или обратитесь к издателю базы знаний.
+Стаття,Статья
+Стаття недоступна.,Статья недоступна.
+Статус,Статус
+Статус Нової пошти,Статус новой почты
+Статус змінює лише адміністратор.,Статус меняет только администратор.
+Статус перевірено,Статус проверен
+Створення ТТН…,Создание ТТН...
+Створити ТТН,Создать ТТН
+Створити справжню ТТН у кабінеті Нової пошти та передати дані отримувача?,Создать настоящий ТТН в кабинете Новой почты и передать данные получателя?
+Створити статтю,Создать статью
+Створити: Запит,Создать запрос
+Сторінка,Страница
+Сторінка: {0},Страница: {0}
+Сторінки звернень,Страницы обращения
+Сторінки результатів,Страницы результатов
+Строк дії статті минув.,Срок действия статьи прошел.
+Струм DM542,Электричество DM542
+Субпідряд,Субподряд
+Сума без податків,Сумма без налогов
+Сумісність лінз,Совместимость линз
+Сценарій дозволено лише на налаштованому навчальному сайті MTech.,Сценарий разрешен только на настроенном учебном сайте MTech.
+ТТН,ТТН
+ТТН Нової пошти,ТТН Новая почта
+ТТН Нової пошти має містити 14 цифр.,ТТН Новой почты должен содержать 14 цифр.
+ТТН змінено. Оновіть документ та повторіть перевірку.,ТТН изменен. Обновить документ и повторить проверку.
+ТТН пов’язана з відправленням Нової пошти; її не можна замінити вручну.,ТТН связана с отправлением Новой почты; ее нельзя заменить вручную.
+"ТТН створено. Відстеження доступне у відвантаженні. Друк, зміни й скасування ТТН — у бізнес-кабінеті Нової пошти.","ТТН создан. Отслеживание доступно в отгрузке. Отпечаток, изменения и отмены ТТН — в бизнес-кабинете Новой почты."
+ТТН із кабінету перевізника,ТТН из кабинета перевозчика
+Текст статті,Текст статьи
+Текстовий файл має бути в кодуванні UTF-8.,Текст должен быть в кодировании UTF-8.
+Телефон відправника,Телефон отправителя
+Телефон має бути українським номером у форматі +380XXXXXXXXX.,Телефон должен быть украинским номером в формате +380XXXXXXXXX.
+Телефон отримувача,Телефон получателя
+Термін,Срок
+Технічні характеристики,Технические характеристики
+Тип документа,Тип документа
+Тип звернення,Тип обращения
+Товар,Товар
+"Товар може бути верстатом або серійним вузлом, але не обома одночасно.","Товар может быть верстатом или серийным узлом, но не оба одновременно."
+Товари,Товары
+Товари в наявності,Продукты в наличии
+Товари та залишки,Товары и остатки
+Товари та склади,Товары и склады
+Трубка RECI W4,Труба RECI W4
+У роботі,В работе
+У цьому кабінеті не знайдено ТТН з номером саме цього відправлення в полі клієнтського номера.,В этом кабинете не найдено ТТН с номером именно этого отправки в поле клиентского номера.
+Увімкнено,Задержанный
+Увімкніть інтеграцію та збережіть API-ключ у налаштуваннях Нової пошти.,Заключите интеграцию и сохраните API-ключ в настройках Новой почты.
+Українська,Українська
+Усього звернень: {0},Всем обращайтесь: {0}
+Усього результатів:,Все результаты:
+Усі,Все
+Усі доступні групи,Все доступные группы
+Усі доступні компанії,Все доступные компании
+Усі доступні склади,Все доступные склады
+Усі залишки,Все остатки
+"Усі залишки, включно з нульовими","Все остатки, включая нулевые"
+Усі записи →,Все записи →
+Усі звернення,Все обращения
+"Усі надіслані звернення. Відкрийте звернення, щоб змінити статус.","Откройте запрос, чтобы изменить статус."
+Уточнення наявності,Уточнение наличия
+Файл додано раніше; текст не витягувався автоматично.,Файл добавлен ранее; текст не выводился автоматически.
+Файл збережено. Стаття — чернетка,Файл сохранился. статья — чернетка
+Файл зберігається разом зі статтею. За потреби архівуйте статтю.,Файл хранится вместе с статьей. по необходимости архивируйте статью.
+Файл недоступний.,Файл недоступен.
+Файл порожній або перевищує 5 МБ.,Файл пустый или превышает 5 Мб.
+Файли,Файлы
+Файли додаються лише через захищене завантаження у статті.,Файлы добавляются только через защищенное загрузку в статью.
+Фокусна відстань,Фокусная расстояние
+Фото несправності,Фото несправедливости
+Фізичний залишок,Физический остаток
+Фізичний резерв,Физический резерв
+Фізично,Физически
+Фільтр за статусом,Фильтр по статусу
+Фільтри залишків,Фильтры остатков
+Характеристики,Характеристики
+Характеристики DM542,Особенности DM542
+Хто створив запит,Кто создал запрос
+Це звернення недоступне.,Это обращение недоступно.
+ЧЕРНЕТКА,ЧЕРНОВИК
+Час (UTC): {0} · Екран: {1} · З’єднання браузера: {2},Время (UTC ) : {0} • Экран : {1} · С’ соединения браузера: {2}
+Час запиту,Время запроса
+Час операції,Время операции
+Часткове надходження,Частный приход
+Чат доступний лише користувачам робочого простору.,Чат доступен только пользователям рабочего пространства.
+Чернетка,Чернетка
+Чернетка відповіді клієнту,Чёрный ответ клиенту
+Чернетка — замовлення не проведено,Чернетка - заказа не выполнено
+"Чернетки видаткових накладних, без повернень","Чернетки расходов накладных, без возврата"
+"Чернетки переміщень, надходжень і списань","Чернетки перемещений, поступлений и списков"
+Чи є RECIW4 на складі та яка номінальна потужність цієї лазерної трубки?,Есть ли RECIW4 на складе и какая номинальная мощность этой лазерной трубы?
+Чим відрізняються фокусувальні лінзи f-50 і f-75?,Чем отличаются фокусирующие линзы f-50 и f-75?
+Чинна до,Действие до
+Чинних встановлень немає.,Активных установлений нет.
+ШІ недоступний. Артикул і фільтри можна перевірити без ШІ.,Статья и фильтры можно проверить без ШИ.
+ШІ тимчасово недоступний.,Время от времени недоступно.
+Швидкий доступ,Быстрый доступ
+Шукаємо…,Мы ищем...
+Що перевірити в лазерній головці перед вибором лінзи f-50 або f-75?,Что проверить в лазерной голове перед выбором линзы f-50 или f-75?
+Що є в наявності?,Что есть в наличии?
+Щоденний список для комірника,Ежедневный список для кладовщика
+Я перевірив кабінет: ТТН не створено,Я проверил кабинет: ТТН не создано
+Як вибрати струм і поділ кроку перемикачами DM542?,Как выбрать струм и раздел шага переключателями DM542?
+Як оформити переміщення товару між складами на прикладі DM542?,Как оформить перемещение товара между складами на примере DM542?
+Як оформити часткове приймання шпинделів у навчальній закупівлі?,Как оформить частичное приема шпинделей в учебной закупке?
+Як перевірити залишки DM542 на обох складах після навчального переміщення?,Как проверить остатки DM542 на обоих складах после учебного перемещения?
+Як помічниця обробляє дані,Как помощник обрабатывает данные
+Як простежити заміну шпинделя у верстаті TRAIN-CNC-1325-001?,Как проследить замену шпинделя в верстате TRAIN-CNC-1325-001?
+Як розрахувати вільний залишок у прикладі з резервом SBR16UU?,Как рассчитать свободный остаток в примере с резервом SBR16UU?
+Яка довжина й діаметр лазерної трубки RECI W4?,Какая длина и диаметр лазерной трубки RECI W4?
+Який струм і які входи керування в драйвера DM542?,Какой ток и какие входы управления в драйвер DM542?
+виробнича потреба,Производственная потребность
+міс.,Мисс.
+усі залишки,Все остатки
+є вільний залишок,Есть свободный остаток.
+є фізично,Это физически
+"✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.","✓ Мы отправляем обратную связь автоматически, как только восстанавливается связь."
+✓ Підтримка вже отримала це звернення.,✓ Поддержка уже получила это обращение.
+✓ Підтримка отримала ваше звернення.,✓ Поддержка получила ваше обращение.
+Loyalty Card,Карта лояльности
+Loyalty Cards,Карты лояльности
+Loyalty Tier,Уровень лояльности
+Earning Rate,Процент начисления
+Membership Key,Ключ участника
+Loyalty Transaction,Операция лояльности
+Loyalty Transactions,Операции лояльности
+Loyalty Event,Действие с бонусами
+Bonus Amount,Сумма бонусов
+Receipt Type,Тип чека
+Original Loyalty Transaction,Исходная операция лояльности
+Earning Basis,База начисления
+Returned Quantities,Возвращённые количества
+Loyalty Event Key,Ключ операции лояльности
+Earn,Начисление
+Reverse Earning,Сторнирование при возврате
+Cancel Earning,Отмена начисления
+Restore Earning,Восстановление начисления
+Enable Loyalty Pilot,Включить пилот лояльности
+Open a POS shift for this profile to use loyalty.,"Откройте кассовую смену для этого профиля, чтобы использовать программу лояльности."
+The loyalty pilot is disabled for this POS profile.,Пилот лояльности отключён для этого кассового профиля.
+Loyalty card is unavailable for this POS profile.,Карта лояльности недоступна для этого кассового профиля.
+Select the customer linked to this card before scanning it.,"Перед сканированием выберите покупателя, которому принадлежит карта."
+You do not have access to this company.,У вас нет доступа к этой компании.
+You do not have access to this customer.,У вас нет доступа к этому покупателю.
+This customer already uses an ERPNext loyalty program. Remove the pilot card to continue.,"Этот покупатель уже участвует в программе лояльности ERPNext. Уберите пилотную карту, чтобы продолжить."
+A pilot card requires a fully paid sale in UAH. Complete payment or remove the card.,Для пилотной карты нужна полностью оплаченная продажа в гривнах. Завершите оплату или уберите карту.
+Cancel the loyalty returns before cancelling the original sale.,"Сначала отмените возвраты с бонусами, затем отмените исходную продажу."
+Create the return from the original loyalty receipt.,"Создайте возврат из исходного чека, по которому начислены бонусы."
+"Create the return from the original POS receipt, using the POS return workflow.",Создайте возврат из исходного чека через кассу.
+Returned quantities exceed the original loyalty receipt.,Количество возвращённых товаров превышает количество в исходном чеке.
+The company and customer of an issued loyalty card cannot change.,Компанию и покупателя выпущенной карты лояльности изменить нельзя.
+Enter a loyalty earning rate greater than 0 and up to 100 percent.,Укажите процент начисления бонусов больше 0 и до 100 включительно.
+Scan Loyalty Card,Сканировать карту лояльности
+Select a customer on an open POS sale to scan a card.,"Выберите покупателя в открытой кассовой продаже, чтобы отсканировать карту."
+Loyalty Card Code,Код карты лояльности
+Available Bonuses,Доступные бонусы
+Apply Loyalty Card,Добавить карту лояльности
+Loyalty card attached to the sale.,Карта лояльности добавлена к продаже.
+Look Up Card,Найти карту
+Remove Loyalty Card,Убрать карту лояльности
+Preview Loyalty Card,Просмотреть карту лояльности

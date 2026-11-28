@@ -15,7 +15,7 @@
     // A page-owned shell uses the native panel, sizing, dock and mobile drawer.
     // Its personal shortcuts and order are kept separately from database Sidebars.
     const shell = "Operations Overview";
-    const definition = { name: shell, label: "Огляд", app: "erpnext",
+    const definition = { name: shell, label: __("Огляд"), app: "erpnext",
         header_icon: "layout-dashboard", items: [], workspaces: [], vector_width_settings_only: true };
     frappe.boot.module_sidebars[shell] = definition;
     let root = null;
@@ -63,11 +63,11 @@
         if (this.current_module === shell) this.items = this.items.filter(item => item.item.standard);
         const result = make.apply(this, args);
         if (this.current_module === shell) {
-            this.$items_container.attr("aria-label", "Розділи огляду");
+            this.$items_container.attr("aria-label", __("Розділи огляду"));
             if (!definition.items.length) {
                 this.$items_container.empty();
                 if (hasOverviewData) {
-                    this.$items_container.append($("<p>", { class: "vo-empty", text: "Немає доступних розділів." }));
+                    this.$items_container.append($("<p>", { class: "vo-empty", text: __("Немає доступних розділів.") }));
                 }
             }
             this.$items_container.find("a.item-anchor").each((index, anchor) => {
@@ -85,7 +85,7 @@
                     const suffix = anchor.querySelector(".sidebar-item-suffix");
                     suffix.id = "vo-attention-count";
                     suffix.classList.add("vo-attention-count");
-                    suffix.setAttribute("aria-label", `Записів, що потребують уваги: ${suffix.textContent}`);
+                    suffix.setAttribute("aria-label", __("Записів, що потребують уваги: {0}", [suffix.textContent]));
                     anchor.setAttribute("aria-describedby", suffix.id);
                 }
                 anchor.addEventListener("click", event => {
@@ -181,11 +181,11 @@
         const count = (data?.cards.filter(card => ["overdue", "late_purchases"].includes(card.key))
             .reduce((total, card) => total + Number(card.value), 0) || 0) + (data?.support_count || 0);
         sections = [
-            ...(data ? [{ key: "attention", label: "Потребує уваги", icon: "bell", count }] : []),
+            ...(data ? [{ key: "attention", label: __("Потребує уваги"), icon: "bell", count }] : []),
             ...(data?.sections || []).map(section => ({ ...section, icon: {
                 sales: "shopping-cart", accounting: "wallet", purchasing: "shopping-bag", stock: "package",
             }[section.key] })),
-            ...(data?.links.length ? [{ key: "shortcuts", label: "Швидкий доступ", icon: "arrow-up-right" }] : [])];
+            ...(data?.links.length ? [{ key: "shortcuts", label: __("Швидкий доступ"), icon: "arrow-up-right" }] : [])];
         sectionItems = sections.map(section => ({ type: "Link", link_type: "URL",
             url: `#vo-${section.key}`, label: section.label, icon: section.icon,
             section_key: section.key, suffix: section.count === undefined ? "" : String(section.count) }));

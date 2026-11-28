@@ -1,0 +1,105 @@
+{
+ "doctype": "DocType",
+ "name": "Order Direct Cost",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "allow_rename": 0,
+ "track_changes": 1,
+ "is_submittable": 1,
+ "field_order": [
+  "sales_order",
+  "cost_type",
+  "source_reference",
+  "posting_date",
+  "amount",
+  "currency",
+  "company",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "sales_order",
+   "label": "Sales Order",
+   "fieldtype": "Link",
+   "options": "Sales Order",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost_type",
+   "label": "Direct Cost Type",
+   "fieldtype": "Select",
+   "options": "\nShipping\nMarketplace Commission\nPayment Processing\nPackaging\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_reference",
+   "label": "Cost Reference",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "label": "Posting Date",
+   "fieldtype": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "Order Direct Cost",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "title_field": "source_reference",
+ "permissions": [
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "create": 1,
+   "write": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ]
+}

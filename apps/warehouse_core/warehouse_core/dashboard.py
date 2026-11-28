@@ -21,11 +21,11 @@ def permitted_companies(company):
     if frappe.session.user == "Guest" or frappe.get_cached_value(
         "User", frappe.session.user, "user_type"
     ) != "System User":
-        frappe.throw("Немає доступу.", frappe.PermissionError)
+        frappe.throw(frappe._("Немає доступу."), frappe.PermissionError)
     companies = (frappe.get_list("Company", pluck="name", order_by="name", limit_page_length=0)
                  if frappe.has_permission("Company", "read") else [])
     if company and company not in companies:
-        frappe.throw("Немає доступу до компанії.", frappe.PermissionError)
+        frappe.throw(frappe._("Немає доступу до компанії."), frappe.PermissionError)
     return companies
 
 
@@ -50,28 +50,28 @@ def get_overview(company=None, months=6, include_charts: int = 1):
     stock_drafts = {**base, "docstatus": 0}
     delivery_drafts = {**stock_drafts, "is_return": 0}
     sections = [
-        dict(key="sales", label="Продажі", workspace="selling", color="blue"),
-        dict(key="accounting", label="Бухгалтерія", workspace="accounting", color="purple"),
-        dict(key="purchasing", label="Закупівлі", workspace="buying", color="orange"),
-        dict(key="stock", label="Склад", workspace="stock", color="green"),
+        dict(key="sales", label=frappe._("Продажі"), workspace="selling", color="blue"),
+        dict(key="accounting", label=frappe._("Бухгалтерія"), workspace="accounting", color="purple"),
+        dict(key="purchasing", label=frappe._("Закупівлі"), workspace="buying", color="orange"),
+        dict(key="stock", label=frappe._("Склад"), workspace="stock", color="green"),
     ]
     definitions = [
-        ("sales", "orders", "Замовлення до відвантаження", "Sales Order", open_sales,
-         "Підтверджені замовлення з невідвантаженим залишком", "blue"),
-        ("sales", "overdue", "Прострочені відвантаження", "Sales Order", overdue,
-         "Планова дата замовлення вже минула", "orange"),
-        ("accounting", "invoices", "Рахунки до отримання оплати", "Sales Invoice", unpaid,
-         "Кількість проведених рахунків клієнтам із залишком до сплати", "purple"),
-        ("accounting", "payables", "Рахунки до оплати постачальникам", "Purchase Invoice", unpaid,
-         "Кількість проведених рахунків постачальників із залишком до сплати", "purple"),
-        ("purchasing", "purchases", "Очікувані надходження", "Purchase Order", purchases,
-         "Підтверджені замовлення з неотриманим залишком", "orange"),
-        ("purchasing", "late_purchases", "Прострочені надходження", "Purchase Order", late_purchases,
-         "Планова дата отримання замовлення вже минула", "orange"),
-        ("stock", "deliveries", "Відвантаження до проведення", "Delivery Note", delivery_drafts,
-         "Чернетки видаткових накладних, без повернень", "green"),
-        ("stock", "stock_drafts", "Складські операції до проведення", "Stock Entry", stock_drafts,
-         "Чернетки переміщень, надходжень і списань", "green"),
+        ("sales", "orders", frappe._("Замовлення до відвантаження"), "Sales Order", open_sales,
+         frappe._("Підтверджені замовлення з невідвантаженим залишком"), "blue"),
+        ("sales", "overdue", frappe._("Прострочені відвантаження"), "Sales Order", overdue,
+         frappe._("Планова дата замовлення вже минула"), "orange"),
+        ("accounting", "invoices", frappe._("Рахунки до отримання оплати"), "Sales Invoice", unpaid,
+         frappe._("Кількість проведених рахунків клієнтам із залишком до сплати"), "purple"),
+        ("accounting", "payables", frappe._("Рахунки до оплати постачальникам"), "Purchase Invoice", unpaid,
+         frappe._("Кількість проведених рахунків постачальників із залишком до сплати"), "purple"),
+        ("purchasing", "purchases", frappe._("Очікувані надходження"), "Purchase Order", purchases,
+         frappe._("Підтверджені замовлення з неотриманим залишком"), "orange"),
+        ("purchasing", "late_purchases", frappe._("Прострочені надходження"), "Purchase Order", late_purchases,
+         frappe._("Планова дата отримання замовлення вже минула"), "orange"),
+        ("stock", "deliveries", frappe._("Відвантаження до проведення"), "Delivery Note", delivery_drafts,
+         frappe._("Чернетки видаткових накладних, без повернень"), "green"),
+        ("stock", "stock_drafts", frappe._("Складські операції до проведення"), "Stock Entry", stock_drafts,
+         frappe._("Чернетки переміщень, надходжень і списань"), "green"),
     ]
     cards = []
     for section, key, label, doctype, filters, description, color in definitions:
@@ -82,9 +82,9 @@ def get_overview(company=None, months=6, include_charts: int = 1):
                           value=count, description=description, color=color))
     tables = []
     for label, doctype, filters, fields, order_by in [
-        ("Відвантаження, що потребують уваги", "Sales Order", overdue,
+        (frappe._("Відвантаження, що потребують уваги"), "Sales Order", overdue,
          ["name", "customer_name", "delivery_date"], "delivery_date asc, name asc"),
-        ("Надходження, що потребують уваги", "Purchase Order", late_purchases,
+        (frappe._("Надходження, що потребують уваги"), "Purchase Order", late_purchases,
          ["name", "supplier_name", "schedule_date"], "schedule_date asc, name asc"),
     ]:
         if frappe.has_permission(doctype, "read"):
@@ -93,14 +93,14 @@ def get_overview(company=None, months=6, include_charts: int = 1):
             tables.append(dict(label=label, doctype=doctype, filters=filters, rows=rows))
     links = []
     for label, kind, target, description in [
-        ("Замовлення клієнтів", "DocType", "Sales Order", "Продажі та строки відвантаження"),
-        ("Замовлення постачальникам", "DocType", "Purchase Order", "Закупівлі та очікувані надходження"),
-        ("Товари", "DocType", "Item", "Каталог товарів і послуг"),
-        ("Готовність до відправлення", "Report", "Order Readiness", "Наявність, оплати та залишок до відправлення"),
-        ("Щоденний список для комірника", "Report", "Daily Dispatch List", "План відвантажень на день"),
-        ("Рахунки клієнтам", "DocType", "Sales Invoice", "Рахунки та залишки до отримання оплати"),
-        ("Рахунки постачальників", "DocType", "Purchase Invoice", "Рахунки та залишки до сплати"),
-        ("Складські операції", "DocType", "Stock Entry", "Переміщення, надходження та списання"),
+        (frappe._("Замовлення клієнтів"), "DocType", "Sales Order", frappe._("Продажі та строки відвантаження")),
+        (frappe._("Замовлення постачальникам"), "DocType", "Purchase Order", frappe._("Закупівлі та очікувані надходження")),
+        (frappe._("Товари"), "DocType", "Item", frappe._("Каталог товарів і послуг")),
+        (frappe._("Готовність до відправлення"), "Report", "Order Readiness", frappe._("Наявність, оплати та залишок до відправлення")),
+        (frappe._("Щоденний список для комірника"), "Report", "Daily Dispatch List", frappe._("План відвантажень на день")),
+        (frappe._("Рахунки клієнтам"), "DocType", "Sales Invoice", frappe._("Рахунки та залишки до отримання оплати")),
+        (frappe._("Рахунки постачальників"), "DocType", "Purchase Invoice", frappe._("Рахунки та залишки до сплати")),
+        (frappe._("Складські операції"), "DocType", "Stock Entry", frappe._("Переміщення, надходження та списання")),
     ]:
         allowed = (frappe.has_permission(target, "read") if kind == "DocType"
                    else frappe.get_doc("Report", target).is_permitted())

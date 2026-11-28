@@ -1,0 +1,77 @@
+{
+ "doctype": "DocType",
+ "name": "Automation Settings",
+ "module": "Warehouse Core",
+ "issingle": 1,
+ "track_changes": 1,
+ "field_order": [
+  "material_planning",
+  "enable_commerce",
+  "enable_agents",
+  "enable_messaging",
+  "enable_payment_checks",
+  "enable_cod_reconciliation",
+  "enable_cod_tracking_refresh",
+  "enable_return_intake"
+ ],
+ "fields": [
+  {
+   "fieldname": "material_planning",
+   "fieldtype": "Select",
+   "label": "Manufacturing Material Planning",
+   "options": "Off\nSuggest",
+   "default": "Suggest",
+   "reqd": 1
+  },
+  {
+   "fieldname": "enable_commerce",
+   "fieldtype": "Check",
+   "label": "Enable Commerce",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_agents",
+   "fieldtype": "Check",
+   "label": "Enable Agent Access",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_messaging",
+   "fieldtype": "Check",
+   "label": "Enable Customer Messaging",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_payment_checks",
+   "fieldtype": "Check",
+   "label": "Enable Payment Verification",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_cod_reconciliation",
+   "fieldtype": "Check",
+   "label": "Enable COD Reconciliation",
+   "default": "0"
+  },
+  {
+   "fieldname": "enable_cod_tracking_refresh",
+   "fieldtype": "Check",
+   "label": "Refresh COD Tracking Automatically",
+   "default": "0",
+   "depends_on": "enable_cod_reconciliation"
+  },
+  {
+   "fieldname": "enable_return_intake",
+   "fieldtype": "Check",
+   "label": "Enable Return Intake",
+   "default": "0"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1
+  }
+ ]
+}

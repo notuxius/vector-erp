@@ -29,7 +29,7 @@ _CHAT_ASSET_VERSION = hashlib.sha256(
 def require_desk_user():
     user = frappe.session.user
     if user == "Guest" or frappe.get_cached_value("User", user, "user_type") != "System User":
-        frappe.throw("Чат доступний лише користувачам робочого простору.", frappe.PermissionError)
+        frappe.throw(frappe._("Чат доступний лише користувачам робочого простору."), frappe.PermissionError)
     return user
 
 
@@ -123,7 +123,7 @@ def quota_person(user):
         return user
     owner = frappe.conf.get("vector_telegram_quota_user")
     if not owner or owner in ("Guest", TELEGRAM_USER) or not frappe.get_cached_value("User", owner, "enabled"):
-        frappe.throw("Не налаштовано зв’язок із лімітом власника.", frappe.PermissionError)
+        frappe.throw(frappe._("Не налаштовано зв’язок із лімітом власника."), frappe.PermissionError)
     return owner
 
 

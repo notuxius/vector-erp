@@ -1,0 +1,136 @@
+{
+ "doctype": "DocType",
+ "name": "Return Intake",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "autoname": "hash",
+ "title_field": "delivery_note",
+ "field_order": [
+  "company",
+  "delivery_note",
+  "return_delivery",
+  "warehouse",
+  "disposition",
+  "return_progress",
+  "sales_invoice",
+  "credit_note",
+  "scans"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company",
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_note",
+   "label": "Original Delivery Note",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Delivery Note",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "return_delivery",
+   "label": "Stock Return",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Delivery Note",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "label": "Receiving Warehouse",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "disposition",
+   "label": "Return Disposition",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Restock\nInspection"
+  },
+  {
+   "fieldname": "return_progress",
+   "label": "Return Progress",
+   "fieldtype": "HTML",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "label": "Sales Invoice",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Sales Invoice",
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "credit_note",
+   "label": "Credit Note",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Sales Invoice",
+   "hidden": 1,
+   "permlevel": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "scans",
+   "label": "Return Scan History",
+   "fieldtype": "Code",
+   "read_only": 1,
+   "hidden": 1,
+   "options": "JSON",
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Stock User",
+   "read": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "permlevel": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "permlevel": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "permlevel": 1
+  }
+ ]
+}

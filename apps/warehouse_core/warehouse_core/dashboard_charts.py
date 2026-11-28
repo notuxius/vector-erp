@@ -36,7 +36,7 @@ def monthly_totals(doctype, filters, amounts, split_by=None):
 
 def get_charts(companies, months=6, include_stock=True):
     if str(months) not in {"3", "6", "12"}:
-        frappe.throw("Оберіть період: 3, 6 або 12 місяців.")
+        frappe.throw(frappe._("Оберіть період: 3, 6 або 12 місяців."))
     months = int(months)
     today = getdate(nowdate())
     start = getdate(add_months(today.replace(day=1), 1 - months))
@@ -44,8 +44,8 @@ def get_charts(companies, months=6, include_stock=True):
     currencies = {frappe.get_cached_value("Company", name, "default_currency") for name in companies}
     result = dict(months=months, start=str(start), end=str(today), currency=None, charts=[])
     if len(currencies) != 1 or None in currencies:
-        result["message"] = ("Графіки не об’єднують компанії з різними валютами."
-                             if companies else "Немає доступних компаній для побудови графіків.")
+        result["message"] = (frappe._("Графіки не об’єднують компанії з різними валютами.")
+                             if companies else frappe._("Немає доступних компаній для побудови графіків."))
         return result
     result["currency"] = currencies.pop()
     filters = {"company": ["in", companies], "docstatus": 1, "posting_date": ["between", [str(start), str(today)]]}
@@ -55,25 +55,25 @@ def get_charts(companies, months=6, include_stock=True):
         return [float(values.get(key, 0)) for key in month_keys]
 
     for key, title, doctype, color in [
-        ("sales", "Продажі за місяцями", "Sales Invoice", "#4b80d0"),
-        ("purchases", "Закупівлі за місяцями", "Purchase Invoice", "#cc873d"),
+        ("sales", frappe._("Продажі за місяцями"), "Sales Invoice", "#4b80d0"),
+        ("purchases", frappe._("Закупівлі за місяцями"), "Purchase Invoice", "#cc873d"),
     ]:
         if not can_read(doctype, ["posting_date", "base_net_total"]):
             continue
         rows = monthly_totals(doctype, filters, ["base_net_total"])
         result["charts"].append(dict(key=key, title=title, type="bar", labels=month_keys,
-            datasets=[dict(name="Сума без податків", values=series(rows, "base_net_total"))],
+            datasets=[dict(name=frappe._("Сума без податків"), values=series(rows, "base_net_total"))],
             colors=[color], has_data=bool(rows),
-            description="Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні."))
+            description=frappe._("Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.")))
 
     if can_read("Payment Entry", ["posting_date", "payment_type", "base_received_amount", "base_paid_amount"]):
         rows = monthly_totals("Payment Entry", {**filters, "payment_type": ["in", ["Receive", "Pay"]]},
             ["base_received_amount", "base_paid_amount"], split_by="payment_type")
-        result["charts"].append(dict(key="payments", title="Надходження та виплати", type="bar", labels=month_keys,
-            datasets=[dict(name="Надходження", values=series([row for row in rows if row.payment_type == "Receive"], "base_received_amount")),
-                      dict(name="Виплати", values=series([row for row in rows if row.payment_type == "Pay"], "base_paid_amount"))],
+        result["charts"].append(dict(key="payments", title=frappe._("Надходження та виплати"), type="bar", labels=month_keys,
+            datasets=[dict(name=frappe._("Надходження"), values=series([row for row in rows if row.payment_type == "Receive"], "base_received_amount")),
+                      dict(name=frappe._("Виплати"), values=series([row for row in rows if row.payment_type == "Pay"], "base_paid_amount"))],
             colors=["#449780", "#9270c3"], has_data=bool(rows),
-            description="Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено."))
+            description=frappe._("Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.")))
 
     if (include_stock and can_read("Bin", ["warehouse", "item_code", "stock_value"])
             and frappe.has_permission("Warehouse", "read") and frappe.has_permission("Item", "read")):
@@ -89,11 +89,11 @@ def get_charts(companies, months=6, include_stock=True):
                         key=lambda row: (-abs(row[1]), row[0]))
         shown = ranked[:7]
         if len(ranked) > 7:
-            shown.append(("Інші склади", sum((value for _, value in ranked[7:]), Decimal(0))))
-        result["charts"].append(dict(key="stock", title="Вартість запасів за складами", type="bar",
-            labels=[name for name, _ in shown], datasets=[dict(name="Вартість запасів", values=[float(value) for _, value in shown])],
+            shown.append((frappe._("Інші склади"), sum((value for _, value in ranked[7:]), Decimal(0))))
+        result["charts"].append(dict(key="stock", title=frappe._("Вартість запасів за складами"), type="bar",
+            labels=[name for name, _ in shown], datasets=[dict(name=frappe._("Вартість запасів"), values=[float(value) for _, value in shown])],
             colors=["#449780"], has_data=any(value != 0 for _, value in ranked),
-            description="Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом."))
+            description=frappe._("Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом.")))
     order = {key: index for index, key in enumerate(["sales", "payments", "purchases", "stock"])}
     result["charts"].sort(key=lambda chart: order[chart["key"]])
     return result

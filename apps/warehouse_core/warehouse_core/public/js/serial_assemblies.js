@@ -14,14 +14,14 @@ frappe.ui.form.on("Serial No", {
             <td>${link("Serial No", row.machine_serial)}</td><td>${link("Serial No", row.assembly_serial)}</td>
             <td>${escape(row.position || "")}</td><td>${escape(frappe.datetime.str_to_user(row.installed_at))}</td></tr>`).join("");
         field.$wrapper.html(rows ? `<div class="table-responsive"><table class="table table-bordered">
-            <thead><tr><th>Встановлення</th><th>Верстат</th><th>Вузол</th><th>Місце</th><th>Встановлено</th></tr></thead>
-            <tbody>${rows}</tbody></table></div>` : '<p class="text-muted text-center">Чинних встановлень немає.</p>');
-        frappe.vector_add_inner_button(frm, "Історія вузлів", "history", () => {
+            <thead><tr><th>${frappe.utils.escape_html(__("Встановлення"))}</th><th>${frappe.utils.escape_html(__("Верстат"))}</th><th>${frappe.utils.escape_html(__("Вузол"))}</th><th>${frappe.utils.escape_html(__("Місце"))}</th><th>${frappe.utils.escape_html(__("Встановлено"))}</th></tr></thead>
+            <tbody>${rows}</tbody></table></div>` : `<p class="text-muted text-center">${frappe.utils.escape_html(__("Чинних встановлень немає."))}</p>`);
+        frappe.vector_add_inner_button(frm, __("Історія вузлів"), "history", () => {
             frappe.route_options = {[data.filter_field]: serial};
             frappe.set_route("List", "Machine Assembly Installation");
         });
         if (frappe.model.can_create("Machine Assembly Installation")) {
-            frappe.vector_add_inner_button(frm, "Встановити вузол", "package-plus", () => frappe.new_doc("Machine Assembly Installation", {
+            frappe.vector_add_inner_button(frm, __("Встановити вузол"), "package-plus", () => frappe.new_doc("Machine Assembly Installation", {
                 company: frm.doc.company, [data.filter_field]: serial, installed_at: frappe.datetime.now_datetime(),
             }));
         }

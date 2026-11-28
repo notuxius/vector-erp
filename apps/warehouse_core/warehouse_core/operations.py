@@ -14,11 +14,11 @@ AUDITED_DOCTYPES = (
 
 def validate_machine(doc, method=None):
     if doc.get("custom_is_machine") and doc.get("custom_is_serialized_assembly"):
-        frappe.throw("Товар може бути верстатом або серійним вузлом, але не обома одночасно.")
+        frappe.throw(frappe._("Товар може бути верстатом або серійним вузлом, але не обома одночасно."))
     if doc.get("custom_is_machine") or doc.get("custom_is_serialized_assembly"):
         doc.has_serial_no = 1
         if not doc.is_stock_item:
-            frappe.throw("Верстат або серійний вузол має бути складським товаром із серійним обліком.")
+            frappe.throw(frappe._("Верстат або серійний вузол має бути складським товаром із серійним обліком."))
     if not doc.is_new() and frappe.db.exists("DocType", "Machine Assembly Installation"):
         for flag, field in (("custom_is_machine", "machine_serial"), ("custom_is_serialized_assembly", "assembly_serial")):
             if doc.has_value_changed(flag) and not doc.get(flag):
@@ -27,23 +27,23 @@ def validate_machine(doc, method=None):
                     join `tabSerial No` serial on serial.name=installation.{field}
                     where serial.item_code=%s and installation.docstatus=1 limit 1""", doc.name)
                 if linked:
-                    frappe.throw("Не можна змінити тип товару, який має проведену історію встановлення вузлів.")
+                    frappe.throw(frappe._("Не можна змінити тип товару, який має проведену історію встановлення вузлів."))
 
 
 def validate_service(doc, method=None):
     for row in doc.purposes:
         if row.item_code and frappe.db.get_value("Item", row.item_code, "custom_is_machine") and not row.serial_no:
-            frappe.throw("Для сервісного обслуговування верстата вкажіть серійний номер.")
+            frappe.throw(frappe._("Для сервісного обслуговування верстата вкажіть серійний номер."))
         if row.serial_no:
             serial = frappe.db.get_value("Serial No", row.serial_no, ["item_code", "company"], as_dict=True)
             if not serial or serial.item_code != row.item_code or serial.company != doc.company:
-                frappe.throw("Серійний номер має відповідати товару та компанії сервісного документа.")
+                frappe.throw(frappe._("Серійний номер має відповідати товару та компанії сервісного документа."))
 
 
 def validate_shipping(doc, method=None):
     number = (doc.get("custom_nova_poshta_ttn") or "").strip()
     if number and not re.fullmatch(r"[0-9]{14}", number):
-        frappe.throw("ТТН Нової пошти має містити 14 цифр.")
+        frappe.throw(frappe._("ТТН Нової пошти має містити 14 цифр."))
     doc.custom_nova_poshta_ttn = number
     from warehouse_core.nova_poshta import protect_delivery
     protect_delivery(doc, method)

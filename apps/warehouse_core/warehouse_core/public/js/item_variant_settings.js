@@ -1,7 +1,7 @@
 /* Display Item labels while keeping Variant Field.field_name as an internal ID. */
 frappe.ui.form.on("Item Variant Settings", {
     async refresh(frm) {
-        if (frappe.boot.lang !== "uk") return;
+        if (!["uk", "ru"].includes(frappe.boot.lang)) return;
 
         await frappe.model.with_doctype("Item");
         const fields = new Map(frappe.get_meta("Item").fields.map((df) => [df.fieldname, df]));

@@ -9,15 +9,17 @@ import re
 # HTML attributes, URLs, code spans and example parameter values verbatim.
 _PROTECTED = re.compile(r"(<[^>]+>|`[^`]*`|https?://[^\s<>]+)")
 _PRODUCT = re.compile(r"(?<![\w/=.@-])ERPNext(?![\w/-]|\.[\w])")
+PRODUCT_NAMES = {"uk": "Вектор ERP", "ru": "Вектор ERP"}
+ADMINISTRATION_NAMES = {"uk": "Адміністрування", "ru": "Администрирование"}
 
 
 def brand_message(message, language):
-    name = "Вектор ERP" if language == "uk" else "Vector ERP"
+    name = PRODUCT_NAMES.get(language, "Vector ERP")
     return "".join(part if index % 2 else _PRODUCT.sub(name, part)
                    for index, part in enumerate(_PROTECTED.split(message)))
 
 
-def brand_catalog(translations, current):
+def brand_catalog(translations, current, language="uk"):
     """Apply the same branding on every catalog rebuild; return English entries."""
     sources = dict(current)
     sources.update({identifier: (source, context)
@@ -32,9 +34,9 @@ def brand_catalog(translations, current):
             english[identifier] = (source, branded, context or "")
             original = translations.get(identifier)
             if original:
-                translations[identifier] = (source, brand_message(original[1], "uk"), context or "")
+                translations[identifier] = (source, brand_message(original[1], language), context or "")
             elif source == "ERPNext":
-                translations[identifier] = (source, "Вектор ERP", context or "")
+                translations[identifier] = (source, PRODUCT_NAMES[language], context or "")
     return english
 
 
@@ -50,18 +52,19 @@ VECTOR_LOGO = f"/assets/warehouse_core/images/vector-mark.svg?v={_vector_version
 
 
 def boot_session(bootinfo):
+    language = bootinfo.get("lang")
     # Rename only the administration shell's caption, retaining its route and
     # persistent identity. Personal Settings and other Setup sections stay intact.
     setup = bootinfo.get("module_sidebars", {}).get("Setup")
     if setup and setup.get("app") == "erpnext":
-        setup["label"] = "Адміністрування" if bootinfo.get("lang") == "uk" else "Administration"
+        setup["label"] = ADMINISTRATION_NAMES.get(language, "Administration")
     # Keep the app identifier, routes, permission filtering and dock entries intact.
     for app in bootinfo.get("app_data", []):
         if app.get("app_name") == "erpnext":
-            app["app_title"] = "Вектор ERP" if bootinfo.get("lang") == "uk" else "Vector ERP"
+            app["app_title"] = PRODUCT_NAMES.get(language, "Vector ERP")
             app["app_logo_url"] = MTECH_LOGO
         elif app.get("app_name") == "frappe":
-            app["app_title"] = "Адміністрування" if bootinfo.get("lang") == "uk" else "Framework"
+            app["app_title"] = ADMINISTRATION_NAMES.get(language, "Framework")
 
 
 def verify():
@@ -82,15 +85,16 @@ def verify():
     assert get_app_logo() == VECTOR_LOGO
     assert frappe.get_hooks("website_context")["splash_image"][-1] == VECTOR_LOGO
     counts = {}
-    for language, product in (("en", "Vector ERP"), ("uk", "Вектор ERP")):
+    for language, product in {"en": "Vector ERP", **PRODUCT_NAMES}.items():
         boot = {"lang": language, "app_data": [{"app_name": "erpnext"}]}
         boot_session(boot)
         assert boot["app_data"][0]["app_title"] == product
         assert boot["app_data"][0]["app_logo_url"] == MTECH_LOGO
         actual = get_all_translations(language)
         assert actual.get("ERPNext") == product
-        assert actual.get("ERPNext Integrations") == (
-            "Vector ERP Integrations" if language == "en" else "Інтеграції Вектор ERP")
+        assert actual.get("ERPNext Integrations") == {
+            "en": "Vector ERP Integrations", "uk": "Інтеграції Вектор ERP", "ru": "Интеграции Вектор ERP",
+        }[language]
         counts[language] = 0
         with (Path(__file__).parent / "translations" / f"{language}.csv").open(
             encoding="utf-8", newline=""
