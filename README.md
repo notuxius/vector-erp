@@ -211,3 +211,6 @@ Warehouse Core repairs the obsolete Quality Management **Review** query bundled 
 - https://docs.frappe.io/erpnext/data-import
 - https://docs.frappe.io/erpnext/stock-reconciliation
 
+## License
+
+Vector ERP’s original application code is available under the [MIT License](LICENSE). The derived Ukrainian translation catalog is GPL-3.0-or-later, as described in its [provenance notice](apps/warehouse_core/warehouse_core/translation_sources/PROVENANCE.md) and [license text](apps/warehouse_core/warehouse_core/translation_sources/LICENSE.erpnext-uk). The Frappe Docker files and adaptations retain the [Frappe Docker MIT notice](infra/LICENSE.frappe_docker).
