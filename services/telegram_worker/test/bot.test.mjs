@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -587,7 +587,10 @@ async function complete(store, chatId = 123) {
 }
 
 test('all Python engine behavior is preserved, including existing saved drafts and callbacks', () => {
-  const run = spawnSync(process.env.TELEGRAM_TEST_PYTHON || 'python',
+  const executable = process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python';
+  const projectPython = fileURLToPath(new URL(`../../../.venv/${executable}`, import.meta.url));
+  const python = process.env.TELEGRAM_TEST_PYTHON || (existsSync(projectPython) ? projectPython : 'python');
+  const run = spawnSync(python,
     [fileURLToPath(new URL('./python_cases.py', import.meta.url))], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
   if (run.error) throw run.error;
   assert.equal(run.status, 0, run.stderr);

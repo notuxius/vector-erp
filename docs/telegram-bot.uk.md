@@ -176,7 +176,7 @@ python -m services.telegram_worker.cloud_ops retry-failed
 ```powershell
 Set-Location services/telegram_worker
 npm ci
-$env:TELEGRAM_TEST_PYTHON = (Resolve-Path '../../.venv/Scripts/python.exe').Path
+& ../../.venv/Scripts/python.exe -m pip install -r test/requirements.txt
 npm test
 npx wrangler deploy --dry-run
 npx wrangler d1 execute mtech-telegram-bot --remote --file migrations/0001_subscriptions.sql
@@ -186,7 +186,7 @@ Set-Location ../..
 python -m services.telegram_worker.cloud_ops configure-menu
 ```
 
-Перед першим оновленням із підписками зробіть резервну копію D1 та виконайте міграцію `0001_subscriptions.sql`: вона лише додає таблицю підписок, не змінює заявки й безпечна для повторного запуску. Міграцію застосовують до розгортання нового коду. Оновлення не потребує повторного імпорту бази чи переналаштування webhook. Не виконуйте початковий `import.sql` повторно поверх робочих даних. Python-тести також запускаються в перевірці відповідності поведінки Worker; для них потрібен Python 3.11+ та Node.js 22.13+ із `node:sqlite`.
+Перед першим оновленням із підписками зробіть резервну копію D1 та виконайте міграцію `0001_subscriptions.sql`: вона лише додає таблицю підписок, не змінює заявки й безпечна для повторного запуску. Міграцію застосовують до розгортання нового коду. Оновлення не потребує повторного імпорту бази чи переналаштування webhook. Не виконуйте початковий `import.sql` повторно поверх робочих даних. Python-тести також запускаються в перевірці відповідності поведінки Worker; для них потрібен Python 3.11+ та Node.js 22.13+ із `node:sqlite`. Worker автоматично використовує Python із каталогу `.venv` у корені проєкту, якщо такий є. Щоб вибрати інше середовище, задайте `TELEGRAM_TEST_PYTHON` і встановіть у нього залежності з `test/requirements.txt`.
 
 Під час першого підключення DNS Telegram ще не бачив новий hostname. Webhook налаштовано з перевіреною IPv4-адресою Cloudflare `104.21.2.20`, зі збереженням HTTPS hostname та секретного заголовка. Після поширення DNS команда нижче пробує повернути звичайне DNS-визначення адреси, не відкидаючи очікувані оновлення. Якщо Telegram відхиляє переналаштування, команда відновлює попередню робочу адресу: невдала спроба `setWebhook` може прибрати чинний webhook.
 

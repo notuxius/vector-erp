@@ -1,0 +1,37 @@
+name: Offline regression tests
+on:
+  pull_request:
+  push:
+    branches: [master]
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  services:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Set up the project Python environment
+        run: |
+          python -m venv .venv
+          & ./.venv/Scripts/python.exe -m pip install -r services/telegram_worker/test/requirements.txt
+      - name: Test the Telegram Worker
+        working-directory: services/telegram_worker
+        run: npm test
+      - name: Test quota guard alert delivery
+        working-directory: services/quota_guard
+        run: node --test test/telegram-alerts.test.mjs
+      - name: Test the Telegram simulator
+        run: '& ./.venv/Scripts/python.exe -m unittest services.telegram_bot.test_bot'
+      - name: Test the Telegram AI bridge
+        working-directory: services/telegram_ai_bridge
+        run: '& ../../.venv/Scripts/python.exe -m unittest discover'
+      - name: Test the AI gateway
+        working-directory: services/ai_gateway
+        run: '& ../../.venv/Scripts/python.exe -m unittest discover'
