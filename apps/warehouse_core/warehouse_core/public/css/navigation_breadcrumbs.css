@@ -116,8 +116,15 @@
     }
 }
 
-.page-head:has(.vector-navigation-breadcrumbs) .standard-actions > :not(.primary-action) {
+.page-head:has(.vector-navigation-breadcrumbs) .standard-actions > :not(.primary-action, .primary-action-group) {
     flex-shrink: 0;
+}
+
+/* Desk now groups the primary action with a separate dropdown. Both controls
+   must remain usable while the action label shrinks to fit. */
+.page-head:has(.vector-navigation-breadcrumbs) .primary-action-group {
+    flex-shrink: 1;
+    min-width: 56px;
 }
 
 .page-head:has(.vector-navigation-breadcrumbs) .primary-action {

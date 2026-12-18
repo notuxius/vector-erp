@@ -184,13 +184,15 @@ def transaction_checks():
         user = frappe.get_doc({"doctype": "User", "email": prefix.lower() + "@example.test", "first_name": "Availability test",
             "enabled": 1, "send_welcome_email": 0, "user_type": "System User", "roles": [{"role": "Stock User"}]}).insert()
         for doctype, name in (("Warehouse", MAIN), ("Item", part.name), ("Company", COMPANY)):
+            # A global warehouse restriction also hides Company through its linked warehouses.
+            scope = {"applicable_for": "Warehouse", "apply_to_all_doctypes": 0} if doctype == "Warehouse" else {"apply_to_all_doctypes": 1}
             frappe.get_doc({"doctype": "User Permission", "user": user.name, "allow": doctype,
-                "for_value": name, "apply_to_all_doctypes": 1}).insert()
+                "for_value": name, **scope}).insert()
         frappe.clear_cache(user=user.name)
         frappe.set_user(user.name)
         assert find(part.name)[0]["actual_qty"] == 8
         assert not find(pages[0].name), "Item User Permission leaked"
-        assert all(w["name"] == MAIN for w in stock.options()["warehouses"])
+        assert [w["name"] for w in stock.options()["warehouses"]] == [MAIN]
         denied = stock.answer("Пошук", filters={"warehouse": SECONDARY})
         assert not denied["ok"] and "availability" not in denied
         checks.append("Real Stock User: company/item/warehouse User Permissions and scoped selectors")

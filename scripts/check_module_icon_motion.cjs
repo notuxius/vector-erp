@@ -29,6 +29,13 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
             await page.waitForFunction(() => window.frappe?.app?.sidebar?.dock?.enabled);
             await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
             await page.evaluate(() => frappe.vector_animations.set(false));
+            // Fresh installs use static soft icons. Render the native animated
+            // variant in the same dock without changing saved workspace icons.
+            if (animated) await page.evaluate(() => {
+                const dock = frappe.app.sidebar.dock;
+                const button = dock.make_dock_item({ label: "Projects", icon: "gantt-chart-duotone" });
+                dock.$items.prepend(button);
+            });
             const buttons = page.locator('#desk-dock .dock-item');
             const index = await buttons.evaluateAll((elements, symbol) => elements.findIndex(el => {
                 const use = el.querySelector('use');

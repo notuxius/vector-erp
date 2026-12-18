@@ -65,6 +65,7 @@
                 });
             },
         });
+        dropdown.$trigger.attr("aria-label", __("Appearance", null, "Page action"));
         dropdown.$trigger.prependTo(page.standard_actions);
         page.vector_appearance = dropdown;
         page.wrapper.on("hide.vectorAppearance", () => dropdown.close("owner"));
@@ -74,9 +75,10 @@
             // Observe just this cached page so both desktop grid variants keep one trigger.
             const placeInDesktopHeader = () => {
                 const actions = page.wrapper.find(".desktop-navbar .desktop-avatar").parent()[0];
-                if (actions && dropdown.trigger_el.parentElement !== actions) {
+                // Desk hides the avatar group on phones. Keep Appearance beside it.
+                if (actions && dropdown.trigger_el.nextElementSibling !== actions) {
                     dropdown.close("owner");
-                    actions.prepend(dropdown.trigger_el);
+                    actions.before(dropdown.trigger_el);
                 }
             };
             page.vector_appearance_observer = new MutationObserver(placeInDesktopHeader);

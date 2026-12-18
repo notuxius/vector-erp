@@ -139,7 +139,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         for (const key of ["sales", "payments", "purchases", "stock"]) {
             if (data.chart_data.charts.find(chart => chart.key === key).has_data) {
                 await page.waitForFunction(key => [...document.querySelectorAll(`[data-chart="${key}"] svg .bar`)]
-                    .some(bar => Number(bar.getAttribute("height")) > 5), key);
+                    .some(bar => bar.getBBox().height > 5), key);
             }
             await page.locator(`[data-chart="${key}"]`).screenshot({ path: path.join(dir, `chart-${key}.png`) });
         }
@@ -220,7 +220,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             assert.equal(await page.locator('.vo-chart-canvas svg').count(), 4);
             assert.equal(await page.locator('.vo-chart-canvas svg b').count(), 0);
             await page.waitForFunction(() => [...document.querySelectorAll('.vo-chart-canvas')].every(host =>
-                [...host.querySelectorAll('svg .bar')].some(bar => Number(bar.getAttribute('height')) > 5)));
+                [...host.querySelectorAll('svg .bar')].some(bar => bar.getBBox().height > 5)));
             await page.evaluate(() => { document.documentElement.setAttribute("data-theme-mode", "dark"); frappe.ui.set_theme("dark"); });
             await page.locator('[data-chart="payments"]').screenshot({path:path.join(dir, `fixture-payments-${width}.png`)});
             assert(await page.locator('.vo-domains').evaluate(el => el.scrollWidth <= el.clientWidth + 1));

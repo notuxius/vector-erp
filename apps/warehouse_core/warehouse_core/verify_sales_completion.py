@@ -18,6 +18,8 @@ def run():
     from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return as make_credit
 
     original_user, original_test = frappe.session.user, frappe.flags.in_test
+    original_language = frappe.local.lang
+    frappe.local.lang = "uk"
     frappe.set_user("Administrator")
     frappe.flags.in_test = True
     prefix = "VERIFY-COMPLETE-" + uuid.uuid4().hex[:8]
@@ -135,6 +137,7 @@ def run():
             raise AssertionError("Guest accessed completion check")
         checks.append("Restricted invoice visibility and guest rejection")
     finally:
+        frappe.local.lang = original_language
         frappe.set_user(original_user)
         frappe.db.rollback()
         frappe.flags.in_test = original_test

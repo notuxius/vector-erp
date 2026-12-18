@@ -21,7 +21,7 @@
             ],
         });
         const current = () => frm.doc === invoice && invoice.customer === customer && !invoice.docstatus
-            && frappe.get_route()[0] === "point-of-sale";
+            && frappe.get_route()?.[0] === "point-of-sale";
         const setPrimary = (caption, icon, action) => {
             dialog.set_primary_action(caption, action);
             dialog.get_primary_btn().prepend(frappe.utils.icon(icon, "sm", "", "", "", true));
@@ -78,7 +78,7 @@
 
     function watchRoute() {
         observer?.disconnect();
-        if (frappe.get_route()[0] !== "point-of-sale") return;
+        if (frappe.get_route()?.[0] !== "point-of-sale") return;
         const container = document.getElementById("page-point-of-sale") || document.getElementById("body");
         if (!container) return;
         observer = new MutationObserver(mount);

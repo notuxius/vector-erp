@@ -112,9 +112,10 @@ def run():
         assert row(earlier)["payment_status"] == "Немає доступу до оплат"
         frappe.set_user("Administrator")
         frappe.get_doc({"doctype": "User Permission", "user": user.name, "allow": "Warehouse",
-            "for_value": SECONDARY, "apply_to_all_doctypes": 1}).insert()
+            "for_value": SECONDARY, "applicable_for": "Warehouse", "apply_to_all_doctypes": 0}).insert()
         frappe.clear_cache(user=user.name)
         frappe.set_user(user.name)
+        assert frappe.get_list("Warehouse", pluck="name") == [SECONDARY]
         assert not rows(), "Restricted warehouse leaked into the dashboard"
         frappe.set_user("Guest")
         try:

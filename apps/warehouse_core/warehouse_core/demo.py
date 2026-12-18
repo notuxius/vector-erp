@@ -26,6 +26,24 @@ def ensure(doctype, name, **fields):
     return frappe.get_doc({"doctype": doctype, **fields}).insert(set_name=name)
 
 
+def service_return(name, item, serial):
+    """Record the training machine's delivery and return for service without depleting stock."""
+    from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_return
+
+    delivery = frappe.get_doc({"doctype": "Delivery Note", "company": COMPANY, "customer": CUSTOMER,
+        "remarks": "Навчальна передача верстата для сервісного сценарію.",
+        "items": [{"item_code": item, "qty": 1, "warehouse": SECONDARY, "rate": 250,
+                   "use_serial_batch_fields": 1, "serial_no": serial}]})
+    delivery.insert(set_name=name + "-DN")
+    delivery.submit()
+    returned = make_sales_return(delivery.name)
+    returned.items[0].use_serial_batch_fields = 1
+    returned.items[0].serial_and_batch_bundle = None
+    returned.items[0].serial_no = serial
+    returned.insert(set_name=name + "-RETURN-DN")
+    returned.submit()
+
+
 def seed():
     if not frappe.conf.get("warehouse_demo"):
         frappe.throw("Demo data requires the explicit site config warehouse_demo=1")
@@ -145,6 +163,7 @@ def seed_client_examples():
         person_name = "Сервісний спеціаліст" if frappe.db.exists("Sales Person", "Сервісний спеціаліст") else "Service Person"
         person = ensure("Sales Person", person_name, sales_person_name=person_name,
             parent_sales_person=frappe.db.get_value("Sales Person", {"is_group": 1, "parent_sales_person": ["is", "not set"]}), is_group=0)
+        service_return("SERVICE-001", "CNC-001", "CNC-SN-001")
         visit = frappe.get_doc({"doctype": "Maintenance Visit", "customer": CUSTOMER, "company": COMPANY,
             "mntc_date": nowdate(), "completion_status": "Fully Completed", "maintenance_type": "Unscheduled",
             "purposes": [{"item_code": "CNC-001", "serial_no": "CNC-SN-001",

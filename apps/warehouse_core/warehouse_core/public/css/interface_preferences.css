@@ -13,6 +13,15 @@ body:not(.full-width) .page-container .desktop-container {
     max-width: var(--page-max-width);
     margin-inline: auto;
 }
+/* Desk hides the avatar actions on phones. Keep Appearance in the space
+   opposite the logo, clear of the centered desktop title. */
+body.has-mobile-nav.desktop-page .desktop-navbar > .es-button.vector-appearance-button {
+    display: inline-flex;
+}
+body.has-mobile-nav.desktop-page .desktop-navbar .vector-appearance-button .es-button__label {
+    display: none;
+}
+
 /* Workspace limits must not include a second, narrower content boundary. */
 body:not(.full-width) [data-page-route="Workspaces"] .layout-main { max-width: none; }
 

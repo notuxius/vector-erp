@@ -28,6 +28,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             const html = items.map(item => item.content).join('\n');
             timeline.refresh();
             return {
+                version: timeline.doc_info.versions.find(v => JSON.parse(v.data).changed?.some(
+                    ([field, , value]) => field === 'selling_price_list' && value === 'Standard Selling'))?.name,
                 html, unchanged: before === JSON.stringify(cur_frm.get_docinfo().versions),
                 value: cur_frm.doc.selling_price_list,
                 label: __('Standard Selling', null, 'Price List'),
@@ -36,7 +38,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         });
         assert(result.html.includes(result.label), result.html);
         assert(!result.html.includes('Standard Selling'), result.html);
-        assert(result.html.includes('/desk/version/kfthqo7d82'), 'Original version link retained');
+        assert(result.version, 'Selling Settings has a price list revision');
+        assert(result.html.includes(`/desk/version/${result.version}`), 'Original version link retained');
         assert(result.rendered.includes(result.label));
         assert.equal(result.value, 'Standard Selling');
         assert(result.unchanged, 'Audit history must remain unchanged');
@@ -67,7 +70,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         assert(prices.text.includes(prices.buying), prices.text);
         assert(prices.names.includes('Standard Selling'));
         assert(prices.names.includes('Standard Buying'));
-        const version = await context.request.get(`${base}/api/resource/Version/kfthqo7d82`);
+        const version = await context.request.get(`${base}/api/resource/Version/${encodeURIComponent(result.version)}`);
         assert.equal(version.status(), 200);
         assert.deepEqual(JSON.parse((await version.json()).data.data).changed,
             [['selling_price_list', '', 'Standard Selling']]);

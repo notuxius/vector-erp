@@ -118,7 +118,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         const missingUrl = `${base}/vector-theme-404-test`;
         const missing = await context.newPage();
         // Check the same missing URL after each preference save to catch stale 404 responses.
-        for (const [label, value] of [['Темна', 'dark'], ['Світла', 'light'], ['Автоматично', 'automatic']]) {
+        for (const [label, value] of [['Темна', 'dark'], ['Світла', 'light'], ['Автоматична', 'automatic']]) {
             await trigger().click();
             const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme-mode'));
             const saved = before === value ? null : page.waitForResponse(r => r.url().includes('user.switch_theme') && r.request().method() === 'POST');
@@ -160,7 +160,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         });
         const settings = page.locator('.modal:visible');
         await settings.getByText('Тема оформлення', { exact: true }).waitFor();
-        assert.equal(await settings.locator('.theme-card-wrapper.selected').filter({ hasText: 'Автоматично' }).count(), 1);
+        assert.equal(await settings.locator('.theme-card-wrapper.selected').filter({ hasText: 'Автоматична' }).count(), 1);
         assert.equal(await settings.locator('.theme-card-wrapper.selected').filter({ hasText: 'Компактний' }).count(), 1);
         const settingsSaved = page.waitForResponse(r => r.url().includes('user.switch_theme') && r.request().method() === 'POST');
         await settings.locator('.theme-card').filter({ hasText: 'Темна' }).click();

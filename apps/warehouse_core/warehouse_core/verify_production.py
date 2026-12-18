@@ -117,7 +117,7 @@ def run():
         stop_unstop(first.name, "Stopped")
         assert production_reserved() == 0
         assert rows(assembly_item.name) == []
-        stop_unstop(first.name, "Not Started")
+        stop_unstop(first.name, "Resumed")
         assert production_reserved() == 4
         assert rows(assembly_item.name)[0]["expected_qty"] == 2
         checks.append("Draft/submitted/cancelled/stopped/restarted work orders; grouped and detail totals; partial manufacture consumes stock once")
@@ -235,8 +235,10 @@ def run():
         assert rows(assembly_item.name)
         assert frappe.get_list(link.doctype, filters={"assembly_serial": assembly})
         frappe.set_user("Administrator")
-        frappe.get_doc({"doctype": "User Permission", "user": user.name, "allow": "Warehouse",
-            "for_value": SECONDARY, "apply_to_all_doctypes": 1}).insert()
+        # Keep Company readable so the report and serial-specific restrictions are exercised.
+        for target in ("Warehouse", "Serial No"):
+            frappe.get_doc({"doctype": "User Permission", "user": user.name, "allow": "Warehouse",
+                "for_value": SECONDARY, "applicable_for": target, "apply_to_all_doctypes": 0}).insert()
         frappe.clear_cache(user=user.name)
         frappe.set_user(user.name)
         assert rows(assembly_item.name) == []

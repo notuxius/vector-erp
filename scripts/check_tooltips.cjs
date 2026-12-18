@@ -29,9 +29,9 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         const errors = [];
         page.on('pageerror', e => errors.push(e.message));
         const bubble = () => page.locator('.es-tooltip[data-state="open"]');
-        async function hover(trigger, expected) {
+        async function hover(trigger, expected, options) {
             await page.mouse.move(0, 0);
-            await trigger.hover();
+            await trigger.hover(options);
             await bubble().waitFor();
             assert.equal(await bubble().count(), 1);
             assert.equal((await bubble().textContent()).trim(), expected);
@@ -102,9 +102,10 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         });
         assert.equal(await page.locator('.vector-dock-label-toggle').count(), 0);
         const compact = await page.addStyleTag({ content: ':root { --vector-sidebar-width: 56px !important; }' });
-        const link = page.locator('.body-sidebar .body-sidebar-top .item-anchor[data-vector-tooltip]').first();
+        const link = page.locator('.body-sidebar .body-sidebar-top .item-anchor[data-vector-tooltip]:visible').first();
         await link.waitFor();
-        await hover(link, await link.getAttribute('aria-label'));
+        // The pin button occupies the trailing half of a compact sidebar row.
+        await hover(link, await link.getAttribute('aria-label'), { position: { x: 6, y: 12 } });
         await compact.evaluate(e => e.remove());
         await page.setViewportSize({ width: 800, height: 900 });
         const arrow = page.locator('#desk-dock .vector-navigation-scroll-arrow:visible').first();
@@ -137,9 +138,12 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         await row.locator('span').evaluate(e => e.style.width = '300px');
         await bubble().waitFor({ state: 'hidden' });
         await quiet(row);
+        // Move off the row before shrinking it so pointerout cannot dismiss keyboard focus.
+        await page.mouse.move(0, 0);
         await row.locator('span').evaluate(e => e.style.width = '40px');
         await page.locator('#tooltip-existing').focus();
         await page.keyboard.press('Tab');
+        assert(await row.evaluate(el => el.matches(':focus-visible')));
         await bubble().waitFor();
         assert.equal((await bubble().textContent()).trim(), 'A long nested row label');
         await page.keyboard.press('Escape');

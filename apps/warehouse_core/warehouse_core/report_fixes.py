@@ -100,7 +100,9 @@ def verify():
     try:
         report = frappe.get_doc("Report", "Review")
         roles = [row.as_dict() for row in report.roles]
-        assert report.query == REVIEW_QUERY, "Review report repair is not installed"
+        # ERPNext now ships a Script Report. Keep testing the older query repair too.
+        if report.report_type == "Query Report":
+            assert report.query == REVIEW_QUERY, "Review report repair is not installed"
         prefix = "VERIFY-REVIEW-" + uuid.uuid4().hex[:10]
         # Low-level fixtures isolate report filtering from unrelated document
         # validation. No business documents or linked records are committed.
@@ -110,18 +112,26 @@ def verify():
                 "corrective_preventive": "Corrective", "review": review,
                 "feedback": "VERIFY-FEEDBACK", "status": "Open", "date": "2026-01-01",
             }).db_insert()
+        if report.report_type == "Script Report":
+            columns, rows = report.execute_script_report({})
+            assert [column["fieldname"] for column in columns] == ["name", "corrective_preventive", "review", "date", "status"]
+            found = [row for row in rows if row.name.startswith(prefix)]
+            assert len(found) == 1 and found[0].name == f"{prefix}-linked", found
+            assert found[0].review == "VERIFY-REVIEW" and found[0].status == "Open"
+        else:
+            assert report.report_type == "Query Report"
+
+        # Simulate upstream synchronization, then verify repeatable repair.
+        frappe.db.set_value("Report", "Review", {"report_type": "Query Report", "query": LEGACY_REVIEW_QUERY})
+        apply()
+        apply()
+        report.reload()
+        assert report.query == REVIEW_QUERY
         columns, rows = report.execute_query_report({})
         found = [row for row in rows if row[0].startswith(prefix)]
         assert len(columns) == 5
         assert len(found) == 1 and found[0][0] == f"{prefix}-linked", found
         assert found[0][2] == "Quality Review" and found[0][4] == "Open"
-
-        # Simulate upstream synchronization, then verify repeatable repair.
-        frappe.db.set_value("Report", "Review", "query", LEGACY_REVIEW_QUERY)
-        apply()
-        apply()
-        report.reload()
-        assert report.query == REVIEW_QUERY
         assert [row.as_dict() for row in report.roles] == roles
         custom_query = "SELECT name FROM `tabQuality Action`"
         frappe.db.set_value("Report", "Review", "query", custom_query)

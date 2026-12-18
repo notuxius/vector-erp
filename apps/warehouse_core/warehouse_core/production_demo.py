@@ -4,7 +4,7 @@ import json
 import frappe
 from frappe.utils import add_days, nowdate, now_datetime
 
-from warehouse_core.demo import COMPANY, MAIN, SECONDARY, PRODUCTION, SUPPLIER, CUSTOMER
+from warehouse_core.demo import COMPANY, MAIN, SECONDARY, PRODUCTION, SUPPLIER, CUSTOMER, service_return
 from warehouse_core.assemblies import get_assemblies
 from warehouse_core.warehouse_core.report.expected_production.expected_production import execute
 from warehouse_core.warehouse_core.doctype.machine_assembly_installation.machine_assembly_installation import remove_assembly
@@ -187,6 +187,7 @@ def _seed():
     person = frappe.db.get_value("Sales Person", {"is_group": 0}, "name")
     if not person:
         frappe.throw(frappe._("Потрібен навчальний сервісний спеціаліст; спочатку виконайте demo."))
+    service_return("TRAIN-SERVICE-001", "TRAIN-CNC-1325", MACHINE)
     submit("Maintenance Visit", "TRAIN-SERVICE-001", company=COMPANY, customer=CUSTOMER,
         mntc_date=nowdate(), completion_status="Fully Completed", maintenance_type="Unscheduled",
         purposes=[{"item_code": "TRAIN-CNC-1325", "serial_no": MACHINE, "service_person": person,

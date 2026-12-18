@@ -62,6 +62,23 @@
 
     function install(page) {
         if (!page.$title_area?.length || page.vector_workspace_chip) return;
+        // Newer Desk headers only ship the Back button. Keep a keyboard-accessible
+        // sidebar control in the header even when the drawer itself is off screen.
+        if (!page.$title_area.parent().find(".sidebar-toggle-btn").length) {
+            const toggle = document.createElement("button");
+            toggle.type = "button";
+            toggle.className = "es-button sidebar-toggle-btn";
+            toggle.dataset.variant = "ghost";
+            toggle.dataset.size = "md";
+            toggle.dataset.iconButton = "true";
+            toggle.innerHTML = `<span class="sidebar-toggle-icon">${frappe.utils.icon("panel-left-open", "md")}</span>`;
+            toggle.addEventListener("click", event => {
+                event.stopPropagation();
+                frappe.app.sidebar.toggle_width();
+            });
+            page.$title_area[0].before(toggle);
+            syncSidebarIcons();
+        }
         const button = document.createElement("button");
         button.type = "button";
         button.hidden = true;

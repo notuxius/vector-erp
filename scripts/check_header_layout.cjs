@@ -322,16 +322,23 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         assert.deepEqual(await measureFilters(), {
             firstRow: 3, actionsBelow: true, actionsTogether: true, fits: true,
         }, 'narrow Sales Order list packs filters above Filter and Sort');
-        for (const [width, fields] of [[600, 3], [390, 2], [320, 2]]) {
+        // Desk edits mobile filters in a bottom sheet.
+        const sheet = page.getByRole('dialog').filter({ has: page.locator('.filter-sheet') });
+        for (const width of [600, 390, 320]) {
             await page.setViewportSize({ width, height: 900 });
             await toolbar.locator('.mobile-id-filter > [data-fieldname="name"]').waitFor();
-            if (width === 600) await toolbar.locator('.filter-toggle').click();
-            assert.deepEqual(await measureFilters(), {
-                firstRow: fields, actionsBelow: false, actionsTogether: true, fits: true,
-            }, `expanded filters fit at ${width}px`);
+            const { firstRow, actionsTogether, fits } = await measureFilters();
+            assert.equal(firstRow, 0, 'the desktop filters are hidden on phones');
+            assert(actionsTogether && fits, `Filter and Sort fit at ${width}px`);
+            await toolbar.locator('.filter-button').click();
+            await sheet.getByRole('button', { name: await page.evaluate(() => __('Add Filter')) }).waitFor();
+            assert(await sheet.evaluate(el => {
+                const bounds = el.getBoundingClientRect();
+                return bounds.left >= -1 && bounds.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
+            }), `filter sheet fits at ${width}px`);
+            await page.keyboard.press('Escape');
+            await sheet.waitFor({ state: 'hidden' });
         }
-        await toolbar.locator('.filter-toggle').click();
-        assert.equal((await measureFilters()).firstRow, 0, 'mobile filter toggle still collapses the fields');
         assert.deepEqual(errors, []);
         console.log('PASS: breadcrumbs, header actions, navigation, and responsive list filters at 320–1440px.');
     } finally {

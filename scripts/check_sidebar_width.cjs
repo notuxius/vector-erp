@@ -95,7 +95,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         await number.press('Tab');
         await expectWidth(100);
         assert.equal(await number.inputValue(), '100');
-        assert(await page.locator('.body-sidebar .sidebar-item-label').first().isVisible(), 'labels remain visible at the minimum');
+        assert(await page.locator('.body-sidebar .item-anchor:visible .sidebar-item-label').first().isVisible(), 'labels remain visible at the minimum');
         assert.equal(await page.locator('.sidebar-edge').isVisible(), false);
         await slider.click(); // Also wait for the dialog's opening animation to settle.
         await page.keyboard.press('End');
@@ -205,7 +205,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         await page.screenshot({ path: path.join(root, '.artifacts/overview-sidebar-settings.png') });
         await page.keyboard.press('Escape');
         await page.locator('.modal:visible').waitFor({ state: 'hidden' });
-        assert.equal(await page.locator('.vector-sidebar-width-controls').count(), 0);
+        await page.locator('.vector-sidebar-width-controls').waitFor({ state: 'detached' });
         assert.equal(await page.locator('.body-sidebar [data-overview-section]').count(), overviewLinks);
         await page.reload();
         await ready();
@@ -271,7 +271,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
             if (viewportWidth < 768) {
                 const panelBox = await freshPage.locator('.body-sidebar').boundingBox();
                 assert(panelBox.height >= 900, 'mobile drawer remains visibly full-height');
-                assert(await freshPage.locator('.body-sidebar .sidebar-item-label').first().isVisible(),
+                assert(await freshPage.locator('.body-sidebar .item-anchor:visible .sidebar-item-label').first().isVisible(),
                     'mobile sidebar labels are visible');
                 assert.equal(await freshPage.locator('.body-sidebar').evaluate(el => {
                     const rect = el.getBoundingClientRect();

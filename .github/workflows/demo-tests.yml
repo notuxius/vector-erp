@@ -25,9 +25,6 @@ jobs:
         id: start
         run: |
           python scripts/init_env.py
-          # Attach a test-only fixture to the demo image, never to a deployment.
-          cp .github/ci_maintenance.py apps/warehouse_core/warehouse_core/
-          echo 'doc_events["Maintenance Visit"]["before_insert"] = "warehouse_core.ci_maintenance.issue_example"' >> apps/warehouse_core/warehouse_core/hooks.py
           # Only the local web proxy exposes a loopback port to the runner.
           cat > compose.override.yaml <<'YAML'
           services:
@@ -43,6 +40,7 @@ jobs:
           docker compose up -d --quiet-pull
           docker compose wait create-site || { docker compose logs --tail 60 create-site; exit 1; }
           pwsh -File scripts/erp.ps1 demo
+          docker compose exec -T backend bench --site frontend execute warehouse_core.production_demo.rehearse
           pwsh -File scripts/erp.ps1 demo-production
           curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
       - name: Provision a read-only test user on the temporary site
@@ -119,6 +117,18 @@ jobs:
       - name: Run headless UI tests
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
         run: |
+          # Exercise the localized chat composer with an offline model and no API key.
+          docker compose exec -T -e LITELLM_LOCAL_MODEL_COST_MAP=True backend env/bin/python - <<'PY'
+          import os, frappe
+          os.chdir("sites")
+          frappe.init(site="frontend")
+          frappe.connect()
+          assert frappe.conf.get("warehouse_demo")
+          from frappe.flow.api.setup import _save_provider, _save_model
+          _save_provider("ollama", None, "http://127.0.0.1:1")
+          _save_model("ollama", "demo-model")
+          frappe.db.commit()
+          PY
           npm install --no-save --ignore-scripts playwright@1.63.0
           npx playwright install --with-deps --only-shell chromium
           failed=0
