@@ -1,0 +1,134 @@
+name: ERPNext demo tests
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Start a disposable ERPNext demo with no external service credentials
+        id: start
+        run: |
+          python scripts/init_env.py
+          # Attach a test-only fixture to the demo image, never to a deployment.
+          cp .github/ci_maintenance.py apps/warehouse_core/warehouse_core/
+          echo 'doc_events["Maintenance Visit"]["before_insert"] = "warehouse_core.ci_maintenance.issue_example"' >> apps/warehouse_core/warehouse_core/hooks.py
+          # Only the local web proxy exposes a loopback port to the runner.
+          cat > compose.override.yaml <<'YAML'
+          services:
+            frontend:
+              networks:
+                - web_tests
+          networks:
+            web_tests: {}
+            frappe_network:
+              internal: true
+          YAML
+          docker compose build backend ai-gateway
+          docker compose up -d --quiet-pull
+          docker compose wait create-site || { docker compose logs --tail 60 create-site; exit 1; }
+          pwsh -File scripts/erp.ps1 demo
+          pwsh -File scripts/erp.ps1 demo-production
+          curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
+      - name: Provision a read-only test user on the temporary site
+        run: |
+          touch .env.ai-telegram
+          python scripts/setup_telegram_erp.py
+      - name: Check the ERP site and business workflows
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        run: |
+          failed=0
+          for module in apps/warehouse_core/warehouse_core/verify*.py; do
+            name=$(basename "$module" .py)
+            echo "::group::$name"
+            if ! docker compose exec -T backend bench --site frontend execute "warehouse_core.$name.run"; then
+              echo "::error file=$module::Verification failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          for path in $(grep -l '^def verify(' apps/warehouse_core/warehouse_core/*.py); do
+            module=$(basename "$path" .py)
+            if ! docker compose exec -T backend bench --site frontend execute "warehouse_core.$module.verify"; then
+              echo "::error::$module.verify failed"
+              failed=1
+            fi
+          done
+          for script in scripts/check_local.py scripts/check_knowledge.py; do
+            if ! python "$script"; then
+              echo "::error file=$script::HTTP check failed"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Test chat and read-only ERP access without external messages
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        run: |
+          # These tests need the optional Desk widget. The disposable site
+          # has no provider credentials or connectivity to external services.
+          docker compose exec -T backend bench --site frontend set-config vector_telegram_quota_user Administrator
+          docker compose exec -T backend bench --site frontend set-config vectoria_enabled 1
+          failed=0
+          python scripts/check_ai_chat.py || failed=1
+          python scripts/check_telegram_erp.py || failed=1
+          docker compose exec -T backend bench --site frontend set-config vectoria_enabled 0
+          exit "$failed"
+      - name: Check document uploads with fresh private test drafts
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        run: |
+          failed=0
+          for format in docx xlsx txt; do
+            title="Тест витягування $format"
+            article=$(docker compose exec -T backend env/bin/python - "$title" <<'PY'
+          import os, sys, frappe
+          os.chdir("sites")
+          frappe.init(site="frontend")
+          frappe.connect()
+          assert frappe.conf.get("warehouse_demo")
+          doc = frappe.get_doc({"doctype": "Knowledge Article", "title": sys.argv[1],
+                                "category": "Сервіс і гарантія", "status": "Draft", "cloud_allowed": 0})
+          doc.insert()
+          frappe.db.commit()
+          print(doc.name)
+          PY
+            )
+            python scripts/check_knowledge_extraction.py --article "$article" --title "$title" --format "$format" || failed=1
+          done
+          exit "$failed"
+      - name: Run headless UI tests
+        if: ${{ !cancelled() && steps.start.outcome == 'success' }}
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps --only-shell chromium
+          failed=0
+          previous=0
+          for script in scripts/check_*.cjs apps/warehouse_core/tests/check_*.cjs; do
+            echo "::group::$script"
+            case "$script" in
+              */check_ai_chat_combined.cjs|*/check_profile_settings_save.cjs|*/check_support_tickets.cjs)
+                widget=1 ;;
+              *) widget=0 ;;
+            esac
+            if [[ "$widget" != "$previous" ]]; then
+              docker compose exec -T backend bench --site frontend set-config vectoria_enabled "$widget"
+              previous="$widget"
+            fi
+            if ! timeout 120 node "$script"; then
+              echo "::error file=$script::Browser check failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
