@@ -1,0 +1,97 @@
+name: Release checks and Contabo deployment
+on:
+  release:
+    types: [published]
+  # A manual run can test this pipeline, never authorize a deployment.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Offline
+    uses: ./.github/workflows/offline-tests.yml
+    secrets:
+      MTECH_SITE_AUTH_B64: ${{ secrets.MTECH_SITE_AUTH_B64 }}
+  demo:
+    name: ERPNext
+    uses: ./.github/workflows/demo-tests.yml
+
+  gate:
+    name: Check release
+    needs: [offline, demo]
+    runs-on: ubuntu-latest
+    outputs:
+      eligible: ${{ steps.check.outputs.eligible }}
+    steps:
+      - name: Require the latest stable release on master
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE_ID: ${{ github.event.release.id }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" != release || "$PRERELEASE" != false ]]; then
+            echo 'Tests only. Manual runs and prereleases cannot deploy.'
+            exit 0
+          fi
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          [[ "$GITHUB_REF" == "refs/tags/$TAG" ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/releases/latest" --jq .id)" = "$RELEASE_ID"
+          test "$(gh api "$repo/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "$repo/compare/$GITHUB_SHA...master" --jq .merge_base_commit.sha)" = "$GITHUB_SHA"
+          echo "eligible=true" >> "$GITHUB_OUTPUT"
+          echo "Approve **$TAG** at `$GITHUB_SHA` for Contabo under Review deployments." >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy and verify
+    needs: [offline, demo, gate]
+    if: github.event_name == 'release' && needs.gate.outputs.eligible == 'true' && github.repository == 'notuxius/vector-erp'
+    environment:
+      name: contabo-production
+      url: https://erp.mtech.com.ua
+    concurrency:
+      group: vector-erp-contabo
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      # Do not check out or execute tagged code in this privileged job.
+      - name: Promote the tested laptop images and verify Contabo
+        env:
+          SSH_KEY: ${{ secrets.CONTABO_RELEASE_KEY }}
+          HOST: ${{ secrets.CONTABO_HOST }}
+          HOST_KEY: ${{ secrets.CONTABO_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$(mktemp -d)"
+          trap 'rm -f "$dir/key" "$dir/known_hosts"; rmdir "$dir"' EXIT
+          printf '%s\n' "$SSH_KEY" > "$dir/key"
+          printf 'contabo %s\n' "$HOST_KEY" > "$dir/known_hosts"
+          unset SSH_KEY
+          command="promote $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT $GITHUB_REF_NAME $GITHUB_SHA"
+          for i in {1..360}; do
+            rc=0
+            ssh -nT -i "$dir/key" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 \
+              -o HostKeyAlias=contabo -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/known_hosts" \
+              "vector-release@$HOST" "$command" || rc=$?
+            case "$rc" in
+              0) break ;;
+              75|255) sleep 15 ;;
+              *) exit "$rc" ;;
+            esac
+          done
+          test "$rc" = 0
+      - name: Verify public HTTPS from outside Contabo
+        run: |
+          set -euo pipefail
+          base=https://erp.mtech.com.ua
+          curl --retry 4 --max-time 30 --fail --silent --show-error "$base/api/method/ping" | jq -e '.message == "pong"'
+          curl --retry 4 --max-time 30 --fail --silent --show-error "$base/login" -o "$RUNNER_TEMP/login.html"
+          grep -qi 'type="password"' "$RUNNER_TEMP/login.html"
+          echo "Verified $GITHUB_REF_NAME at `$GITHUB_SHA` on [Contabo]($base)." >> "$GITHUB_STEP_SUMMARY"

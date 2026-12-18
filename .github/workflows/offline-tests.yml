@@ -4,8 +4,10 @@ on:
   push:
     branches: [master]
     tags: ['v*']
-  release:
-    types: [published]
+  workflow_call:
+    secrets:
+      MTECH_SITE_AUTH_B64:
+        required: false
 permissions:
   contents: read
 jobs:
@@ -21,7 +23,11 @@ jobs:
           $cpu = Get-Content scripts/photo-processing-requirements.txt | Where-Object { $_ -match '^(numpy|scipy)==' }
           python -m pip install -r scripts/mtech-extraction-requirements.txt @cpu
       - name: Test commerce, local releases, archives and photo processing
-        run: python -m unittest discover -s scripts -v
+        run: |
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { python -m unittest discover -s scripts -v }
+      - name: Test the Contabo approval and promotion safeguards
+        run: |
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { python -m unittest discover -s ops/contabo -v }
 
   services:
     runs-on: windows-latest
@@ -41,7 +47,7 @@ jobs:
         working-directory: services/telegram_worker
         run: |
           $env:TELEGRAM_TEST_PYTHON = (Resolve-Path '../../.venv/Scripts/python.exe').Path
-          npm test
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { npm test }
       - name: Test quota limits, maintenance and alert delivery
         working-directory: services/quota_guard
         env:
@@ -58,20 +64,27 @@ jobs:
             }
             Remove-Item Env:MTECH_SITE_AUTH_B64 -ErrorAction SilentlyContinue
             if (!(Test-Path -LiteralPath $site)) {
+              if ($env:GITHUB_EVENT_NAME -eq 'release' -or $env:GITHUB_REF -like 'refs/tags/v*') {
+                throw 'Private MTech module missing. Release checks require the maintenance test.'
+              }
               Write-Output '::warning::Private MTech module unavailable. The site maintenance test will be skipped.'
             }
-            npm test
+            & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { npm test }
             if ($LASTEXITCODE) { throw 'Quota or maintenance tests failed' }
           } finally {
             if ($provided) { Remove-Item -LiteralPath $site }
           }
       - name: Test Pages deployment accounting
-        run: '& ./.venv/Scripts/python.exe -m unittest -v services.quota_guard.test_pages_deploy'
+        run: |
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ./.venv/Scripts/python.exe -m unittest -v services.quota_guard.test_pages_deploy }
       - name: Test the Telegram simulator
-        run: '& ./.venv/Scripts/python.exe -m unittest discover -s services/telegram_bot -t . -v'
+        run: |
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ./.venv/Scripts/python.exe -m unittest discover -s services/telegram_bot -t . -v }
       - name: Test the Telegram AI bridge
         working-directory: services/telegram_ai_bridge
-        run: '& ../../.venv/Scripts/python.exe -m unittest discover'
+        run: |
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ../../.venv/Scripts/python.exe -m unittest discover }
       - name: Test the AI gateway
         working-directory: services/ai_gateway
-        run: '& ../../.venv/Scripts/python.exe -m unittest discover'
+        run: |
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ../../.venv/Scripts/python.exe -m unittest discover }
