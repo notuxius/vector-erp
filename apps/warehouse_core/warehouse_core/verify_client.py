@@ -7,7 +7,7 @@ import frappe
 from pypdf import PdfReader
 from frappe.utils import flt, nowdate
 
-from warehouse_core.demo import COMPANY, MAIN, SECONDARY, CUSTOMER
+from warehouse_core.demo import COMPANY, MAIN, SECONDARY, CUSTOMER, service_return
 from warehouse_core.warehouse_core.report.daily_dispatch_list.daily_dispatch_list import execute as dispatch
 from warehouse_core.warehouse_core.report.machine_service_history.machine_service_history import execute as history
 
@@ -72,6 +72,8 @@ def run():
         serial.save()
         salesperson = frappe.get_doc({"doctype": "Sales Person", "sales_person_name": prefix,
             "parent_sales_person": frappe.db.get_value("Sales Person", {"is_group": 1, "parent_sales_person": ["is", "not set"]}), "is_group": 0}).insert()
+        service_return(prefix, machine.name, serial_name, MAIN)
+        assert qty(machine.name) == 1 and frappe.db.get_value("Serial No", serial_name, "warehouse") == MAIN
         service = submit(frappe.get_doc({"doctype": "Maintenance Visit", "customer": CUSTOMER,
             "company": COMPANY, "mntc_date": nowdate(), "completion_status": "Fully Completed",
             "maintenance_type": "Unscheduled", "purposes": [{"item_code": machine.name,

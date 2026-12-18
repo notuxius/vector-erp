@@ -65,6 +65,20 @@
     margin-right: auto;
 }
 
+/* Long translated report actions can need several lines. Reserve space for
+   the standard controls so Appearance cannot cover a report button. */
+@media (min-width: 992px) {
+    .page-head:has(.vector-navigation-breadcrumbs) .custom-actions:has(> .es-button) {
+        min-width: 0;
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+
+    .page-head:has(.vector-navigation-breadcrumbs) .custom-actions:has(> .es-button) ~ .standard-actions {
+        flex-shrink: 0;
+    }
+}
+
 /* The native desktop action mount disappears below 992px, even when it
    contains the only view switcher. Keep that control reachable on resize. */
 .page-head:has(.vector-navigation-breadcrumbs) .custom-actions:has(.view-switcher) {
