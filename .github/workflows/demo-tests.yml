@@ -66,12 +66,7 @@ jobs:
               failed=1
             fi
           done
-          for script in scripts/check_local.py scripts/check_knowledge.py; do
-            if ! python "$script"; then
-              echo "::error file=$script::HTTP check failed"
-              failed=1
-            fi
-          done
+          python scripts/check_local.py || failed=1
           exit "$failed"
       - name: Test chat and read-only ERP access without external messages
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
@@ -81,8 +76,17 @@ jobs:
           docker compose exec -T backend bench --site frontend set-config vector_telegram_quota_user Administrator
           docker compose exec -T backend bench --site frontend set-config vectoria_enabled 1
           failed=0
-          python scripts/check_ai_chat.py || failed=1
-          python scripts/check_telegram_erp.py || failed=1
+          for script in scripts/check_*.py; do
+            case "$script" in
+              scripts/check_local.py|scripts/check_knowledge_extraction.py) continue ;;
+            esac
+            echo "::group::$script"
+            if ! python "$script"; then
+              echo "::error file=$script::HTTP check failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
           docker compose exec -T backend bench --site frontend set-config vectoria_enabled 0
           exit "$failed"
       - name: Check document uploads with fresh private test drafts
