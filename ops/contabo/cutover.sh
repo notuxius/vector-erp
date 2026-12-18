@@ -93,6 +93,13 @@ trap recover EXIT
 
 for i in {1..60}; do if idle; then break; fi; sleep 2; done
 idle
+docker exec -i vector-erp-backend-1 env/bin/python - <<'PY'
+import json
+for path in ('sites/common_site_config.json', 'sites/frontend/site_config.json'):
+    conf = json.load(open(path))
+    assert str(conf.get('maintenance_mode', 0)) not in ('1', 'True', 'true'), 'Existing maintenance in progress'
+    assert str(conf.get('warehouse_demo', 0)) not in ('1', 'True', 'true'), 'Not a production site'
+PY
 phase=draining
 benchsite set-maintenance-mode on
 docker stop --signal SIGINT --timeout 60 vector-erp-scheduler-1 >/dev/null

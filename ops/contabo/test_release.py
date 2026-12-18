@@ -86,6 +86,105 @@ class Approval(unittest.TestCase):
             runner.assert_not_called()
 
 
+class Promotion(unittest.TestCase):
+    """Exercise the real state machine without touching Docker or GitHub."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        root = Path(self.temp.name)
+        self.inbox, self.backups = root / "inbox", root / "backups"
+        self.request = policy.parse("promote 222 1 v1.2.3 " + "a" * 40)
+        self.target = self.backups / "1.2.3"
+        self.state = self.inbox / "222-1"
+        self.state.mkdir(parents=True)
+        self.backups.mkdir()
+        package = self.inbox / ("1.2.3-" + "a" * 40)
+        package.mkdir()
+        (package / "release.json").write_text(json.dumps({"version": "1.2.3"}))
+        for name in ("literal.bin", "plan.json", "source.tar.gz"):
+            (package / name).touch()
+        hashes = {f.name: assemble.digest(f) for f in package.iterdir()}
+        (package / "ready.json").write_text(json.dumps(
+            {"base": "1.2.2", "files": hashes, "sha": "a" * 40}))
+        self.events = []
+        for name, value in (("INBOX", self.inbox), ("BACKUPS", self.backups)):
+            self.enterContext(patch.object(deploy, name, value))
+        self.live = self.enterContext(patch.object(deploy, "running", return_value="1.2.2"))
+        self.check = self.enterContext(patch.object(deploy, "authorize"))
+        self.check.side_effect = lambda request: self.events.append("approval")
+        disk = self.enterContext(patch("shutil.disk_usage"))
+        disk.return_value.free = 50 * 1024 ** 3
+        self.runner = self.enterContext(patch("subprocess.run"))
+        self.runner.side_effect = self.step
+
+    def step(self, command, **kw):
+        self.assertTrue(kw["check"])
+        self.assertEqual(kw["cwd"], self.target)
+        self.assertEqual(kw["env"]["VERSION"], "1.2.3")
+        self.events.append(Path(command[1]).name if command[0] in ("python3", "bash") else command[0])
+
+    def test_order_and_success_marker(self):
+        deploy.promote(self.request, self.state)
+        self.assertEqual(self.events, ["approval", "sha256sum", "assemble.py", "stage.sh", "docker",
+                                       "rehearse.sh", "approval", "cutover.sh", "postchecks.sh"])
+        self.assertEqual((self.target / "verified").read_text().strip(), self.request[3])
+
+    def test_cancelled_during_rehearsal(self):
+        self.check.side_effect = [None, ValueError("cancelled")]
+        with self.assertRaisesRegex(ValueError, "cancelled"):
+            deploy.promote(self.request, self.state)
+        self.assertIn("rehearse.sh", self.events)
+        self.assertNotIn("cutover.sh", self.events)
+        self.assertFalse((self.target / "switch-started").exists())
+
+    def test_failed_rehearsal_never_switches(self):
+        def fail(command, **kw):
+            self.step(command, **kw)
+            if self.events[-1] == "rehearse.sh":
+                raise RuntimeError("rehearsal failed")
+        self.runner.side_effect = fail
+        with self.assertRaisesRegex(RuntimeError, "rehearsal failed"):
+            deploy.promote(self.request, self.state)
+        self.assertFalse((self.target / "verified").exists())
+        self.assertFalse((self.target / "switch-started").exists())
+
+    def test_failed_live_checks_do_not_mark_verified(self):
+        def fail(command, **kw):
+            self.step(command, **kw)
+            if self.events[-1] == "postchecks.sh":
+                raise RuntimeError("live checks failed")
+        self.runner.side_effect = fail
+        with self.assertRaisesRegex(RuntimeError, "live checks failed"):
+            deploy.promote(self.request, self.state)
+        self.assertTrue((self.target / "switch-started").exists())
+        self.assertFalse((self.target / "verified").exists())
+        with self.assertRaisesRegex(ValueError, "Inspect prior deployment"):
+            deploy.promote(self.request, self.state)
+        self.assertEqual(self.events.count("cutover.sh"), 1)
+
+    def test_conflicting_live_release_blocks_switch(self):
+        self.live.side_effect = ["1.2.2", "1.3.0"]
+        with self.assertRaisesRegex(ValueError, "Live version changed"):
+            deploy.promote(self.request, self.state)
+        self.assertNotIn("cutover.sh", self.events)
+
+    def test_retry_of_live_checks_cannot_repeat_migration(self):
+        self.target.mkdir()
+        (self.target / "production-ok").touch()
+        (self.target / "automation-sha").write_text(self.request[3])
+        self.live.return_value = "1.2.3"
+        code = deploy.trigger("promote 222 2 v1.2.3 " + self.request[3])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.events, ["approval", "postchecks.sh"])
+
+    def test_downgrade_is_rejected(self):
+        self.live.return_value = "1.2.10"
+        with self.assertRaisesRegex(ValueError, "downgrade"):
+            deploy.promote(self.request, self.state)
+        self.runner.assert_not_called()
+
+
 class Transport(unittest.TestCase):
     def archive(self, path, value):
         with tarfile.open(path, "w") as archive:

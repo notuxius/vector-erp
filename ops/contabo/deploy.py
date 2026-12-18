@@ -115,11 +115,13 @@ def trigger(line):
             print("Waiting for the matching verified laptop package")
             return 75
         authorize(request)
-        if (target / "verified").exists() and running() == version:
-            require((target / "verified").read_text().strip() == sha, "Wrong live commit")
+        if (target / "production-ok").exists() and running() == version:
+            # A retry of a failed health check must never repeat the database migration.
+            require((target / "automation-sha").read_text().strip() == sha, "Wrong live commit")
             subprocess.run(["bash", HERE / "postchecks.sh"], cwd=target, check=True,
                            env=dict(os.environ, VERSION=version, TOOLS=str(HERE)),
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            write(target / "verified", sha)
             print("Already deployed. Live checks passed.")
             return 0
         state.mkdir(mode=0o700)
@@ -135,6 +137,8 @@ def trigger(line):
     if status.startswith("FAILED"):
         return 1
     if subprocess.run(["systemctl", "is-active", "--quiet", "vector-release-" + ticket]).returncode:
+        if (state / "status").read_text().strip() == "VERIFIED":
+            return 0
         print("Server worker stopped. Inspect deployment logs on Contabo.")
         return 1
     return 75

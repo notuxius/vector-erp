@@ -59,7 +59,7 @@ def stage(verify=False):
     require(re.fullmatch(VERSION, version), "Invalid version")
     receipt = STATE / ("staged-" + version + ".json")
     if not verify and receipt.exists():
-        return "Already staged " + version
+        return "Package handled for " + version
     tag = "refs/tags/v" + version
     sha = resolve(tag)
     if not sha:
@@ -67,6 +67,7 @@ def stage(verify=False):
     current = remote("docker exec vector-erp-backend-1 printenv VECTOR_ERP_RELEASE")
     require(re.fullmatch(VERSION, current), "Unknown server version")
     if not verify and tuple(map(int, current.split("."))) >= tuple(map(int, version.split("."))):
+        receipt.write_text(json.dumps({"running": current, "sha": sha}))
         return "Current or older than production: " + version
     run(["git", "fetch", "--no-recurse-submodules", "--no-tags", "--no-write-fetch-head", ORIGIN, tag])
     require(resolve(tag) == sha, "Tag moved while fetching")
@@ -90,9 +91,9 @@ def stage(verify=False):
     (dest / "ready.json").write_text(json.dumps(manifest))
     target = "/var/lib/vector-releases/" + version + "-" + sha
     pending = target + ".upload"
-    if remote("test -f " + target + "/ready.json && cat " + target + "/ready.json || true"):
-        existing = json.loads(remote("cat " + target + "/ready.json"))
-        require(existing == manifest, "Another package already staged for this tag")
+    existing = remote("test -f " + target + "/ready.json && cat " + target + "/ready.json || true")
+    if existing:
+        require(json.loads(existing) == manifest, "Another package already staged for this tag")
     else:
         remote("umask 077; mkdir -p " + pending)
         paths = [str(dest / name) for name in [*files, "ready.json"]]
@@ -113,7 +114,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     os.chdir(args.project)
     if not args.watch:
-        print(stage(args.verify_only))
+        result = stage(args.verify_only)
+        if args.verify_only and not result.startswith("Verified package for"):
+            raise SystemExit(result)
+        print(result)
     else:
         import msvcrt
         with (STATE / "stage.lock").open("a+b") as lock:
@@ -125,5 +129,5 @@ if __name__ == "__main__":
                     result = f"{e.cmd[0]} failed with exit {e.returncode}. Retrying."
                 except Exception as e:
                     result = str(e)[:200]
-                (STATE / "stage.log").write_text(time.strftime("%Y-%m-%d %H:%M:%S ") + result + "\n")
+                (STATE / "stage.log").write_text(time.strftime("%Y-%m-%d %H:%M:%S ") + result + "\n", encoding="utf8")
                 time.sleep(90)

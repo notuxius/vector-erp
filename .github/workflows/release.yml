@@ -45,7 +45,7 @@ jobs:
           test "$(gh api "$repo/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           test "$(gh api "$repo/compare/$GITHUB_SHA...master" --jq .merge_base_commit.sha)" = "$GITHUB_SHA"
           echo "eligible=true" >> "$GITHUB_OUTPUT"
-          echo "Approve **$TAG** at `$GITHUB_SHA` for Contabo under Review deployments." >> "$GITHUB_STEP_SUMMARY"
+          printf 'Approve **%s** at `%s` for Contabo under Review deployments. Keep the laptop online until staging finishes.\n' "$TAG" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     name: Deploy and verify
@@ -94,4 +94,4 @@ jobs:
           curl --retry 4 --max-time 30 --fail --silent --show-error "$base/api/method/ping" | jq -e '.message == "pong"'
           curl --retry 4 --max-time 30 --fail --silent --show-error "$base/login" -o "$RUNNER_TEMP/login.html"
           grep -qi 'type="password"' "$RUNNER_TEMP/login.html"
-          echo "Verified $GITHUB_REF_NAME at `$GITHUB_SHA` on [Contabo]($base)." >> "$GITHUB_STEP_SUMMARY"
+          printf 'Verified %s at `%s` on [Contabo](%s).\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$base" >> "$GITHUB_STEP_SUMMARY"
