@@ -11,6 +11,9 @@ jobs:
   demo:
     runs-on: ubuntu-latest
     timeout-minutes: 80
+    env:
+      COMPOSE_PROFILES: local-flow
+      VECTOR_ERP_LOCAL_FLOW: 'true'
     steps:
       - uses: actions/checkout@v5
         with:
@@ -74,7 +77,10 @@ jobs:
           # These tests need the optional Desk widget. The disposable site
           # has no provider credentials or connectivity to external services.
           docker compose exec -T backend bench --site frontend set-config vector_telegram_quota_user Administrator
-          docker compose exec -T backend bench --site frontend set-config vectoria_enabled 1
+          docker compose exec -T backend bench --site frontend set-config -p vectoria_enabled 1
+          docker compose exec -T backend bench --site frontend clear-cache
+          docker compose restart backend
+          curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
           failed=0
           for script in scripts/check_*.py; do
             case "$script" in
@@ -87,7 +93,6 @@ jobs:
             fi
             echo "::endgroup::"
           done
-          docker compose exec -T backend bench --site frontend set-config vectoria_enabled 0
           exit "$failed"
       - name: Check document uploads with fresh private test drafts
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
@@ -117,22 +122,27 @@ jobs:
           npm install --no-save --ignore-scripts playwright@1.63.0
           npx playwright install --with-deps --only-shell chromium
           failed=0
-          previous=0
-          for script in scripts/check_*.cjs apps/warehouse_core/tests/check_*.cjs; do
+          run_check() {
+            local script="$1"
             echo "::group::$script"
-            case "$script" in
-              */check_ai_chat_combined.cjs|*/check_profile_settings_save.cjs|*/check_support_tickets.cjs)
-                widget=1 ;;
-              *) widget=0 ;;
-            esac
-            if [[ "$widget" != "$previous" ]]; then
-              docker compose exec -T backend bench --site frontend set-config vectoria_enabled "$widget"
-              previous="$widget"
-            fi
             if ! timeout 120 node "$script"; then
               echo "::error file=$script::Browser check failed"
               failed=1
             fi
             echo "::endgroup::"
+          }
+          # Run all legacy widget checks before switching back to Flow.
+          flow=()
+          for script in scripts/check_*.cjs apps/warehouse_core/tests/check_*.cjs; do
+            case "$script" in
+              */check_ai_chat_combined.cjs|*/check_profile_settings_save.cjs|*/check_support_tickets.cjs)
+                run_check "$script" ;;
+              *) flow+=("$script") ;;
+            esac
           done
+          docker compose exec -T backend bench --site frontend set-config -p vectoria_enabled 0
+          docker compose exec -T backend bench --site frontend clear-cache
+          docker compose restart backend
+          curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
+          for script in "${flow[@]}"; do run_check "$script"; done
           exit "$failed"
