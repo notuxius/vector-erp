@@ -4,7 +4,9 @@ import { evaluate, publicStatus, Monitor, collectUsage, countPagesDeployments } 
 import { quotaStatus } from '../client.mjs';
 import { QuotaState } from '../worker.mjs';
 import bot from '../../telegram_worker/worker.mjs';
-import site from '../../../sites/mtech-design-refresh/auth.mjs';
+import { existsSync } from 'node:fs';
+
+const siteModule = new URL('../../../sites/mtech-design-refresh/auth.mjs', import.meta.url);
 
 const now = Date.parse('2026-10-31T12:00:00Z');
 const usage = extra => ({ requests: 10, rowsRead: 20, rowsWritten: 30, databases: [{ id: 'db', bytes: 1000 }], pagesDeployments: 5, pagesCheckedAt: now, ...extra });
@@ -116,7 +118,10 @@ test('bot rejects new work with Telegram maintenance reply and no D1 or dispatch
   assert.equal((await bot.fetch(new Request('https://bot.test/health'), e, ctx)).status, 503);
   assert.equal((await bot.fetch(new Request('https://bot.test/webhook', { method: 'POST', body: '{}' }), e, ctx)).status, 401);
 });
-test('site stops authentication and assets during maintenance; never cache maintenance', async () => {
+test('site stops authentication and assets during maintenance; never cache maintenance', {
+  skip: existsSync(siteModule) ? false : 'The private MTech site is outside this checkout',
+}, async () => {
+  const { default: site } = await import(siteModule);
   for (const path of ['/', '/login', '/assets/photo.png', '/auth/email']) {
     const response = await site.fetch(new Request('https://site.test' + path), {
       MAINTENANCE_MODE: 'true', ASSETS: { fetch() { assert.fail('Assets must not be served'); } }

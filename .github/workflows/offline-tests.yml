@@ -3,10 +3,26 @@ on:
   pull_request:
   push:
     branches: [master]
-    tags: ['v*.*.*']
+    tags: ['v*']
+  release:
+    types: [published]
 permissions:
   contents: read
 jobs:
+  scripts:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install offline test dependencies without the GPU runtime
+        run: |
+          $cpu = Get-Content scripts/photo-processing-requirements.txt | Where-Object { $_ -match '^(numpy|scipy)==' }
+          python -m pip install -r scripts/mtech-extraction-requirements.txt @cpu
+      - name: Test commerce, local releases, archives and photo processing
+        run: python -m unittest discover -s scripts -v
+
   services:
     runs-on: windows-latest
     steps:
@@ -26,11 +42,13 @@ jobs:
         run: |
           $env:TELEGRAM_TEST_PYTHON = (Resolve-Path '../../.venv/Scripts/python.exe').Path
           npm test
-      - name: Test quota guard alert delivery
+      - name: Test quota limits, maintenance and alert delivery
         working-directory: services/quota_guard
-        run: node --test test/telegram-alerts.test.mjs
+        run: npm test
+      - name: Test Pages deployment accounting
+        run: '& ./.venv/Scripts/python.exe -m unittest -v services.quota_guard.test_pages_deploy'
       - name: Test the Telegram simulator
-        run: '& ./.venv/Scripts/python.exe -m unittest services.telegram_bot.test_bot'
+        run: '& ./.venv/Scripts/python.exe -m unittest discover -s services/telegram_bot -t . -v'
       - name: Test the Telegram AI bridge
         working-directory: services/telegram_ai_bridge
         run: '& ../../.venv/Scripts/python.exe -m unittest discover'
