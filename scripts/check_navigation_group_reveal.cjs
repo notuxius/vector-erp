@@ -32,11 +32,12 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
                 contentType: 'application/javascript',
             }));
         }
-        for (const [module, initial, groupLabel] of [
-            ['selling', 'quotation', 'Налаштування'],
-            ['accounts', 'sales-invoice', 'Налаштування'],
-            ['selling', 'quotation', 'Товари'],
-            ['selling', 'quotation', 'Звіти'],
+        for (const [module, initial, groupKey] of [
+            ['selling', 'quotation', 'More'],
+            ['buying', 'purchase-order', 'Setup'],
+            ['accounts', 'sales-invoice', 'Setup'],
+            ['buying', 'purchase-order', 'Items'],
+            ['buying', 'purchase-order', 'Reports'],
         ]) {
             await page.goto(`${base}/desk/${module}/${initial}`);
             await page.waitForFunction(() => window.frappe?.app?.sidebar?.dock?.enabled).catch(async error => {
@@ -54,6 +55,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
                 sidebar.close();
             });
             await page.waitForFunction(() => document.querySelector('.body-sidebar').getBoundingClientRect().width === 56);
+            const groupLabel = await page.evaluate(key => key === 'More' ? __(key, null, 'Warehouse') : __(key), groupKey);
             const heading = page.locator('.body-sidebar .section-item > .standard-sidebar-item > .item-anchor')
                 .filter({ hasText: new RegExp(`^\\s*${groupLabel}\\s*$`) }).first();
             await heading.scrollIntoViewIfNeeded();
@@ -92,7 +94,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
                     top: rect.top, bottom: rect.bottom, viewportTop: viewport.top, viewportBottom: viewport.bottom };
             });
             assert(visibleInPanel.visible, `${module}: ${groupLabel} must reveal its first destination without manual scrolling: ${JSON.stringify(visibleInPanel)}`);
-            if (module === 'selling' && groupLabel === 'Налаштування') {
+            if (module === 'buying' && groupKey === 'Setup') {
                 const motion = await group.evaluate(async group => {
                     const entries = group.querySelector(':scope > .nested-container');
                     const button = group.querySelector('.drop-icon');
@@ -132,15 +134,18 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
                 fs.mkdirSync(path.join(root, '.artifacts'), { recursive: true });
                 await page.screenshot({ path: path.join(root, '.artifacts/submenu-group-reveal.png') });
             }
-            const href = await firstLink.getAttribute('href');
-            await firstLink.click();
+            // The first More link opens the editable workspace in a separate tab.
+            const destination = module === 'selling'
+                ? group.locator('a[href="/desk/selling/sales-order"]') : firstLink;
+            const href = await destination.getAttribute('href');
+            await destination.click();
             await page.waitForFunction(href => decodeURI(location.pathname) === decodeURI(href.split('?')[0]), href);
             await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
             assert.equal(await page.locator('.body-sidebar .active-sidebar > .item-anchor').getAttribute('href'), href);
             console.log(`PASS: ${module} / ${groupLabel} stays near the activation position, reveals destinations, navigates, and selects the entry.`);
         }
-        // On a short panel the scroll arrows appear only once the entries start opening.
-        await page.setViewportSize({ width: 1440, height: 500 });
+        // Buying's top-level links fit at this height. Expanding Reports requires scrolling.
+        await page.setViewportSize({ width: 1440, height: 600 });
         await page.evaluate(() => {
             const sidebar = frappe.app.sidebar;
             sidebar.open();
@@ -152,8 +157,9 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         await arrow.waitFor({ state: 'hidden' });
         await page.waitForFunction(() => !document.querySelector('.body-sidebar')
             .getAnimations({ subtree: true }).some(a => a.transitionProperty === 'grid-template-rows'));
+        const reports = await page.evaluate(() => __('Reports'));
         const fixedTitle = page.locator('.body-sidebar .section-item > .standard-sidebar-item .sidebar-item-label')
-            .filter({ hasText: /^Звіти$/ }).first();
+            .filter({ hasText: new RegExp('^' + reports + '$') }).first();
         const start = await fixedTitle.boundingBox();
         for (const state of ['visible', 'hidden']) {
             await fixedTitle.click();

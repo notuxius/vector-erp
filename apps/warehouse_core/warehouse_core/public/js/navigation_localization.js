@@ -1,6 +1,19 @@
 // Navigation editors load on demand and render raw labels in their list/preview.
 // Translate only the rendered text so saving preserves labels and route identities.
 (() => {
+    // Reference overrides arrive verbatim, added entries already translated.
+    frappe.vector_sidebar_label = (shell, row) => {
+        if (shell === "Stock" || shell === "Selling") {
+            if (row.type === "Section Break" && [__("More"), "More"].includes(row.label))
+                return __("More", null, "Warehouse");
+            if (row.link_to === "Stock Entry" && [__("Transfers"), "Transfers"].includes(row.label))
+                return __("Transfers", null, "Warehouse");
+        }
+        return row.label ? __(row.label) : row.label;
+    };
+    for (const [shell, sidebar] of Object.entries(frappe.boot.module_sidebars || {})) {
+        for (const row of sidebar.items) row.label = frappe.vector_sidebar_label(shell, row);
+    }
     if (!["uk", "ru"].includes(frappe.boot.lang)) return;
 
     // List breadcrumbs use the DocType description as an untranslated hover title.

@@ -98,6 +98,10 @@
         const appearance = items?.find(item => item.id === "appearance");
         if (items?.some(item => item.id === "profile") && appearance && !appearance.vectorPreferences) {
             appearance.vectorPreferences = true;
+            if (frappe.vector_module_tab) {
+                const tabs = this.tabs.find(group => group.items?.includes(appearance)).items;
+                tabs.splice(tabs.findIndex(tab => tab.id === "profile") + 1, 0, frappe.vector_module_tab());
+            }
             for (const tab of items.filter(item => ["appearance", "preferences", "lists", "forms", "reports"].includes(item.id))) {
                 const changed = new Set();
                 const renderTab = tab.render;
@@ -145,7 +149,13 @@
                     .closest(".theme-card-wrapper").parent().remove();
                 panel.body.find(".settings-dialog-section-title").filter((_, el) => el.textContent === __("Dock"))
                     .closest(".settings-dialog-section-heading").remove();
+                const sidebar = frappe.vector_sidebar;
                 const fields = panel.add_fields([
+                    {
+                        fieldtype: "Select", fieldname: "vector_sidebar_collapse",
+                        label: __("Collapsed sidebar"), default: sidebar.mode,
+                        options: sidebar.options,
+                    },
                     {
                         fieldtype: "Switch", fieldname: "vector_animations",
                         label: __("Interface animations"),
@@ -153,6 +163,9 @@
                         default: enabled() ? 1 : 0,
                     },
                 ]);
+                fields.fields_dict.vector_sidebar_collapse.$input
+                    .attr("aria-label", __("Collapsed sidebar"))
+                    .on("change", () => sidebar.set(fields.get_value("vector_sidebar_collapse")));
                 fields.fields_dict.vector_animations.$input.on("change", () =>
                     frappe.vector_animations.set(Boolean(fields.get_value("vector_animations"))));
             };

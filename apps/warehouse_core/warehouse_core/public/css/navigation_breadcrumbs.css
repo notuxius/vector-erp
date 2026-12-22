@@ -134,10 +134,17 @@
     flex-shrink: 0;
 }
 
-/* Desk now groups the primary action with a separate dropdown. Both controls
-   must remain usable while the action label shrinks to fit. */
+/* Desk keeps the group in the header even when both controls are hidden. */
+.page-head .primary-action-group:not(:has(> .es-button:not(.hide, [hidden]))) {
+    display: none;
+}
+
 .page-head:has(.vector-navigation-breadcrumbs) .primary-action-group {
     flex-shrink: 1;
+    min-width: 28px;
+}
+
+.page-head:has(.vector-navigation-breadcrumbs) .primary-action-group:has(> .primary-action-menu:not([hidden])) {
     min-width: 56px;
 }
 
@@ -214,7 +221,7 @@
     overflow: hidden;
 }
 
-@container (max-width: 360px) {
+@container (max-width: 540px) {
     .page-head .vector-appearance-button .es-button__label {
         display: none;
     }

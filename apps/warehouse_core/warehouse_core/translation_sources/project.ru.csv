@@ -52,7 +52,7 @@ Choose an open submitted work order.,Выберите открытый пред�
 Choose an original submitted Delivery Note.,Выберите оригинальную запись доставки.
 Choose restocking or inspection for these goods.,Выберите реставрацию или инспекцию на эти товары.
 Close app dock,Приложение Док
-Collapse sidebar,Раскол страницы
+Collapse sidebar,Свернуть боковую панель
 Commerce Channel,Канал торговли
 Commerce Channels,Торговые каналы
 Commerce Order,Заказ из канала торговли
@@ -118,7 +118,7 @@ Enter the bank statement reference used to verify the payout.,"Введите с
 Enter the expected payout amount and fee in UAH.,Введите ожидаемую сумму оплаты и сборы в UAH.
 Enter the monobank merchant token.,Введите токен торговца монобанком.
 Enter — надіслати,Вход — отправленный
-Expand sidebar,Расширение страниц
+Expand sidebar,Развернуть боковую панель
 Expected COD Amount,Ожидаемая сумма COD
 Expected Payout Fee,Ожидаемые платежные платежи
 Expected Production,Ожидаемый выпуск
@@ -1112,3 +1112,167 @@ Loyalty card attached to the sale.,Карта лояльности добавл�
 Look Up Card,Найти карту
 Remove Loyalty Card,Убрать карту лояльности
 Preview Loyalty Card,Просмотреть карту лояльности
+ERP Modules,Модули ERP
+AI Assistant,ИИ-помощница
+Choose which modules appear in your workspace. Saving reloads the page. Your access rights stay the same.,Выберите модули для своего рабочего пространства. После сохранения страница перезагрузится. Ваши права доступа не изменятся.
+Keep at least one ERP module enabled.,Оставьте включённым хотя бы один модуль ERP.
+Choose only available ERP modules.,Выберите только доступные модули ERP.
+Звернення за статусом,Обращения по статусу
+Edit page layout,Изменить макет страницы
+Save layout,Сохранить макет
+Hide {0},Скрыть {0}
+Drag to reorder or use Alt + arrow keys,Измените порядок перетаскиванием или клавишами Alt и стрелками
+Keep at least one tab visible,Оставьте видимой хотя бы одну вкладку
+Required fields must stay visible,Обязательные поля должны оставаться видимыми
+Could not save the layout in this browser.,Не удалось сохранить макет в этом браузере.
+Layout saved in this browser.,Макет сохранён в этом браузере.
+Stock on hand,Остатки
+Receipts,Поступления
+Transfers,Перемещения,Warehouse
+More,Ещё,Warehouse
+Reports and charts,Отчёты и графики
+Receive goods,Принять
+Transfer stock,Переместить
+Item name or code,Название или код товара
+Free stock,Свободно
+Stock details are unavailable for this account.,У вас нет доступа к остаткам по складам.
+Narrow your search by item or warehouse.,Уточните название товара или выберите склад.
+No stock records match these filters.,По этому запросу остатков не найдено.
+Could not load stock. Refresh to try again.,Не удалось загрузить остатки. Нажмите «Обновить».
+Reserved,В резерве,Warehouse
+Collapsed sidebar,Свёрнутая боковая панель
+Icons only,Только значки
+Hide completely,Скрыть полностью
+Stock availability,Наличие товаров
+All stock,Все остатки
+With free stock,Есть свободный остаток
+Production demand,Нужны для производства
+These filters are no longer available on this page.,Эти фильтры больше недоступны на этой странице.
+"Set the conditions on the page, then save them here. Select a name to apply its filters.","Задайте условия на странице и сохраните их здесь. Чтобы применить сохранённые фильтры, нажмите на название."
+Enter a filter name.,Введите название фильтра.
+This name is taken. Use the update button beside it or choose another name.,Такое название уже есть. Нажмите кнопку обновления рядом с ним или введите другое название.
+Set the filter conditions before saving.,Сначала задайте условия фильтрации.
+Filters saved.,Фильтры сохранены.
+Saved filters deleted.,Сохранённые фильтры удалены.
+Update {0} with current filters,Обновить «{0}» по текущим фильтрам
+Replace the conditions in “{0}” with the current filters?,Заменить условия в «{0}» текущими фильтрами?
+Delete {0},Удалить «{0}»
+Delete the saved filters “{0}”?,Удалить сохранённые фильтры «{0}»?
+No saved filters yet.,Сохранённых фильтров пока нет.
+Saved Filters,Сохранённые фильтры
+Pin a preset to apply it each time you open this page.,"Закрепите набор, чтобы страница открывалась с этими фильтрами."
+Set {0} as default,Использовать «{0}» по умолчанию
+Remove {0} as default,Больше не использовать «{0}» по умолчанию
+Default filters saved for this page.,Фильтры по умолчанию для этой страницы сохранены.
+Default filters removed.,Фильтры по умолчанию отменены.
+Full list,Полный список
+New order,Новый заказ
+Order number or customer,Номер заказа или клиент
+All statuses,Все статусы
+No orders found.,Заказов не найдено.
+Could not load orders. Refresh to try again.,Не удалось загрузить заказы. Нажмите «Обновить».
+Pin {0} to toolbar,Закрепить «{0}» на панели инструментов
+Unpin {0} from toolbar,Открепить «{0}» от панели инструментов
+Could not save toolbar buttons in this browser.,Не удалось сохранить кнопки панели инструментов в этом браузере.
+Set a warehouse for each outstanding item before estimating completion.,Для оценки срока выполнения укажите склад для каждой оставшейся позиции.
+You need access to all items and warehouses in this estimate.,Для расчёта нужен доступ ко всем указанным товарам и складам.
+You need access to all stock balances in this estimate.,Для расчёта нужен доступ к остаткам всех указанных товаров.
+Choose a work order or sales order.,Выберите производственный заказ или заказ клиента.
+Choose an open order to estimate completion.,Для оценки срока выполнения выберите открытый заказ.
+Estimate orders with operation-level semi-finished goods separately.,Для заказов с пооперационным учётом полуфабрикатов срок выполнения нужно рассчитать отдельно.
+All required parts have been issued.,Все необходимые детали уже выданы.
+Shortage,Не хватает
+Ready by,Дата готовности
+Date needed,Уточните дату
+Order readiness estimate,Оценка срока готовности заказа
+Assembly time estimate,Оценка времени сборки
+Remaining person-hours,"Осталось работы, чел.-ч"
+Operation times are incomplete. Enter the total for the remaining work.,Не хватает данных о длительности операций. Укажите общие затраты времени на оставшуюся работу.
+Based on remaining operations. Adjust for setup or machine time.,По незавершённым операциям. При необходимости учтите наладку и время работы станка.
+Include any time needed for packing.,При необходимости учтите время на упаковку.
+Available workers,Доступно работников
+Hours per worker per day,Часов в день на работника
+Team available from,Бригада может начать с
+Assumed date for all undated shortages,Когда будут все детали без даты поступления
+Parts and stock,Детали и остатки
+"Monday to Friday, excluding company holidays.","Рабочие дни с понедельника по пятницу, кроме праздников по календарю компании."
+Monday to Friday.,Рабочие дни с понедельника по пятницу.
+Includes remaining work on {0}.,Учтены оставшиеся работы по заказам {0}.
+Assumes the team can split the work and start when all parts are ready. Uses visible orders only. No stock or time is reserved.,"Предполагается, что бригада разделит работу поровну и начнёт её при наличии всех деталей. Учтены только доступные вам заказы. Запасы и время не резервируются."
+Enter a whole number of workers above zero and up to 24 hours per person per day.,"Укажите целое число работников от 1 и более 0, но не более 24 часов в день на каждого."
+Enter the remaining labor in person-hours.,"Укажите, сколько человеко-часов работы осталось."
+"Check the hours. The estimate exceeds 10,000 working days.",Проверьте количество часов. Оценка превышает 10 000 рабочих дней.
+{0} h · Working days: {1},{0} ч · Рабочих дней: {1}
+Choose today or a later date for availability.,Выберите сегодняшнюю или более позднюю дату.
+Enter a date for missing parts to see the finish date.,"Чтобы узнать дату завершения, укажите дату поступления недостающих деталей."
+Target date: {0},Плановая дата: {0}
+Ready to dispatch by {0},Можно отправить {0}
+Assembly complete by {0},Завершение сборки к {0}
+Start: {0},Начало: {0}
+Behind schedule,Позже запланированного
+Estimate completion,Оценить срок выполнения
+Save the order before estimating completion.,Сохраните заказ для оценки срока выполнения.
+There are no outstanding stock items to estimate.,"В заказе нет складских позиций, требующих выполнения."
+Assumed {0},Ориентировочно {0}
+Customs,Таможня
+Customs Shipment,Импортная поставка
+Customs Shipment Item,Позиция импортной поставки
+Customs shipments,Импортные поставки
+New customs shipment,Новая импортная поставка
+Clearance status,Статус таможенного оформления
+Preparing shipment,Подготовка к отправке
+At customs,На таможне
+Customs hold,Задержано на таможне
+Customs cleared,Таможенное оформление завершено
+Country of dispatch,Страна отправления
+Shipment tracking,Отслеживание поставки
+Tracking number,Трек-номер
+Customs broker,Таможенный брокер
+Dispatch date,Дата отправки
+Customs documents,Документы для таможни
+Save the shipment before attaching private files.,"Сохраните поставку, чтобы прикрепить приватные файлы."
+Commercial invoice number,Номер инвойса
+Commercial invoice,Инвойс
+Transport document,Транспортная накладная
+Customs declaration number,Номер таможенной декларации
+Customs release date,Дата выпуска товаров таможней
+Customs declaration,Таможенная декларация
+Parts and costs,Детали и расходы
+Invoice and shared charges,Инвойс и общие расходы
+Invoice currency,Валюта инвойса
+UAH per invoice currency unit,Курс в гривнах за единицу валюты инвойса
+Freight (UAH),Доставка (грн)
+Broker fees (UAH),Услуги брокера (грн)
+Other import costs (UAH),Прочие расходы на импорт (грн)
+Shipment contents,Состав поставки
+Shipment parts,Детали в поставке
+Keep only shipped quantities. Check invoice prices and enter duty and import VAT per line in UAH. Open a row to add the tariff code.,"Оставьте только отправленные детали и укажите их количество. Проверьте цены по инвойсу и введите пошлину и импортный НДС в гривнах для каждой строки. Чтобы добавить код УКТ ВЭД, откройте строку."
+Shipment totals (UAH),Итоги поставки (грн)
+Shared costs are split by invoice value. Recalculate or save to refresh totals. Stock and accounting are unchanged.,Общие расходы распределяются пропорционально стоимости по инвойсу. Для обновления сумм пересчитайте расходы или сохраните поставку. Остатки и бухгалтерские проводки не меняются.
+Invoice value (UAH),Стоимость по инвойсу (грн)
+Shared charges,Общие расходы
+Import duty,Пошлина
+Cost excluding import VAT,Себестоимость без импортного НДС
+Import VAT,Импортный НДС
+Total including import VAT,Итого с импортным НДС
+UKT ZED code,Код УКТ ВЭД
+Invoice price,Цена по инвойсу
+Part costs (UAH),Стоимость деталей (грн)
+Unit cost excl. VAT,За единицу без НДС
+Upload customs documents as private files.,Загружайте таможенные документы как приватные файлы.
+Cancel the active customs shipments before cancelling this purchase order.,Перед отменой заказа поставщику отмените связанные с ним активные импортные поставки.
+Select a submitted purchase order.,Выберите проведённый заказ поставщику.
+Enter non-negative quantities and costs.,Количество и расходы не могут быть отрицательными.
+Enter an invoice value to allocate shared charges.,Для распределения общих расходов укажите стоимость по инвойсу.
+Enter the declaration number and customs release date.,Укажите номер таможенной декларации и дату выпуска товаров таможней.
+The customs release date cannot precede dispatch or be in the future.,Дата выпуска товаров таможней не может быть раньше даты отправки или позже сегодняшнего дня.
+Each shipment row must match a different line of the purchase order.,Каждая позиция поставки должна соответствовать отдельной строке заказа поставщику.
+Row {0} exceeds the quantity left to ship on this order.,В строке {0} количество превышает остаток к отправке по заказу.
+Keep at least one part in the shipment.,Оставьте в поставке хотя бы одну деталь.
+Enter a positive exchange rate to UAH.,Укажите курс к гривне больше нуля.
+Enter a positive quantity or remove the part from this shipment.,Укажите количество больше нуля или удалите деталь из поставки.
+All parts on this order are already assigned to customs shipments.,Все детали из этого заказа уже распределены по импортным поставкам.
+Recalculate costs,Пересчитать расходы
+No matching customs shipments.,По этим условиям импортных поставок не найдено.
+No customs shipments yet.,Импортных поставок пока нет.
+Start with a submitted purchase order to load its parts.,"Выберите проведённый заказ поставщику, чтобы загрузить список деталей."

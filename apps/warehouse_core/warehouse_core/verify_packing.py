@@ -14,6 +14,16 @@ from warehouse_core.demo import COMPANY, CUSTOMER, MAIN
 from warehouse_core.warehouse_core.report.daily_dispatch_list.daily_dispatch_list import execute
 
 
+def _enable_test_reservations(**options):
+    assert frappe.conf.get("warehouse_demo") and frappe.flags.in_test
+    frappe.db.set_single_value("Stock Settings", {"enable_stock_reservation": 1, **options})
+    # The shared cache can be refilled by a concurrent request with committed settings.
+    # Keep this transaction's real, uncommitted document local until Frappe rolls it back.
+    key = frappe.get_document_cache_key("Stock Settings", "Stock Settings")
+    frappe.local.cache[frappe.cache.make_key(key)] = frappe.get_doc("Stock Settings")
+    assert frappe.get_single_value("Stock Settings", "enable_stock_reservation")
+
+
 def run():
     if not frappe.conf.get("warehouse_demo") or not frappe.db.exists("Company", COMPANY):
         frappe.throw("Run verification only on the configured demo site")
@@ -22,8 +32,7 @@ def run():
     frappe.flags.in_test = True
     prefix = "VERIFY-PACK-" + uuid.uuid4().hex[:8]
     try:
-        frappe.db.set_single_value("Stock Settings", "enable_stock_reservation", 1)
-        frappe.db.set_single_value("Stock Settings", "auto_reserve_serial_and_batch", 1)
+        _enable_test_reservations(auto_reserve_serial_and_batch=1)
         item = _item(prefix, 5)
         wrong = _item(prefix + "-OTHER", 1)
         order = _order(item, 5)

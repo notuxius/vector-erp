@@ -1258,6 +1258,7 @@ AB-,AB-
 ACC-PINV-.YYYY.-,ACC-PINV-.YYYY.-
 AI API Key,Ключ огня
 AI Agents,И агенты
+AI Assistant,ИИ-помощница
 AI Settings,Что такое Settings
 AI session does not belong to this page,Сеанс не принадлежит к этой странице
 AI session not found,Сеанс не найден
@@ -1999,7 +2000,7 @@ All Supplier Contact,Все контакты поставщиков
 All Supplier Groups,Все группы поставщиков
 All Territories,Все Территории
 All Warehouses,Все склады
-All Warehouses - MTech,Все магазины - MTech
+All Warehouses - MTech,Все склады - MTech
 All Warehouses,Все склады,Warehouse
 All active prices for this item across buying and selling price lists.,Все действующие цены на этот товар в прайс-листах закупки и продажи.
 All allocations have been successfully reconciled,Все распределения были успешно согласованы
@@ -2021,12 +2022,16 @@ All knowledge bases,Все базовые знания
 All linked Sales Orders must be subcontracted.,Все связанные Заказы на продажу должны быть переданы в субподряд.
 All milestones met,Миллионы встретились
 All parts are mapped to items,Все части картографированы на предметы
+All parts on this order are already assigned to customs shipments.,Все детали из этого заказа уже распределены по импортным поставкам.
 All picked items have already been transferred against this Pick List,Все отобранные товары уже были перемещены по этому листу отбора
 "All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""","Все возможные состояния рабочего процесса и роли рабочего процесса. Варианты статуса документа: 0 - ""Сохранен"", 1 - ""Отправлен"" и 2 - ""Отменен"""
 All quantities of Item {0} in {1} are already linked to Assets.,Все объемы предмета {0} В {1} Они уже связаны с активами.
 All raw materials are already mapped to finished goods,Всё сырьё уже сопоставлено с готовой продукцией
 "All required items have already been transferred, requested or picked.","Все необходимые товары уже были перемещены, запрошены или отобраны."
+All required parts have been issued.,Все необходимые детали уже выданы.
 All set! Opening your workspace,Все настроены! Открыть рабочее пространство
+All statuses,Все статусы
+All stock,Все остатки
 All tasks completed,Все задачи завершены
 All tasks were cancelled,Все задачи были отменены
 All the Comments and Emails will be copied from one document to another newly created document(Lead -> Opportunity -> Quotation) throughout the CRM documents.,"Все комментарии и электронные письма будут скопированы из одного документа в другой, вновь созданный документ (Лид -> Возможность -> Предложение) во всех документах CRM."
@@ -2588,6 +2593,8 @@ Asks before changing anything.,"Спросите, прежде чем что-т�
 Asks before edits and commands.,Спросите перед редактированием и командой.
 Assemblies {0} and {1} are mapped to item {2} but have different raw materials.,собрания {0} и {1} Используется в папке на предмет {2} Но у них есть разные сырьевые материалы.
 Assembly Items,Элементы сборки
+Assembly complete by {0},Завершение сборки к {0}
+Assembly time estimate,Оценка времени сборки
 Asset,Актив
 Asset Account,Счет активов
 Asset Activity,Движение активов
@@ -2731,12 +2738,16 @@ Assignment for {0} {1},Задание для {0} {1}
 Assignment of {0} removed by {1},Назначение {0} удалено {1}
 Assignments,Задания
 Associate,Ассоциированный
+Assumed date for all undated shortages,Когда будут все детали без даты поступления
+Assumed {0},Ориентировочно {0}
+Assumes the team can split the work and start when all parts are ready. Uses visible orders only. No stock or time is reserved.,"Предполагается, что бригада разделит работу поровну и начнёт её при наличии всех деталей. Учтены только доступные вам заказы. Запасы и время не резервируются."
 Async items (loading state),Ассинк элементы (статья загрузки)
 Async options (server search),Async опции (поиск сервера)
 Asynchronous,Асинхронный
 At Row #{0}: The picked quantity {1} for the item {2} is greater than available stock {3} for the batch {4} in the warehouse {5}. Please restock the item.,"В строке #{0}: Выбранное количество {1} для товара {2} больше, чем доступный запас {3} для партии {4} на складе {5}. Пожалуйста, пополните запасы товара."
 At Row #{0}: The picked quantity {1} for the item {2} is greater than available stock {3} in the warehouse {4}.,"В строке #{0}: выбранное количество {1} для товара {2} больше, чем доступный запас {3} на складе {4}."
 At Row {0}: In Serial and Batch Bundle {1} must have docstatus as 1 and not 0,"В строке {0}: в последовательном и пакетном режиме пакет {1} должен иметь docstatus равный 1, а не 0"
+At customs,На таможне
 At least one account with exchange gain or loss is required,"Необходим хотя бы один счет, отражающий прибыль или убыток от обмена"
 At least one asset has to be selected.,Необходимо выбрать хотя бы один актив.
 At least one assignee is required,Нужен хотя бы один асистент.
@@ -2984,6 +2995,7 @@ Available to All Agents,Доступно всем агентам
 Available to Return,Доступно к возврату
 Available to all agents,Доступно всем агентам
 Available to all users,Доступно всем пользователям
+Available workers,Доступно работников
 Available {0},Доступно {0}
 Available-for-use Date should be after purchase date,Доступная для использования дата должна быть после даты покупки
 Average,Среднее
@@ -3261,6 +3273,7 @@ Based On Value,Основано на значении
 Based on,на основе
 Based on Field,На основе поля
 Based on Permissions For User,На основе разрешений для пользователя
+Based on remaining operations. Adjust for setup or machine time.,По незавершённым операциям. При необходимости учтите наладку и время работы станка.
 "Based on the above entries, the balance amount (debit or credit) will be set for the last row to balance the journal entry.",На основе указанных выше записей сумма баланса (дебет или кредит) будет установлена в последней строке для балансировки записи журнала.
 "Based on your HR Policy, select your leave allocation period's end date",В соответствии с вашей кадровой политикой выберите дату окончания периода предоставления отпусков
 "Based on your HR Policy, select your leave allocation period's start date",В соответствии с вашей кадровой политикой выберите дату начала периода предоставления отпусков
@@ -3332,6 +3345,7 @@ Begin typing for results.,"Начните вводить текст, чтобы 
 Beginner,Начинающий
 Beginning of the current subscription period,Начало текущего периода подписки
 Beginning with,Начинается с
+Behind schedule,Позже запланированного
 Below Subscription Plans are of different currency to the party default billing currency/Company currency: {0},"Ниже приведены планы подписки в валюте, отличной от валюты выставления счетов по умолчанию/валюты компании: {0}"
 Below is a list of all accounting entries posted against the bank account {0} between {1} and {2}.,Ниже приведён список всех бухгалтерских проводок по банковскому счёту {0} за период с {1} по {2}.
 Below is a list of all bank transactions imported in the system for the bank account {0} between {1} and {2}.,"Ниже приведён список всех банковских операций, импортированных в систему для банковского счёта {0} за период с {1} по {2}."
@@ -3496,6 +3510,7 @@ Bring every entry back onto the dock.,Приведите каждый вход �
 Bring in a bank statement to match its lines against your books.,"Принесите в банковское заявление, чтобы соответствовать его линиям против ваших книг."
 Bring in your chart of accounts from a spreadsheet.,Введите в свой график счетов с расширения.
 Broadcasting,Трансляция
+Broker fees (UAH),Услуги брокера (грн)
 Brokerage,Брокерская деятельность
 Browse BOM,Просмотр спецификации
 Browse all,Browse все
@@ -3738,6 +3753,7 @@ Cancel and amend this direct cost to record a correction.,Отменить и и
 Cancel or delete the deferred revenue entries for Sales Invoice {0} before cancelling this credit note.,Отменить или удалить отложенные взносы на счета продаж {0} Прежде чем отменить эту кредитную запись.
 Cancel task {0}?,Отменить задание {0}?
 Cancel the Process Period Closing Voucher document to stop processing,"Отменить Процесс Период Закрытия Документ Куплица, чтобы прекратить обработку"
+Cancel the active customs shipments before cancelling this purchase order.,Перед отменой заказа поставщику отмените связанные с ним активные импортные поставки.
 Cancel the loyalty returns before cancelling the original sale.,"Сначала отмените возвраты с бонусами, затем отмените исходную продажу."
 Cancel the referencing document first,Сначала отменить референтный документ
 Cancel {0} documents?,Отменить {0} документов?,Title of confirmation dialog
@@ -4117,6 +4133,7 @@ Check row {0} for account {1}: Party Type is only allowed for Receivable or Paya
 Check row {0} for account {1}: Party is only allowed if Party Type is set,Проверьте строку {0} для счёта {1}: контрагент допускается только при указанном типе контрагента
 Check the Error Log for details.,Подробности см. в журнале ошибок.
 Check the Error Log for more information: {0},Для получения дополнительной информации проверьте журнал ошибок: {0}
+"Check the hours. The estimate exceeds 10,000 working days.",Проверьте количество часов. Оценка превышает 10 000 рабочих дней.
 "Check the link, or open one from the dashboard list.","Проверьте ссылку, или открыть одну из списка панелей."
 Check this if the Update Value is a formula or expression (e.g. doc.amount * 2). Leave unchecked for plain text values.,"Установите этот флажок, если обновляемое значение представляет собой формулу или выражение (например, doc.amount * 2). Оставьте флажок снятым для значений в виде обычного текста."
 Check this if you don't want users to sign up for an account on your site. Users won't get desk access unless you explicitly provide it.,"Установите этот флажок, если вы не хотите, чтобы пользователи регистрировали учетную запись на вашем сайте. Пользователи не получат доступ к рабочему столу, если вы явно не предоставите его."
@@ -4196,6 +4213,7 @@ Choose a submitted Sales Order for this direct cost.,Выберите поста
 Choose a submitted UAH sales invoice for payment verification.,Выберите представленный счёт продажи UAH для проверки платежа.
 Choose a submitted delivery with a valid Nova Poshta waybill and its linked UAH sales invoice.,Выберите поставленную доставку с валидным билетом Nova Poshta и его связанным с ней счетом продаж UAH.
 Choose a submitted delivery without a waybill.,Выберите поставленную доставку без билета.
+Choose a work order or sales order.,Выберите производственный заказ или заказ клиента.
 Choose an active selling price list.,Выберите активный список цен на продажу.
 Choose an active warehouse for this company.,Выберите активный склад для этой компании.
 Choose an agent,Выберите агента
@@ -4204,6 +4222,7 @@ Choose an enabled user for scheduled imports.,Выберите уполномо�
 Choose an icon,Выбрать иконку
 Choose an import start date that is today or earlier.,"Выберите дату начала импорта, которая является сегодня или ранее."
 Choose an open line in this packing session.,Выберите открытую линию в этой сессии упаковки.
+Choose an open order to estimate completion.,Для оценки срока выполнения выберите открытый заказ.
 Choose an open submitted sales order.,Выберите открытый представленный заказ по продажам.
 Choose an open submitted work order.,Выберите открытый представленный заказ работы.
 Choose an original submitted Delivery Note.,Выберите оригинальную запись доставки.
@@ -4212,12 +4231,15 @@ Choose date,Выберите дату
 Choose date and time,Выберите дату и время
 Choose dates,Выберите дату
 Choose field,Выберите поле
+Choose only available ERP modules.,Выберите только доступные модули ERP.
 Choose restocking or inspection for these goods.,Выберите реставрацию или инспекцию на эти товары.
 Choose the agent,Выберите агента
 Choose the model,Выберите модель
 Choose time,Выберите время
+Choose today or a later date for availability.,Выберите сегодняшнюю или более позднюю дату.
 "Choose what happens when spending goes over, and where it is checked","Выберите, что происходит, когда расходы переходят, и где они проверяются"
 Choose whether forms should be displayed in compact or full width.,"Выберите, должны ли формы отображаться в компактной или полной ширине."
+Choose which modules appear in your workspace. Saving reloads the page. Your access rights stay the same.,Выберите модули для своего рабочего пространства. После сохранения страница перезагрузится. Ваши права доступа не изменятся.
 Choose which notification types are emailed to you. Unchecked types still show as in-app notifications.,"Выберите, какие типы уведомлений вам отправляются по электронной почте.Непроверженные типы показываются как уведомления в приложении."
 Choose your email provider,Выберите поставщика электронной почты
 Chromium renderer unavailable,Хромный рендер недоступен
@@ -4273,6 +4295,7 @@ Clearance Date updated,Дата оформления обновлена
 Clearance Summary,Сводка клиринга
 Clearance date changed from {0} to {1} via Bank Clearance Tool,Дата проведения клиринга изменена с {0} на {1} с помощью инструмента банковского клиринга
 Clearance date updated,Дата клиринга обновлена
+Clearance status,Статус таможенного оформления
 Cleared,Очищено
 Clearing Demo Data...,Очистка демо-данных...
 "Clearing end date, as it cannot be in the past for published pages.","Очищаем конечную дату, так как для опубликованных страниц она не может быть в прошлом."
@@ -4388,8 +4411,9 @@ Cold Calling,Холодный звонок
 Collapse,Свернуть
 Collapse All,Свернуть все
 Collapse all,Распад всех
-Collapse sidebar,Раскол страницы
+Collapse sidebar,Свернуть боковую панель
 Collapse,Свернуть,Shrink code field.
+Collapsed sidebar,Свёрнутая боковая панель
 Collapsible,Складной
 Collapsible Depends On,Складной Зависит от
 Collapsible Depends On (JS),Складной зависит от (JS)
@@ -4449,6 +4473,8 @@ Commerce Order,Заказ из канала торговли
 Commerce Order Inbox,Торговые заказы Inbox
 Commercial,Коммерческий сектор
 Commercial Rounding,Коммерческое округление
+Commercial invoice,Инвойс
+Commercial invoice number,Номер инвойса
 Commission,Комиссионный сбор
 Commission Rate,Ставка комиссии
 Commission Rate %,Ставка комиссии %
@@ -4925,6 +4951,7 @@ Cost by month,Стоимость за месяц
 Cost by source,Стоимость по источнику
 Cost center used for tracking purchase expenses for this item,"Центр затрат, используемый для учета расходов на закупку этого товара"
 Cost center used for tracking sales revenue for this item,"Центр затрат, используемый для учета выручки от продаж этого товара"
+Cost excluding import VAT,Себестоимость без импортного НДС
 Cost incurred,затраты введены
 Cost of Delivered Items,Затраты по поставленным продуктам
 Cost of Goods Sold,Себестоимость проданных продуктов
@@ -4966,10 +4993,12 @@ Could not index the attached file. Please retry.,"Нельзя индексир�
 Could not load groups.,Группы грузов не могут загружать.
 Could not load import file,Нельзя загружать импортные файлы
 Could not load options,Можно не загружать опции
+Could not load orders. Refresh to try again.,Не удалось загрузить заказы. Нажмите «Обновить».
 Could not load payables,не может быть оплачиваемых
 Could not load purchases,Купить не может
 Could not load receivables,Не удалось загрузить дебиторскую задолженность
 Could not load sales,Не удалось загрузить данные о продажах
+Could not load stock. Refresh to try again.,Не удалось загрузить остатки. Нажмите «Обновить».
 Could not load tasks,Не может заряжать задания
 Could not load the accounts,Не смогли бы загрузить счета
 Could not load the costing,Не смог бы оплатить расходы
@@ -5004,7 +5033,9 @@ Could not retrieve information for {0}.,Не удалось получить и�
 Could not save feedback.,Я не могу спасти feedback.
 Could not save overview shortcuts in this browser.,Нельзя сохранить обзорные сокращения в этом браузере.
 Could not save the column mapping.,Не удалось сохранить сопоставление столбцов.
+Could not save the layout in this browser.,Не удалось сохранить макет в этом браузере.
 Could not save the table settings.,Не удалось сохранить настройки таблицы.
+Could not save toolbar buttons in this browser.,Не удалось сохранить кнопки панели инструментов в этом браузере.
 Could not search the attached files. Please retry.,"Вы не можете найти приложенные файлы, пожалуйста, отвернитесь."
 Could not solve criteria score function for {0}. Make sure the formula is valid.,"Не удалось решить функцию оценки критериев для {0}. Убедитесь, что формула действительна."
 Could not solve weighted score function. Make sure the formula is valid.,"Не удалось решить функцию взвешенного балла. Убедитесь, что формула действительна."
@@ -5034,6 +5065,7 @@ Country Code Required,Требуется код страны
 Country Code in File does not match with country code set up in the system,"Код страны в файле не совпадает с кодом страны, установленным в системе"
 Country Name,Название страны
 Country of Origin,Страна происхождения
+Country of dispatch,Страна отправления
 County,Округ
 Coupon Code,Код купона
 Coupon Code Based,На основе кода купона
@@ -5525,7 +5557,18 @@ Customize Quick Filters,Настройка быстрых фильтров,Custo
 "Customize properties, naming, fields and more for standard doctypes","Настройте свойства, наименования, поля и многое другое для стандартных типов документов"
 Customize,Настроить,Button in list view menu
 Customized since,Настроено с
+Customs,Таможня
+Customs Shipment,Импортная поставка
+Customs Shipment Item,Позиция импортной поставки
 Customs Tariff Number,Номер таможенного тарифа
+Customs broker,Таможенный брокер
+Customs cleared,Таможенное оформление завершено
+Customs declaration,Таможенная декларация
+Customs declaration number,Номер таможенной декларации
+Customs documents,Документы для таможни
+Customs hold,Задержано на таможне
+Customs release date,Дата выпуска товаров таможней
+Customs shipments,Импортные поставки
 Cut,Вырезать
 Cyan,Бирюзовый
 Cycle/Second,Цикл/секунда
@@ -5603,6 +5646,7 @@ Date after which this security.txt should be considered stale. Expires timestamp
 Date and Number Format,Формат даты и числа
 Date format,Формат даты
 Date must be between {0} and {1},Дата должна быть между {0} и {1}
+Date needed,Уточните дату
 Date of Birth,Дата рождения
 Date of Birth cannot be greater than today.,"Дата рождения не может быть больше, чем сегодня."
 Date of Commencement,Дата начала
@@ -5810,6 +5854,8 @@ Default Workspace,Рабочая область по умолчанию
 Default Workstation,Рабочая станция по умолчанию
 Default account will be automatically updated in POS Invoice when this mode is selected.,"Счет по умолчанию будет автоматически обновлен в счете-фактуре POS, когда выбран этот режим."
 Default display currency,Валюта отображения по умолчанию
+Default filters removed.,Фильтры по умолчанию отменены.
+Default filters saved for this page.,Фильтры по умолчанию для этой страницы сохранены.
 Default price list for buying or selling this item,Прайс-лист по умолчанию для закупки или продажи этого товара
 Default print format used when generating a Proforma Invoice PDF.,"Формат печати по умолчанию, используемый при создании PDF счёта-проформы."
 Default removed,дефолт удален
@@ -5912,6 +5958,7 @@ Delete skill?,Избавиться от навыков?
 Delete snippet,Удаление снайпера
 Delete tab,Удалить вкладку,Button text
 Delete the <b>{0}</b> workspace? This cannot be undone.,Устранить The <b>{0}</b> Рабочее пространство. – Это не может быть невыполненным.
+Delete the saved filters “{0}”?,Удалить сохранённые фильтры «{0}»?
 Delete the snippet '{0}'?,«Устранить снайпер»{0}'?
 Delete this provider?,Удалите этот поставщик?
 Delete this record to allow sending to this email address,"Удалите эту запись, чтобы разрешить отправку на этот адрес электронной почты"
@@ -5919,6 +5966,7 @@ Delete this user permission?,Вы удалите это разрешение п�
 Delete this version,Удалите эту версию
 Delete this {0}?,Удалите это {0}?
 Delete workspace?,Удаление рабочего пространства?
+Delete {0},Удалить «{0}»
 Delete {0} item permanently?,Удалить {0} элемент навсегда?,Title of confirmation dialog
 Delete {0} items permanently?,Удалить {0} элементов навсегда?,Title of confirmation dialog
 Delete {0} rows,Удалить {0} строки
@@ -6275,6 +6323,7 @@ Dispatch Notification,Уведомление о рассылке
 Dispatch Notification Attachment,Приложение к уведомлению об отправке
 Dispatch Notification Template,Шаблон уведомления об отправке
 Dispatch Settings,Настройки отправки
+Dispatch date,Дата отправки
 Dispatched,Переданный
 Display,Дисплей
 Display & Data Formatting,Отображение и форматирование данных
@@ -6545,6 +6594,7 @@ Drag elements from the sidebar to add. Drag them back to trash.,"Перетащ�
 Drag to add state,"Перетащите, чтобы добавить состояние"
 Drag to change corner radius,Стрельба для изменения уголного радиуса
 Drag to change {0} {1},Драйк к изменению {0} {1}
+Drag to reorder or use Alt + arrow keys,Измените порядок перетаскиванием или клавишами Alt и стрелками
 "Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames it.","Притягиваясь к перерасчету, и под секцией, чтобы поместить в нее вход.Око берет вход от боковой полосы; печень переименовает его."
 "Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames one and says how a section draws.","Притягиваясь к перерасчету, и под секцией поместить в нее вход.Око берет вход от боковой полосы; печень переименовает один и говорит, как секция тянет."
 Drag to reorder. The eye takes an entry off the dock.,Притягиваясь к перерасчету.Око берет вход от дока.
@@ -6660,6 +6710,7 @@ EAN-13,EAN-13
 EAN-8,EAN-8
 EMU Of Charge,Электромагнитная единица заряда
 EMU of current,Электромагнитная единица тока
+ERP Modules,Модули ERP
 ERP відхилила звернення.,ERP отклоняет зверство.
 ERPNext,Вектор ERP
 ERPNext Integrations,Интеграции Вектор ERP
@@ -6675,6 +6726,7 @@ Each operation makes an item that a later operation can use. The last operation 
 "Each operation produces its own output item and puts it in stock, for example Cut Sheet, then Painted Sheet, then the final Box.","Каждая операция производит свой собственный производственный элемент и ставит его в склад, например, Скидка, затем Скидка, затем конечная ящик."
 Each relationship needs an alias and relationship name,Каждое отношение нуждается в названии и alias.
 Each row maps a field on a Single (Settings) doctype to surface for this doctype.,Каждая строка очертает поле на едином (Настройки) доктипе до поверхности для этого доктипа.
+Each shipment row must match a different line of the purchase order.,Каждая позиция поставки должна соответствовать отдельной строке заказа поставщику.
 Earlier Requests,Ранние запросы
 Earliest,Самый ранний
 Earliest Age,Самый ранний возраст
@@ -6729,6 +6781,7 @@ Edit in the visual builder.,Редактируйте в визуальном к�
 Edit layout,Edit layout →
 Edit mode,Режим правки
 Edit model,Модель Edit
+Edit page layout,Изменить макет страницы
 Edit preset,Edit Пресс
 Edit provider,Edit Провайдер
 Edit row,Редактировать строку
@@ -7102,22 +7155,28 @@ Enter Value,Введите значение
 Enter Value,Введите значение,Title of prompt dialog
 Enter Visit Details,Ввести данные посещения
 Enter a correction reason of up to 500 characters.,Введите коррекционную причину до 500 символов.
+Enter a date for missing parts to see the finish date.,"Чтобы узнать дату завершения, укажите дату поступления недостающих деталей."
 Enter a direct cost greater than zero.,Введите прямую стоимость выше нуля.
+Enter a filter name.,Введите название фильтра.
 Enter a loyalty earning rate greater than 0 and up to 100 percent.,Укажите процент начисления бонусов больше 0 и до 100 включительно.
 Enter a name for Routing.,Введите имя для маршрута.
 "Enter a name for the Operation, for example, Cutting.","Введите название операции, например, «Резка»."
 Enter a name for this Holiday List.,Введите название для этого списка праздников.
 Enter a name for this {0},Введите имя для этого {0}
 Enter a packing quantity within the outstanding quantity.,Введите количество упаковки в пределах выдающегося количества.
+Enter a positive exchange rate to UAH.,Укажите курс к гривне больше нуля.
+Enter a positive quantity or remove the part from this shipment.,Укажите количество больше нуля или удалите деталь из поставки.
 Enter a supplier's bill,Введите счёт поставщика
 Enter a valid monobank invoice ID.,Введите валидный идентификатор счета монобанка.
 Enter a valid record reference.,Введите валидную запись.
 Enter a value.,Введите ценность.
+Enter a whole number of workers above zero and up to 24 hours per person per day.,"Укажите целое число работников от 1 и более 0, но не более 24 часов в день на каждого."
 Enter amount to be redeemed.,Введите сумму к выкупу.
 "Enter an Item Code, the name will be auto-filled the same as Item Code on clicking inside the Item Name field.","Введите код товара, название будет автоматически заполнено так же, как и код товара при щелчке внутри поля «Название товара»."
 Enter an amount above zero.,Введите сумму выше нуля.
 Enter an amount for each of the {0} periods,Введите сумму для каждого из {0} Периоды
 Enter an invoice or payout reference for this cost.,Введите счета или платежную ссылку на эту стоимость.
+Enter an invoice value to allocate shared charges.,Для распределения общих расходов укажите стоимость по инвойсу.
 Enter callback URL,Введите callback URL
 Enter customer's email,Введите адрес электронной почты клиента
 Enter customer's phone number,Введите номер телефона клиента
@@ -7130,6 +7189,7 @@ Enter expressions that will be evaluated when the card is displayed. For example
 Enter folder name,Введите имя папки
 "Enter it here, not in the chat","Введите его здесь, а не в чат"
 "Enter list of Options, each on a new line.","Введите список параметров, каждый на новой строке."
+Enter non-negative quantities and costs.,Количество и расходы не могут быть отрицательными.
 "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)","Введите здесь статические параметры url (например, sender=ERPNext, username=ERPNext, password=1234 и т.д.)"
 Enter the Bank Guarantee Number before submitting.,Перед отправкой введите номер банковской гарантии.
 Enter the Incoming Rate (Costing) in the {0} Item table.,Введите прибывающую ставку (Costing) в {0} Статья Таблица.
@@ -7141,6 +7201,7 @@ Enter the Item Code that this customer uses at their end. This will be shown in 
  После этого установите время операции в минутах, и таблица рассчитает стоимость операции на основе почасовой ставки и времени операции."
 Enter the bank statement reference used to verify the payout.,"Введите ссылку на банковскую декларацию, используемую для проверки платежа."
 Enter the closing balance you see in your bank statement for {0} as of the {1},"Введите конечный баланс, указанный в банковской выписке для {0} на {1}",Do MMM YYYY
+Enter the declaration number and customs release date.,Укажите номер таможенной декларации и дату выпуска товаров таможней.
 Enter the expected payout amount and fee in UAH.,Введите ожидаемую сумму оплаты и сборы в UAH.
 Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency).,"Введите имя поля валюты или кэшированное значение (например, Company:company:default_currency)."
 Enter the monobank merchant token.,Введите токен торговца монобанком.
@@ -7149,6 +7210,7 @@ Enter the name of the bank or lending institution before submitting.,Перед 
 Enter the opening stock units.,Ввести начальные единицы запаса.
 Enter the quantity of the Item that will be manufactured from this Bill of Materials.,"Введите количество товара, которое будет изготовлено по данной спецификации."
 Enter the quantity to manufacture. Raw material Items will be fetched only when this is set.,Введите количество для производства. Система подберёт сырьевые материалы только при установленном значении.
+Enter the remaining labor in person-hours.,"Укажите, сколько человеко-часов работы осталось."
 "Enter the server's address, starting with http:// or https://.","Введите адрес сервера, начиная с http:// или https://."
 Enter the stock you have today,Введите остатки на складе на сегодня
 Enter their bill,Введите их счёт
@@ -7213,6 +7275,8 @@ Error: {0} is mandatory field,Ошибка: {0} — обязательное п�
 Error,Ошибка,Title of error message in web form
 Errors,Ошибки
 Errors Notification,Уведомление об ошибках
+Estimate completion,Оценить срок выполнения
+Estimate orders with operation-level semi-finished goods separately.,Для заказов с пооперационным учётом полуфабрикатов срок выполнения нужно рассчитать отдельно.
 Estimate {0},Оценить {0}
 Estimated Arrival,Предполагаемое прибытие
 Estimated Cost,Ориентировочная стоимость
@@ -7338,7 +7402,7 @@ Expand,Развернуть
 Expand / Collapse All,Расширение / распад все
 Expand All,Развернуть все
 Expand all,Расширяем все
-Expand sidebar,Расширение страниц
+Expand sidebar,Развернуть боковую панель
 Expand/Collapse,Расширение / Collapse
 Expand,Развернуть,Enlarge code field.
 Expected,Oжидаемый
@@ -7733,6 +7797,7 @@ Filters must be a JSON object.,Фильтры должны быть объект
 "Filters must be four-value rows with string doctypes, fields, and operators.","Фильтры должны быть строками из четырёх значений, где DocType, поля и операторы являются строками."
 Filters must be valid JSON.,Фильтры должны быть действительными JSON.
 Filters saved,Фильтры сохранены
+Filters saved.,Фильтры сохранены.
 "Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>","Фильтры будут доступны через <code>filters</code>. <br><br> Предоставьте вывод в следующем формате <code>result = [result]</code>, или для старого стиля <code>data= [columns], [result]</code>"
 Filters {0},Фильтры {0}
 Filters:,Фильтры:
@@ -7795,7 +7860,7 @@ Finished Good {0} is disabled.,Готовая продукция {0} отклю�
 Finished Good {0} must be a stock item.,Готовая продукция {0} должна быть складской позицией.
 Finished Good {0} must be a sub-contracted item.,Готовая продукция {0} должна изготавливаться на субподряде.
 Finished Goods,Готовая продукция
-Finished Goods - MTech,Оконченные товары - MTech
+Finished Goods - MTech,Готовая продукция - MTech
 Finished Goods Based Operating Cost,Затраты на производство готовой продукции
 Finished Goods Return,Возврат готовой продукции
 Finished Goods Value,Стоимость готовой продукции
@@ -8126,8 +8191,10 @@ Free Item Rate,Стоимость бесплатного товара
 Free On Board,"Доставка с условиями ""свободно на борту"""
 Free item code is not selected,Бесплатный код товара не выбран
 Free item not set in the pricing rule {0},Бесплатный товар не указан в правиле ценообразования {0}
+Free stock,Свободно
 Free,Бесплатно,Image Cropper
 Freeze stocks older than (days),Заморозить остатки старше (дней)
+Freight (UAH),Доставка (грн)
 Freight and Forwarding Charges,Грузовые и экспедиторские Сборы
 Frequency,Периодичность
 Frequency of Depreciation (Months),Частота амортизации (месяцы)
@@ -8223,6 +8290,7 @@ Full Page,Полная страница
 Full Width,Полная ширина
 Full and Final Statement,Полный и окончательный отчет
 Full chat transcript across all runs in this conversation.,Полный чат транскрипт по всем этапам этого разговора.
+Full list,Полный список
 Full name is required.,Необходимо полное имя.
 Full screen,Полный экран
 Fully Billed,Полностью выставлен
@@ -8436,7 +8504,7 @@ Good morning,Доброе утро
 Good response,Хороший ответ
 Goods,Товары
 Goods In Transit,Товары в пути
-Goods In Transit - MTech,Транзитные товары - MTech
+Goods In Transit - MTech,Товары в пути - MTech
 Goods In Transit,Товары в пути,Warehouse
 Goods Received,"Продукты, полученные"
 Goods Transferred,Товар передан
@@ -8699,6 +8767,7 @@ Hide Unavailable Items,Скрыть недоступные элементы
 Hide Weekends,Скрыть выходные
 Hide code,Скрыть код
 Hide colon,Скрыть колону
+Hide completely,Скрыть полностью
 Hide descendant records of <b>For Value</b>.,Скрыть записи о потомках <b>For Value</b>.
 Hide details,Скрыть подробности
 Hide files,Скрыть файлы
@@ -8711,6 +8780,7 @@ Hide the item quantity and rate on the printed proforma.,Скрыть колич
 "Hide this item. Explicit rather than implied by the row's presence, which is what lets a user's `hidden: 0` un-hide something the site hid.","объяснить, а не предполагать присутствие ряда, что является тем, что позволяет пользователю `hidden: 0` Не скрывайте что-то, что скрывает сайт."
 Hide this line if amount is zero,"Скрыть эту строку, если сумма равна нулю"
 Hide timesheets,Скрыть табели учета рабочего времени
+Hide {0},Скрыть {0}
 High,Высокий
 Higher priority rule will be applied first,Правило с более высоким приоритетом будет применено первым
 "Higher the number, higher the priority","Чем выше число, тем выше приоритет"
@@ -8749,6 +8819,7 @@ Hours Spent,Затрачено часов
 Hours logged,Часы вписаны
 Hours on submitted timesheets,Часы на переданных временных таблицах
 Hours only: amounts need access to costing rates,"Часы только: суммы, которые требуют доступа к затратным тарифам"
+Hours per worker per day,Часов в день на работника
 Hours,Часов,Duration
 Hover card (rest the pointer on an avatar),Карта Hover (встать показатель на аватаре)
 Hover me,ХОВЕР МЕНУ
@@ -8846,6 +8917,7 @@ Icon is not correctly configured please check the workspace sidebar to it,"Зн�
 Icon will appear on the button,На кнопке появится значок
 Icon-only pills (label becomes the accessible name),Иконы-только таблетки (этикет становится доступным названием)
 Icons,ИКОНА
+Icons only,Только значки
 Id,Идентификатор
 Identification of the package for the delivery (for print),Идентификация упаковки для доставки (для печати)
 Identifying Decision Makers,"Определение лиц, принимающих решения"
@@ -9091,12 +9163,14 @@ Import Supplier Invoice,Импортная накладная поставщик
 Import Type,Тип импорта
 Import User,Импорт пользователя
 Import Using CSV file,Импорт с использованием CSV-файла
+Import VAT,Импортный НДС
 Import Warnings,Предупреждения об импорте
 Import Zip,Импорт Zip
 "Import a statement from your bank and pair each line with a payment, so your books agree with it. See [Bank Reconciliation](https://docs.frappe.io/erpnext/user/manual/en/bank-reconciliation).","Импортируйте выписку из банка и сопоставьте каждую строку с оплатой, чтобы ваши книги соответствовали ей. См. [Банковская сверка](https://docs.frappe.io/erpnext/user/manual/en/bank-reconciliation)."
 "Import at most 2,000 NovaPay payout rows at a time.",Импортируйте более 2000 рядков платежей NovaPay одновременно.
 Import completed. {0} common codes created.,Импорт завершен. Создано {0} общих кодов.
 Import could not start. Please resolve the errors in the import file.,"Импорт не может начаться. пожалуйста, разрешите ошибки в импортном файле."
+Import duty,Пошлина
 Import failed,Импорт провалился
 Import from Google Sheets,Импорт из Google Sheets
 Import in Bulk,Импорт наливом
@@ -9224,6 +9298,7 @@ Include Timesheets in Draft Status,Включить табели учета ра
 Include UOM,Включить UOM
 Include Web View Link in Email,Включить ссылку веб-просмотра в email
 Include Zero Stock Items,Включить нулевые позиции на складе
+Include any time needed for packing.,При необходимости учтите время на упаковку.
 Include filters,Включая фильтры
 Include hidden columns,Включите скрытые колонки
 Include in Charts,Включить в диаграммы
@@ -9235,6 +9310,7 @@ Include {0} in global search,Включает {0} В глобальном пои
 Included Fee,Включенная плата
 Included fee is bigger than the withdrawal itself.,"Включенная плата больше, чем сам вывод средств."
 Included in Gross Profit,Включено в валовую прибыль
+Includes remaining work on {0}.,Учтены оставшиеся работы по заказам {0}.
 Including items for sub assemblies,Включая элементы для узлов сборки
 Income,Доход
 Income Account,Счет Доходов
@@ -9807,8 +9883,12 @@ Invoice Type,Тип счета
 Invoice Type Created via POS Screen,"Тип счета, созданный через экран точки продаж"
 Invoice already created for all billing hours,"Счет, уже созданный для всех платежных часов"
 Invoice and Billing,Счета и выставление счетов
+Invoice and shared charges,Инвойс и общие расходы
 Invoice can't be made for zero billing hour,Счета не могут быть выставлены за нулевой расчетный час
+Invoice currency,Валюта инвойса
 Invoice is not blocked. Block the invoice to change the release date.,"Счет-фактура не заблокирован. Заблокируйте счет-фактуру, чтобы изменить дату разблокировки."
+Invoice price,Цена по инвойсу
+Invoice value (UAH),Стоимость по инвойсу (грн)
 Invoiced Amount,Сумма по счетам
 Invoiced Amount (Excl. Tax),Сумма счета (за исключением налогов)
 Invoiced Qty,Количество по счету-фактуре
@@ -10075,6 +10155,7 @@ Item image updated,Обновленный элемент изображения
 Item is removed since no serial / batch no selected.,"Товар удален, так как не выбран серийный номер/партия."
 Item must be added using 'Get Items from Purchase Receipts' button,"Продукт должен быть добавлен с помощью кнопки ""Получить продукты из покупки '"
 Item name,Название продукта
+Item name or code,Название или код товара
 Item operation,Операция с товаром
 Item qty can not be updated as raw materials are already processed.,"РљРѕР»РёС‡РµСЃС‚РІРѕ С‚РѕРІР°СЂР° РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РѕР±РЅРѕРІР»РµРЅРѕ, С‚Р°Рє РєР°Рє СЃС‹СЂСЊРµ СѓР¶Рµ РѕР±СЂР°Р±РѕС‚Р°РЅРѕ."
 Item rate has been updated to zero as Allow Zero Valuation Rate is checked for item {0},"Ставка товара обновлена до нуля, так как для товара {0} установлена опция ""Разрешить нулевую ставку оценки"""
@@ -10278,11 +10359,15 @@ Kanban View,Вид Канбан доски
 Keep Closed,Держать закрытым
 Keep Gravatar URLs,Установите гравитационные URL
 "Keep Row {0}, Skip Rest",Продолжайте Row {0}Скачать отдых
+Keep at least one ERP module enabled.,Оставьте включённым хотя бы один модуль ERP.
 Keep at least one item in this shipment.,Сохраняйте хотя бы один товар в этом отправлении.
+Keep at least one part in the shipment.,Оставьте в поставке хотя бы одну деталь.
+Keep at least one tab visible,Оставьте видимой хотя бы одну вкладку
 Keep classic dashboards. You can switch later in System Settings.,Сохраняйте классические панели. Вы можете перейти позже в Системные настройки.
 Keep each memory under {0} characters — split or shorten it.,Под каждым памятью держите {0} персонажи — разделить или сократить их.
 Keep editing,Продолжайте редактировать
 Keep feedback under {0} characters.,"Пожалуйста, держите feedback {0} И персонажей."
+Keep only shipped quantities. Check invoice prices and enter duty and import VAT per line in UAH. Open a row to add the tariff code.,"Оставьте только отправленные детали и укажите их количество. Проверьте цены по инвойсу и введите пошлину и импортный НДС в гривнах для каждой строки. Чтобы добавить код УКТ ВЭД, откройте строку."
 Keep quality in check,Контролируйте качество
 Keep scanner open after scan,Откройте сканер после сканирования
 "Keep the app dock beside the sidebar, or let it slide in from the left edge.","Дайте приложению док рядом с боковой лентой, или пусть она проходит с левого края."
@@ -10485,6 +10570,7 @@ Layout Reset,Сброс макета
 Layout and fields used by the new Kanban experience for this board.,"Расположение и поля, используемые новым опытом Канбана для этой таблицы."
 Layout name,Название Layout
 Layout name is required,Имя Layout требуется
+Layout saved in this browser.,Макет сохранён в этом браузере.
 "Layout will be reset to standard layout, are you sure you want to do this?","Макет будет сброшен до стандартного макета. Вы уверены, что хотите это сделать?"
 Layouts you create will show up here.,"Разрешения, которые вы создаете, будут отображаться здесь."
 Lead,Лид
@@ -11444,6 +11530,8 @@ Module {} not found,Модуль {} не найден
 Modules,Модули
 Modules HTML,Модули HTML
 Monday,Понедельник
+"Monday to Friday, excluding company holidays.","Рабочие дни с понедельника по пятницу, кроме праздников по календарю компании."
+Monday to Friday.,Рабочие дни с понедельника по пятницу.
 "Money you received or paid, matched against invoices.","Деньги, которые вы получили или заплатили, совпадают с счетами."
 Monitor for Last 'X' days,Мониторинг за последние 'X' дней
 "Monitor logs for errors, background jobs, communications, and user activity","Мониторинг журналов на предмет ошибок, фоновых заданий, коммуникаций и активности пользователей"
@@ -11484,6 +11572,7 @@ More options,Больше вариантов
 More providers,Больше провайдеров
 More send options,Дополнительные варианты отправки
 More/Less than 12 months.,Более/менее 12 месяцев.
+More,Ещё,Warehouse
 Most Customers have a unique Tax ID that is fetched into selling transactions. Enable this setting if you do not want Customer Tax IDs to appear in sales transactions.,"У большинства клиентов есть уникальный ИНН, который подтягивается в операции продажи. Включите эту настройку, если не хотите, чтобы ИНН клиентов отображались в операциях продажи."
 Most Used,Часто используемые
 Most probably your password is too long.,"Скорее всего, ваш пароль слишком длинный."
@@ -11599,6 +11688,7 @@ Nanohertz,Наногерц
 Nanometer,Нанометр
 Nanosecond,Наносекунда
 Narrow down the list.,Снимите список.
+Narrow your search by item or warehouse.,Уточните название товара или выберите склад.
 Natural Gas,Природный газ
 Navbar,Навбар
 Navbar Item,Элемент панели навигации
@@ -11750,6 +11840,7 @@ New Workspace,Новое рабочее пространство
 New chat,Новый чат
 New chat in {0},Новый чат в {0}
 New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast {0},РќРѕРІС‹Р№ РєСЂРµРґРёС‚РЅС‹Р№ Р»РёРјРёС‚ РјРµРЅСЊС€Рµ С‚РµРєСѓС‰РµР№ СЃСѓРјРјС‹ Р·Р°РґРѕР»Р¶РµРЅРЅРѕСЃС‚Рё РґР»СЏ РєР»РёРµРЅС‚Р°. РљСЂРµРґРёС‚РЅС‹Р№ Р»РёРјРёС‚ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅРѕ РЅРµ РјРµРЅРµРµ {0}
+New customs shipment,Новая импортная поставка
 New filter,Новый фильтр
 New invoices will be generated as per schedule even if current invoices are unpaid or past due date,"Новые счета будут генерироваться по графику, даже если текущие счета неоплачены или просрочены"
 New key for {0},Новый ключ для {0}
@@ -11764,6 +11855,7 @@ New line separated list of scope values.,"Список значений обла
 New login to the Administrator account,Новый вход в учетную запись Администратора
 New notifications will show up here.,Новые уведомления появится здесь.
 New opportunities coming in each week.,Новые возможности приходят каждую неделю.
+New order,Новый заказ
 New password cannot be same as old password,Новый пароль не может совпадать со старым паролем
 New preset,Новый пресет
 New release date should be in the future,Дата нового релиза должна быть в будущем
@@ -11958,6 +12050,7 @@ No costs booked yet,До сих пор нет забронированных р�
 No costs yet,До сих пор нет затрат
 No credit limit,Кредитный лимит не установлен
 No currency fields in {0},Нет полей валюты в {0}
+No customs shipments yet.,Импортных поставок пока нет.
 No dashboard named {0},Никакого названия на панели {0}
 No data,Нет данных
 No data for this period,Нет данных за этот период
@@ -12028,6 +12121,7 @@ No matching agents,Не совпадают агенты
 No matching apps found,Приложения по запросу не найдены
 No matching chats,Не сочетаются чаты
 No matching commands,Не совпадает команд
+No matching customs shipments.,По этим условиям импортных поставок не найдено.
 No matching entries in the current results,В текущих результатах нет совпадающих записей
 No matching field,Никакого сочетания поля
 No matching files,Не совпадают файлы
@@ -12077,6 +12171,7 @@ No open event,Нет открытого мероприятия
 No open task,Нет открытой задачи
 No open tasks,Открытых заданий нет
 No options,Никаких вариантов
+No orders found.,Заказов не найдено.
 No other document types.,Никаких других типов документов.
 No other models from {0},Никаких других моделей из {0}
 No outstanding invoices found,Не найдено неоплаченных счетов
@@ -12148,6 +12243,7 @@ No rows with zero document count found,Строки с нулевым колич
 No rules found.,Правила не найдены.
 No rules setup yet,Правила еще не настроены
 No sales orders from this customer yet.,Никаких заказов от этого клиента пока нет.
+No saved filters yet.,Сохранённых фильтров пока нет.
 No saved layouts yet,До сих пор не спасены расчеты
 No search row (short lists),Никакой последовательности поиска (краткие списки)
 No sections yet,Никаких секций пока
@@ -12159,6 +12255,7 @@ No skills in {0} yet.,Никаких навыков в {0} И еще.
 No source table selected,Никакой источник таблицы не выбран
 No stock available for this batch.,Для этой партии нет доступных остатков на складе.
 No stock ledger entries were created. Please set the quantity or valuation rate for the items properly and try again.,"Записи в журнале складского учёта не созданы. Пожалуйста, правильно укажите количество или оценочную стоимость товаров и попробуйте снова."
+No stock records match these filters.,По этому запросу остатков не найдено.
 No stock transactions can be created or modified before this date.,Операции с запасами нельзя создавать или изменять до этой даты.
 No subject,Без темы
 No successful log entries,Успешных входных записей нет
@@ -12847,6 +12944,7 @@ Operation Time must be greater than 0 for Operation {0},"Время работы
 Operation completed for how many finished goods?,Для какого количества готовой продукции выполнена операция?
 Operation of the routing that uses this material.,"Операция маршрутизатора, который использует этот материал."
 Operation time does not depend on quantity to produce,Время работы не зависит от количества производимой продукции
+Operation times are incomplete. Enter the total for the remaining work.,Не хватает данных о длительности операций. Укажите общие затраты времени на оставшуюся работу.
 Operation {0} does not belong to the work order {1},Операция {0} не относится к рабочему заданию {1}
 "Operation {0} has already completed or lost {1}, more than the {2} that operation {3} would have. Cancel the Job Cards of operation {0} first.","Операция {0} уже завершены или потеряны {1}Больше, чем в {2} Эта операция {3} Отменить карты работы {0} В первую очередь."
 Operation {0} is added multiple times in the work order {1},Операция {0} добавлена несколько раз в производственный заказ {1}
@@ -12953,6 +13051,8 @@ Order by,Заказ от
 "Order from the supplier. When the goods arrive, receive them and record the bill from the order itself. See [Purchase Order](https://docs.frappe.io/erpnext/user/manual/en/purchase-order).","Оформите заказ у поставщика. Когда товары поступят, примите их и зарегистрируйте счет непосредственно из самого заказа. См. [Заказ поставщику](https://docs.frappe.io/erpnext/user/manual/en/purchase-order)."
 Order from your suppliers,Оформляйте заказы у ваших поставщиков
 Order lines received by their due date,"Линии заказов, полученные по их дате"
+Order number or customer,Номер заказа или клиент
+Order readiness estimate,Оценка срока готовности заказа
 Order/Quot %,Процент заказов к предложениям %
 Ordered,В обработке
 Ordered Qty,Заказал кол-во
@@ -12983,6 +13083,7 @@ Other Details,Другие подробности
 Other Info,Другая информация
 Other Reports,Другие отчеты
 Other Settings,Другие настройки
+Other import costs (UAH),Прочие расходы на импорт (грн)
 Others,Другие
 Ounce,Унция
 Ounce-Force,Унция-сила
@@ -13335,6 +13436,7 @@ Part,Часть
 Part Name,Часть названия
 Part Node,Часть нода
 Part Number,Часть номер
+Part costs (UAH),Стоимость деталей (грн)
 Part number of the top assembly in the design file.,Частное число верхнего собрания в дизайнерском файле.
 Part {0} is inside its own assembly.,Часть {0} Он находится внутри собственного собрания.
 "Part {0} is mapped to item {1}, which is also its own assembly.",Часть {0} Записывается на предмет {1}Это тоже его собственное собрание.
@@ -13374,6 +13476,8 @@ Parts,Часть
 Parts Not Used in Any BOM,"Части, не используемые в любой бомбе"
 Parts Per Million,Частей на миллион
 Parts Without an Item,Части без предмета
+Parts and costs,Детали и расходы
+Parts and stock,Детали и остатки
 Parts from the submitted design file cannot be removed: {0},Части из представленного дизайнерского файла не удаляются: {0}
 Parts used directly,"Части, используемые непосредственно"
 Parts {0} and {1} in the same assembly are mapped to item {2}.,Часть {0} и {1} В одном и том же собрании картографируются по предмету {2}.
@@ -13768,7 +13872,9 @@ Pickup to,Забрать до
 Pie,Пирог
 Pilot returned an invalid domain.,Pilot вернул недопустимый домен.
 Pin,Пин
+Pin a preset to apply it each time you open this page.,"Закрепите набор, чтобы страница открывалась с этими фильтрами."
 Pin to Overview,Пин к обзору
+Pin {0} to toolbar,Закрепить «{0}» на панели инструментов
 Pincode,Пин-код
 Pink,Розовый
 Pinned,Закреплено
@@ -14357,6 +14463,7 @@ Prepared report render failed,Подготовленный отчет не уд�
 Preparing PDF...,Подготовка PDF...
 Preparing Report,Подготовка отчета
 Preparing import...,Подготовка к импорту...
+Preparing shipment,Подготовка к отправке
 Preparing {0},Подготовка {0}
 Preset deleted,Пресс-релиз удален
 Preset saved,Пресс спасен
@@ -14619,6 +14726,7 @@ Production Plan Summary,Сводка плана производства
 Production Plan {0} is {1},План производства {0} Это {1}
 Production Planning Report,Отчет о производственном планировании
 Production Reports,Отчеты производства
+Production demand,Нужны для производства
 Products,Продукты
 Prof,Профессор
 Profile,Профиль
@@ -15225,8 +15333,10 @@ Reading screen,Читать экран
 Reading {0},Читать {0}
 Readings,Считывания
 Readme,Инструкция
+Ready by,Дата готовности
 Ready for Review,Готов к обзору
 Ready to Dispatch,Готовы к выпуску
+Ready to dispatch by {0},Можно отправить {0}
 Ready to use,Готов к использованию
 Real Estate,Недвижимость
 Realtime (SocketIO),В реальном времени (SocketIO)
@@ -15251,6 +15361,7 @@ Recalculate Incoming/Outgoing Rate,Пересчитать входящий/ис�
 Recalculate Valuation Rate,Пересчитать оценочную стоимость
 Recalculate Valuation Rate is only allowed for a Purchase Receipt or a Purchase Invoice with Update Stock,Реанализируемая стоимость допускается только для получения покупки или закупки с акций обновления.
 Recalculate Values,Пересчитать значения
+Recalculate costs,Пересчитать расходы
 Recalculates stock values after a backdated change.,Пересчет акций после задержанных изменений.
 Receipt,Квитанция
 Receipt 58 mm,Прием 58 мм
@@ -15260,6 +15371,7 @@ Receipt Document Type,Вид документа о получении
 Receipt Document Type {0} is not supported,Полученный тип документа {0} не поддерживается
 Receipt Items,Товары в приходе
 Receipt Type,Тип чека
+Receipts,Поступления
 Receivable,Дебиторская задолженность
 Receivable / Payable Account,Счет дебиторской/кредиторской задолженности
 Receivable Account,Счет Дебиторской задолженности
@@ -15272,6 +15384,7 @@ Receive Return,Получить возвращение
 Receive a copy of every email you send in your inbox.,"Получите копию каждого электронного письма, который вы отправляете в свой вкладчик."
 Receive an email for notifications of these types. Remove a type to stop its emails (in-app notifications are unaffected).,"Получить электронную почту для уведомлений этих типов. удалить тип, чтобы остановить его электронные письма (уведомления в приложении не затрагиваются)."
 Receive from Customer,Получить от заказчика
+Receive goods,Принять
 Receive goods from a supplier,Получить товары от поставщика
 Received,Получено
 Received Amount,Полученная сумма
@@ -15527,6 +15640,7 @@ Reload page,Загрузить страницу
 Remaining,Осталось
 Remaining Amount,Остаток
 Remaining Balance,Остаток средств
+Remaining person-hours,"Осталось работы, чел.-ч"
 Remark,Примечание
 Remarks,Примечания
 Remarks:,Замечания:
@@ -15570,6 +15684,7 @@ Remove tab,Удалить вкладку
 Remove this role's access to {0}?,Удаление доступа этой роли к {0}?
 Remove this role's permission on {0}?,Отменить разрешение этой роли на {0}?
 Remove {0},Удаление {0}
+Remove {0} as default,Больше не использовать «{0}» по умолчанию
 Remove {0} from this role?,Удаление {0} Из этой роли?
 Remove {0} from {1}?,Удаление {0} от {1}?
 Remove {0}'s access,Удаление {0}Доступ к
@@ -15630,6 +15745,7 @@ Replace,Заменять
 Replace BOM,Заменить спецификацию
 "Replace a BOM everywhere it is used, or update the cost of all BOMs.","Заменить бомбу везде, где она используется, или обновлять стоимость всех бомб."
 Replace file,Замена файла
+Replace the conditions in “{0}” with the current filters?,Заменить условия в «{0}» текущими фильтрами?
 Replace the default prompt,Заменить дефолт быстро
 "Replace the message body with a placeholder once the email has been sent, so that sensitive content like password reset links is not retained in the queue.","Заменяет текст сообщения заполнителем после отправки письма, чтобы конфиденциальные данные, например ссылки для сброса пароля, не сохранялись в очереди."
 Replace your current draft with {0}? Nothing prints differently until you Save & Apply.,"Заменить текущий проект с {0}Ничто не печатается по-другому, пока вы не сохранили и не применили."
@@ -15695,6 +15811,7 @@ Reports,Отчеты
 Reports & Masters,Отчеты и настройки
 Reports To,Отчеты в
 Reports already in Queue,Отчеты уже в очереди
+Reports and charts,Отчёты и графики
 Reports this role can access.,Ответить эту роль можно.
 Reports to,Отчеты для
 Repost,Перепровести
@@ -15793,6 +15910,7 @@ Required Items,Требуемые товары
 Required On,Требуется на
 Required Qty,Требуемое количество
 Required Quantity,Необходимое количество
+Required fields must stay visible,Обязательные поля должны оставаться видимыми
 Required in 7 Days,Обязательно в течение 7 дней
 Requirement,Требование
 Requires Confirmation,Требуется подтверждение
@@ -15846,6 +15964,7 @@ Reserved for POS Transactions,Зарезервировано для кассов
 Reserved for Production,Зарезервировано для производства
 Reserved for Production Plan,Зарезервировано для производственного плана
 Reserved for Sub Contracting,Зарезервировано для субподряда
+Reserved,В резерве,Warehouse
 Reserving Stock...,Резервирование запасов...
 Reset,Сброс
 "Reset <b>{0}</b> to the standard, app-shipped version? This removes all site customizations.","Реставрация <b>{0}</b> до стандартной, прикладной версии? Это удаляет все настройки сайта."
@@ -16492,6 +16611,7 @@ Row validation failed,Роу валидация провалилась
 Row {0},Строка {0}
 Row {0} : Operation is required against the raw material item {1},Строка {0}: требуется операция против элемента исходного материала {1}
 Row {0} does not belong to this Sales Order,Роу {0} не принадлежит к настоящему Порядку продажи
+Row {0} exceeds the quantity left to ship on this order.,В строке {0} количество превышает остаток к отправке по заказу.
 Row {0} failed,Роу {0} Неудача
 Row {0} has no value in the code column {1},Роу {0} не имеет значения в кодовой колонне {1}
 "Row {0} in {1} and row {2} in {3} apply to the same quantity and amount. Change the ranges, set a different {4}, or enable {5} on both rows.","Роу {0} В {1} и роу {2} В {3} применится к тому же количеству и количеству. Изменить диапазоны, установить другое {4}или позволяет {5} На обеих строках."
@@ -16934,6 +17054,7 @@ Save changes,Спасти изменения
 Save failed,Спасти неудачно
 Save filters,Сохранить фильтры
 Save first,Спасти в первую очередь
+Save layout,Сохранить макет
 Save on Completion,Экономия на завершении
 Save or discard your other changes to this customer first.,Сначала сохраните или отмените остальные изменения этого клиента.
 Save the Production Plan before creating Material Requests,"Сохраните план производства, прежде чем создавать материалы"
@@ -16945,16 +17066,20 @@ Save the design before creating BOMs.,Сохраните дизайн перед
 Save the document before testing the connection.,"Сохраните документ, прежде чем проверить связь."
 Save the document to attach files.,"Сохраните документ, чтобы добавить файлы."
 Save the document.,Сохраните документ.
+Save the order before estimating completion.,Сохраните заказ для оценки срока выполнения.
 Save the role first to view this information.,"Защитите роль сначала, чтобы увидеть эту информацию."
+Save the shipment before attaching private files.,"Сохраните поставку, чтобы прикрепить приватные файлы."
 "Save the tasks you repeat on every job, and start the next project from them.","Сохраните задачи, которые вы повторяете в каждом задании, и начните следующий проект на их основе."
 Save version,Скачать версия
 Save your changes before importing.,Сохраните свои изменения перед импортом.
 Saved,Сохранено
+Saved Filters,Сохранённые фильтры
 Saved Flow Agent driving this conversation.,Спасенный агент потока ведет этот разговор.
 Saved Reports,Спасенные отчеты
 Saved Snippets,Спасенные Снайперы
 Saved a password,Спасти пароль
 Saved as {0},Спасены как {0}
+Saved filters deleted.,Сохранённые фильтры удалены.
 Saved memory,Спасенная память
 Saved setups for new chats. Pick the one to use.,Спасенные настройки для новых чатов. Выберите один для использования.
 Saved straight into the field. The assistant and this chat never see it.,Спасен прямо в поле. ассистент и этот чат никогда не видит.
@@ -17299,6 +17424,7 @@ Select a file to view or edit it,Выберите файл для просмот
 Select a group {0} first.,Сначала выберите группу {0}.
 Select a link field,Выберите поле ссылки
 Select a submitted Maintenance Schedule for the scheduled visits,Выберите представленный график обслуживания для запланированных визитов
+Select a submitted purchase order.,Выберите проведённый заказ поставщику.
 Select a transaction to match and reconcile with vouchers,Выберите транзакцию для сопоставления и сверки с документами
 Select a valid Sales Order row for Item {0}.,Выберите валидный ряд заказов продажи для товара {0}.
 Select a valid Sender Field for creating documents from Email,Выберите действительное поле отправителя для создания документов из электронной почты
@@ -17705,6 +17831,7 @@ Set Value,Установленное значение
 Set Warehouse,Установить склад
 Set a quality goal,Установить цель по качеству
 Set a source warehouse for every purchased component.,Настройка источника для каждого приобретенного компонента.
+Set a warehouse for each outstanding item before estimating completion.,Для оценки срока выполнения укажите склад для каждой оставшейся позиции.
 Set all private,Установить все приватно
 Set all public,Установить все публичные
 Set an Item Price for item {0} before removing or replacing its Rate pricing rule.,Настройка цены на объект {0} до снятия или замены его правила тарифа.
@@ -17744,6 +17871,8 @@ Set targets Item Group-wise for this Sales Person.,Установите целе
 Set the Design Name or the Finished Good.,Назовите название дизайна или законченное добро.
 Set the Planned Start Date (an Estimated Date at which you want the Production to begin),"Установите запланированную дату начала (предполагаемую дату, когда вы хотите начать производство)"
 Set the clearance date for this voucher without reconciling with a bank transaction.,Установите дату клиринга для этого документа без сверки с банковской операцией.
+"Set the conditions on the page, then save them here. Select a name to apply its filters.","Задайте условия на странице и сохраните их здесь. Чтобы применить сохранённые фильтры, нажмите на название."
+Set the filter conditions before saving.,Сначала задайте условия фильтрации.
 Set the filters and generate a new one.,Установите фильтры и создайте новый.
 "Set the filters here. For example:
 <pre class=""small text-muted""><code>
@@ -17812,6 +17941,7 @@ Set up your company,Настройте организацию
 Set up your warehouses and enter the stock you have today.,"Настройте склады и внесите остатки, которые у вас есть сегодня."
 Set valuation rate for rejected Materials,Установить оценочную стоимость для забракованных материалов
 Set {0},Сет {0}
+Set {0} as default,Использовать «{0}» по умолчанию
 Set {0} in Item {1} or disable {2} in {3},Сет {0} В предмете {1} или инвалидность {2} В {3}
 Set {0} in asset category {1} for company {2},Установить {0} в категории активов {1} для компании {2}
 Set {0} in asset category {1} or company {2},Установите {0} в категории активов {1} или компании {2}
@@ -17873,6 +18003,8 @@ Share usage data to help us improve,"Поделиться данными об и
 Share {0} with,Поделиться {0} с
 Shared,Общий
 Shared Page,Поделиться страницей
+Shared charges,Общие расходы
+Shared costs are split by invoice value. Recalculate or save to refresh totals. Stock and accounting are unchanged.,Общие расходы распределяются пропорционально стоимости по инвойсу. Для обновления сумм пересчитайте расходы или сохраните поставку. Остатки и бухгалтерские проводки не меняются.
 Shared with everyone,Поделиться всем
 Shared with the following Users with Read access:{0},Доступно следующим пользователям с правом чтения:{0}
 Shareholder,Акционер
@@ -17898,7 +18030,11 @@ Shipment Information,Информация об отгрузке
 Shipment Parcel,Отправка посылки
 Shipment Parcel Template,Шаблон посылки для отправки
 Shipment Type,Тип отгрузки
+Shipment contents,Состав поставки
 Shipment details,Подробности отгрузки
+Shipment parts,Детали в поставке
+Shipment totals (UAH),Итоги поставки (грн)
+Shipment tracking,Отслеживание поставки
 Shipments,Поставки
 "Shipped by an app: the Desk can switch it on or off, nothing else.","Отправляется приложением: на рабочем столе можно включить или отключить его, ничего другого."
 Shipping,Доставка
@@ -17935,6 +18071,7 @@ Short keyboard patterns are easy to guess,Короткие сочетания к
 Short label for this conversation. The flow server titles it from the first message if left blank.,"Краткая этикетка для этого разговора.Сервер потока называет его с первого сообщения, если оставлен белый."
 Short-term Investments,Краткосрочные инвестиции
 Short-term Provisions,Краткосрочные резервы
+Shortage,Не хватает
 Shortage Qty,Нехватка Кол-во
 Shortcut,Краткость
 Shortcuts,Ярлыки
@@ -18477,6 +18614,8 @@ Start from default,Начинаем с дефолта
 Start the import before opening the Import step.,"Начните импорт, прежде чем открыть импортный шаг."
 Start with,Начните с
 Start with # to search by tag,Начните с # для поиска по тегу
+Start with a submitted purchase order to load its parts.,"Выберите проведённый заказ поставщику, чтобы загрузить список деталей."
+Start: {0},Начало: {0}
 StartTLS,StartTLS
 Started,Началось
 Started At,Началось с
@@ -18643,12 +18782,14 @@ Stock account where inventory value for this item will be tracked,"Складс�
 Stock and Account Value Comparison,Сравнение стоимости акций и счетов
 Stock and Manufacturing,Запасы и производство
 Stock and accounting values could not be reconciled by reposting for {0}.,Не удалось сверить складские и бухгалтерские значения путём перепроведения для {0}.
+Stock availability,Наличие товаров
 Stock cannot be reserved in group warehouse {0}.,Запас не может быть зарезервирован на групповом складе {0}.
 Stock cannot be reserved in the group warehouse {0}.,Запас не может быть зарезервирован на групповом складе {0}.
 Stock cannot be updated against the following Delivery Notes: {0},Запасы не могут быть обновлены по следующим накладным: {0}
 Stock cannot be updated because the invoice contains a drop shipping item. Please disable 'Update Stock' or remove the drop shipping item.,"Невозможно обновить запасы, так как счет содержит товар с прямой поставкой. Отключите «Обновить запасы» или удалите товар с прямой поставкой."
 Stock cannot be updated for Purchase Invoice {0} because a Purchase Receipt {1} has already been created for this transaction. Please disable the 'Update Stock' checkbox in the Purchase Invoice and save the invoice.,"Невозможно обновить склад для Счета поставщика {0}, так как для этой транзакции уже создана Приходная накладная {1}. Снимите флажок «Обновить запасы» в Счете поставщика и сохраните счет."
 Stock cannot exist for Item {0} since it has variants,Стоимость не может существовать для предмета {0} Поскольку у него есть варианты
+Stock details are unavailable for this account.,У вас нет доступа к остаткам по складам.
 "Stock entries exist with the old account. Changing the account may lead to a mismatch between the warehouse closing balance and the account closing balance. The overall closing balance will still match, but not for the specific account.","Существуют движения ТМЦ по старому счету. Изменение счета может привести к несоответствию между остатком на закрытие склада и остатком на закрытие счета. Общий итоговый остаток сохранится, но не по конкретному счету."
 Stock frozen up to,Склад заморожен до
 "Stock goes down as the goods leave, and the invoice can be made from the delivery. See [Delivery Note](https://docs.frappe.io/erpnext/user/manual/en/delivery-note).","Склад уменьшается по мере отгрузки товаров, а счет-фактуру можно создать из доставки. См. [Накладная](https://docs.frappe.io/erpnext/user/manual/en/delivery-note)."
@@ -18656,6 +18797,7 @@ Stock frozen up to,Склад заморожен до
 Stock has been unreserved for work order {0}.,Запас не зарезервирован для выполнения рабочего заказа {0}.
 Stock not available for Item {0} in Warehouse {1}.,Нет запаса товара {0} на складе {1}.
 Stock not available to reserve for the Item {0} in Warehouse {1}.,Товар {0} на складе {1} недоступен для резервирования.
+Stock on hand,Остатки
 Stock quantity not enough for Item Code: {0} under warehouse {1}. Available quantity {2} {3}.,Количество на складе недостаточно для Код товара: {0} на складе {1}. Доступное количество {2} {3}.
 Stock set aside for a sales order or production.,Акции расположены на стороне для заказа продаж или производства.
 Stock transactions before {0} are frozen,Перемещения по складу до {0} заморожены
@@ -18686,7 +18828,7 @@ Storage Usage By Table,Использование хранилища по таб
 Store Attached PDF Document,Прикрепленный PDF-документ
 Store the API secret securely. It won't be displayed again.,Сохраните секрет API в безопасности. Он больше не будет отображаться.
 Stores,Складские запасы
-Stores - MTech,Торговля - MTech
+Stores - MTech,Склад - MTech
 Stores the JSON of last known versions of various installed apps. It is used to show release notes.,Хранит JSON последних известных версий различных установленных приложений. Используется для отображения заметок о выпуске.
 Stores the datetime when the last reset password key was generated.,"Хранит дату, когда был сгенерирован последний ключ сброса пароля."
 Stores,Складские запасы,Warehouse
@@ -19127,6 +19269,7 @@ Target Warehouse is required before Submit,Необходим указать с�
 Target Warehouse is required for item {0},Целевой склад необходим для предмета {0}
 Target Warehouse is set for some items but the customer is not an internal customer.,"Для некоторых товаров задан склад назначения, но клиент не является внутренним клиентом."
 Target Warehouse {0} must be same as Delivery Warehouse {1} in the Subcontracting Inward Order Item.,Целевой склад {0} должен совпадать со складом доставки {1} в позиции внутреннего заказа субподряда.
+Target date: {0},Плановая дата: {0}
 Target warehouse is mandatory for row {0},Целевой склад обязателен для строки {0}
 Targets,Цели
 Tariff Number,Тарифный номер
@@ -19217,6 +19360,7 @@ Team Member,Член команды
 Team Members,Члены команды
 Team Members Heading,"Заголовок ""Члены команды"""
 Team Members Subtitle,Члены команды (подзаголовок)
+Team available from,Бригада может начать с
 Teaspoon,Чайная ложка
 Technical Atmosphere,Техническая атмосфера
 Technology,Технологии
@@ -19435,6 +19579,7 @@ The country's ISO 3166 ALPHA-2 code.,Код страны ISO 3166 ALPHA-2.
 The credit draft must match the received goods.,Кредитный проект должен соответствовать полученным товарам.
 "The criteria formula fails when every variable is {0}. Check its syntax and guard divisions by a variable, for example: {1}","Формула критериев проваливается, когда каждая из переменных {0}Проверьте его синтаксис и охранные дивизии по переменному, например: {1}"
 The current POS opening entry is outdated. Please close it and create a new one.,Текущая запись об открытии POS-терминала устарела. Закройте её и создайте новую.
+The customs release date cannot precede dispatch or be in the future.,Дата выпуска товаров таможней не может быть раньше даты отправки или позже сегодняшнего дня.
 The daemon did not report any tools.,Деймон не сообщал о каких-либо инструментах.
 The daemon is running older code than this UI — restart it and retry.,"Daemon работает старший код, чем этот УИ — перезагрузите его и вытесняйте."
 "The database cannot store these files, so they would be deleted with {0}: {1}","База данных не может хранить эти файлы, поэтому они будут удалены с помощью {0}: {1}"
@@ -19740,6 +19885,7 @@ There are no differences to fix.,"Разнообразия нет, чтобы и
 There are no entries in the system where the clearance date is before the posting date.,"В системе нет записей, у которых дата клиринга раньше даты проведения."
 There are no item variants for the selected filters,Нет вариантов элементов для выбранных фильтров
 There are no open return scans to undo.,Открытых сканировок возвращения в undo нет.
+There are no outstanding stock items to estimate.,"В заказе нет складских позиций, требующих выполнения."
 There are no overdue payments to include in this Dunning.,"Нет переплаты, которые можно включить в этот Dunning."
 There are no packing scans to undo.,Не существует сканирования упаковки для undo.
 There are no rows to import in this file.,В этом файле нет строк для импорта.
@@ -19793,6 +19939,7 @@ These announcements will appear inside an alert below the Navbar.,Эти объ�
 These cannot be settled by an Adjustment Entry and need a repost:,Они не могут быть установлены входящим в настройку и требуют отмены:
 "These fields are used to provide resource server metadata to clients querying the ""well known protected resource"" end point.","Эти поля используются для предоставления метаданных сервера ресурсов клиентам, запрашивающим конечную точку «хорошо известного защищенного ресурса»."
 These fields no longer exist in the DocType and were removed from the layout: {0},Эти поля больше не существуют в DocType и были удалены с расположения: {0}
+These filters are no longer available on this page.,Эти фильтры больше недоступны на этой странице.
 "These raw materials are short in their source warehouse, so the transfer cannot be submitted yet.","Эти сырьевые материалы короткие в их источном складе, поэтому перевод еще не может быть представлен."
 "These rows fall in a closed Accounting Period, remove them: {0}","Эти строки относятся к закрытому отчетному периоду, удалите их: {0}"
 "These set how dates, numbers and money look across the app.","Они устанавливают, как даты, цифры и деньги смотрят по всей приложении."
@@ -19973,6 +20120,7 @@ This method is only meant for developer mode,Этот метод предназ�
 This module has nothing to arrange,"Этот модуль не имеет ничего, чтобы урегулировать"
 "This module is the linked entity's default home — where it opens when nothing else decides — even when another app defines it. A sidebar that already lists the entity still holds you, so this settles cold entry rather than overriding where you are. Flag what you mean to own: a claim is declarative, so set it on the entities your app is about rather than only where you expect the default to disagree with you. Only an app-shipped sidebar may claim.","Этот модуль является по умолчанию домом связанного субъекта — где он открывается, когда ничего другого не решается — даже когда другое приложение определяет его. Страная лента, которая уже перечисляет субъект, все еще держит вас, поэтому это устанавливает холодный вход, а не перевернутый, где вы находитесь. Флаг, что вы имеете в виду: претензия декларативна, поэтому поставить ее на субъекты ваша приложение является о чем-то, а не только где вы ожидаете, что по умолчанию с вами."
 This month,В этом месяце
+This name is taken. Use the update button beside it or choose another name.,Такое название уже есть. Нажмите кнопку обновления рядом с ним или введите другое название.
 This option can be checked to edit the 'Posting Date' and 'Posting Time' fields.,"Эту опцию можно установить, чтобы редактировать поля «Дата публикации» и «Время публикации»."
 This option is useful if you want to ensure a constant supply of raw materials/products and avoid shortage. A Material Request will be raised automatically when stock reached the re-order level defined in the Item form.,"Эта опция полезна, если вы хотите обеспечить постоянное снабжение сырьём/продуктами и избежать дефицита. Заявка на материалы будет создана автоматически, когда остаток на складе достигнет уровня дозаказа, определённого в форме товара."
 This order has no stock items to pack at this warehouse.,"У этого заказа нет запасных предметов, которые можно упаковать в этом складе."
@@ -20470,6 +20618,7 @@ Total distributed amount {0} must be equal to Budget Amount {1},Общая ра�
 Total distribution percent must equal 100 (currently {0}),Общий процент распределения должен быть равен 100 (в настоящее время {0})
 Total expense,Общие расходы
 Total hours: {0},Всего часов: {0}
+Total including import VAT,Итого с импортным НДС
 Total number of emails to sync in initial sync process,"Общее количество электронных писем, синхронизируемых в процессе первоначальной синхронизации"
 Total payments amount can't be greater than {},Общая сумма платежей не может превышать {}
 Total percentage against cost centers should be 100,Общий процент по центрам затрат должен быть 100
@@ -20520,6 +20669,7 @@ Tracking Status,Статус отслеживания
 Tracking Status Info,Информация о статусе отслеживания
 Tracking URL,URL отслеживания
 Tracking URL generated and copied to clipboard,Создается URL-адрес отслеживания и копируется в буфер обмена
+Tracking number,Трек-номер
 Tracks only,Само трассы
 Transaction,Транзакция
 Transaction Currency,Валюта транзакции
@@ -20575,6 +20725,7 @@ Transfer Status,Статус передачи
 Transfer Type,Тип передачи
 Transfer and Issue,Передача и выдача
 Transfer materials for Work Order {0} from its Job Cards.,Передача материалов для трудового заказа {0} С его карты работы.
+Transfer stock,Переместить
 Transferred,Перемещено
 Transferred Out,Исходящий перевод
 Transferred Qty,Передано кол-во
@@ -20584,6 +20735,7 @@ Transferred Raw Materials,Перемещенное сырье
 Transferred from,Переведено со счёта
 Transferred to,Переведено на счёт
 Transfers,Перемещения
+Transfers,Перемещения,Warehouse
 Transform,Трансформация
 Transgender,Трансгендер
 Transit,Транзит
@@ -20605,6 +20757,7 @@ Translator,Переводчик
 Transparent,Прозрачный
 Transport Receipt Date,Дата транспортной квитанции
 Transport Receipt No,Номер транспортной квитанции
+Transport document,Транспортная накладная
 Transportation,Перевозка
 Transporter,Перевозчик
 Transporter Details,Подробности о перевозчике
@@ -20702,10 +20855,12 @@ UAE VAT 201,НДС ОАЭ 201
 UAE VAT Account,Счет НДС в ОАЭ
 UAE VAT Accounts,НДС-счета ОАЭ
 UAE VAT Settings,Настройки НДС в ОАЭ
+UAH per invoice currency unit,Курс в гривнах за единицу валюты инвойса
 UI Tour,UI-тур
 UID,UID
 UIDNEXT,UIDNEXT
 UIDVALIDITY,UIDVALIDITY
+UKT ZED code,Код УКТ ВЭД
 UNSEEN,НЕВИДИМЫЙ
 UOM,Единица измерения
 UOM Category,Категория единиц измерения
@@ -20828,6 +20983,7 @@ Unique,Уникальный
 Unit,Единица
 Unit Of Measure,Единица измерения
 Unit Price,Цена за единицу товара
+Unit cost excl. VAT,За единицу без НДС
 Unit of Measure,Единица измерения
 Unit of Measure (UOM),Единица измерения (ЕИ)
 Unit of Measure {0} has been entered more than once in Conversion Factor Table,Единица измерения {0} был введен более чем один раз в таблицу преобразования Factor
@@ -20875,6 +21031,7 @@ Unpaid bills by due date,Неоплачиваемые счета по должн
 Unpaid invoices by due date,Неоплаченные счета по сроку оплаты
 Unpin,Унпин
 Unpin from Overview,Unpin из обзора
+Unpin {0} from toolbar,Открепить «{0}» от панели инструментов
 Unplanned machine maintenance,Внеплановое техническое обслуживание машины
 Unpublish,Отменить публикацию
 Unpublish App,Неопубликованная App
@@ -20996,6 +21153,7 @@ Update the modified timestamp on new communications received in Lead & Opportuni
 Update timestamp on new communication,Обновить временную метку при новом сообщении
 Update {0} records,Обновление записей {0}
 Update {0} rows,Актуализация {0} РУЗ
+Update {0} with current filters,Обновить «{0}» по текущим фильтрам
 "Update {0} {1} ({2}):
 
 {3}","Актуализация {0} {1} ({2}):
@@ -21036,6 +21194,7 @@ Upload Photo,Скачать фото
 Upload XML Invoices,Загрузить XML-счета
 Upload a CSV with exactly one corrected payout row.,Загрузить CSV с одним корректированным платежным строком.
 Upload an image or use a URL,Загрузить изображение или использовать URL
+Upload customs documents as private files.,Загружайте таможенные документы как приватные файлы.
 Upload file,Загрузить файл
 Upload files for {0},Загрузить файлы для {0}
 "Upload your bank statement file to start the import process. We support CSV, XLSX and PDF files.","Загрузите файл банковской выписки, чтобы начать процесс импорта. Мы поддерживаем файлы CSV, XLSX и PDF."
@@ -21867,6 +22026,7 @@ With action,С действием
 With add button,С помощью кнопки Добавить
 With click handlers,С помощью кликов трейдеры
 With description,С описанием
+With free stock,Есть свободный остаток
 With icon,С ИКОНА
 With image,С изображением
 With indicator,С индикатором
@@ -21885,7 +22045,7 @@ Within estimate,Внутри оценки
 Won Opportunity (Last 1 Month),Выигранная возможность (за последний месяц)
 Work Done,Работа выполнена
 Work In Progress,Незавершённое производство
-Work In Progress - MTech,Работа в прогрессе - MTech
+Work In Progress - MTech,Склад незавершённого производства - MTech
 Work In Progress,Незавершённое производство,Warehouse
 Work Order,Рабочий заказ
 Work Order / Subcontract PO,Заказ на работу/субподрядный заказ
@@ -22253,6 +22413,8 @@ You must add atleast one link.,Необходимо добавить хотя б
 You must be logged in to use this form.,"Вы должны войти в систему, чтобы использовать эту форму."
 You must login to use this form,"Вы должны зарегистрироваться, чтобы использовать эту форму"
 You must select a customer before adding an item.,Перед добавлением товара необходимо выбрать клиента.
+You need access to all items and warehouses in this estimate.,Для расчёта нужен доступ ко всем указанным товарам и складам.
+You need access to all stock balances in this estimate.,Для расчёта нужен доступ к остаткам всех указанных товаров.
 You need the '{0}' permission on {1} {2} to perform this action.,Для выполнения этого действия вам необходимо разрешение '{0}' на {1} {2} .
 You need the Workspace Manager role to create a workspace others can see.,"Для создания рабочего пространства вам нужна роль Менаџера рабочего пространства, которую могут видеть другие."
 You need the Workspace Manager role to delete this workspace.,Для удаления этого рабочего пространства вам понадобится роль Менеджер работ.
@@ -22901,6 +23063,7 @@ yyyy-mm-dd,гггг-мм-дд
 {0} h,{0} ч
 {0} h have no costing rate,{0} h не имеет затрат
 {0} h logged,{0} h вписаны
+{0} h · Working days: {1},{0} ч · Рабочих дней: {1}
 {0} has Payment Term based allocation enabled. Select a Payment Term for Row #{1} in Payment References section,Для {0} включено распределение на основе условий платежа. Выберите условие платежа для строки # {1} в разделе «Ссылки на платежи»
 {0} has already assigned default value for {1}.,{0} уже присвоено значение по умолчанию для {1}.
 {0} has already produced {1} {2}.,{0} уже произведены {1} {2}.
@@ -23705,6 +23868,7 @@ yyyy-mm-dd,гггг-мм-дд
 Звернення,Обращение
 Звернення {0} із {1},Обращения {0} из {1}
 Звернення в підтримку,Обращения в поддержку
+Звернення за статусом,Обращения по статусу
 Звірити з кабінетом,Зверить с кабинетом
 Звірка з Новою поштою,Звезда с новой почтой
 Звірка потрібна лише для запиту з невідомим результатом.,Зверь нужна только для запроса с неизвестным результатом.

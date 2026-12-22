@@ -1,5 +1,6 @@
 // Dashboard belongs to the whole app, so it has no module prefix or selected module.
 (() => {
+    if (!frappe.boot.vector_overview) return;
     const isDashboard = () => frappe.get_route()?.[0] === "operations-overview";
     const router = frappe.router;
     const writeShell = router.write_shell_into_url;
@@ -181,7 +182,8 @@
         const count = (data?.cards.filter(card => ["overdue", "late_purchases"].includes(card.key))
             .reduce((total, card) => total + Number(card.value), 0) || 0) + (data?.support_count || 0);
         sections = [
-            ...(data ? [{ key: "attention", label: __("Потребує уваги"), icon: "bell", count }] : []),
+            ...(data?.tables.length || data?.support_counts
+                ? [{ key: "attention", label: __("Потребує уваги"), icon: "bell", count }] : []),
             ...(data?.sections || []).map(section => ({ ...section, icon: {
                 sales: "shopping-cart", accounting: "wallet", purchasing: "shopping-bag", stock: "package",
             }[section.key] })),

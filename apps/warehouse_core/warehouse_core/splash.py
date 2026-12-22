@@ -60,6 +60,10 @@ def app_logo_for_path(boot, path):
             shell = stated
     app_name = owner(shell)
     if not app_name:
+        hidden = (boot.get("vector_hidden") or {}).get("Workspace", [])
+        if parts[-1] in {slug(name) for name in hidden} or parts[0] == "operations-overview":
+            app_name = "erpnext"
+    if not app_name:
         return None
     app = next((app for app in boot.get("app_data", []) if app.get("app_name") == app_name), {})
     logo = app.get("app_logo_url")

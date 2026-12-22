@@ -10,9 +10,28 @@
     const currentDock = () => frappe.app?.sidebar?.dock;
     const visibleButton = () => [...buttons].find(button => !button.hidden && button.getClientRects().length);
 
-    // Desktop workspaces keep their folded icon rail. Mobile
-    // still uses the native off-screen drawer through its responsive styles.
-    frappe.ui.Sidebar.prototype.hides_when_collapsed = () => false;
+    // Keep the desktop collapse style separate from Desk's open/closed state.
+    const key = `vector-sidebar-collapse:${frappe.session.user || frappe.boot.user?.name}`;
+    let mode = "icons";
+    try {
+        if (localStorage.getItem(key) === "hidden") mode = "hidden";
+    } catch (_) { /* Storage is optional. */ }
+    frappe.vector_sidebar = {
+        get mode() { return mode; },
+        get options() {
+            return [
+                { value: "icons", label: __("Icons only"), icon: "panel-left-dashed" },
+                { value: "hidden", label: __("Hide completely"), icon: "eye-off" },
+            ];
+        },
+        set(value) {
+            if (mobile.matches) return;
+            mode = value;
+            try { localStorage.setItem(key, mode); } catch (_) { /* Use the in-memory choice. */ }
+            frappe.app.sidebar.close();
+        },
+    };
+    frappe.ui.Sidebar.prototype.hides_when_collapsed = () => !mobile.matches && mode === "hidden";
 
     function focusWorkspace(dock) {
         // Opening changes inherited visibility. Focus after the menu has painted,
@@ -40,7 +59,9 @@
         document.querySelectorAll(".sidebar-collapse-arrow").forEach(button => button.remove());
         document.querySelectorAll(".sidebar-toggle-btn").forEach(button => {
             button.setAttribute("aria-expanded", String(expanded));
-            button.setAttribute("aria-label", expanded ? __("Collapse sidebar") : __("Expand sidebar"));
+            const label = expanded ? __("Collapse sidebar") : __("Expand sidebar");
+            button.setAttribute("aria-label", label);
+            frappe.vector_tooltip(button, label);
             const icon = button.querySelector(".sidebar-toggle-icon use");
             if (icon) icon.setAttribute("href", `#icon-panel-left-${expanded ? "close" : "open"}`);
         });

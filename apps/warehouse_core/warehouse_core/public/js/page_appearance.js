@@ -20,8 +20,9 @@
     function options() {
         const theme = currentTheme();
         const full = fullWidth();
+        const sidebar = frappe.vector_sidebar;
         const choice = (label, icon, selected, onclick) => ({
-            label: __(label), icon, selected, onclick,
+            label, icon, selected, onclick,
             icon_right: selected ? "check" : undefined,
             css_class: "vector-appearance-choice",
         });
@@ -32,18 +33,27 @@
                     ["Light", "sun", "light"],
                     ["Dark", "moon", "dark"],
                     ["Automatic", "monitor", "automatic"],
-                ].map(([label, icon, value]) => choice(label, icon, theme === value, () => setTheme(value))),
+                ].map(([label, icon, value]) => choice(__(label), icon, theme === value, () => setTheme(value))),
             },
             {
                 group: __("Layout"),
                 options: [
                     ["Compact", "panel-left", false],
                     ["Full Width", "maximize", true],
-                ].map(([label, icon, value]) => choice(label, icon, full === value, () => {
+                ].map(([label, icon, value]) => choice(__(label), icon, full === value, () => {
                     // Re-read at activation; selecting the current option must never toggle it.
                     if (fullWidth() !== value) frappe.ui.toolbar.toggle_full_width();
                 })),
             },
+            ...(!frappe.is_mobile() ? [{
+                group: __("Collapsed sidebar"),
+                options: sidebar.options.map(({ label, icon, value }) =>
+                    choice(label, icon, sidebar.mode === value, () => sidebar.set(value))),
+            }] : []),
+            ...(frappe.vector_layout?.available() ? [{
+                label: __("Edit page layout"), icon: "square-pen", css_class: "vector-edit-layout",
+                onclick: frappe.vector_layout.edit,
+            }] : []),
         ];
     }
 
@@ -67,18 +77,18 @@
         });
         dropdown.$trigger.attr("aria-label", __("Appearance", null, "Page action"));
         dropdown.$trigger.prependTo(page.standard_actions);
+        const print = frappe.vector_print_button(page).insertAfter(dropdown.$trigger);
         page.vector_appearance = dropdown;
         page.wrapper.on("hide.vectorAppearance", () => dropdown.close("owner"));
 
         if (page.wrapper.attr("data-page-route") === "desktop") {
             // All apps hides the standard header and rebuilds its own navbar on each visit.
-            // Observe just this cached page so both desktop grid variants keep one trigger.
+            const controls = $('<div class="vector-desktop-actions">').append(dropdown.$trigger, print)[0];
             const placeInDesktopHeader = () => {
                 const actions = page.wrapper.find(".desktop-navbar .desktop-avatar").parent()[0];
-                // Desk hides the avatar group on phones. Keep Appearance beside it.
-                if (actions && dropdown.trigger_el.nextElementSibling !== actions) {
+                if (actions && controls.nextElementSibling !== actions) {
                     dropdown.close("owner");
-                    actions.before(dropdown.trigger_el);
+                    actions.before(controls);
                 }
             };
             page.vector_appearance_observer = new MutationObserver(placeInDesktopHeader);

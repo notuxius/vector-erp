@@ -136,6 +136,8 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Історію встановлення вузлів не можна видаляти.,The history of the installation of nodes cannot be removed.
 Історія вузлів,History of nodes
 Історія заміни,History of Replacement
+Історія сервісу верстата,Machine Service History
+Автоматизація,Automation
 Автора статті не можна змінювати.,The author of the article cannot be changed.
 Аналіз Codex,Codex analysis
 Аналіз має містити від 1 до 8000 символів.,"The analysis should contain from 1 to 8,000 characters."
@@ -203,6 +205,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Встановити вузол,Installing the nodes
 Встановлення,establishment
 Встановлення зафіксував,Installation is recorded
+Встановлення серійних вузлів,Machine Assembly Installation
 Встановлено,established
 Встановлені вузли,Installed nodes
 Втрати процесу,Loss of process
@@ -225,6 +228,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Відкрити розділ →,Open the section
 Відповідальний,Responsible
 Відправлення,Delivery
+Відправлення Нової пошти,Nova Poshta Shipment
 Відправлення до,Delivery to
 Відправник,The sender
 Відпустив(ла): ____________________ &nbsp;&nbsp; Отримав(ла): ____________________,I have left (la): ____________________ &nbsp;&nbsp; I received (la ) : ____________________
@@ -234,6 +238,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Гарантійне звернення,Guarantee of return
 Готова допомогти,Ready to Help
 Готовність до відправлення,Preparation for Delivery
+Готовність замовлень до відправлення,Order Readiness
 Готові запитання,Ready Questions
 Готові звернення,Ready to turn
 Готую відповідь…,Ready to answer...
@@ -287,6 +292,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Дія,Action
 Живлення DM542,Apartment of DM542
 Журнал ведеться автоматично.,The magazine is automatically published.
+Журнал операцій,Warehouse Operation Log
 З ERP · {0} · {1},with ERP {0} · {1}
 З чим допомогти?,With what to help?
 За цей період немає проведених документів.,There are no documents for this period.
@@ -342,6 +348,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Звернення,Reverse
 Звернення {0} із {1},Reverse {0} with {1}
 Звернення в підтримку,Support tickets
+Звернення за статусом,Tickets by status
 Звірити з кабінетом,Contact with the Cabinet
 Звірка з Новою поштою,The new post.
 Звірка потрібна лише для запиту з невідомим результатом.,The animal is only needed for an unknown result.
@@ -351,6 +358,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Знайдено записи {0} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.,Finded records {0} This scenario without the completion mark. Check them; there is no automatic re-recording.
 Знайдено статей: {0},Articles found: {0}
 Знайти,Find out
+Знання та інструкції,Knowledge and Guides
 Зняти вузол,Remove the nodes
 Зняти можна лише вузол із чинного проведеного встановлення.,Only the nodes can be removed from the current installation.
 Зняття вузла,Removal of nodes
@@ -419,6 +427,8 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Назва файлу,Name of file
 "Назва, товар або ключові слова…","Name, product or keywords."
 Налаштування DM542,Settings DM542
+Налаштування Нової пошти,Nova Poshta Settings
+Налаштування автоматизації,Automation Settings
 Налаштуйте Нову пошту для цієї компанії.,Set a new mail for this company.
 Написати в підтримку,Writing in support
 Наявність,Presence
@@ -502,6 +512,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Останнє відвантаження,The Last Load
 Останній збій: {0},Last error: {0}
 Отримувач — фізична особа,The holder is a physical person
+Очікуваний випуск виробництва,Expected Production
 Очікувані надходження,Expected arrivals
 Очікується з виробництва,Expected from production
 Очікується за закупівлями,Expect for purchases

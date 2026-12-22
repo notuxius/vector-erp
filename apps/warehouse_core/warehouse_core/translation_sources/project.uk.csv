@@ -737,3 +737,166 @@ Loyalty card attached to the sale.,Картку лояльності додан�
 Look Up Card,Знайти картку
 Remove Loyalty Card,Від’єднати картку лояльності
 Preview Loyalty Card,Переглянути картку лояльності
+ERP Modules,Модулі ERP
+AI Assistant,ШІ-помічниця
+Choose which modules appear in your workspace. Saving reloads the page. Your access rights stay the same.,Виберіть модулі для свого робочого простору. Після збереження сторінка перезавантажиться. Ваші права доступу не зміняться.
+Keep at least one ERP module enabled.,Залиште ввімкненим хоча б один модуль ERP.
+Choose only available ERP modules.,Виберіть лише доступні модулі ERP.
+Звернення за статусом,Звернення за статусом
+Edit page layout,Редагувати макет сторінки
+Save layout,Зберегти макет
+Hide {0},Сховати {0}
+Drag to reorder or use Alt + arrow keys,Змініть порядок перетягуванням або клавішами Alt і стрілками
+Keep at least one tab visible,Залиште видимою хоча б одну вкладку
+Required fields must stay visible,Обов’язкові поля мають залишатися видимими
+Could not save the layout in this browser.,Не вдалося зберегти макет у цьому браузері.
+Layout saved in this browser.,Макет збережено в цьому браузері.
+Stock on hand,Залишки
+Receipts,Надходження
+Transfers,Переміщення,Warehouse
+More,Ще,Warehouse
+Reports and charts,Звіти та графіки
+Receive goods,Прийняти
+Transfer stock,Перемістити
+Item name or code,Назва або код товару
+Free stock,Вільно
+Stock details are unavailable for this account.,У вас немає доступу до залишків за складами.
+Narrow your search by item or warehouse.,Уточніть назву товару або виберіть склад.
+No stock records match these filters.,За цим запитом залишків не знайдено.
+Could not load stock. Refresh to try again.,Не вдалося завантажити залишки. Натисніть «Оновити».
+Reserved,У резерві,Warehouse
+Collapsed sidebar,Згорнута бічна панель
+Icons only,Лише значки
+Hide completely,Сховати повністю
+Stock availability,Наявність товарів
+All stock,Усі залишки
+With free stock,Є вільний залишок
+Production demand,Потрібні для виробництва
+These filters are no longer available on this page.,Ці фільтри більше недоступні на цій сторінці.
+"Set the conditions on the page, then save them here. Select a name to apply its filters.","Налаштуйте умови на сторінці й збережіть їх тут. Щоб застосувати збережені фільтри, натисніть назву."
+Enter a filter name.,Введіть назву фільтра.
+This name is taken. Use the update button beside it or choose another name.,Ця назва вже є. Натисніть кнопку оновлення поруч із нею або введіть іншу назву.
+Set the filter conditions before saving.,Спочатку задайте умови фільтрування.
+Filters saved.,Фільтри збережено.
+Saved filters deleted.,Збережені фільтри видалено.
+Update {0} with current filters,Оновити «{0}» за поточними фільтрами
+Replace the conditions in “{0}” with the current filters?,Замінити умови в «{0}» поточними фільтрами?
+Delete {0},Видалити «{0}»
+Delete the saved filters “{0}”?,Видалити збережені фільтри «{0}»?
+No saved filters yet.,Збережених фільтрів ще немає.
+Pin a preset to apply it each time you open this page.,"Закріпіть набір, щоб сторінка відкривалася з цими фільтрами."
+Set {0} as default,Використовувати «{0}» за замовчуванням
+Remove {0} as default,Більше не використовувати «{0}» за замовчуванням
+Default filters saved for this page.,Фільтри за замовчуванням для цієї сторінки збережено.
+Default filters removed.,Фільтри за замовчуванням скасовано.
+Full list,Повний список
+New order,Нове замовлення
+Order number or customer,Номер замовлення або клієнт
+All statuses,Усі статуси
+No orders found.,Замовлень не знайдено.
+Could not load orders. Refresh to try again.,Не вдалося завантажити замовлення. Натисніть «Оновити».
+Pin {0} to toolbar,Закріпити «{0}» на панелі інструментів
+Unpin {0} from toolbar,Відкріпити «{0}» від панелі інструментів
+Could not save toolbar buttons in this browser.,Не вдалося зберегти кнопки панелі інструментів у цьому браузері.
+Set a warehouse for each outstanding item before estimating completion.,"Перш ніж оцінити строк виконання, укажіть склад для кожної позиції, яку ще потрібно виконати."
+You need access to all items and warehouses in this estimate.,Для розрахунку потрібен доступ до всіх зазначених товарів і складів.
+You need access to all stock balances in this estimate.,Для розрахунку потрібен доступ до залишків усіх зазначених товарів.
+Choose a work order or sales order.,Виберіть виробниче замовлення або замовлення клієнта.
+Choose an open order to estimate completion.,"Щоб оцінити строк виконання, виберіть відкрите замовлення."
+Estimate orders with operation-level semi-finished goods separately.,Для замовлень із поопераційним обліком напівфабрикатів строк виконання потрібно розрахувати окремо.
+All required parts have been issued.,Усі потрібні деталі вже видано.
+Shortage,Бракує
+Ready by,Дата готовності
+Date needed,Уточніть дату
+Order readiness estimate,Оцінка строку готовності замовлення
+Assembly time estimate,Оцінка часу складання
+Remaining person-hours,"Залишок роботи, люд.-год"
+Operation times are incomplete. Enter the total for the remaining work.,Бракує даних про тривалість операцій. Укажіть загальні витрати часу на решту робіт.
+Based on remaining operations. Adjust for setup or machine time.,За незавершеними операціями. За потреби врахуйте налагодження та час роботи верстата.
+Include any time needed for packing.,За потреби врахуйте час на пакування.
+Available workers,Доступно працівників
+Hours per worker per day,Годин на день на працівника
+Team available from,Бригада може почати з
+Assumed date for all undated shortages,Коли будуть усі деталі без дати надходження
+Parts and stock,Деталі та залишки
+"Monday to Friday, excluding company holidays.","Робочі дні — з понеділка до п’ятниці, крім свят за календарем компанії."
+Monday to Friday.,Робочі дні — з понеділка до п’ятниці.
+Includes remaining work on {0}.,Враховано решту робіт за замовленнями {0}.
+Assumes the team can split the work and start when all parts are ready. Uses visible orders only. No stock or time is reserved.,"Розрахунок передбачає, що бригада розділить роботу порівну й почне її за наявності всіх деталей. Враховано лише доступні вам замовлення. Запаси й час не резервуються."
+Enter a whole number of workers above zero and up to 24 hours per person per day.,Укажіть цілу кількість працівників від 1 та понад 0 і до 24 годин на день для кожного.
+Enter the remaining labor in person-hours.,"Укажіть, скільки людино-годин роботи залишилося."
+"Check the hours. The estimate exceeds 10,000 working days.",Перевірте кількість годин. Оцінка перевищує 10 000 робочих днів.
+{0} h · Working days: {1},{0} год · Робочих днів: {1}
+Choose today or a later date for availability.,Виберіть сьогоднішню або пізнішу дату.
+Enter a date for missing parts to see the finish date.,"Щоб дізнатися дату завершення, укажіть дату надходження відсутніх деталей."
+Target date: {0},Планова дата: {0}
+Ready to dispatch by {0},Можна відправити {0}
+Assembly complete by {0},Завершення складання до {0}
+Start: {0},Початок: {0}
+Behind schedule,Пізніше запланованого
+Estimate completion,Оцінити строк виконання
+Save the order before estimating completion.,"Збережіть замовлення, щоб оцінити строк виконання."
+There are no outstanding stock items to estimate.,"У замовленні немає складських позицій, що потребують виконання."
+Assumed {0},Орієнтовно {0}
+Customs,Митниця
+Customs Shipment,Імпортна поставка
+Customs Shipment Item,Позиція імпортної поставки
+Customs shipments,Імпортні поставки
+New customs shipment,Нова імпортна поставка
+Clearance status,Стан митного оформлення
+Preparing shipment,Підготовка до відправлення
+At customs,На митниці
+Customs hold,Затримано на митниці
+Customs cleared,Митне оформлення завершено
+Country of dispatch,Країна відправлення
+Shipment tracking,Відстеження поставки
+Tracking number,Трек-номер
+Customs broker,Митний брокер
+Dispatch date,Дата відправлення
+Customs documents,Документи для митниці
+Save the shipment before attaching private files.,"Збережіть поставку, щоб додати приватні файли."
+Commercial invoice number,Номер інвойсу
+Commercial invoice,Інвойс
+Transport document,Транспортна накладна
+Customs declaration number,Номер митної декларації
+Customs release date,Дата випуску товарів митницею
+Customs declaration,Митна декларація
+Parts and costs,Деталі й витрати
+Invoice and shared charges,Інвойс і спільні витрати
+Invoice currency,Валюта інвойсу
+UAH per invoice currency unit,Курс у гривнях за одиницю валюти інвойсу
+Freight (UAH),Доставка (грн)
+Broker fees (UAH),Послуги брокера (грн)
+Other import costs (UAH),Інші витрати на імпорт (грн)
+Shipment contents,Склад поставки
+Shipment parts,Деталі в поставці
+Keep only shipped quantities. Check invoice prices and enter duty and import VAT per line in UAH. Open a row to add the tariff code.,"Залиште лише відправлені деталі й укажіть їх кількість. Перевірте ціни за інвойсом і введіть мито та імпортний ПДВ у гривнях для кожного рядка. Щоб додати код УКТ ЗЕД, відкрийте рядок."
+Shipment totals (UAH),Підсумки поставки (грн)
+Shared costs are split by invoice value. Recalculate or save to refresh totals. Stock and accounting are unchanged.,"Спільні витрати розподіляються пропорційно вартості за інвойсом. Щоб оновити суми, перерахуйте витрати або збережіть поставку. Залишки та бухгалтерські проведення не змінюються."
+Invoice value (UAH),Вартість за інвойсом (грн)
+Shared charges,Спільні витрати
+Import duty,Мито
+Cost excluding import VAT,Собівартість без імпортного ПДВ
+Import VAT,Імпортний ПДВ
+Total including import VAT,Разом з імпортним ПДВ
+UKT ZED code,Код УКТ ЗЕД
+Invoice price,Ціна за інвойсом
+Part costs (UAH),Вартість деталей (грн)
+Unit cost excl. VAT,За одиницю без ПДВ
+Upload customs documents as private files.,Завантажуйте митні документи як приватні файли.
+Cancel the active customs shipments before cancelling this purchase order.,"Перш ніж скасувати замовлення постачальнику, скасуйте пов’язані з ним активні імпортні поставки."
+Select a submitted purchase order.,Виберіть проведене замовлення постачальнику.
+Enter non-negative quantities and costs.,Кількість і витрати не можуть бути від’ємними.
+Enter an invoice value to allocate shared charges.,"Щоб розподілити спільні витрати, вкажіть вартість за інвойсом."
+Enter the declaration number and customs release date.,Укажіть номер митної декларації та дату випуску товарів митницею.
+The customs release date cannot precede dispatch or be in the future.,Дата випуску товарів митницею не може бути ранішою за дату відправлення або пізнішою за сьогодні.
+Each shipment row must match a different line of the purchase order.,Кожна позиція поставки має відповідати окремому рядку замовлення постачальнику.
+Row {0} exceeds the quantity left to ship on this order.,У рядку {0} кількість перевищує залишок до відправлення за замовленням.
+Keep at least one part in the shipment.,Залиште в поставці хоча б одну деталь.
+Enter a positive exchange rate to UAH.,"Укажіть курс до гривні, більший за нуль."
+Enter a positive quantity or remove the part from this shipment.,"Укажіть кількість, більшу за нуль, або вилучіть деталь із поставки."
+All parts on this order are already assigned to customs shipments.,Усі деталі із цього замовлення вже розподілено між імпортними поставками.
+Recalculate costs,Перерахувати витрати
+No matching customs shipments.,За цими умовами імпортних поставок не знайдено.
+No customs shipments yet.,Імпортних поставок ще немає.
+Start with a submitted purchase order to load its parts.,"Виберіть проведене замовлення постачальнику, щоб завантажити перелік деталей."

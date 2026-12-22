@@ -96,9 +96,16 @@
     padding-bottom: 8px;
 }
 
+.body-sidebar .standard-sidebar-item .drop-icon {
+    display: grid;
+    place-items: center;
+}
+
 /* Keep the heading in place while the entries take up or release their natural height. */
 html:not(.vector-animations-disabled) .body-sidebar .section-item {
     display: grid;
+    /* Long submenu labels must not push the heading's arrow past the other rows. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: max-content 1fr;
     transition: grid-template-rows 180ms ease;
 }

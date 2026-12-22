@@ -4,24 +4,30 @@
     const Chart = frappe.Chart;
     if (!Chart || Chart.vectorResizeSafe) return;
 
+    function protect(chart) {
+        const makeChartArea = chart.makeChartArea;
+        if (!makeChartArea) return chart;
+        chart.makeChartArea = function (...args) {
+            if (this.svg && this.svg.parentNode !== this.container) {
+                // The animation timer cannot restore a detached clone after resize.
+                this.container.querySelectorAll(':scope > svg.frappe-chart').forEach(svg => svg.remove());
+                this.svg = null;
+            }
+            return makeChartArea.apply(this, args);
+        };
+        return chart;
+    }
+
     frappe.Chart = class extends Chart {
         static vectorResizeSafe = true;
-
         constructor(...args) {
-            // The public factory returns the concrete chart (axis, pie, etc.).
             super(...args);
-            const makeChartArea = this.makeChartArea;
-            this.makeChartArea = function (...areaArgs) {
-                if (this.svg && this.svg.parentNode !== this.container) {
-                    // Remove only this chart's temporary SVG. Its animation timer
-                    // checks parentNode, so it cannot restore the obsolete drawing
-                    // after the resize. Tooltips and the container stay intact.
-                    this.container.querySelectorAll(':scope > svg.frappe-chart')
-                        .forEach(svg => svg.remove());
-                    this.svg = null;
-                }
-                return makeChartArea.apply(this, areaArgs);
-            };
+            protect(this);
         }
     };
+    // Stock widgets use the newer factory, which bypasses frappe.Chart.
+    const factory = frappe.ui.chart;
+    frappe.ui.chart = Object.assign((...args) => protect(factory(...args)), factory);
+    const make = frappe.utils.make_chart;
+    frappe.utils.make_chart = (...args) => protect(make(...args));
 })();

@@ -140,11 +140,12 @@
         const isERP = sidebarApp === "erpnext";
         const erp = (frappe.boot.app_data || []).find(app => app.app_name === "erpnext" && app.on_apps_screen);
         const returnRoute = sidebarApp === "frappe" && erp && sidebar.app_landing_route(erp);
-        const route = returnRoute || (isERP ? "/desk/operations-overview" : "/desk");
-        const label = returnRoute ? __("Return", null, "Navigation") : isERP ? __("Dashboard") : __("All apps");
+        const route = returnRoute || (isERP ? frappe.boot.vector_home || "/desk" : "/desk");
+        const label = returnRoute ? __("Return", null, "Navigation") : isERP
+            ? (frappe.boot.vector_overview ? __("Dashboard") : __("Home")) : __("All apps");
         // Use a real link in the dock, retaining native keyboard and new-tab behavior.
         const $home = $("#desk-dock .dock-logo .shell-header");
-        const active = isERP && (sidebar.current_module === "Operations Overview" || frappe.get_route()?.[0] === "operations-overview");
+        const active = isERP && frappe.boot.vector_overview && sidebar.current_module === "Operations Overview";
         $home.attr({ href: route, "aria-label": label })
             .toggleClass("dock-item vector-dashboard-link", isERP || !!returnRoute)
             .toggleClass("vector-return-link", !!returnRoute)
@@ -177,7 +178,7 @@
         // The sidebar title still owns the module menu. Stop logo activation
         // before it reaches that trigger.
         $(".body-sidebar .sidebar-header .header-logo")
-            .attr({ role: "link", tabindex: "0", "aria-label": label, title: label })
+            .attr({ role: "link", tabindex: "0", "aria-label": label }).removeAttr("title")
             .off(".vectorHeaderHome")
             .on("click.vectorHeaderHome keydown.vectorHeaderHome", function (event) {
                 if (event.type === "keydown" && event.key !== "Enter") return;

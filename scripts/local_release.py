@@ -88,19 +88,33 @@ def deploy(source, version):
     require("warehouse_core" in output(bench + ["list-apps"]), "Warehouse Core is missing")
     run(bench + ["execute", "warehouse_core.localization.verify_upgrade"])
     run(bench + ["execute", "warehouse_core.verify.run"])
+    run(bench + ["execute", "warehouse_core.verify_modules.run"])
+    run(bench + ["execute", "warehouse_core.verify_availability.run"])
     run(bench + ["execute", "warehouse_core.verify_automation.run"])
+    run(bench + ["execute", "warehouse_core.verify_completion_estimate.run"])
+    run(bench + ["execute", "warehouse_core.verify_customs.run"])
     run(bench + ["execute", "warehouse_core.verify_packing.run"])
     run(bench + ["execute", "warehouse_core.verify_cod_reconciliation.run"])
     run(bench + ["execute", "warehouse_core.verify_returns.run"])
     run(bench + ["execute", "warehouse_core.verify_loyalty.run"])
     run([sys.executable, "scripts/test_commerce_inputs.py"])
-    run([sys.executable, "scripts/check_local.py"], env=release_env)
     bundled_node = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules"
-    if (bundled_node / "playwright").is_dir():
-        browser_env = {**release_env, "NODE_PATH": str(bundled_node)}
+    browser_env = {**release_env, "NODE_PATH": str(bundled_node)}
+    # The existing full-ERP checks exercise optional pages. Restore the exact
+    # original preference, including an account that never chose any modules.
+    original = json.loads(output(bench + ["execute", "warehouse_core.verify_modules.snapshot"]))["value"]
+    try:
+        run(["node", "apps/warehouse_core/tests/check_modules_ui.cjs"], env=browser_env)
+        run(bench + ["execute", "warehouse_core.verify_modules.enable_all"])
+        run([sys.executable, "scripts/check_local.py"], env=release_env)
         run(["node", "scripts/check_automation_ui.cjs"], env=browser_env)
         run(["node", "scripts/check_new_page_translations.cjs"], env=browser_env)
-        run(["node", "apps/warehouse_core/tests/check_loyalty_ui.cjs"], env=browser_env)
+        for check in sorted((ROOT / "apps/warehouse_core/tests").glob("check_*.cjs")):
+            if check.name != "check_modules_ui.cjs":
+                run(["node", check], env=browser_env)
+    finally:
+        run(bench + ["execute", "frappe.defaults.set_user_default", "--args",
+                     repr(["vector_erp_modules", original, "Administrator"])])
     local_guard()
     images = {name: platform_digest(name + ":0.1.0") for name in IMAGES}
     check_running(images)

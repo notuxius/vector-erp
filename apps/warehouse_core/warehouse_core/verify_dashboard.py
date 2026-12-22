@@ -2,6 +2,7 @@
 import uuid
 from collections import defaultdict
 from decimal import Decimal
+from unittest.mock import patch
 
 import frappe
 from warehouse_core.dashboard import get_overview, get_overview_charts
@@ -28,7 +29,8 @@ def check_financial_charts(companies, chart_data):
             assert dataset["values"] == [float(expected[month]) for month in chart["labels"]], (doctype, dataset)
 
 
-def run():
+@patch("warehouse_core.dashboard.preferences", return_value={"Stock", "Selling", "Buying", "Accounts", "Setup"})
+def run(_preferences):
     original = frappe.session.user
     users = frappe.get_all("User", filters={"enabled": 1, "user_type": "System User"}, pluck="name")
     checked = []

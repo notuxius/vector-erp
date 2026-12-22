@@ -20,6 +20,11 @@
         prototype[name].vectorDialogNavigation = true;
     }
 
+    // Keep the icon rail behind dialogs and restore full hiding on dismissal.
+    const hidesWhenCollapsed = prototype.hides_when_collapsed;
+    prototype.hides_when_collapsed = function () {
+        return !hasDialog() && hidesWhenCollapsed.call(this);
+    };
     const refresh = () => frappe.app?.sidebar?.refresh();
     // Bootstrap events cover standard, static, settings and nested dialogs.
     // Retain the shell until the final closing animation completes.

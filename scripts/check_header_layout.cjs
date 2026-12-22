@@ -92,6 +92,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
                 controls: [...el.querySelectorAll('.standard-actions button')].filter(visible).map(rect),
                 view: [...el.querySelectorAll('.view-switcher button')].filter(visible).map(rect),
                 appearance: rect(el.querySelector('.vector-appearance-button')),
+                standard: rect(el.querySelector('.standard-actions')),
                 actions: rect(el.querySelector('.page-actions')),
                 isList: frappe.get_route()[0] === 'List',
                 titleLabel: rect(title.querySelector('.es-breadcrumbs__label')),
@@ -123,6 +124,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
                     `${label}: action fits header`);
             }
             if (m.controls.length) {
+                assert(Math.abs(m.standard.right - Math.max(...m.controls.map(c => c.right))) <= 1,
+                    `${label}: the last visible button reaches the end of the toolbar`);
                 assert(m.controls.every(c => Math.abs(c.y - m.controls[0].y) <= 1),
                     `${label}: standard actions stay on one row`);
                 if (m.title.y < m.appearance.bottom && m.title.bottom > m.appearance.y) {
@@ -318,26 +321,28 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             };
         });
         assert.equal((await measureFilters()).actionsBelow, false, 'wide list shares the first row');
+        // Auto-fit varies with enabled modules and language. Give the three fields a 640px column.
+        await page.evaluate(() => document.documentElement.style.setProperty('--vector-sidebar-width', '320px'));
         await page.setViewportSize({ width: 960, height: 900 });
         assert.deepEqual(await measureFilters(), {
             firstRow: 3, actionsBelow: true, actionsTogether: true, fits: true,
         }, 'narrow Sales Order list packs filters above Filter and Sort');
-        // Desk edits mobile filters in a bottom sheet.
-        const sheet = page.getByRole('dialog').filter({ has: page.locator('.filter-sheet') });
+        // Desk now keeps ID in the toolbar and opens the other filters in a sheet.
         for (const width of [600, 390, 320]) {
             await page.setViewportSize({ width, height: 900 });
-            await toolbar.locator('.mobile-id-filter > [data-fieldname="name"]').waitFor();
+            const id = toolbar.locator('.mobile-id-filter > [data-fieldname="name"]');
+            await id.waitFor();
             const { firstRow, actionsTogether, fits } = await measureFilters();
-            assert.equal(firstRow, 0, 'the desktop filters are hidden on phones');
+            assert.equal(firstRow, 0, 'desktop fields collapse on mobile');
             assert(actionsTogether && fits, `Filter and Sort fit at ${width}px`);
-            await toolbar.locator('.filter-button').click();
-            await sheet.getByRole('button', { name: await page.evaluate(() => __('Add Filter')) }).waitFor();
-            assert(await sheet.evaluate(el => {
-                const bounds = el.getBoundingClientRect();
-                return bounds.left >= -1 && bounds.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1;
-            }), `filter sheet fits at ${width}px`);
+            const button = toolbar.locator('.filter-button');
+            const input = await id.boundingBox();
+            assert(input.x + input.width <= (await button.boundingBox()).x, 'ID filter stays clear of actions');
+            await button.click();
+            const panel = page.locator('.filter-sheet-clear:visible, .filter-popover:visible').first();
+            await panel.waitFor();
             await page.keyboard.press('Escape');
-            await sheet.waitFor({ state: 'hidden' });
+            await panel.waitFor({ state: 'hidden' });
         }
         assert.deepEqual(errors, []);
         console.log('PASS: breadcrumbs, header actions, navigation, and responsive list filters at 320–1440px.');

@@ -1,5 +1,6 @@
 // Personal shortcuts reuse the current user's permitted sidebar destinations.
 (() => {
+    if (!frappe.boot.vector_overview) return;
     const shell = "Operations Overview";
     const storageKey = () => `vector-overview-pins:${frappe.session.user || frappe.boot.user?.name}`;
     let state = { pins: [], order: [] };

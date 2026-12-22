@@ -1,5 +1,6 @@
 // Keep the launcher and pending error receipts available on every Desk page.
 (() => {
+    if (frappe.boot.vector_assistant === false) return;
     const asset = frappe.boot.vector_ai_chat_asset;
     if (frappe.boot.vector_flow_chat && !document.getElementById("vector-flow-launcher")) {
         const button = document.createElement("button");

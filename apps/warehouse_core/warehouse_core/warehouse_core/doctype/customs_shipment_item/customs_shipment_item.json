@@ -1,0 +1,154 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Shipment Item",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "istable": 1,
+ "editable_grid": 1,
+ "permissions": [],
+ "field_order": [
+  "order_item",
+  "item_code",
+  "item_name",
+  "uom",
+  "tariff_code",
+  "price_column",
+  "qty",
+  "unit_price",
+  "duty",
+  "import_vat",
+  "line_totals",
+  "goods_value",
+  "shared_cost",
+  "unit_column",
+  "landed_cost",
+  "unit_cost"
+ ],
+ "fields": [
+  {
+   "fieldname": "order_item",
+   "label": "Purchase Order Item",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "item_code",
+   "label": "Item Code",
+   "fieldtype": "Link",
+   "options": "Item",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "item_name",
+   "label": "Item Name",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tariff_code",
+   "label": "UKT ZED code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "price_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qty",
+   "label": "Qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "reqd": 1,
+   "columns": 1,
+   "non_negative": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "unit_price",
+   "label": "Invoice price",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "precision": "6",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "duty",
+   "label": "Import duty",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "import_vat",
+   "label": "Import VAT",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "line_totals",
+   "label": "Part costs (UAH)",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "goods_value",
+   "label": "Invoice value (UAH)",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "shared_cost",
+   "label": "Shared charges",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "unit_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "landed_cost",
+   "label": "Cost excluding import VAT",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "unit_cost",
+   "label": "Unit cost excl. VAT",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ]
+}

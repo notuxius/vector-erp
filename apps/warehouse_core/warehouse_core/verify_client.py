@@ -17,6 +17,7 @@ def run():
         frappe.throw("Run these checks only on the explicitly configured demo site")
     from erpnext.manufacturing.doctype.work_order.work_order import make_stock_entry
     from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
+    from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
 
     suffix = uuid.uuid4().hex[:10]
     prefix = "VERIFY-CNC-" + suffix
@@ -102,7 +103,9 @@ def run():
         reject(delivery.save)
         delivery.reload()
         assert delivery.custom_nova_poshta_ttn == "20400000000002"
+        invoice = submit(make_sales_invoice(delivery.name))
         for format_name, doc, heading in (("Vector Payment Request", sale, "Рахунок на оплату"),
+                                          ("Vector Sales Invoice", invoice, "Рахунок на оплату"),
                                           ("Vector Delivery Note", delivery, "Видаткова накладна")):
             rendered = frappe.get_print(doc.doctype, doc.name, print_format=format_name)
             assert heading in rendered and doc.name in rendered

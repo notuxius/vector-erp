@@ -1,0 +1,66 @@
+/* Keep a single printer in reports and the native shortcut label in previews. */
+[data-page-route="query-report"] .page-icon-group button:has(use[href="#icon-printer"]),
+.page-head .vector-preview-print .es-button__label {
+    display: none !important;
+}
+.page-head .vector-preview-print {
+    width: var(--es-bt-h);
+    padding-inline: 0;
+}
+@container (max-width: 360px) {
+    .page-head .standard-items-section > .vector-top-actions { margin-left: 5px; }
+    .page-head .page-actions { padding-right: 5px; }
+    .page-head:has(.vector-navigation-breadcrumbs) .standard-actions { gap: 4px; }
+    .page-head .standard-actions > *, .page-head .standard-actions .menu-btn-group button { margin-left: 0 !important; }
+    .page-head .standard-actions > .vector-appearance-button {
+        padding-inline: 0;
+        min-width: 28px;
+        width: 28px;
+    }
+}
+.vector-print-sheet { display: none; }
+@media print {
+    html:has(.vector-print-sheet),
+    body:has(.vector-print-sheet),
+    body:has(.vector-print-sheet) :is(.main-section, #body, .page-container, .page-body, .page-wrapper,
+        .page-content, .layout-main, .layout-main-section-wrapper, .layout-main-section) {
+        height: auto !important;
+        max-height: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+        color: black !important;
+        container-type: normal;
+    }
+    body:has(.vector-print-sheet) > :not(.main-section),
+    body:has(.vector-print-sheet) .main-section > :not(#body),
+    body:has(.vector-print-sheet) #body > :not(:has(> .vector-print-sheet)),
+    .vector-print-sheet ~ .page-head,
+    .vector-print-sheet:has(table) ~ .page-body,
+    .vector-print-sheet ~ .page-body :is(.desktop-navbar, .layout-side-section, .page-form, .layout-footer,
+        .widget-control, .no-print, .btn, button, input, textarea, select) {
+        display: none !important;
+    }
+    .vector-print-sheet { display: block; overflow-wrap: anywhere; font: 10pt Arial, sans-serif; }
+    .vector-print-sheet h1 { font-size: 17pt; margin: 0 0 6pt; }
+    .vector-print-sheet p { margin-bottom: 12pt; }
+    .vector-print-sheet table { width: 100%; border-collapse: collapse; }
+    .vector-print-sheet tr, .vector-print-sheet ~ .page-body :is(.vo-chart, .vo-record, .widget) {
+        break-inside: avoid;
+    }
+    .vector-print-sheet :is(th, td) {
+        padding: 5pt;
+        border-bottom: 1px solid #b6c4ce;
+        text-align: left;
+        vertical-align: top;
+        font-variant-numeric: tabular-nums;
+    }
+    .vector-print-sheet th { border-bottom: 1.5pt solid #147d92; }
+    .vector-print-sheet table:has(th:nth-child(6)) { font-size: 9pt; }
+    .vector-print-sheet table:not(:has(th:nth-child(9))) th { overflow-wrap: break-word; }
+    .vector-print-sheet table:not(:has(th:nth-child(9))) td { min-width: 6.4em; }
+    .vector-print-sheet small { display: block; }
+    .vector-print-sheet a { color: inherit; text-decoration: none; }
+}

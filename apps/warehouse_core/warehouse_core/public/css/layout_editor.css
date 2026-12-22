@@ -1,0 +1,240 @@
+/* Keep layout actions distinct from the document's Save action. */
+.page-head .standard-items-section:has(.vector-layout-toolbar) .page-actions,
+html body .page-container [data-vector-layout-hidden] {
+    display: none !important;
+}
+.vector-layout-toolbar,
+.vector-layout-toolbar strong,
+.vector-layout-module,
+.form-tabs > .nav-item.show[data-layout-tab] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.vector-layout-toolbar {
+    margin-inline-start: auto;
+    justify-content: flex-end;
+    flex: none;
+    padding: 4px 0;
+}
+.vector-layout-toolbar strong {
+    font-weight: 500;
+    margin-inline-end: 8px;
+    color: var(--text-on-blue);
+}
+@container (max-width: 640px) {
+    .vector-layout-toolbar strong { display: none; }
+}
+@container (max-width: 344px) {
+    .vector-layout-toolbar .es-button .es-button__label { display: none; }
+}
+@container (max-width: 520px) {
+    .vector-layout-toolbar .es-button:not([data-variant="solid"]) .es-button__label { display: none; }
+}
+.vector-layout-module,
+.form-tabs > .nav-item[data-layout-tab] {
+    gap: 0;
+    flex: none;
+    padding-inline: 2px;
+    border-radius: 8px;
+    background: var(--surface-gray-2);
+}
+.form-tabs:has([data-layout-tab]) {
+    gap: 6px;
+    padding-block: 5px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+}
+.form-tabs > .nav-item[data-layout-tab] .nav-link {
+    padding: 8px 4px;
+    margin-inline: 4px;
+    background: transparent;
+    cursor: grab;
+    white-space: nowrap;
+}
+#desk-dock .vector-layout-module .dock-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 6px;
+    height: 36px;
+    min-height: 0;
+    padding: 4px;
+    cursor: grab;
+}
+.vector-layout-grip {
+    cursor: grab;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 32px;
+    touch-action: none;
+    color: var(--ink-gray-5);
+    --icon-stroke: currentColor;
+}
+.form-section[data-layout-section] {
+    position: relative;
+}
+.form-section > .vector-layout-grip {
+    position: absolute;
+    inset-inline-start: 3px;
+    top: 6px;
+    z-index: 1;
+    width: 24px;
+    border-radius: 6px;
+    background: var(--surface-gray-2);
+    color: var(--ink-gray-6);
+    scroll-margin-block-start: 160px;
+    user-select: none;
+}
+.form-section:has(> .section-head) > .vector-layout-grip { top: 11px; }
+.form-section > .vector-layout-grip:is(:hover, :focus-visible, :active) {
+    color: var(--text-on-blue);
+    background: var(--surface-blue-2);
+}
+.form-section > .vector-layout-grip:active { cursor: grabbing; }
+.vector-layout-ghost { opacity: .4; }
+.vector-lookup :is(.vs-actions, .vs-filters, th):has(> .vector-layout-toggle) {
+    position: relative;
+    padding-inline-end: 40px;
+}
+.vector-lookup :is(.vs-actions, .vs-filters, th) > .vector-layout-toggle {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 4px;
+    transform: translateY(-50%);
+    min-height: 32px;
+    min-width: 32px;
+    padding: 0;
+}
+/* The lookup header is normally clipped when records stack into cards. */
+@container (max-width: 670px) {
+    .vector-lookup thead:has(.vector-layout-toggle) {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        clip-path: none;
+    }
+    .vector-lookup thead:has(.vector-layout-toggle) tr {
+        grid-template-columns: repeat(auto-fit, minmax(min(40%, 200px), 1fr));
+        background: var(--subtle-fg);
+        padding: 8px;
+    }
+    .vector-lookup thead:has(.vector-layout-toggle) th:first-child { display: none; }
+    .vector-lookup thead tr th:has(.vector-layout-toggle) {
+        width: auto;
+        text-align: left;
+        align-content: center;
+    }
+}
+@container (max-width: 330px) {
+    .vector-lookup .vs-actions:has(.vector-layout-toggle) { grid-template-columns: 1fr; }
+    .vector-lookup .vs-actions:has(.vector-layout-toggle) button:not(.vector-layout-toggle) {
+        flex-direction: row;
+        min-height: 36px;
+    }
+    .vector-lookup thead:has(.vector-layout-toggle) tr { grid-template-columns: 1fr; }
+}
+.vector-layout-toggle.es-button {
+    flex: none;
+    color: var(--ink-gray-6);
+    z-index: 1;
+}
+.vector-layout-toggle.es-button[aria-disabled="true"] {
+    cursor: default;
+    color: var(--ink-gray-4);
+}
+.vector-layout-toggle.vector-layout-inline {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-inline-start: 4px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+}
+.std-form-layout label:has(+ .vector-layout-inline) {
+    display: inline-flex;
+    max-width: calc(100% - 32px);
+    vertical-align: middle;
+    padding-inline-end: 0 !important;
+    margin-block: 0;
+}
+/* Reserve the end of the last line so the eye travels with a wrapping field name. */
+.std-form-layout label.control-label:has(+ .vector-layout-inline) {
+    display: inline;
+    vertical-align: baseline;
+    padding-inline-end: 28px !important;
+}
+.std-form-layout label.control-label + .vector-layout-inline { margin-inline-start: -24px; }
+:is(.section-head, .comment-title, .activity-title h4):has(> .vector-layout-inline) {
+    display: inline-flex;
+    align-items: center;
+}
+:is(.frappe-control, .list-row-col, .ce-block, .vo-panel, .vo-chart):has(> .vector-layout-toggle:not(.vector-layout-inline)) {
+    position: relative;
+}
+:is(.frappe-control, .list-row-col):has(> .vector-layout-toggle:not(.vector-layout-inline)) {
+    padding-inline-end: 34px !important;
+}
+:is(.frappe-control, .list-row-col, .ce-block, .vo-panel, .vo-chart) > .vector-layout-toggle:not(.vector-layout-inline) {
+    position: absolute;
+    inset-inline-end: 1px;
+    top: 0;
+}
+.list-row-col > .vector-layout-toggle {
+    top: 50%;
+    transform: translateY(-50%);
+    inset-inline-end: 5px;
+}
+.vo-panel > .vector-layout-toggle,
+.vo-chart > .vector-layout-toggle,
+.ce-block > .vector-layout-toggle {
+    top: 8px;
+    inset-inline-end: 8px;
+    background: var(--surface-gray-2);
+}
+.frappe-control:has(> .vector-layout-toggle) > .tooltip-content { display: none; }
+.vo-panel:has(> .vector-layout-toggle) .vo-panel-heading,
+.vo-chart:has(> .vector-layout-toggle) figcaption,
+.ce-block:has(> .vector-layout-toggle) .widget-head { padding-inline-end: 42px; }
+
+.vector-layout-muted {
+    border-radius: 6px;
+    outline: 1px dashed var(--ink-gray-5);
+    outline-offset: -1px;
+}
+.vector-layout-muted > :not(.vector-layout-toggle):not(:has(.vector-layout-inline)) { opacity: .62; }
+.vector-layout-muted :is(.control-input-wrapper, .section-body, .form-grid-container) { opacity: .62; }
+.vector-layout-toggle.es-button[data-layout-icon="eye"] {
+    color: var(--text-on-blue);
+    background: var(--surface-blue-2);
+}
+@media (max-width: 767.98px) {
+    #desk-dock .vector-layout-module { width: 100%; }
+    #desk-dock .vector-layout-module .dock-item { flex: 1; min-width: 0; }
+    .vector-layout-grip, .form-section > .vector-layout-grip { width: 30px; }
+    .form-section[data-layout-section] { padding-inline-start: 22px; }
+}
+
+.es-popover.vector-column-menu {
+    width: max-content;
+    min-width: min(200px, 90vw);
+    padding: 0;
+}
+.vector-column-menu .es-menu__item {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.vector-column-menu .es-menu__item:is(:hover, :focus-within) {
+    background: var(--surface-alpha-gray-2);
+}
+.vector-column-menu input[type="checkbox"] {
+    flex: none;
+    margin: 0;
+    cursor: pointer;
+}

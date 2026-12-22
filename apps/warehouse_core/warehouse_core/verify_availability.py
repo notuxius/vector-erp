@@ -95,6 +95,7 @@ class BoundaryTests(unittest.TestCase):
 
 def transaction_checks():
     from warehouse_core.demo import COMPANY, MAIN, SECONDARY, CUSTOMER
+    from warehouse_core.verify_packing import _enable_test_reservations
     from erpnext.manufacturing.doctype.work_order.work_order import make_stock_entry
     if not frappe.conf.get("warehouse_demo") or not frappe.db.exists("Company", COMPANY):
         raise RuntimeError("Run transaction checks only on the configured demo site")
@@ -127,7 +128,7 @@ def transaction_checks():
         assert "stock_value" not in find(part.name)[0]
         checks.append("Live receipt, stock UOM, absent Bin, no financial fields")
 
-        frappe.db.set_single_value("Stock Settings", "enable_stock_reservation", 1)
+        _enable_test_reservations()
         order = submit(frappe.get_doc({"doctype": "Sales Order", "customer": CUSTOMER, "company": COMPANY,
             "transaction_date": nowdate(), "delivery_date": nowdate(), "selling_price_list": "Standard Selling",
             "items": [{"item_code": part.name, "qty": 3, "rate": 100, "warehouse": MAIN, "reserve_stock": 1}]}))
@@ -135,6 +136,9 @@ def transaction_checks():
             "warehouse": MAIN, "qty_to_reserve": 3}], notify=False)
         row = find(part.name)[0]
         assert row["reserved_stock"] == 3 and row["free_qty"] == 7 and row["sales_demand"] == 3, row
+        lookup = stock.stock_lookup(part.name, MAIN)
+        assert lookup["rows"][0]["free_qty"] == 7 and "sales_demand" not in lookup["rows"][0]
+        assert MAIN in lookup["warehouses"] and SECONDARY in lookup["warehouses"]
         checks.append("Native physical reservation separate from sales demand")
 
         bom = submit(frappe.get_doc({"doctype": "BOM", "company": COMPANY, "item": assembly.name,
@@ -163,6 +167,8 @@ def transaction_checks():
         assert len(first["rows"]) == 20 and first["has_more"]
         assert len(second["rows"]) == 3 and not second["has_more"]
         assert len({r["item_code"] for r in first["rows"] + second["rows"]}) == 23
+        lookup = stock.stock_lookup(prefix + "-PAGE", MAIN)
+        assert len(lookup["rows"]) == 20 and len(stock.stock_lookup(prefix + "-PAGE", MAIN, lookup["next_after"])["rows"]) == 3
         assert not find(prefix + "%"), "Wildcards must be literal"
         assert not find("' OR 1=1 --"), "SQL text must remain a search value"
         checks.append("Stable pagination, literal wildcards, bound query values")
@@ -176,9 +182,12 @@ def transaction_checks():
             fields=["name", "item_code", "warehouse", "actual_qty", "reserved_stock", "reserved_qty_for_production"],
             values=((code, code, MAIN, 1, int(code != codes[-1]), int(code == codes[-1])) for code in codes))
         for state in ("production", "free"):
+            lookup = stock.stock_lookup(prefix + "-CAP", MAIN, stock_state=state)
+            assert [row["item_code"] for row in lookup["rows"]] == [codes[-1]], state
             result = stock.search({"query": prefix + "-CAP", "company": COMPANY, "stock_state": state})
             assert [row["item_code"] for row in result["rows"]] == [codes[-1]], state
             assert not result["refine_search"] and not result["has_more"]
+        assert stock.stock_lookup(prefix + "-CAP", MAIN, stock_state="invalid")["rows"] == []
         checks.append("Quantity filters run before pagination across 2,001 Bins")
 
         user = frappe.get_doc({"doctype": "User", "email": prefix.lower() + "@example.test", "first_name": "Availability test",
@@ -193,6 +202,9 @@ def transaction_checks():
         assert find(part.name)[0]["actual_qty"] == 8
         assert not find(pages[0].name), "Item User Permission leaked"
         assert [w["name"] for w in stock.options()["warehouses"]] == [MAIN]
+        assert stock.stock_lookup(part.name)["warehouses"] == [MAIN]
+        assert stock.stock_lookup(pages[0].name)["rows"] == []
+        assert stock.stock_lookup(part.name, SECONDARY) == {"denied": True}
         denied = stock.answer("Пошук", filters={"warehouse": SECONDARY})
         assert not denied["ok"] and "availability" not in denied
         checks.append("Real Stock User: company/item/warehouse User Permissions and scoped selectors")
@@ -204,6 +216,7 @@ def transaction_checks():
         with patch.object(meta, "get_permitted_fieldnames", return_value=[f for f in stock.BIN_FIELDS if f != "reserved_stock"]):
             assert not stock.answer("Пошук", filters={})["ok"], "Field restriction bypassed"
         frappe.set_user("Guest")
+        assert stock.stock_lookup() == {"denied": True}
         assert not stock.answer("Пошук", filters={})["ok"]
         checks.append("Document hooks, field permission denial, guest denial")
     finally:

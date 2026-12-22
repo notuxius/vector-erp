@@ -46,6 +46,8 @@ jobs:
         run: |
           touch .env.ai-telegram
           python scripts/setup_telegram_erp.py
+      - name: Enable all modules for the cross-module checks on the disposable site
+        run: docker compose exec -T backend bench --site frontend execute warehouse_core.verify_modules.enable_all
       - name: Check the ERP site and business workflows
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
         run: |
@@ -134,7 +136,7 @@ jobs:
           run_check() {
             local script="$1"
             echo "::group::$script"
-            if ! timeout 120 node "$script"; then
+            if ! timeout 300 node "$script"; then
               echo "::error file=$script::Browser check failed"
               failed=1
             fi

@@ -1,0 +1,388 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Shipment",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "allow_rename": 0,
+ "autoname": "format:IMP-{YYYY}-{#####}",
+ "search_fields": "purchase_order,supplier,tracking_number,declaration_number,invoice_number",
+ "permissions": [
+  {
+   "role": "Purchase User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "shipment_tab",
+  "purchase_order",
+  "supplier",
+  "company",
+  "status_column",
+  "clearance_status",
+  "expected_arrival",
+  "dispatch_country",
+  "tracking_section",
+  "carrier",
+  "tracking_number",
+  "broker_column",
+  "broker",
+  "dispatch_date",
+  "clearance_section",
+  "invoice_number",
+  "invoice_file",
+  "packing_file",
+  "waybill_file",
+  "declaration_column",
+  "declaration_number",
+  "clearance_date",
+  "declaration_file",
+  "notes",
+  "costs_tab",
+  "cost_section",
+  "currency",
+  "exchange_rate",
+  "local_currency",
+  "cost_column",
+  "freight",
+  "brokerage",
+  "other_charges",
+  "parts_section",
+  "items",
+  "totals_section",
+  "goods_total",
+  "shared_total",
+  "duty_total",
+  "totals_column",
+  "landed_total",
+  "vat_total",
+  "cash_total"
+ ],
+ "fields": [
+  {
+   "fieldname": "shipment_tab",
+   "label": "Shipment",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "purchase_order",
+   "label": "Purchase Order",
+   "fieldtype": "Link",
+   "options": "Purchase Order",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "supplier",
+   "label": "Supplier",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clearance_status",
+   "label": "Clearance status",
+   "fieldtype": "Select",
+   "options": "Preparing shipment\nIn Transit\nAt customs\nCustoms hold\nCustoms cleared\nDelivered\nCancelled",
+   "default": "Preparing shipment",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "expected_arrival",
+   "label": "Estimated Arrival",
+   "fieldtype": "Date",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "dispatch_country",
+   "label": "Country of dispatch",
+   "fieldtype": "Link",
+   "options": "Country",
+   "reqd": 1,
+   "default": "China"
+  },
+  {
+   "fieldname": "tracking_section",
+   "label": "Shipment tracking",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "carrier",
+   "label": "Carrier",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "tracking_number",
+   "label": "Tracking number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "broker_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "broker",
+   "label": "Customs broker",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "dispatch_date",
+   "label": "Dispatch date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "clearance_section",
+   "label": "Customs documents",
+   "fieldtype": "Section Break",
+   "description": "Save the shipment before attaching private files."
+  },
+  {
+   "fieldname": "invoice_number",
+   "label": "Commercial invoice number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "invoice_file",
+   "label": "Commercial invoice",
+   "fieldtype": "Attach",
+   "no_copy": 1,
+   "depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "packing_file",
+   "label": "Packing Slip",
+   "fieldtype": "Attach",
+   "no_copy": 1,
+   "depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "waybill_file",
+   "label": "Transport document",
+   "fieldtype": "Attach",
+   "no_copy": 1,
+   "depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "declaration_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "declaration_number",
+   "label": "Customs declaration number",
+   "fieldtype": "Data",
+   "mandatory_depends_on": "eval:doc.clearance_status==\"Customs cleared\" || doc.clearance_status==\"Delivered\""
+  },
+  {
+   "fieldname": "clearance_date",
+   "label": "Customs release date",
+   "fieldtype": "Date",
+   "mandatory_depends_on": "eval:doc.clearance_status==\"Customs cleared\" || doc.clearance_status==\"Delivered\""
+  },
+  {
+   "fieldname": "declaration_file",
+   "label": "Customs declaration",
+   "fieldtype": "Attach",
+   "no_copy": 1,
+   "depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "notes",
+   "label": "Notes",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "costs_tab",
+   "label": "Parts and costs",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "cost_section",
+   "label": "Invoice and shared charges",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Invoice currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "exchange_rate",
+   "label": "UAH per invoice currency unit",
+   "fieldtype": "Float",
+   "reqd": 1,
+   "precision": "6",
+   "non_negative": 1,
+   "read_only_depends_on": "eval:doc.currency==\"UAH\""
+  },
+  {
+   "fieldname": "local_currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "read_only": 1,
+   "hidden": 1,
+   "default": "UAH"
+  },
+  {
+   "fieldname": "cost_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "freight",
+   "label": "Freight (UAH)",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "brokerage",
+   "label": "Broker fees (UAH)",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "other_charges",
+   "label": "Other import costs (UAH)",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "parts_section",
+   "label": "Shipment contents",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "items",
+   "label": "Shipment parts",
+   "fieldtype": "Table",
+   "options": "Customs Shipment Item",
+   "description": "Keep only shipped quantities. Check invoice prices and enter duty and import VAT per line in UAH. Open a row to add the tariff code."
+  },
+  {
+   "fieldname": "totals_section",
+   "label": "Shipment totals (UAH)",
+   "fieldtype": "Section Break",
+   "description": "Shared costs are split by invoice value. Recalculate or save to refresh totals. Stock and accounting are unchanged."
+  },
+  {
+   "fieldname": "goods_total",
+   "label": "Invoice value (UAH)",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "shared_total",
+   "label": "Shared charges",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "duty_total",
+   "label": "Import duty",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "totals_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "landed_total",
+   "label": "Cost excluding import VAT",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_total",
+   "label": "Import VAT",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cash_total",
+   "label": "Total including import VAT",
+   "fieldtype": "Currency",
+   "options": "local_currency",
+   "precision": "2",
+   "non_negative": 1,
+   "read_only": 1
+  }
+ ]
+}

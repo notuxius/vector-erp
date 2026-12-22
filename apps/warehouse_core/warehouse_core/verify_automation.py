@@ -11,7 +11,7 @@ from werkzeug.wrappers import Request
 from warehouse_core import agent_access, commerce, material_planning, messaging, order_profitability, payment_evidence, prom
 from warehouse_core.commerce_csv import COLUMNS
 from warehouse_core.demo import COMPANY, CUSTOMER, MAIN, SECONDARY
-from warehouse_core.verify_packing import _expect_failure
+from warehouse_core.verify_packing import _enable_test_reservations, _expect_failure
 
 
 def run():
@@ -25,7 +25,7 @@ def run():
         frappe.db.set_single_value("Automation Settings", "enable_commerce", 1)
         frappe.db.set_single_value("Automation Settings", "enable_agents", 1)
         frappe.db.set_single_value("Automation Settings", "material_planning", "Suggest")
-        frappe.db.set_single_value("Stock Settings", "enable_stock_reservation", 1)
+        _enable_test_reservations()
         price_list = frappe.get_doc({"doctype": "Price List", "price_list_name": token, "currency": "UAH",
                                      "enabled": 1, "selling": 1}).insert()
         item = _item(token)

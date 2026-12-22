@@ -33,12 +33,13 @@ SECTION_ICONS = {
     "Відправлення та контроль": "truck",
     "Звіти операцій": "sheet",
     "Automation": "settings",
+    "Customs": "truck",
 }
 
 
 def apply():
-    _apply_sidebar("Stock", SECTIONS)
     _apply_sidebar("Setup", ADMINISTRATION_SECTIONS)
+    _apply_sidebar("Buying", (("Customs", "DocType", (("Customs shipments", "Customs Shipment"),)),))
 
     # Retire the old entry, retaining its layout and all business records. The
     # code_only_modules hook makes bare document/report routes resolve to Stock.
@@ -48,12 +49,115 @@ def apply():
         frappe.clear_cache(user=name)
 
 
+@frappe.whitelist()
+def site_layer(module: str):
+    """Keep shared labels in their original language when a manager saves a reorder."""
+    from frappe.desk.doctype.custom_sidebar.custom_sidebar import get_customization, get_site_sidebar_layer
+    from frappe.desk.doctype.sidebar.sidebar import item_key
+
+    rows = get_site_sidebar_layer(module)  # Enforces Workspace Manager.
+    site = get_customization(module, None)
+    if site:
+        labels = {item_key(row): row.label for row in site.sidebar_items if row.added}
+        for row in rows:
+            if row["key"] in labels:
+                row["source_label"] = labels[row["key"]]
+    return rows
+
+
+def install_daily_sidebars():
+    """Seed once on installation or upgrade. Subsequent migrations respect sidebar edits."""
+    _apply_sidebar("Stock", SECTIONS)
+    _apply_sidebar("Selling", ())
+
+
+def _compact_daily(sidebar):
+    from frappe.desk.doctype.sidebar.sidebar import item_key
+
+    # Only convert the original Vector layout. Keep site-authored arrangements intact.
+    base = frappe.get_doc("Sidebar", sidebar.module).items
+    shipped = {item_key(row): row for row in base}
+    rows = sidebar.sidebar_items
+    refs = [row for row in rows if not row.added]
+    keys = [item_key(row) for row in refs]
+    if (keys != [key for key in shipped if key in keys]
+            or any(row.label or row.icon or row.hidden or row.child != shipped[item_key(row)].child for row in refs)):
+        return False
+    headings = {label for label, _, _ in SECTIONS}
+    targets = {target for _, _, entries in SECTIONS for _, target in entries}
+    if any(row.added and (row.hidden or (row.label not in headings and row.link_to not in targets))
+           for row in rows):
+        return False
+
+    # A newer app version may also supply links the old site layer never named.
+    seen = {item_key(row) for row in rows}
+    for key, row in shipped.items():
+        if key not in seen:
+            sidebar.append("sidebar_items", _reference(row))
+    for row in list(rows):
+        if row.type == "Section Break":
+            if row.added:
+                rows.remove(row)
+            else:
+                row.hidden = 1
+        else:
+            row.child = 1
+
+    primary = []
+
+    def promote(kind, target, label, icon):
+        row = next(row for row in rows if row.link_type == kind and row.link_to == target
+                   and not row.filters and not row.route_options)
+        row.update(dict(label=label, icon=icon, child=0))
+        primary.append(row)
+
+    if sidebar.module == "Stock":
+        promote("Workspace", "Stock", "Stock on hand", "package-search")
+        promote("DocType", "Purchase Receipt", "Receipts", "package-plus")
+        # Filters are part of Frappe's key, so Transfers and the full Stock Entry list
+        # remain independently movable, hideable and routable.
+        primary.append(sidebar.append("sidebar_items", dict(
+            type="Link", label="Transfers", icon="arrow-left-right", link_type="DocType", link_to="Stock Entry",
+            filters='[["Stock Entry","stock_entry_type","=","Material Transfer"]]', added=1)))
+        promote("Report", "Daily Dispatch List", "Dispatch", "truck")
+        frequent = ["Delivery Note", "Stock Reconciliation", "Packing Session", "Return Intake Queue",
+                    "Nova Poshta Shipment", "Item", "Warehouse", "Stock Entry", "Serial No"]
+    else:
+        promote("Workspace", "Selling", "Orders", "shopping-cart")
+        promote("DocType", "Customer", "Customers", "users")
+        promote("DocType", "Quotation", "Quotations", "file-text")
+        promote("DocType", "Delivery Note", "Delivery Notes", "truck")
+        promote("DocType", "Sales Invoice", "Invoices", "receipt")
+        frequent = ["Sales Order", "Item", "Price List", "point-of-sale"]
+
+    primary.append(sidebar.append("sidebar_items", dict(
+        type="Section Break", label="More", icon="ellipsis", collapsible=1, keep_closed=1, indent=1, added=1)))
+    primary.append(sidebar.append("sidebar_items", dict(
+        type="Link", label="Reports and charts", link_type="URL", url=f"/desk/{frappe.utils.slug(sidebar.module)}?reports=1",
+        icon="chart-no-axes-column", child=1, added=1)))
+    other = [row for row in rows if row not in primary]
+    order = {name: index for index, name in enumerate(frequent)}
+    other.sort(key=lambda row: (bool(row.hidden), order.get(row.link_to, len(order))))
+    sidebar.set("sidebar_items", primary + other)
+    return True
+
+
+def _reference(row):
+    from frappe.desk.doctype.sidebar.sidebar import LINKED_IDENTITY_FIELDS, item_key
+
+    return {**{field: row.get(field) for field in LINKED_IDENTITY_FIELDS},
+            "key": item_key(row), "child": row.child, "added": 0}
+
+
 def _apply_sidebar(module, sections):
     from frappe.desk.doctype.custom_sidebar.custom_sidebar import get_customization
     from frappe.desk.doctype.sidebar.sidebar import item_key
 
     existing = get_customization(module, None)
     if existing:
+        if module in ("Stock", "Selling") and any(
+                row.url == f"/desk/{frappe.utils.slug(module)}?reports=1" for row in existing.sidebar_items):
+            return
         sidebar = frappe.get_doc("Custom Sidebar", existing.name)
     else:
         sidebar = frappe.new_doc("Custom Sidebar")
@@ -61,10 +165,7 @@ def _apply_sidebar(module, sections):
         # References preserve the shipped order and inherit future label changes.
         # Copying whole base rows would freeze upstream labels and destinations.
         for row in frappe.get_doc("Sidebar", module).items:
-            sidebar.append("sidebar_items", {
-                **{key: row.get(key) for key in ("type", "link_type", "link_to", "url", "child")},
-                "key": item_key(row), "added": 0,
-            })
+            sidebar.append("sidebar_items", _reference(row))
     changed = sidebar.is_new()
     # The shared homepage lives above individual modules. Retire only our old link.
     for row in list(sidebar.sidebar_items):
@@ -100,28 +201,8 @@ def _apply_sidebar(module, sections):
                     if seen[key].get(field) != row[field]:
                         seen[key].set(field, row[field])
                         changed = True
-        # New links must be inserted inside their section, not after the last
-        # existing section. Limit placement repair to these newly shipped links.
-        for title, target in entries:
-            if target not in {"Machine Assembly Installation", "Expected Production"}:
-                continue
-            current = next((item for item in sidebar.sidebar_items if item.link_to == target and item.added), None)
-            if not current:
-                continue
-            parent_label = None
-            for item in sidebar.sidebar_items:
-                if item.type == "Section Break":
-                    parent_label = item.label
-                if item == current:
-                    break
-            if parent_label != label:
-                sidebar.sidebar_items.remove(current)
-                heading_index = next(index for index, item in enumerate(sidebar.sidebar_items)
-                                     if item.type == "Section Break" and item.label == label)
-                insert_at = next((index for index in range(heading_index + 1, len(sidebar.sidebar_items))
-                                  if sidebar.sidebar_items[index].type == "Section Break"), len(sidebar.sidebar_items))
-                sidebar.sidebar_items.insert(insert_at, current)
-                changed = True
+    if module in ("Stock", "Selling") and _compact_daily(sidebar):
+        changed = True
     if module == "Setup":
         knowledge = next(row for row in sidebar.sidebar_items if row.link_to == "knowledge-base")
         support = next(row for row in sidebar.sidebar_items if row.link_to == "support-tickets")
@@ -155,9 +236,11 @@ def verify():
         frappe.set_user("Administrator")
         before = snapshot()
         apply()
-        first = {module: get_customization(module, None).as_dict() for module in ("Stock", "Setup")}
+        modules = ("Stock", "Selling", "Setup", "Buying")
+        first = {module: get_customization(module, None).as_dict() for module in modules}
+        install_daily_sidebars()
         apply()
-        second_by_module = {module: get_customization(module, None).as_dict() for module in ("Stock", "Setup")}
+        second_by_module = {module: get_customization(module, None).as_dict() for module in modules}
         second = second_by_module["Stock"]
         assert first == second_by_module, "Navigation migration is not idempotent"
         assert snapshot() == before, "Navigation changed business data or role assignments"
@@ -166,18 +249,16 @@ def verify():
             assert len(keys) == len(set(keys)), f"Duplicate sidebar rows in {module}"
         admin_links = [row.link_to for row in second_by_module["Setup"].sidebar_items]
         assert admin_links.index("support-tickets") == admin_links.index("knowledge-base") + 1
-        section = None
-        for row in second.sidebar_items:
-            if row.type == "Section Break":
-                section = row.label
-            if row.link_to == "Machine Assembly Installation":
-                assert section == "Відправлення та контроль", "Installation link is outside its section"
-            if row.link_to == "Expected Production":
-                assert section == "Звіти операцій", "Production report is outside its section"
+        visible = [row for row in second.sidebar_items if not row.hidden]
+        assert [row.label for row in visible[:6]] == [
+            "Stock on hand", "Receipts", "Transfers", "Dispatch", "More", "Reports and charts"]
+        assert all(row.child for row in visible[5:])
+        assert len([row for row in visible if row.link_to == "Stock Entry"]) == 2
         sidebars = get_module_sidebars()
         assert "Warehouse Core" not in sidebars, "Separate operations shell is still visible"
         assert sidebars["Stock"]["app"] == "erpnext"
         canonical, _ = build_canonical_shells(sidebars, build_entity_module_map(sidebars), DeskViews())
+        assert canonical["DocType"]["Customs Shipment"] == "Buying"
         for _, kind, entries in SECTIONS:
             for _, target in entries:
                 assert any(row.get("link_to") == target for row in sidebars["Stock"]["items"]), target

@@ -426,7 +426,7 @@ All DocTypes,Все докторанты
 All Entries,Все входы
 All Results,Все результаты
 All Stock Ledger Entries and Serial and Batch Bundles of the selected vouchers will be cancelled and reposting will be queued. Continue?,"Все входы на акции и серийные и бач-бандлы выбранных кошельков будут отменены, а восстановление будет отменено."
-All Warehouses - MTech,Все магазины - MTech
+All Warehouses - MTech,Все склады - MTech
 All available columns added.,Добавлено все доступные колонны.
 All billable time invoiced,Все расчетные часы вводится
 All items have already been delivered,Все предметы уже доставлены
@@ -1669,7 +1669,7 @@ Finish {0} to finish this step.,Окончание {0} Завершить это
 Finished 1 day after plan,Завершился 1 день по плану
 Finished 1 day ahead of plan,Завершился 1 день заранее
 Finished Good Quantity Exceeded,Завершилось хорошее количество
-Finished Goods - MTech,Оконченные товары - MTech
+Finished Goods - MTech,Готовая продукция - MTech
 Finished on plan,Завершился по плану
 Finished {0},Завершился {0}
 Finished {0} days after plan,Завершился {0} День после плана
@@ -1814,7 +1814,7 @@ Good evening,Добрый вечер
 Good morning,Доброе утро
 "Good morning, {0}","Доброе утро, {0}"
 Good response,Хороший ответ
-Goods In Transit - MTech,Транзитные товары - MTech
+Goods In Transit - MTech,Товары в пути - MTech
 Goods Received,"Продукты, полученные"
 Google Sheet,Google Sheet
 Granted,Грантирован
@@ -4175,7 +4175,7 @@ Stops on expenses,Остановить расходы
 Stops on orders,Задержка на заказы
 Stops on requests,Задержка на запросах
 Stops on total spend,Задержка на общих расходах
-Stores - MTech,Торговля - MTech
+Stores - MTech,Склад - MTech
 Strength:,Силость →
 Strikethrough,Строгое
 String,Стрельба
@@ -5003,7 +5003,7 @@ With image,С изображением
 With indicator,С индикатором
 With their own key,С собственным ключом
 Within estimate,Внутри оценки
-Work In Progress - MTech,Работа в прогрессе - MTech
+Work In Progress - MTech,Склад незавершённого производства - MTech
 Work Order status cannot be set to {0},Статус трудового порядка не может быть установлен {0}
 Work Order {0} is already Closed,Рабочий порядок {0} уже закрыт
 Work Orders are made larger to cover their BOM's % Process Loss,"Рабочие заказы увеличиваются, чтобы покрыть % потери процесса BOM"

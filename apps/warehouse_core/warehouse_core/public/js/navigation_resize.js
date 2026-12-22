@@ -136,11 +136,13 @@
         const copy = observedSidebar.cloneNode(true);
         copy.removeAttribute("id");
         copy.querySelectorAll("[id]").forEach(element => element.removeAttribute("id"));
-        copy.querySelectorAll(".nested-container.hidden").forEach(element => element.classList.remove("hidden"));
+        // Rarely used report names under More should not widen the everyday Stock menu.
+        const stock = copy.dataset.title === "Stock";
+        if (!stock) copy.querySelectorAll(".nested-container.hidden").forEach(element => element.classList.remove("hidden"));
         shell.append(copy);
         document.body.append(shell);
         try {
-            let widest = panels.sidebar.min;
+            let widest = stock ? 208 : panels.sidebar.min;
             const width = copy.getBoundingClientRect().width;
             for (const label of copy.querySelectorAll(".sidebar-item-label, .header-title")) {
                 if (!label.getClientRects().length) continue;
@@ -179,7 +181,8 @@
         if (sidebar && sidebar !== observedSidebar) {
             sidebarObserver.disconnect();
             observedSidebar = sidebar;
-            sidebarObserver.observe(sidebar, { childList: true, subtree: true, characterData: true });
+            sidebarObserver.observe(sidebar, { childList: true, subtree: true, characterData: true,
+                attributeFilter: ["data-state"] });
             scheduleMeasurement();
         }
 
@@ -263,24 +266,126 @@
     }
 
     function setupSidebarEditor() {
-        const prototype = frappe.ui.SidebarManager?.prototype;
-        const original = prototype?.extra_actions;
-        if (!original || original.vectorNavigationWidth) return;
-        prototype.extra_actions = function (...args) {
-            return {
-                ...original.apply(this, args),
-                fields: [
-                    { fieldtype: "HTML", fieldname: "vector_sidebar_width" },
-                    { fieldtype: "HTML", fieldname: "picker" },
-                ],
-            };
-        };
-        prototype.extra_actions.vectorNavigationWidth = true;
-        const make = prototype.make;
-        prototype.make = function (...args) {
-            const result = make.apply(this, args);
-            addSidebarWidthControls(this.dialog);
-            return result;
+        const Manager = frappe.ui.SidebarManager;
+        if (!Manager || Manager.vectorSidebar) return;
+        const allowed = frappe.vector_module_link_allowed || (() => true);
+        frappe.ui.SidebarManager = class extends Manager {
+            static vectorSidebar = true;
+
+            extra_actions() {
+                return {
+                    ...super.extra_actions(),
+                    fields: [
+                        { fieldtype: "HTML", fieldname: "vector_sidebar_width" },
+                        { fieldtype: "HTML", fieldname: "picker" },
+                    ],
+                };
+            }
+
+            make() {
+                super.make();
+                addSidebarWidthControls(this.dialog);
+            }
+
+            mount_layer_switch() {
+                // Open on what this person sees, even for workspace managers.
+                this.layer = "user";
+                super.mount_layer_switch();
+            }
+
+            prepare() {
+                super.prepare();
+                // Capture the rendered module before opening the dialog refreshes Desk.
+                this.live = new Map(frappe.app.sidebar.items.flatMap(item => [item, ...(item.items || [])])
+                    .filter(item => item.wrapper).map(({item}) => [item.key, item.label]));
+            }
+
+            async load() {
+                this.$layer?.prop("disabled", true);
+                try {
+                    await super.load();
+                } finally {
+                    this.$layer?.prop("disabled", false);
+                }
+            }
+
+            async read() {
+                const rows = await frappe.xcall(this.layer_config.read, this.layer_args());
+                this.omitted = [];
+                this.entries = new Map();
+                this.originalLabels = new Map();
+                rows.forEach((row, index) => {
+                    if (this.layer === "user" && (!allowed(row) || (!row.hidden && !this.live.has(row.key)))) {
+                        this.omitted.push({index, row});
+                        return;
+                    }
+                    const label = this.layer === "user" && this.live.has(row.key)
+                        ? this.live.get(row.key) : frappe.vector_sidebar_label(this.shell, row);
+                    const source = row.source_label ?? row.label;
+                    const entry = {...row, label};
+                    if (label !== source) this.originalLabels.set(entry, {label, source});
+                    this.entries.set(row.key, entry);
+                });
+                const keys = this.all_keys();
+                this.arrange(keys, keys.filter(key => this.entries.get(key).hidden));
+            }
+
+            stored_row(key, hidden) {
+                const row = super.stored_row(key, hidden);
+                const original = this.originalLabels.get(this.entries.get(key));
+                if (original && row.label === original.label) row.label = original.source;
+                return row;
+            }
+
+            arranged_rows(serialize) {
+                const rows = super.arranged_rows(serialize);
+                // Frappe replaces the entire layer. Preserve entries temporarily
+                // excluded by module preferences, including previous overrides.
+                for (const {index, row} of this.omitted) rows.splice(index, 0, row);
+                return rows;
+            }
+
+            render_panes() {
+                // Use the panel's nesting and skip headings without visible children.
+                const copy = {sidebar_items: super.selection.map(key => ({...this.entries.get(key)}))};
+                frappe.ui.Sidebar.prototype.nest_section_items.call(copy);
+                this.parents = new Map();
+                this.previewKeys = [];
+                for (const row of copy.sidebar_items) {
+                    if (row.type === "Section Break" && !row.nested_items.length) continue;
+                    this.previewKeys.push(row.key);
+                    for (const child of row.nested_items) {
+                        this.parents.set(child.key, row);
+                        this.previewKeys.push(child.key);
+                    }
+                }
+                super.render_panes();
+            }
+
+            get selection() {
+                return this.previewKeys;
+            }
+
+            item_classes(key) {
+                return this.parents.has(key) ? "ws-item-child" : "";
+            }
+
+            entry_icon(row) {
+                if (!this.draws_an_icon(row) || this.parents.get(row.key)?.indent) return "";
+                return frappe.utils.icon(row.icon || "list", "sm", "", "", "current-color", true);
+            }
+
+            apply(payload) {
+                // The response contains every unfiltered module and no Dashboard.
+                // Replace only the edited shell, keeping the other boot customizations.
+                const updated = payload.module_sidebars?.[this.shell];
+                if (!updated) return window.location.reload();
+                const current = frappe.boot.module_sidebars;
+                updated.items = updated.items.filter(allowed);
+                for (const row of updated.items) row.label = frappe.vector_sidebar_label(this.shell, row);
+                updated.label = current[this.shell].label;
+                super.apply({...payload, module_sidebars: {...current, [this.shell]: updated}});
+            }
         };
     }
 

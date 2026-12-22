@@ -1321,6 +1321,7 @@ AB-,AB-
 ACC-PINV-.YYYY.-,ACC-PINV-.YYYY.-
 AI API Key,Ключ API ШІ
 AI Agents,Агенти
+AI Assistant,ШІ-помічниця
 AI Settings,Налаштування ШІ
 AI session does not belong to this page,Цей розділ не належить до цієї сторінки
 AI session not found,Сеанс не знайдено
@@ -2100,12 +2101,16 @@ All knowledge bases,Усі бази знань
 All linked Sales Orders must be subcontracted.,Усі пов’язані замовлення на продаж мають бути субпідрядними.
 All milestones met,Мільйони зустрічаються
 All parts are mapped to items,Всі частини переміщені на елементи
+All parts on this order are already assigned to customs shipments.,Усі деталі із цього замовлення вже розподілено між імпортними поставками.
 All picked items have already been transferred against this Pick List,Усі відібрані позиції вже переміщено за цим листом відбору
 "All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""","Усі можливі стани і ролі робочого процесу. Значення docstatus: 0 — «збережено», 1 — «проведено», 2 — «скасовано»"
 All quantities of Item {0} in {1} are already linked to Assets.,Усі обсяги предметів {0} в {1} Вони вже пов'язані з активами.
 All raw materials are already mapped to finished goods,Усю сировину вже зіставлено з готовою продукцією
 "All required items have already been transferred, requested or picked.","Усі потрібні позиції вже переміщено, запитано або відібрано."
+All required parts have been issued.,Усі потрібні деталі вже видано.
 All set! Opening your workspace,Усе готово! Відкриваємо ваш робочий простір
+All statuses,Усі статуси
+All stock,Усі залишки
 All tasks completed,Всі завдання завершені
 All tasks were cancelled,Всі завдання були скасовані
 All the Comments and Emails will be copied from one document to another newly created document(Lead -> Opportunity -> Quotation) throughout the CRM documents.,Усі коментарі та листи копіюватимуться з документа в новостворений (Лід → Можливість → Пропозиція) по всьому ланцюжку CRM.
@@ -2670,6 +2675,8 @@ Asks before changing anything.,Запитує підтвердження пер�
 Asks before edits and commands.,Запитує підтвердження перед змінами та командами.
 Assemblies {0} and {1} are mapped to item {2} but have different raw materials.,Асамблеї {0} і {1} Застосовується на елементі {2} У них є різні сировини.
 Assembly Items,Номенклатури збірки
+Assembly complete by {0},Завершення складання до {0}
+Assembly time estimate,Оцінка часу складання
 Asset,Актив
 Asset Account,Рахунок активів
 Asset Activity,Дія з активом
@@ -2816,12 +2823,16 @@ Assignment for {0} {1},Призначення для {0} {1}
 Assignment of {0} removed by {1},Призначення {0} знято користувачем {1}
 Assignments,Призначення
 Associate,Спеціаліст
+Assumed date for all undated shortages,Коли будуть усі деталі без дати надходження
+Assumed {0},Орієнтовно {0}
+Assumes the team can split the work and start when all parts are ready. Uses visible orders only. No stock or time is reserved.,"Розрахунок передбачає, що бригада розділить роботу порівну й почне її за наявності всіх деталей. Враховано лише доступні вам замовлення. Запаси й час не резервуються."
 Async items (loading state),Async елементи (статус завантаження)
 Async options (server search),Async опції (пошук сервера)
 Asynchronous,Асинхронний
 At Row #{0}: The picked quantity {1} for the item {2} is greater than available stock {3} for the batch {4} in the warehouse {5}. Please restock the item.,"У рядку #{0}: Відібрана кількість {1} номенклатури {2} більша за наявний запас {3} партії {4} на складі {5}. Будь ласка, поповніть запас."
 At Row #{0}: The picked quantity {1} for the item {2} is greater than available stock {3} in the warehouse {4}.,У рядку #{0}: Відібрана кількість {1} номенклатури {2} більша за наявний запас {3} на складі {4}.
 At Row {0}: In Serial and Batch Bundle {1} must have docstatus as 1 and not 0,"У рядку {0}: набір серійних номерів і партій {1} має мати docstatus 1, а не 0"
+At customs,На митниці
 At least one account with exchange gain or loss is required,Потрібен щонайменше один рахунок курсових різниць
 At least one asset has to be selected.,Потрібно вибрати принаймні один актив.
 At least one assignee is required,Потрібен принаймні один виконавець
@@ -3071,6 +3082,7 @@ Available to All Agents,Доступно всім агентам
 Available to Return,Доступно для повернення
 Available to all agents,Доступно всім агентам
 Available to all users,Доступно всім користувачам
+Available workers,Доступно працівників
 Available {0},Доступно {0}
 Available-for-use Date should be after purchase date,Дата готовності до використання має бути пізнішою за дату придбання
 Average,Середнє
@@ -3365,6 +3377,7 @@ Based On Value,Значення для умови
 Based on,На основі
 Based on Field,На основі поля
 Based on Permissions For User,На основі дозволів для користувача
+Based on remaining operations. Adjust for setup or machine time.,За незавершеними операціями. За потреби врахуйте налагодження та час роботи верстата.
 "Based on the above entries, the balance amount (debit or credit) will be set for the last row to balance the journal entry.","За наведеними записами в останньому рядку буде проставлено суму (дебет або кредит), щоб збалансувати запис журналу."
 "Based on your HR Policy, select your leave allocation period's end date",Відповідно до вашої кадрової політики виберіть дату завершення періоду нарахування відпусток
 "Based on your HR Policy, select your leave allocation period's start date",Відповідно до вашої кадрової політики виберіть початкову дату періоду нарахування відпусток
@@ -3438,6 +3451,7 @@ Begin typing for results.,Почніть вводити для пошуку.
 Beginner,Початковий рівень
 Beginning of the current subscription period,Початок поточного періоду підписки
 Beginning with,Починається з
+Behind schedule,Пізніше запланованого
 Below Subscription Plans are of different currency to the party default billing currency/Company currency: {0},"Наведені нижче плани підписки мають валюту, відмінну від валюти виставлення рахунків контрагента за замовчуванням / валюти організації: {0}"
 Below is a list of all accounting entries posted against the bank account {0} between {1} and {2}.,Нижче — усі бухгалтерські записи за банківським рахунком {0} за період з {1} по {2}.
 Below is a list of all bank transactions imported in the system for the bank account {0} between {1} and {2}.,"Нижче — усі банківські операції, імпортовані для рахунку {0} за період з {1} по {2}."
@@ -3605,6 +3619,7 @@ Bring every entry back onto the dock.,Повернути всі елементи
 Bring in a bank statement to match its lines against your books.,Завантаження банківської виписки для звіряння з обліком.
 Bring in your chart of accounts from a spreadsheet.,Імпорт плану рахунків з електронної таблиці.
 Broadcasting,Телерадіомовлення
+Broker fees (UAH),Послуги брокера (грн)
 Brokerage,Брокерські послуги
 Browse BOM,Переглянути специфікацію
 Browse all,Browse всі
@@ -3851,6 +3866,7 @@ Cancel and amend this direct cost to record a correction.,"Скасуйте та
 Cancel or delete the deferred revenue entries for Sales Invoice {0} before cancelling this credit note.,"Відмінити або видалити відкладені доходи за рахунок продажів {0} Перед тим, як скасувати цю кредитну ноту."
 Cancel task {0}?,Звільнення завдання {0}?
 Cancel the Process Period Closing Voucher document to stop processing,Відмінити процес Период закриття Документ Кубок для припинення обробки
+Cancel the active customs shipments before cancelling this purchase order.,"Перш ніж скасувати замовлення постачальнику, скасуйте пов’язані з ним активні імпортні поставки."
 Cancel the loyalty returns before cancelling the original sale.,"Спочатку скасуйте повернення з бонусами, потім скасуйте початковий продаж."
 Cancel the referencing document first,"Перш за все, скасуйте референтний документ"
 Cancel {0} documents?,Скасувати документи ({0})?,Title of confirmation dialog
@@ -4238,6 +4254,7 @@ Check row {0} for account {1}: Party Type is only allowed for Receivable or Paya
 Check row {0} for account {1}: Party is only allowed if Party Type is set,"Перевірте рядок {0} для рахунку {1}: контрагент дозволений, лише якщо встановлено тип контрагента"
 Check the Error Log for details.,Подробиці наведено в журналі помилок.
 Check the Error Log for more information: {0},Перегляньте журнал помилок для отримання додаткової інформації: {0}
+"Check the hours. The estimate exceeds 10,000 working days.",Перевірте кількість годин. Оцінка перевищує 10 000 робочих днів.
 "Check the link, or open one from the dashboard list.","Перевірте посилання, або відкрийте один з списку панелей."
 Check this if the Update Value is a formula or expression (e.g. doc.amount * 2). Leave unchecked for plain text values.,"Позначте, якщо значення — формула або вираз (напр. doc.amount * 2). Для звичайного тексту залиште знятим."
 Check this if you don't want users to sign up for an account on your site. Users won't get desk access unless you explicitly provide it.,"Поставте цей прапорець, якщо ви не хочете, щоб користувачі реєстрували обліковий запис на вашому сайті. Користувачі не отримають доступ до робочого місця, якщо ви прямо не надасте його."
@@ -4318,6 +4335,7 @@ Choose a submitted Sales Order for this direct cost.,Виберіть прове
 Choose a submitted UAH sales invoice for payment verification.,Виберіть проведений рахунок продажу в гривні для перевірки оплати.
 Choose a submitted delivery with a valid Nova Poshta waybill and its linked UAH sales invoice.,Виберіть проведену видаткову накладну з дійсною ТТН Нової пошти та пов’язаний з нею проведений рахунок у гривнях.
 Choose a submitted delivery without a waybill.,Виберіть проведене відвантаження без ТТН.
+Choose a work order or sales order.,Виберіть виробниче замовлення або замовлення клієнта.
 Choose an active selling price list.,Виберіть активний прайс-лист продажу.
 Choose an active warehouse for this company.,Виберіть активний склад цієї компанії.
 Choose an agent,Виберіть агента
@@ -4326,6 +4344,7 @@ Choose an enabled user for scheduled imports.,Виберіть активног�
 Choose an icon,Виберіть піктограму
 Choose an import start date that is today or earlier.,Виберіть сьогоднішню або ранішу дату початку імпорту.
 Choose an open line in this packing session.,Виберіть відкриту позицію цієї сесії пакування.
+Choose an open order to estimate completion.,"Щоб оцінити строк виконання, виберіть відкрите замовлення."
 Choose an open submitted sales order.,Виберіть відкрите проведене замовлення клієнта.
 Choose an open submitted work order.,Виберіть відкрите проведене виробниче замовлення.
 Choose an original submitted Delivery Note.,Виберіть початкову проведену видаткову накладну.
@@ -4334,12 +4353,15 @@ Choose date,Вибір дати
 Choose date and time,Виберіть дату і час
 Choose dates,Вибір дати
 Choose field,Вибір поля
+Choose only available ERP modules.,Виберіть лише доступні модулі ERP.
 Choose restocking or inspection for these goods.,Виберіть повернення в наявність або направлення на огляд.
 Choose the agent,Виберіть агента
 Choose the model,Виберіть модель
 Choose time,Вибір часу
+Choose today or a later date for availability.,Виберіть сьогоднішню або пізнішу дату.
 "Choose what happens when spending goes over, and where it is checked","Виберіть, що відбувається, коли витрати проходять, і де вони перевіряються"
 Choose whether forms should be displayed in compact or full width.,Виберіть компактну або повну ширину форм.
+Choose which modules appear in your workspace. Saving reloads the page. Your access rights stay the same.,Виберіть модулі для свого робочого простору. Після збереження сторінка перезавантажиться. Ваші права доступу не зміняться.
 Choose which notification types are emailed to you. Unchecked types still show as in-app notifications.,"Виберіть, які типи сповіщень надсилати вам поштою. Невибрані все одно показуються в застосунку."
 Choose your email provider,Виберіть провайдера електронної пошти
 Chromium,Chromium
@@ -4400,6 +4422,7 @@ Clearance Date updated,Дату проходження по банку онов�
 Clearance Summary,Підсумок звіряння
 Clearance date changed from {0} to {1} via Bank Clearance Tool,Дату проходження по банку змінено з {0} на {1} через інструмент проходження платежів по банку
 Clearance date updated,Дату проходження по банку оновлено
+Clearance status,Стан митного оформлення
 Cleared,Пройшло по банку
 Clearing Demo Data...,Очищення демонстраційних даних…
 "Clearing end date, as it cannot be in the past for published pages.","Дату завершення очищено, оскільки для опублікованих сторінок вона не може бути в минулому."
@@ -4523,6 +4546,7 @@ Collapse All,Згорнути все
 Collapse all,Згорнути все
 Collapse sidebar,Згорнути бічну панель
 Collapse,Згорнути,Shrink code field.
+Collapsed sidebar,Згорнута бічна панель
 Collapsible,Згортається
 Collapsible Depends On,Згортання залежить від
 Collapsible Depends On (JS),Згортання залежить від (JS)
@@ -4584,6 +4608,8 @@ Commerce Order,Імпортоване замовлення
 Commerce Order Inbox,Черга імпортованих замовлень
 Commercial,Комерційний
 Commercial Rounding,Комерційне округлення
+Commercial invoice,Інвойс
+Commercial invoice number,Номер інвойсу
 Commission,Комісія
 Commission Rate,Ставка комісії
 Commission Rate %,"Ставка комісії, %"
@@ -5070,6 +5096,7 @@ Cost by month,Вартість за місяць
 Cost by source,Вартість за джерелом
 Cost center used for tracking purchase expenses for this item,Центр витрат для обліку витрат на закупівлю цього товару
 Cost center used for tracking sales revenue for this item,Центр витрат для обліку доходу від продажу цього товару
+Cost excluding import VAT,Собівартість без імпортного ПДВ
 Cost incurred,"витрати, що виникають"
 Cost of Delivered Items,Вартість відвантажених позицій
 Cost of Goods Sold,Собівартість реалізованих товарів
@@ -5113,10 +5140,12 @@ Could not index the attached file. Please retry.,"Не можна індексу
 Could not load groups.,Не вдалося завантажити групи.
 Could not load import file,Не вдалося завантажити файл імпорту
 Could not load options,Не можна завантажувати варіанти
+Could not load orders. Refresh to try again.,Не вдалося завантажити замовлення. Натисніть «Оновити».
 Could not load payables,Не можна завантажувати платіжні
 Could not load purchases,Не можна завантажувати покупки
 Could not load receivables,Не вдалося завантажити дебіторську заборгованість
 Could not load sales,Не вдалося завантажити дані про продажі
+Could not load stock. Refresh to try again.,Не вдалося завантажити залишки. Натисніть «Оновити».
 Could not load tasks,Не можна завантажувати завдання
 Could not load the accounts,Не можна завантажувати рахунки
 Could not load the costing,Не можна нести витрати
@@ -5151,7 +5180,9 @@ Could not retrieve information for {0}.,Не вдалося отримати і�
 Could not save feedback.,Не вдалося зберегти відгук.
 Could not save overview shortcuts in this browser.,Не вдалося зберегти ярлики огляду в цьому браузері.
 Could not save the column mapping.,Не вдалося зберегти зіставлення колонок.
+Could not save the layout in this browser.,Не вдалося зберегти макет у цьому браузері.
 Could not save the table settings.,Не вдалося зберегти налаштування таблиці.
+Could not save toolbar buttons in this browser.,Не вдалося зберегти кнопки панелі інструментів у цьому браузері.
 Could not search the attached files. Please retry.,"Не можна шукати прикріплені файли, будь ласка, відкликайте."
 Could not solve criteria score function for {0}. Make sure the formula is valid.,"Не вдалося обчислити функцію оцінки критеріїв для {0}. Переконайтеся, що формула правильна."
 Could not solve weighted score function. Make sure the formula is valid.,"Не вдалося обчислити функцію зваженої оцінки. Переконайтеся, що формула правильна."
@@ -5182,6 +5213,7 @@ Country Code Required,Потрібен код країни
 Country Code in File does not match with country code set up in the system,"Код країни у файлі не збігається з кодом країни, встановленим у системі"
 Country Name,Назва країни
 Country of Origin,Країна походження
+Country of dispatch,Країна відправлення
 County,Округ
 Coupon Code,Код купона
 Coupon Code Based,На основі коду купона
@@ -5707,7 +5739,18 @@ Customize Quick Filters,Налаштувати швидкі фільтри,Custo
 "Customize properties, naming, fields and more for standard doctypes","Налаштовуйте властивості, нумерацію, поля та інше для стандартних типів документів"
 Customize,Налаштувати,Button in list view menu
 Customized since,Налаштовано після
+Customs,Митниця
+Customs Shipment,Імпортна поставка
+Customs Shipment Item,Позиція імпортної поставки
 Customs Tariff Number,Код митного тарифу
+Customs broker,Митний брокер
+Customs cleared,Митне оформлення завершено
+Customs declaration,Митна декларація
+Customs declaration number,Номер митної декларації
+Customs documents,Документи для митниці
+Customs hold,Затримано на митниці
+Customs release date,Дата випуску товарів митницею
+Customs shipments,Імпортні поставки
 Cut,Вирізати
 Cyan,Блакитний
 Cycle/Second,Цикл/секунда
@@ -5787,6 +5830,7 @@ Date after which this security.txt should be considered stale. Expires timestamp
 Date and Number Format,Формат дати та чисел
 Date format,Формат дати
 Date must be between {0} and {1},Дата має бути між {0} і {1}
+Date needed,Уточніть дату
 Date of Birth,Дата народження
 Date of Birth cannot be greater than today.,Дата народження не може бути пізнішою за сьогодні.
 Date of Commencement,Дата початку діяльності
@@ -5993,6 +6037,8 @@ Default Workspace,Робочий простір за замовчуванням
 Default Workstation,Робочий центр за замовчуванням
 Default account will be automatically updated in POS Invoice when this mode is selected.,"Коли вибрано цей спосіб оплати, рахунок за замовчуванням автоматично підставлятиметься в рахунок-фактуру POS."
 Default display currency,Валюта відображення за замовчуванням
+Default filters removed.,Фільтри за замовчуванням скасовано.
+Default filters saved for this page.,Фільтри за замовчуванням для цієї сторінки збережено.
 Default price list for buying or selling this item,Прайс-лист за замовчуванням для закупівлі або продажу цього товару
 Default print format used when generating a Proforma Invoice PDF.,"Формат друку за замовчуванням, що використовується під час створення PDF рахунку-проформи."
 Default removed,Стандартне значення видалено
@@ -6098,6 +6144,7 @@ Delete skill?,Видалити навичку?
 Delete snippet,Видалити фрагмент
 Delete tab,Видалити вкладку,Button text
 Delete the <b>{0}</b> workspace? This cannot be undone.,Видалити робочий простір <b>{0}</b>? Цю дію неможливо скасувати.
+Delete the saved filters “{0}”?,Видалити збережені фільтри «{0}»?
 Delete the snippet '{0}'?,Видалити фрагмент «{0}»?
 Delete this provider?,Видалити цього постачальника?
 Delete this record to allow sending to this email address,"Видаліть цей запис, щоб дозволити надсилання на цю адресу електронної пошти"
@@ -6105,6 +6152,7 @@ Delete this user permission?,Видалити цей дозвіл користу
 Delete this version,Видалити цю версію
 Delete this {0}?,Видалити {0}?
 Delete workspace?,Видалити робочу область?
+Delete {0},Видалити «{0}»
 Delete {0} item permanently?,Видалити {0} елемент назавжди?,Title of confirmation dialog
 Delete {0} items permanently?,Видалити елементи ({0}) назавжди?,Title of confirmation dialog
 Delete {0} rows,Видалити рядків: {0}
@@ -6468,6 +6516,7 @@ Dispatch Notification,Повідомлення про відправлення
 Dispatch Notification Attachment,Вкладення сповіщення про відправлення
 Dispatch Notification Template,Шаблон сповіщення про відправлення
 Dispatch Settings,Налаштування відправлення
+Dispatch date,Дата відправлення
 Dispatched,Відправлено
 Display,Відображення
 Display & Data Formatting,Відображення і формат даних
@@ -6743,6 +6792,7 @@ Drag to add state,"Перетягніть, щоб додати стан"
 Drag to change corner radius,Перетягніть для зміни радіуса кутів
 Drag to change {0} {1},Перетягніть для зміни {0} {1}
 Drag to reorder,"Перетягніть, щоб змінити порядок"
+Drag to reorder or use Alt + arrow keys,Змініть порядок перетягуванням або клавішами Alt і стрілками
 "Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames it.","Перетягуйте для зміни порядку або розміщення під розділом. Піктограма ока приховує елемент, олівця — перейменовує."
 "Drag to reorder, and under a section to put an entry in it. The eye takes an entry off the sidebar; the pencil renames one and says how a section draws.","Перетягуйте для зміни порядку або розміщення під розділом. Піктограма ока приховує елемент, олівця — змінює назву та вигляд розділу."
 Drag to reorder. The eye takes an entry off the dock.,Перетягуйте для зміни порядку. Піктограма ока приховує елемент панелі.
@@ -6861,6 +6911,7 @@ EAN-13,EAN-13
 EAN-8,EAN-8
 EMU Of Charge,Абкулон (EMU заряду)
 EMU of current,Одиниця струму СГСМ
+ERP Modules,Модулі ERP
 ERP відхилила звернення.,ERP відхилила звернення.
 ERPNext,Вектор ERP
 ERPNext Integrations,Інтеграції Вектор ERP
@@ -6876,6 +6927,7 @@ Each operation makes an item that a later operation can use. The last operation 
 "Each operation produces its own output item and puts it in stock, for example Cut Sheet, then Painted Sheet, then the final Box.","Кожна операція виробляє свій власний вихідний елемент і ставить його в запас, наприклад, Cut Sheet, потім Painted Sheet, потім кінцевий ящик."
 Each relationship needs an alias and relationship name,Для кожного зв’язку потрібні псевдонім і назва
 Each row maps a field on a Single (Settings) doctype to surface for this doctype.,"Кожен рядок визначає поле одиничного документа налаштувань, доступне для цього типу документа."
+Each shipment row must match a different line of the purchase order.,Кожна позиція поставки має відповідати окремому рядку замовлення постачальнику.
 Earlier Requests,Ранні вимоги
 Earliest,Найраніше
 Earliest Age,Найбільша давність
@@ -6935,6 +6987,7 @@ Edit in the visual builder.,Редагуйте у візуальному кон�
 Edit layout,Редагувати макет
 Edit mode,Режим редагування
 Edit model,Редагувати модель
+Edit page layout,Редагувати макет сторінки
 Edit preset,Редагувати набір налаштувань
 Edit provider,Редагувати постачальника
 Edit row,Редагувати рядок
@@ -7310,22 +7363,28 @@ Enter Value,Введіть значення
 Enter Value,Введіть значення,Title of prompt dialog
 Enter Visit Details,Введіть дані візиту
 Enter a correction reason of up to 500 characters.,Вкажіть причину виправлення довжиною до 500 символів.
+Enter a date for missing parts to see the finish date.,"Щоб дізнатися дату завершення, укажіть дату надходження відсутніх деталей."
 Enter a direct cost greater than zero.,Уведіть суму прямої витрати більшу за нуль.
+Enter a filter name.,Введіть назву фільтра.
 Enter a loyalty earning rate greater than 0 and up to 100 percent.,Вкажіть відсоток нарахування бонусів понад 0 і до 100 включно.
 Enter a name for Routing.,Введіть назву маршруту.
 "Enter a name for the Operation, for example, Cutting.","Введіть назву операції, напр. «Різання»."
 Enter a name for this Holiday List.,Введіть назву цього календаря святкових днів.
 Enter a name for this {0},Введіть назву для {0}
 Enter a packing quantity within the outstanding quantity.,Укажіть кількість для пакування в межах залишку до відвантаження.
+Enter a positive exchange rate to UAH.,"Укажіть курс до гривні, більший за нуль."
+Enter a positive quantity or remove the part from this shipment.,"Укажіть кількість, більшу за нуль, або вилучіть деталь із поставки."
 Enter a supplier's bill,Уведіть рахунок постачальника
 Enter a valid monobank invoice ID.,Уведіть дійсний ідентифікатор рахунка monobank.
 Enter a valid record reference.,Укажіть дійсне посилання на запис.
 Enter a value.,Введіть цінність
+Enter a whole number of workers above zero and up to 24 hours per person per day.,Укажіть цілу кількість працівників від 1 та понад 0 і до 24 годин на день для кожного.
 Enter amount to be redeemed.,Введіть суму для обміну балів.
 "Enter an Item Code, the name will be auto-filled the same as Item Code on clicking inside the Item Name field.",Введіть код товару. Після клацання в полі «Назва товару» код буде автоматично підставлено як назву.
 Enter an amount above zero.,Введіть суму вище нуля.
 Enter an amount for each of the {0} periods,Введіть суму за кожну з {0} періоди
 Enter an invoice or payout reference for this cost.,Уведіть номер рахунка або виплати для цієї витрати.
+Enter an invoice value to allocate shared charges.,"Щоб розподілити спільні витрати, вкажіть вартість за інвойсом."
 Enter callback URL,Введіть URL зворотного виклику
 Enter customer's email,Введіть електронну адресу клієнта
 Enter customer's phone number,Введіть номер телефону клієнта
@@ -7338,6 +7397,7 @@ Enter expressions that will be evaluated when the card is displayed. For example
 Enter folder name,Введіть назву папки
 "Enter it here, not in the chat",Введіть тут
 "Enter list of Options, each on a new line.","Введіть перелік варіантів, кожен з нового рядка."
+Enter non-negative quantities and costs.,Кількість і витрати не можуть бути від’ємними.
 "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)","Введіть тут статичні параметри URL-адреси (наприклад, sender=ERPNext, username=ERPNext, password=1234 тощо)"
 Enter the Bank Guarantee Number before submitting.,Вкажіть номер банківської гарантії перед проведенням.
 Enter the Incoming Rate (Costing) in the {0} Item table.,Введіть наступну ставку (костинг) в {0} Стаття таблиці.
@@ -7349,6 +7409,7 @@ Enter the Item Code that this customer uses at their end. This will be shown in 
  Далі задайте час операції у хвилинах, і таблиця розрахує вартість операції за погодинною ставкою і часом."
 Enter the bank statement reference used to verify the payout.,"Вкажіть номер операції з банківської виписки, за якою звірили виплату."
 Enter the closing balance you see in your bank statement for {0} as of the {1},"Введіть кінцеве сальдо, яке бачите у виписці для {0} станом на {1}",Do MMM YYYY
+Enter the declaration number and customs release date.,Укажіть номер митної декларації та дату випуску товарів митницею.
 Enter the expected payout amount and fee in UAH.,Вкажіть очікувану суму та комісію у гривнях.
 Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency).,Вкажіть ім’я поля валюти або кешоване значення (напр. Company:company:default_currency).
 Enter the monobank merchant token.,Уведіть токен продавця monobank.
@@ -7357,6 +7418,7 @@ Enter the name of the bank or lending institution before submitting.,Вкажі�
 Enter the opening stock units.,Вкажіть початковий залишок.
 Enter the quantity of the Item that will be manufactured from this Bill of Materials.,"Введіть кількість номенклатури, яку буде виготовлено за цією специфікацією."
 Enter the quantity to manufacture. Raw material Items will be fetched only when this is set.,Вкажіть кількість до виготовлення. Сировинна номенклатура підтягнеться лише після цього.
+Enter the remaining labor in person-hours.,"Укажіть, скільки людино-годин роботи залишилося."
 "Enter the server's address, starting with http:// or https://.","Введіть адресу сервера, починаючи з http:// або https://."
 Enter the stock you have today,Уведіть поточні залишки
 Enter their bill,Уведіть рахунок постачальника
@@ -7422,6 +7484,8 @@ Error: {0} is mandatory field,Помилка: {0} є обов'язковим п�
 Error,Помилка,Title of error message in web form
 Errors,Помилки
 Errors Notification,Сповіщення про помилки
+Estimate completion,Оцінити строк виконання
+Estimate orders with operation-level semi-finished goods separately.,Для замовлень із поопераційним обліком напівфабрикатів строк виконання потрібно розрахувати окремо.
 Estimate {0},Оцініть {0}
 Estimated Arrival,Очікуване прибуття
 Estimated Cost,Орієнтовна вартість
@@ -7954,6 +8018,7 @@ Filters must be a JSON object.,Фільтри повинні бути об'єк�
 "Filters must be four-value rows with string doctypes, fields, and operators.","Фільтри мають бути рядками з чотирьох значень, де тип документа, поле й оператор — рядки."
 Filters must be valid JSON.,Фільтри повинні бути дійсними JSON.
 Filters saved,Фільтри збережено
+Filters saved.,Фільтри збережено.
 "Filters will be accessible via <code>filters</code>. <br><br>Send output as <code>result = [result]</code>, or for old style <code>data = [columns], [result]</code>","Фільтри доступні через <code>filters</code>. <br><br>Поверніть результат як <code>result = [result]</code> або у старому форматі <code>data = [columns], [result]</code>"
 Filters {0},Фільтри {0}
 Filters:,Фільтри:
@@ -8355,8 +8420,10 @@ Free Item Rate,Ціна безкоштовного товару
 Free On Board,Франко-борт (FOB)
 Free item code is not selected,Код безкоштовної номенклатури не вибрано
 Free item not set in the pricing rule {0},Безкоштовну номенклатуру не вказано в правилі ціноутворення {0}
+Free stock,Вільно
 Free,Довільно,Image Cropper
 Freeze stocks older than (days),"Блокувати складські операції, старші за (днів)"
+Freight (UAH),Доставка (грн)
 Freight and Forwarding Charges,Витрати на фрахт і експедирування
 Frequency,Частота
 Frequency To Collect Progress,Частота збору прогресу
@@ -8453,6 +8520,7 @@ Full Page,На всю сторінку
 Full Width,Повна ширина
 Full and Final Statement,Остаточний розрахунок
 Full chat transcript across all runs in this conversation.,Повний чат транскриптується по всьому потоку в цьому розмові.
+Full list,Повний список
 Full name is required.,Потрібне повне ім’я.
 Full screen,Повноекранний режим
 Fully Billed,Рахунки виставлено повністю
@@ -8948,6 +9016,7 @@ Hide Weekends,Сховати вихідні
 Hide button labels,Приховати підписи кнопок
 Hide code,Приховати код
 Hide colon,Приховати двокрапку
+Hide completely,Сховати повністю
 Hide descendant records of <b>For Value</b>.,Приховати записи-нащадки значення <b>Для значення</b>.
 Hide details,Приховати деталі
 Hide files,Приховати файли
@@ -8960,6 +9029,7 @@ Hide the item quantity and rate on the printed proforma.,Приховати кі
 "Hide this item. Explicit rather than implied by the row's presence, which is what lets a user's `hidden: 0` un-hide something the site hid.","Приховати цей елемент. Явне значення дозволяє особистому параметру `hidden: 0` знову показати елемент, прихований на рівні сайту."
 Hide this line if amount is zero,"Приховувати рядок, якщо сума нульова"
 Hide timesheets,Приховати табелі
+Hide {0},Сховати {0}
 High,Високий
 Higher priority rule will be applied first,Правило з вищим пріоритетом буде застосовано першим
 "Higher the number, higher the priority","Що більше число, то вищий пріоритет."
@@ -8998,6 +9068,7 @@ Hours Spent,Витрачено годин
 Hours logged,Час підпису
 Hours on submitted timesheets,Час на підписані терміни
 Hours only: amounts need access to costing rates,Час тільки: суми потребують доступу до витрат
+Hours per worker per day,Годин на день на працівника
 Hours,Години,Duration
 Hover card (rest the pointer on an avatar),Карта Hover (повернути показник на аватарі)
 Hover me,Зверніть мене
@@ -9096,6 +9167,7 @@ Icon is not correctly configured please check the workspace sidebar to it,Пік
 Icon will appear on the button,Піктограму буде показано на кнопці
 Icon-only pills (label becomes the accessible name),Ікони-один таблетки (значення стає доступним ім'ям)
 Icons,Ікони
+Icons only,Лише значки
 Id,Ідентифікатор
 Identification of the package for the delivery (for print),Ідентифікація пакета для доставки (для друку)
 Identifying Decision Makers,"Визначення осіб, які приймають рішення"
@@ -9356,12 +9428,14 @@ Import Supplier Invoice,Імпорт рахунку-фактури постач�
 Import Type,Тип імпорту
 Import User,Користувач для імпорту
 Import Using CSV file,Імпортувати з файлу CSV
+Import VAT,Імпортний ПДВ
 Import Warnings,Попередження про імпорт
 Import Zip,Імпортувати Zip
 "Import a statement from your bank and pair each line with a payment, so your books agree with it. See [Bank Reconciliation](https://docs.frappe.io/erpnext/user/manual/en/bank-reconciliation).",Імпортуйте банківську виписку та зіставте її рядки з платежами для узгодження обліку. Довідка: [Звірка з банком](https://docs.frappe.io/erpnext/user/manual/en/bank-reconciliation).
 "Import at most 2,000 NovaPay payout rows at a time.",За один раз можна імпортувати до 2 000 рядків виплат NovaPay.
 Import completed. {0} common codes created.,Імпорт завершено. Створено загальних кодів: {0}.
 Import could not start. Please resolve the errors in the import file.,Не вдалося почати імпорт. Виправте помилки у файлі імпорту.
+Import duty,Мито
 Import failed,Помилка імпорту
 Import from Google Sheets,Імпорт з Google Таблиць
 Import in Bulk,Масовий імпорт
@@ -9492,6 +9566,7 @@ Include Timesheets in Draft Status,Включати табелі у стані �
 Include UOM,Включити одиницю виміру
 Include Web View Link in Email,Додавати посилання на веб-перегляд у лист
 Include Zero Stock Items,Включити номенклатуру з нульовим залишком
+Include any time needed for packing.,За потреби врахуйте час на пакування.
 Include filters,Включати фільтри
 Include hidden columns,Включати приховані колонки
 Include in Charts,Включати в діаграми
@@ -9503,6 +9578,7 @@ Include {0} in global search,Включити {0} до загального по
 Included Fee,Комісія включена
 Included fee is bigger than the withdrawal itself.,Включена комісія більша за саме списання.
 Included in Gross Profit,Входить до валового прибутку
+Includes remaining work on {0}.,Враховано решту робіт за замовленнями {0}.
 Including items for sub assemblies,Включно з матеріалами для складальних вузлів
 Income,Дохід
 Income Account,Рахунок доходів
@@ -10088,8 +10164,12 @@ Invoice Type,Тип рахунку-фактури
 Invoice Type Created via POS Screen,"Тип рахунку, створеного через екран POS"
 Invoice already created for all billing hours,Рахунок-фактуру вже створено за всі оплачувані години
 Invoice and Billing,Рахунки-фактури та виставлення рахунків
+Invoice and shared charges,Інвойс і спільні витрати
 Invoice can't be made for zero billing hour,Не можна створити рахунок-фактуру за нульову кількість оплачуваних годин
+Invoice currency,Валюта інвойсу
 Invoice is not blocked. Block the invoice to change the release date.,"Рахунок не заблоковано. Щоб змінити дату розблокування, заблокуйте рахунок."
+Invoice price,Ціна за інвойсом
+Invoice value (UAH),Вартість за інвойсом (грн)
 Invoiced Amount,Сума за рахунком
 Invoiced Amount (Excl. Tax),Сума рахунків без податків
 Invoiced Qty,К-сть за рахунком
@@ -10366,6 +10446,7 @@ Item is mandatory in Raw Materials table.,У таблиці сировини н�
 Item is removed since no serial / batch no selected.,"Позицію видалено, оскільки не вибрано серійний номер / партію."
 Item must be added using 'Get Items from Purchase Receipts' button,Позицію потрібно додати кнопкою «Отримати позиції з прибуткових накладних»
 Item name,Назва товару
+Item name or code,Назва або код товару
 Item operation,Операція з номенклатурою
 Item qty can not be updated as raw materials are already processed.,"Кількість позиції неможливо оновити, оскільки сировину вже оброблено."
 Item rate has been updated to zero as Allow Zero Valuation Rate is checked for item {0},"Ціну позиції оновлено до нуля, оскільки для номенклатури {0} позначено «Дозволити нульову собівартість»"
@@ -10573,11 +10654,15 @@ Keep Gravatar URLs,Залишити посилання Gravatar
 "Keep Row {0}, Skip Rest","Залишити рядок {0}, решту пропустити"
 "Keep Track of Sales Campaigns. Keep track of Leads, Quotations, Sales Order etc from Campaigns to gauge Return on Investment. ","Слідкуйте за кампаніями продаж. Слідкуйте за лідами, пропозиціями, замовленнями покупців і т.д. з кампаній, щоб оцінити повернення інвестицій."
 Keep app dock open,Залишити панель застосунків відкритою
+Keep at least one ERP module enabled.,Залиште ввімкненим хоча б один модуль ERP.
 Keep at least one item in this shipment.,Залиште принаймні одну позицію в цьому відвантаженні.
+Keep at least one part in the shipment.,Залиште в поставці хоча б одну деталь.
+Keep at least one tab visible,Залиште видимою хоча б одну вкладку
 Keep classic dashboards. You can switch later in System Settings.,Зберігайте класичні панелі. Ви можете перейти пізніше в Системні налаштування.
 Keep each memory under {0} characters — split or shorten it.,Зберігайте кожну пам'ять під {0} Характеристики — розділяти або скорочувати їх.
 Keep editing,Продовжити редагування
 Keep feedback under {0} characters.,Зберігайте feedback під {0} І персонажів
+Keep only shipped quantities. Check invoice prices and enter duty and import VAT per line in UAH. Open a row to add the tariff code.,"Залиште лише відправлені деталі й укажіть їх кількість. Перевірте ціни за інвойсом і введіть мито та імпортний ПДВ у гривнях для кожного рядка. Щоб додати код УКТ ЗЕД, відкрийте рядок."
 Keep quality in check,Контролюйте якість
 Keep scanner open after scan,Не закривати сканер після сканування
 "Keep the app dock beside the sidebar, or let it slide in from the left edge.",Закріпити панель застосунків біля бічної панелі або висувати її з лівого краю.
@@ -10784,6 +10869,7 @@ Layout Reset,Макет скинуто
 Layout and fields used by the new Kanban experience for this board.,Макет і поля нового канбану для цієї дошки.
 Layout name,Назва макета
 Layout name is required,Потрібна назва макета
+Layout saved in this browser.,Макет збережено в цьому браузері.
 "Layout will be reset to standard layout, are you sure you want to do this?",Макет буде скинуто до стандартного. Продовжити?
 Layouts you create will show up here.,Створені вами макети з’являться тут.
 Lead,Лід
@@ -11768,6 +11854,8 @@ Module {} not found,Модуль {} не знайдено
 Modules,Модулі
 Modules HTML,Модулі HTML
 Monday,Понеділок
+"Monday to Friday, excluding company holidays.","Робочі дні — з понеділка до п’ятниці, крім свят за календарем компанії."
+Monday to Friday.,Робочі дні — з понеділка до п’ятниці.
 "Money you received or paid, matched against invoices.","Отримані або сплачені кошти, зіставлені з рахунками."
 Monitor for Last 'X' days,Стежити за останні X днів
 "Monitor logs for errors, background jobs, communications, and user activity","Стежте за журналами помилок, фонових завдань, комунікацій і дій користувачів"
@@ -11808,6 +11896,7 @@ More options,Інші параметри
 More providers,Інші постачальники
 More send options,Інші параметри надсилання
 More/Less than 12 months.,Більше або менше 12 місяців.
+More,Ще,Warehouse
 Most Customers have a unique Tax ID that is fetched into selling transactions. Enable this setting if you do not want Customer Tax IDs to appear in sales transactions.,"Зазвичай податковий номер клієнта підставляється в документи продажу. Увімкніть, якщо не хочете, щоб він там з’являвся."
 Most Used,Найбільш використовувані
 Most probably your password is too long.,"Найімовірніше, ваш пароль задовгий."
@@ -11928,6 +12017,7 @@ Nanohertz,Наногерц
 Nanometer,Нанометр
 Nanosecond,Наносекунда
 Narrow down the list.,Знизити список.
+Narrow your search by item or warehouse.,Уточніть назву товару або виберіть склад.
 Natural Gas,Природний газ
 Navbar,Панель навігації
 Navbar Item,Пункт панелі навігації
@@ -12083,6 +12173,7 @@ New Workspace,Новий робочий простір
 New chat,Новий чат
 New chat in {0},Новий чат у {0}
 New credit limit is less than current outstanding amount for the customer. Credit limit has to be atleast {0},Новий кредитний ліміт менший за поточну заборгованість клієнта. Встановіть ліміт не менше {0}.
+New customs shipment,Нова імпортна поставка
 New filter,Новий фільтр
 New invoices will be generated as per schedule even if current invoices are unpaid or past due date,"Нові рахунки-фактури будуть сформовані відповідно до розкладу, навіть якщо поточні рахунки-фактури не оплачені або прострочені"
 New key for {0},Новий ключ для {0}
@@ -12097,6 +12188,7 @@ New line separated list of scope values.,"Перелік областей дос
 New login to the Administrator account,Новий вхід до облікового запису Administrator
 New notifications will show up here.,Нові повідомлення з'явиться тут.
 New opportunities coming in each week.,Нові можливості продажу за тижнями.
+New order,Нове замовлення
 New password cannot be same as old password,Новий пароль не може збігатися зі старим
 New preset,Новий набір налаштувань
 New release date should be in the future,Нова дата розблокування має бути в майбутньому.
@@ -12296,6 +12388,7 @@ No costs booked yet,Досі не забронюваних витрат
 No costs yet,Досі немає витрат
 No credit limit,Кредитний ліміт не встановлено
 No currency fields in {0},У {0} немає полів валюти
+No customs shipments yet.,Імпортних поставок ще немає.
 No dashboard named {0},Названий без прізвища {0}
 No data,Немає даних
 No data for this period,Немає даних для цього періоду
@@ -12367,6 +12460,7 @@ No matching agents,Немає агентів за запитом
 No matching apps found,Застосунків за запитом не знайдено
 No matching chats,Немає чатів за запитом
 No matching commands,Немає команд за запитом
+No matching customs shipments.,За цими умовами імпортних поставок не знайдено.
 No matching entries in the current results,У поточних результатах збігів немає
 No matching field,Відповідного поля немає
 No matching files,Немає файлів за запитом
@@ -12417,6 +12511,7 @@ No open event,Немає відкритих подій
 No open task,Немає відкритих завдань
 No open tasks,Без відкритих завдань
 No options,Немає варіантів
+No orders found.,Замовлень не знайдено.
 No other document types.,Інших типів документів немає.
 No other models from {0},Інших моделей від {0} немає
 No outstanding invoices found,Непогашених рахунків-фактур не знайдено
@@ -12488,6 +12583,7 @@ No rows with zero document count found,Рядків із нульовою кіл
 No rules found.,Правил не знайдено.
 No rules setup yet,Правил ще не налаштовано
 No sales orders from this customer yet.,Наразі немає замовлень від цього клієнта.
+No saved filters yet.,Збережених фільтрів ще немає.
 No saved layouts yet,Збережених макетів ще немає
 No search row (short lists),Немає пошукових рядків (короткі списки)
 No sections yet,Розділів ще немає
@@ -12499,6 +12595,7 @@ No skills in {0} yet.,Навичок у {0} ще немає.
 No source table selected,Вихідну таблицю не вибрано
 No stock available for this batch.,Для цієї партії немає залишку.
 No stock ledger entries were created. Please set the quantity or valuation rate for the items properly and try again.,"Не створено жодного запису складського регістру. Будь ласка, правильно встановіть кількість або собівартість для позицій і спробуйте ще раз."
+No stock records match these filters.,За цим запитом залишків не знайдено.
 No stock transactions can be created or modified before this date.,Не можна створювати або змінювати складські операції з датою раніше зазначеної.
 No subject,Без теми
 No successful log entries,Немає успішних записів журналу
@@ -13205,6 +13302,7 @@ Operation Time must be greater than 0 for Operation {0},Час операції 
 Operation completed for how many finished goods?,Для якої кількості готової продукції виконано операцію?
 Operation of the routing that uses this material.,"Операція маршрутизатора, який використовує цей матеріал."
 Operation time does not depend on quantity to produce,"Час операції не залежить від кількості продукції, яку потрібно виготовити"
+Operation times are incomplete. Enter the total for the remaining work.,Бракує даних про тривалість операцій. Укажіть загальні витрати часу на решту робіт.
 Operation {0} added multiple times in the work order {1},Операція {0} додана кілька разів у робочому порядку {1}
 Operation {0} does not belong to the work order {1},Операція {0} не належить до замовлення на виробництво {1}
 "Operation {0} has already completed or lost {1}, more than the {2} that operation {3} would have. Cancel the Job Cards of operation {0} first.","Операція {0} Завершено або втрачено {1}Більше, ніж у {2} Ця операція {3} Звільнення робочих карт роботи {0} В першу чергу."
@@ -13314,6 +13412,8 @@ Order by,Сортувати за
 "Order from the supplier. When the goods arrive, receive them and record the bill from the order itself. See [Purchase Order](https://docs.frappe.io/erpnext/user/manual/en/purchase-order).",Замовте товари. Після їх прибуття оформте надходження та рахунок із самого замовлення. Довідка: [Замовлення постачальнику](https://docs.frappe.io/erpnext/user/manual/en/purchase-order).
 Order from your suppliers,Замовляйте в постачальників
 Order lines received by their due date,"Замовлені лінії, отримані за їх діючою датою"
+Order number or customer,Номер замовлення або клієнт
+Order readiness estimate,Оцінка строку готовності замовлення
 Order/Quot %,"Замовлення/пропозиції, %"
 Ordered,Замовлено
 Ordered Qty,Замовлена кількість
@@ -13345,6 +13445,7 @@ Other Details,Інші деталі
 Other Info,Інші відомості
 Other Reports,Інші звіти
 Other Settings,Інші налаштування
+Other import costs (UAH),Інші витрати на імпорт (грн)
 Others,Інші
 Ounce,Унція
 Ounce-Force,Унція-сила
@@ -13705,6 +13806,7 @@ Part,Частина
 Part Name,Частина імені
 Part Node,Частина НОД
 Part Number,Частина числа
+Part costs (UAH),Вартість деталей (грн)
 Part number of the top assembly in the design file.,Кількість частин верхньої збірки в файлі дизайну.
 Part {0} is inside its own assembly.,Частина {0} Вона знаходиться в межах своєї організації.
 "Part {0} is mapped to item {1}, which is also its own assembly.",Частина {0} Застосовується на елементі {1}І це також його власна організація.
@@ -13744,6 +13846,8 @@ Parts,Части
 Parts Not Used in Any BOM,"Деталі, які не використовуються в будь-якій бомбі"
 Parts Per Million,Частин на мільйон
 Parts Without an Item,Части без предмета
+Parts and costs,Деталі й витрати
+Parts and stock,Деталі та залишки
 Parts from the submitted design file cannot be removed: {0},Части з поданого дизайнерського файлу не можуть бути видалені: {0}
 Parts used directly,"Части, що використовуються прямо"
 Parts {0} and {1} in the same assembly are mapped to item {2}.,Части {0} і {1} В одному і тому ж об'єкті з'являються папки {2}.
@@ -14141,8 +14245,10 @@ Pickup to,Забір до
 Pie,Кругова
 Pilot returned an invalid domain.,Pilot повернув недійсний домен.
 Pin,Закріпити
+Pin a preset to apply it each time you open this page.,"Закріпіть набір, щоб сторінка відкривалася з цими фільтрами."
 Pin app dock,Закріпити панель застосунків
 Pin to Overview,Закріпити в огляді
+Pin {0} to toolbar,Закріпити «{0}» на панелі інструментів
 Pincode,Поштовий індекс
 Pink,Рожевий
 Pinned,Закріплено
@@ -14746,6 +14852,7 @@ Prepared report render failed,Не вдалося сформувати підг�
 Preparing PDF...,Підготовка PDF...
 Preparing Report,Підготовка звіту
 Preparing import...,Підготовка імпорту…
+Preparing shipment,Підготовка до відправлення
 Preparing {0},Підготовка {0}
 Prepend the template to the email message,Додати шаблон на початок листа
 Preset deleted,Набір налаштувань видалено
@@ -15017,6 +15124,7 @@ Production Plan Summary,Зведення плану виробництва
 Production Plan {0} is {1},Продукційний план {0} І є {1}
 Production Planning Report,Звіт про планування виробництва
 Production Reports,Виробничі звіти
+Production demand,Потрібні для виробництва
 Products,Товари
 Prof,Проф.
 Profile,Профіль
@@ -15628,8 +15736,10 @@ Reading screen,Читання екрана
 Reading {0},Читання {0}
 Readings,Показники
 Readme,Опис (Readme)
+Ready by,Дата готовності
 Ready for Review,Готово до перевірки
 Ready to Dispatch,Готово до відправлення
+Ready to dispatch by {0},Можна відправити {0}
 Ready to use,Готово до використання
 Real Estate,Нерухомість
 Realtime (SocketIO),Реальний час (SocketIO)
@@ -15654,6 +15764,7 @@ Recalculate Incoming/Outgoing Rate,Перерахувати ціну надхо�
 Recalculate Valuation Rate,Перерахувати собівартість
 Recalculate Valuation Rate is only allowed for a Purchase Receipt or a Purchase Invoice with Update Stock,Перерахункова вартість дозволена тільки для покупки або покупки з оновленою акцією.
 Recalculate Values,Перерахувати значення
+Recalculate costs,Перерахувати витрати
 Recalculates stock values after a backdated change.,Перераховує вартість запасів після зміни заднім числом.
 Receipt,Чек
 Receipt 58 mm,Повернення 58 мм
@@ -15663,6 +15774,7 @@ Receipt Document Type,Тип документа надходження
 Receipt Document Type {0} is not supported,Тип документа надходження {0} не підтримується
 Receipt Items,Позиції надходження
 Receipt Type,Тип чека
+Receipts,Надходження
 Receivable,Дебіторська заборгованість
 Receivable / Payable Account,Рахунок дебіторської / кредиторської заборгованості
 Receivable Account,Рахунок дебіторської заборгованості
@@ -15676,6 +15788,7 @@ Receive Return,Прийняти повернення
 Receive a copy of every email you send in your inbox.,Отримувати у вхідних копію кожного надісланого листа.
 Receive an email for notifications of these types. Remove a type to stop its emails (in-app notifications are unaffected).,"Отримувати листи для цих типів сповіщень. Приберіть тип, щоб листи не надходили (у застосунку сповіщення лишаться)."
 Receive from Customer,Отримання від клієнта
+Receive goods,Прийняти
 Receive goods from a supplier,Отримайте товари від постачальника
 Received,Отримано
 Received Amount,Отримана сума
@@ -15937,6 +16050,7 @@ Reload page,Перезавантажити сторінку
 Remaining,Залишок
 Remaining Amount,Залишок до сплати
 Remaining Balance,Залишок
+Remaining person-hours,"Залишок роботи, люд.-год"
 Remark,Зауваження
 Remarks,Примітки
 Remarks:,Примітки:
@@ -15981,6 +16095,7 @@ Remove tab,Прибрати вкладку
 Remove this role's access to {0}?,Видалити доступ цієї ролі до {0}?
 Remove this role's permission on {0}?,Видалити дозвіл цієї ролі для {0}?
 Remove {0},Видалити {0}
+Remove {0} as default,Більше не використовувати «{0}» за замовчуванням
 Remove {0} from this role?,Видалити {0} із цієї ролі?
 Remove {0} from {1}?,Зняти {0} від {1}?
 Remove {0}'s access,Відкликати доступ для {0}
@@ -16045,6 +16160,7 @@ Replace BOM,Замінити специфікацію
 It also updates latest price in all the BOMs.","Замінити певну специфікацію в усіх інших специфікаціях, де вона використана. Стара специфікація буде замінена, вартість перерахована, а таблиця «Розгорнутий склад специфікації» побудована заново за новою специфікацією.
 Також оновлюються актуальні ціни в усіх специфікаціях."
 Replace file,Замінити файл
+Replace the conditions in “{0}” with the current filters?,Замінити умови в «{0}» поточними фільтрами?
 Replace the default prompt,Замінити стандартну інструкцію
 "Replace the message body with a placeholder once the email has been sent, so that sensitive content like password reset links is not retained in the queue.","Замінювати текст листа заглушкою після надсилання, щоб чутливі дані на кшталт посилань для скидання пароля не лишалися в черзі."
 Replace your current draft with {0}? Nothing prints differently until you Save & Apply.,Замінити поточну чернетку на {0}? Друк не зміниться до натискання «Зберегти й застосувати».
@@ -16112,6 +16228,7 @@ Reports,Звіти
 Reports & Masters,Звіти та довідники
 Reports To,Підпорядковується
 Reports already in Queue,Звіти вже в черзі
+Reports and charts,Звіти та графіки
 Reports this role can access.,"Звіти, доступні цій ролі."
 Reports to,Підпорядковується
 Repost,Перепроведення
@@ -16214,6 +16331,7 @@ Required Items,Потрібні позиції
 Required On,Потрібно на
 Required Qty,Потрібна кількість
 Required Quantity,Необхідна кількість
+Required fields must stay visible,Обов’язкові поля мають залишатися видимими
 Required in 7 Days,Потрібно протягом 7 днів
 Requirement,Вимога
 Requires Confirmation,Потрібне підтвердження
@@ -16268,6 +16386,7 @@ Reserved for POS Transactions,Зарезервовано під POS-операц
 Reserved for Production,Зарезервовано під виробництво
 Reserved for Production Plan,Зарезервовано під план виробництва
 Reserved for Sub Contracting,Зарезервовано під субпідряд
+Reserved,У резерві,Warehouse
 Reserving Stock...,Резервування запасів…
 Reset,Скинути
 "Reset <b>{0}</b> to the standard, app-shipped version? This removes all site customizations.",Відновити стандартну версію <b>{0}</b> із застосунку? Усі налаштування сайту буде видалено.
@@ -16931,6 +17050,7 @@ Row validation failed,Перевірка рядка не пройдена
 Row {0},Рядок {0}
 Row {0} : Operation is required against the raw material item {1},Рядок {0} : потрібна операція для сировинної номенклатури {1}
 Row {0} does not belong to this Sales Order,Роу {0} не належить до цієї Угоди про продаж;
+Row {0} exceeds the quantity left to ship on this order.,У рядку {0} кількість перевищує залишок до відправлення за замовленням.
 Row {0} failed,Помилка рядка {0}
 Row {0} has no value in the code column {1},Роу {0} Немає значення в колонці коду {1}
 "Row {0} in {1} and row {2} in {3} apply to the same quantity and amount. Change the ranges, set a different {4}, or enable {5} on both rows.","Роу {0} в {1} і роу {2} в {3} Використовується для однієї і тієї ж кількості і кількості. змінюйте діапазони, встановіть інший {4}або дозволяє {5} На обох рядках."
@@ -17378,6 +17498,7 @@ Save changes,Зберегти зміни
 Save failed,Не вдалося зберегти
 Save filters,Зберегти фільтри
 Save first,Спершу збережіть
+Save layout,Зберегти макет
 Save on Completion,Зберігати після завершення
 Save or discard your other changes to this customer first.,Спочатку збережіть або відмовтеся від інших змін цього клієнта.
 Save the Production Plan before creating Material Requests,"Зберегти план виробництва перед тим, як створити матеріали"
@@ -17389,7 +17510,9 @@ Save the design before creating BOMs.,Зберегти дизайн перед �
 Save the document before testing the connection.,"Зберегти документ, перш ніж перевірити зв'язок."
 Save the document to attach files.,"Збережіть документ, щоб прикріпити файли."
 Save the document.,Збережіть документ.
+Save the order before estimating completion.,"Збережіть замовлення, щоб оцінити строк виконання."
 Save the role first to view this information.,Спочатку збережіть роль для перегляду цих відомостей.
+Save the shipment before attaching private files.,"Збережіть поставку, щоб додати приватні файли."
 "Save the tasks you repeat on every job, and start the next project from them.",Збережіть повторювані завдання та починайте з них нові проєкти.
 Save version,Зберегти версію
 Save your changes before importing.,Збережіть зміни перед імпортом.
@@ -17400,6 +17523,7 @@ Saved Reports,Збережені звіти
 Saved Snippets,Збережені фрагменти
 Saved a password,Пароль збережено
 Saved as {0},Збережено як {0}
+Saved filters deleted.,Збережені фільтри видалено.
 Saved memory,Збережений спогад
 Saved setups for new chats. Pick the one to use.,Збережені налаштування для нових чатів. Виберіть потрібний набір.
 Saved straight into the field. The assistant and this chat never see it.,Зберігається безпосередньо в полі. Помічник і чат не отримають значення.
@@ -17753,6 +17877,7 @@ Select a file to view or edit it,Виберіть файл для перегля
 Select a group {0} first.,Спочатку виберіть групу {0}.
 Select a link field,Виберіть поле посилання
 Select a submitted Maintenance Schedule for the scheduled visits,Виберіть проведений графік технічного обслуговування для запланованих візитів
+Select a submitted purchase order.,Виберіть проведене замовлення постачальнику.
 Select a transaction to match and reconcile with vouchers,Виберіть транзакцію для зіставлення та звірки з документами
 Select a valid Sales Order row for Item {0}.,Виберіть діючу рядку замовлення продажів для товару {0}.
 Select a valid Sender Field for creating documents from Email,Виберіть дійсне поле відправника для створення документів з електронної пошти
@@ -18165,6 +18290,7 @@ Set Value,Встановити значення
 Set Warehouse,Задати склад
 Set a quality goal,Визначте ціль з якості
 Set a source warehouse for every purchased component.,Укажіть склад-джерело для кожного закуповуваного компонента.
+Set a warehouse for each outstanding item before estimating completion.,"Перш ніж оцінити строк виконання, укажіть склад для кожної позиції, яку ще потрібно виконати."
 Set all private,Зробити всі приватними
 Set all public,Зробити всі загальнодоступними
 Set an Item Price for item {0} before removing or replacing its Rate pricing rule.,Налаштування ціни на елемент {0} до видалення або заміни її правила ціноутворення.
@@ -18204,6 +18330,8 @@ Set targets Item Group-wise for this Sales Person.,Встановіть цілі
 Set the Design Name or the Finished Good.,Введіть назву дизайну або завершене добро.
 Set the Planned Start Date (an Estimated Date at which you want the Production to begin),Задайте планову дату початку (орієнтовну дату старту виробництва)
 Set the clearance date for this voucher without reconciling with a bank transaction.,Встановіть дату проходження по банку для цього документа без звірки з банківською операцією.
+"Set the conditions on the page, then save them here. Select a name to apply its filters.","Налаштуйте умови на сторінці й збережіть їх тут. Щоб застосувати збережені фільтри, натисніть назву."
+Set the filter conditions before saving.,Спочатку задайте умови фільтрування.
 Set the filters and generate a new one.,Задайте фільтри й сформуйте новий звіт.
 "Set the filters here. For example:
 <pre class=""small text-muted""><code>
@@ -18272,6 +18400,7 @@ Set up your company,Налаштуйте компанію
 Set up your warehouses and enter the stock you have today.,Налаштуйте склади та введіть поточні залишки.
 Set valuation rate for rejected Materials,Визначати облікову вартість відхилених товарів
 Set {0},Установити {0}
+Set {0} as default,Використовувати «{0}» за замовчуванням
 Set {0} in Item {1} or disable {2} in {3},Стіл {0} В предметі {1} або невід'ємно {2} в {3}
 Set {0} in asset category {1} for company {2},Задайте {0} у категорії активів {1} для організації {2}
 Set {0} in asset category {1} or company {2},Встановити {0} в категорії активів {1} або організації {2}
@@ -18346,6 +18475,8 @@ Share usage data to help us improve,Надавати дані використа
 Share {0} with,Поділитися {0} з
 Shared,Спільний доступ надано
 Shared Page,Поділена сторінка
+Shared charges,Спільні витрати
+Shared costs are split by invoice value. Recalculate or save to refresh totals. Stock and accounting are unchanged.,"Спільні витрати розподіляються пропорційно вартості за інвойсом. Щоб оновити суми, перерахуйте витрати або збережіть поставку. Залишки та бухгалтерські проведення не змінюються."
 Shared with everyone,Поділитися з усіма
 Shared with the following Users with Read access:{0},Надано спільний доступ для читання таким користувачам:{0}
 Shareholder,Учасник
@@ -18371,7 +18502,11 @@ Shipment Information,Відомості про відправлення
 Shipment Parcel,Посилка відправлення
 Shipment Parcel Template,Шаблон посилки відправлення
 Shipment Type,Тип відправлення
+Shipment contents,Склад поставки
 Shipment details,Дані відправлення
+Shipment parts,Деталі в поставці
+Shipment totals (UAH),Підсумки поставки (грн)
+Shipment tracking,Відстеження поставки
 Shipments,Відправлення
 "Shipped by an app: the Desk can switch it on or off, nothing else.","Надіслано додатком: настільний стіл може переключати його або вимкнути, нічого іншого."
 Shipping,Доставка
@@ -18408,6 +18543,7 @@ Short keyboard patterns are easy to guess,Короткі клавіатурні 
 Short label for this conversation. The flow server titles it from the first message if left blank.,"Коротка етикетка для цього розмови.Сервер потоку називає його з першого повідомлення, якщо він залишився вільним."
 Short-term Investments,Поточні фінансові інвестиції
 Short-term Provisions,Поточні забезпечення
+Shortage,Бракує
 Shortage Qty,Кількість нестачі
 Shortcut,Швидке посилання
 Shortcuts,Швидкі посилання
@@ -18968,6 +19104,8 @@ Start new Format,Створити новий формат
 Start the import before opening the Import step.,Запустіть імпорт перед відкриттям кроку імпорту.
 Start with,Почати з
 Start with # to search by tag,Почніть із # для пошуку за тегом
+Start with a submitted purchase order to load its parts.,"Виберіть проведене замовлення постачальнику, щоб завантажити перелік деталей."
+Start: {0},Початок: {0}
 StartTLS,StartTLS
 Started,Розпочато
 Started At,Час початку
@@ -19137,12 +19275,14 @@ Stock account where inventory value for this item will be tracked,"Рахуно�
 Stock and Account Value Comparison,Порівняння вартості запасів та рахунків
 Stock and Manufacturing,Запаси і виробництво
 Stock and accounting values could not be reconciled by reposting for {0}.,Не вдалося звірити складську та облікову вартість перепроведенням для {0}.
+Stock availability,Наявність товарів
 Stock cannot be reserved in group warehouse {0}.,Запас не можна резервувати на груповому складі {0}.
 Stock cannot be reserved in the group warehouse {0}.,Запас не можна резервувати на груповому складі {0}.
 Stock cannot be updated against the following Delivery Notes: {0},Залишки за цими видатковими накладними оновити не можна: {0}
 Stock cannot be updated because the invoice contains a drop shipping item. Please disable 'Update Stock' or remove the drop shipping item.,Не можна оновити складські залишки: рахунок містить товар із прямою доставкою від постачальника. Зніміть прапорець «Оновити складські залишки» або видаліть цю позицію.
 Stock cannot be updated for Purchase Invoice {0} because a Purchase Receipt {1} has already been created for this transaction. Please disable the 'Update Stock' checkbox in the Purchase Invoice and save the invoice.,Не можна оновити складські залишки за рахунком постачальника {0}: для цієї операції вже створено надходження товарів {1}. Зніміть прапорець «Оновити складські залишки» в рахунку та збережіть його.
 Stock cannot exist for Item {0} since it has variants,Акції не можуть існувати для предмета {0} Оскільки у нього є варіанти
+Stock details are unavailable for this account.,У вас немає доступу до залишків за складами.
 "Stock entries exist with the old account. Changing the account may lead to a mismatch between the warehouse closing balance and the account closing balance. The overall closing balance will still match, but not for the specific account.","За старим рахунком є рухи ТМЦ. Після зміни рахунка кінцеве сальдо складу і кінцеве сальдо рахунка можуть розійтися. Загальне сальдо зійдеться, а за окремим рахунком — ні."
 Stock frozen up to,Блокувати складські операції до дати
 "Stock goes down as the goods leave, and the invoice can be made from the delivery. See [Delivery Note](https://docs.frappe.io/erpnext/user/manual/en/delivery-note).",Залишки зменшуються під час відвантаження. Рахунок можна створити з видаткової накладної. Довідка: [Видаткова накладна](https://docs.frappe.io/erpnext/user/manual/en/delivery-note).
@@ -19150,6 +19290,7 @@ Stock frozen up to,Блокувати складські операції до �
 Stock has been unreserved for work order {0}.,Резерв запасів за замовленням на виробництво {0} знято.
 Stock not available for Item {0} in Warehouse {1}.,Номенклатури {0} немає в наявності на складі {1}.
 Stock not available to reserve for the Item {0} in Warehouse {1}.,Запас номенклатури {0} на складі {1} недоступний для резервування.
+Stock on hand,Залишки
 Stock quantity not enough for Item Code: {0} under warehouse {1}. Available quantity {2} {3}.,Недостатньо запасу для номенклатури з кодом {0} на складі {1}. Доступна кількість {2} {3}.
 Stock set aside for a sales order or production.,"Запаси, зарезервовані для замовлення клієнта або виробництва."
 Stock transactions before {0} are frozen,Транззапаси із запасами до {0} заморожені
@@ -19634,6 +19775,7 @@ Target Warehouse is required before Submit,Перед проведенням п�
 Target Warehouse is required for item {0},Для товару {0} потрібен склад-одержувач
 Target Warehouse is set for some items but the customer is not an internal customer.,"Цільовий склад встановлено для деяких позицій, але клієнт не є внутрішнім."
 Target Warehouse {0} must be same as Delivery Warehouse {1} in the Subcontracting Inward Order Item.,Цільовий склад {0} має збігатися зі складом відвантаження {1} у позиції вхідного замовлення на субпідряд.
+Target date: {0},Планова дата: {0}
 Target warehouse is mandatory for row {0},Цільовий склад є обов'язковим у рядку {0}
 Targets,Цілі
 Tariff Number,Тарифний номер
@@ -19726,6 +19868,7 @@ Team Member,Член команди
 Team Members,Учасники команди
 Team Members Heading,Заголовок розділу «Члени команди»
 Team Members Subtitle,Підзаголовок розділу «Члени команди»
+Team available from,Бригада може почати з
 Teaspoon,Чайна ложка
 Technical Atmosphere,Технічна атмосфера
 Technology,Технології
@@ -19948,6 +20091,7 @@ The credit draft must match the received goods.,Чернетка кредит-н
 "The criteria formula fails when every variable is {0}. Check its syntax and guard divisions by a variable, for example: {1}","Формула критеріїв не обчислюється, коли кожна змінна дорівнює {0}. Перевірте її синтаксис і захистіть ділення на змінну, наприклад: {1}"
 The currency of invoice {} ({}) is different from the currency of this dunning ({}).,Валюта рахунка {} ({}) відрізняється від валюти цього нагадування ({}).
 The current POS opening entry is outdated. Please close it and create a new one.,Поточне відкриття касової зміни застаріло. Закрийте його і створіть нове.
+The customs release date cannot precede dispatch or be in the future.,Дата випуску товарів митницею не може бути ранішою за дату відправлення або пізнішою за сьогодні.
 The daemon did not report any tools.,Служба не повідомила про жоден інструмент.
 The daemon is running older code than this UI — restart it and retry.,Версія служби старіша за цей інтерфейс. Перезапустіть її та спробуйте знову.
 "The database cannot store these files, so they would be deleted with {0}: {1}","База даних не може зберігати ці файли, тому вони будуть видалені з {0}: {1}"
@@ -20256,6 +20400,7 @@ There are no differences to fix.,Розбіжностей для виправл�
 There are no entries in the system where the clearance date is before the posting date.,"У системі немає записів, де дата проходження по банку раніша за дату проведення."
 There are no item variants for the selected filters,Немає варіантів для вибраних фільтрів.
 There are no open return scans to undo.,"Немає сканувань повернення, які можна скасувати."
+There are no outstanding stock items to estimate.,"У замовленні немає складських позицій, що потребують виконання."
 There are no overdue payments to include in this Dunning.,Не існує надмірних платежів для включення в цей Dunning.
 There are no packing scans to undo.,Немає сканів пакування для скасування.
 There are no rows to import in this file.,У цьому файлі немає рядків для імпорту.
@@ -20312,6 +20457,7 @@ These announcements will appear inside an alert below the Navbar.,Ці огол�
 These cannot be settled by an Adjustment Entry and need a repost:,Ці розбіжності потребують перепроведення й не усуваються коригувальною операцією:
 "These fields are used to provide resource server metadata to clients querying the ""well known protected resource"" end point.","Ці поля дають метадані сервера ресурсів клієнтам, які звертаються до кінцевої точки «well known protected resource»."
 These fields no longer exist in the DocType and were removed from the layout: {0},Цих полів більше немає в типі документа; їх вилучено з макета: {0}
+These filters are no longer available on this page.,Ці фільтри більше недоступні на цій сторінці.
 "These raw materials are short in their source warehouse, so the transfer cannot be submitted yet.","Ці сировини короткі у своїх джерельних складах, тому передача не може бути подана ще."
 "These rows fall in a closed Accounting Period, remove them: {0}",Ці рядки належать до закритого облікового періоду. Видаліть їх: {0}
 "These set how dates, numbers and money look across the app.","Визначають відображення дат, чисел і сум у застосунку."
@@ -20497,6 +20643,7 @@ This module has nothing to arrange,У цьому модулі немає еле�
 "This module is scheduled for deprecation and will be completely removed in version 17, please use <a href=""https://frappe.io/helpdesk"">Frappe Helpdesk</a> instead.","Цей модуль заплановано до вилучення і буде повністю прибрано у версії 17; користуйтеся натомість <a href=""https://frappe.io/helpdesk"">Frappe Helpdesk</a>."
 "This module is the linked entity's default home — where it opens when nothing else decides — even when another app defines it. A sidebar that already lists the entity still holds you, so this settles cold entry rather than overriding where you are. Flag what you mean to own: a claim is declarative, so set it on the entities your app is about rather than only where you expect the default to disagree with you. Only an app-shipped sidebar may claim.","Цей модуль є стандартним місцем відкриття пов’язаного об’єкта, навіть якщо його визначено іншим застосунком. Поточна бічна панель зі своїм посиланням зберігає контекст переходу. Позначайте об’єкти, за які відповідає застосунок: це декларація належності, доступна лише стандартним бічним панелям застосунків."
 This month,Цього місяця
+This name is taken. Use the update button beside it or choose another name.,Ця назва вже є. Натисніть кнопку оновлення поруч із нею або введіть іншу назву.
 This option can be checked to edit the 'Posting Date' and 'Posting Time' fields.,"Позначте, щоб змінювати поля «Дата проведення» та «Час проведення»."
 This option is useful if you want to ensure a constant supply of raw materials/products and avoid shortage. A Material Request will be raised automatically when stock reached the re-order level defined in the Item form.,"Допомагає підтримувати запас сировини й товарів та уникати дефіциту. Заявка на товари створюється автоматично, коли залишок досягає рівня дозамовлення, заданого в картці товару."
 This order has no stock items to pack at this warehouse.,У цьому замовленні немає складських товарів для пакування на вибраному складі.
@@ -21005,6 +21152,7 @@ Total distributed amount {0} must be equal to Budget Amount {1},Загальна
 Total distribution percent must equal 100 (currently {0}),Сума відсотків розподілу має дорівнювати 100 (зараз {0})
 Total expense,загальні витрати
 Total hours: {0},Загальна кількість годин: {0}
+Total including import VAT,Разом з імпортним ПДВ
 Total number of emails to sync in initial sync process,Скільки листів завантажити під час першої синхронізації
 Total payments amount can't be greater than {},Загальна сума платежів не може перевищувати {}
 Total percentage against cost centers should be 100,Сума відсотків за центрами витрат має дорівнювати 100
@@ -21058,6 +21206,7 @@ Tracking Status,Стан відстеження
 Tracking Status Info,Відомості про стан відстеження
 Tracking URL,URL відстеження
 Tracking URL generated and copied to clipboard,Посилання для відстеження створено і скопійовано в буфер обміну
+Tracking number,Трек-номер
 Tracks only,Тільки траси
 Transaction,Документ
 Transaction Currency,Валюта операції
@@ -21113,6 +21262,7 @@ Transfer Status,Стан переміщення
 Transfer Type,Тип передачі
 Transfer and Issue,Переміщення і видача
 Transfer materials for Work Order {0} from its Job Cards.,Передача матеріалів для робочого замовлення {0} З його робочих карт.
+Transfer stock,Перемістити
 Transferred,Передано
 Transferred Out,Переміщено з рахунку
 Transferred Qty,Передана кількість
@@ -21122,6 +21272,7 @@ Transferred Raw Materials,Передана сировина
 Transferred from,Переміщено з
 Transferred to,Переміщено на
 Transfers,Переміщення коштів
+Transfers,Переміщення,Warehouse
 Transform,Перетворення
 Transgender,Трансгендер
 Transit,Транзит
@@ -21143,6 +21294,7 @@ Translator,Перекладач
 Transparent,Прозорий
 Transport Receipt Date,Дата транспортної накладної
 Transport Receipt No,Номер транспортної накладної
+Transport document,Транспортна накладна
 Transportation,Транспорт
 Transporter,Перевізник
 Transporter Details,Дані перевізника
@@ -21242,10 +21394,12 @@ UAE VAT 201,ПДВ ОАЕ 201
 UAE VAT Account,Рахунок ПДВ ОАЕ
 UAE VAT Accounts,Рахунки ПДВ ОАЕ
 UAE VAT Settings,Налаштування ПДВ ОАЕ
+UAH per invoice currency unit,Курс у гривнях за одиницю валюти інвойсу
 UI Tour,Тур інтерфейсом
 UID,UID
 UIDNEXT,UIDNEXT
 UIDVALIDITY,UIDVALIDITY
+UKT ZED code,Код УКТ ЗЕД
 UNSEEN,UNSEEN
 UOM,Одиниця виміру
 UOM Category,Категорія одиниць виміру
@@ -21369,6 +21523,7 @@ Unique,Унікальний
 Unit,Одиниця
 Unit Of Measure,Одиниця виміру
 Unit Price,Ціна за одиницю
+Unit cost excl. VAT,За одиницю без ПДВ
 Unit of Measure,Одиниця виміру
 Unit of Measure (UOM),Одиниця виміру
 Unit of Measure {0} has been entered more than once in Conversion Factor Table,Одиницю виміру {0} вказано в таблиці коефіцієнтів перерахунку більше одного разу.
@@ -21416,6 +21571,7 @@ Unpaid bills by due date,Невиплачені рахунки за відпов
 Unpaid invoices by due date,Неоплачені рахунки за терміном
 Unpin,Відкріпити
 Unpin from Overview,Відкріпити з огляду
+Unpin {0} from toolbar,Відкріпити «{0}» від панелі інструментів
 Unplanned machine maintenance,Незаплановане обслуговування машини
 Unpublish,Зняти з публікації
 Unpublish App,Зняти застосунок із публікації
@@ -21539,6 +21695,7 @@ Update the modified timestamp on new communications received in Lead & Opportuni
 Update timestamp on new communication,Оновлювати час при новій комунікації
 Update {0} records,Оновити записи ({0})
 Update {0} rows,Оновити рядків: {0}
+Update {0} with current filters,Оновити «{0}» за поточними фільтрами
 "Update {0} {1} ({2}):
 
 {3}","Оновлення {0} {1} ({2}):
@@ -21580,6 +21737,7 @@ Upload Photo,Додати фото
 Upload XML Invoices,Вивантаження рахунків-фактур у форматі XML
 Upload a CSV with exactly one corrected payout row.,Завантажте CSV з одним виправленим рядком виплати.
 Upload an image or use a URL,Вивантажте зображення або вкажіть URL-адресу
+Upload customs documents as private files.,Завантажуйте митні документи як приватні файли.
 Upload file,Вивантажити файл
 Upload files for {0},Завантажити файли для {0}
 "Upload your bank statement file to start the import process. We support CSV, XLSX and PDF files.","Вивантажте файл банківської виписки, щоб почати імпорт. Підтримуються CSV, XLSX і PDF."
@@ -22452,6 +22610,7 @@ With action,З діяльністю
 With add button,Додати кнопку
 With click handlers,З кліками трейдерів
 With description,З описом
+With free stock,Є вільний залишок
 With icon,Ікона
 With image,Зображенням
 With indicator,З індикатором
@@ -22846,6 +23005,8 @@ You must add atleast one link.,Потрібно додати щонайменш�
 You must be logged in to use this form.,"Щоб скористатися формою, треба увійти."
 You must login to use this form,"Щоб скористатися формою, треба увійти"
 You must select a customer before adding an item.,"Перш ніж додавати позицію, потрібно вибрати клієнта."
+You need access to all items and warehouses in this estimate.,Для розрахунку потрібен доступ до всіх зазначених товарів і складів.
+You need access to all stock balances in this estimate.,Для розрахунку потрібен доступ до залишків усіх зазначених товарів.
 You need the '{0}' permission on {1} {2} to perform this action.,"Щоб виконати цю дію, потрібен дозвіл «{0}» на {1} {2}."
 You need the Workspace Manager role to create a workspace others can see.,Для створення спільного простору потрібна роль адміністратора робочих просторів.
 You need the Workspace Manager role to delete this workspace.,Для видалення цього простору потрібна роль адміністратора робочих просторів.
@@ -23508,6 +23669,7 @@ yyyy-mm-dd,рррр-мм-дд
 {0} h,{0} год
 {0} h have no costing rate,{0} H не має витрат
 {0} h logged,{0} H в логіці
+{0} h · Working days: {1},{0} год · Робочих днів: {1}
 {0} has Payment Term based allocation enabled. Select a Payment Term for Row #{1} in Payment References section,У {0} увімкнено розподіл за умовами оплати. Виберіть умову оплати для рядка #{1} у розділі документів-підстав платежу
 {0} has already assigned default value for {1}.,{0} вже задає значення за замовчуванням для {1}.
 {0} has already produced {1} {2}.,{0} Вже виробляється {1} {2}.
@@ -24311,6 +24473,7 @@ yyyy-mm-dd,рррр-мм-дд
 Звернення,Звернення
 Звернення {0} із {1},Звернення {0} із {1}
 Звернення в підтримку,Звернення в підтримку
+Звернення за статусом,Звернення за статусом
 Звірити з кабінетом,Звірити з кабінетом
 Звірка з Новою поштою,Звірка з Новою поштою
 Звірка потрібна лише для запиту з невідомим результатом.,Звірка потрібна лише для запиту з невідомим результатом.

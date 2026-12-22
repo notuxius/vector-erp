@@ -54,6 +54,8 @@ try {
             & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.production_demo.seed
         }
         'verify' {
+            & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.verify_modules.run
+            if ($LASTEXITCODE -ne 0) { throw 'Personal ERP module checks failed.' }
             & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.verify_dashboard.run
             if ($LASTEXITCODE -ne 0) { throw 'Homepage dashboard checks failed.' }
             & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.tutorial_media.verify
@@ -74,6 +76,8 @@ try {
             if ($LASTEXITCODE -ne 0) { throw 'Client workflow checks failed.' }
             & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.verify_production.run
             if ($LASTEXITCODE -ne 0) { throw 'Expected production and serialized assembly checks failed.' }
+            & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.verify_completion_estimate.run
+            if ($LASTEXITCODE -ne 0) { throw 'Assembly and order completion estimates failed.' }
             & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.verify_readiness.run
             if ($LASTEXITCODE -ne 0) { throw 'Order readiness checks failed.' }
             & docker @ComposeArgs exec -T backend bench --site frontend execute warehouse_core.verify_sales_completion.run

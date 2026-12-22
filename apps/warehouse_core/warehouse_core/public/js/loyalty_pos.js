@@ -1,5 +1,6 @@
 /* Keep the card on the current native POS invoice, including a saved draft. */
 (() => {
+    if (!frappe.boot.module_sidebars.Selling) return;
     const method = "warehouse_core.loyalty.lookup";
     const cardField = "custom_vector_loyalty_card";
     const label = () => __("Scan Loyalty Card");

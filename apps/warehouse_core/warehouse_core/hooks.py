@@ -23,7 +23,7 @@ from pathlib import Path as _Path
 _ui_version = _sha256((_Path(__file__).parent / "public/js/uk_ui.js").read_bytes()).hexdigest()[:12]
 app_include_js = [f"/assets/warehouse_core/js/uk_ui.js?v={_ui_version}"]
 # Keep essential navigation separate from onboarding display customization.
-for _ui_asset in ("inner_button_icons", "order_profitability", "error_feedback", "interface_preferences", "chart_rendering", "styled_tooltips", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "page_appearance", "dialog_navigation", "pos_navigation", "list_updates"):
+for _ui_asset in ("inner_button_icons", "module_preferences", "order_profitability", "error_feedback", "interface_preferences", "chart_rendering", "styled_tooltips", "filter_presets", "daily_workspace", "stock_workspace", "selling_workspace", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "layout_editor", "page_print", "page_appearance", "menu_pins", "dialog_navigation", "pos_navigation", "list_updates"):
     _asset_version = _sha256((_Path(__file__).parent / f"public/js/{_ui_asset}.js").read_bytes()).hexdigest()[:12]
     app_include_js.append(f"/assets/warehouse_core/js/{_ui_asset}.js?v={_asset_version}")
 _tutorial_version = _sha256((_Path(__file__).parent / "public/js/tutorial_media.js").read_bytes()).hexdigest()[:12]
@@ -40,6 +40,14 @@ _dialog_css_version = _sha256((_Path(__file__).parent / "public/css/dialog_scrol
 app_include_css.append(f"/assets/warehouse_core/css/dialog_scrollbars.css?v={_dialog_css_version}")
 _preferences_css_version = _sha256((_Path(__file__).parent / "public/css/interface_preferences.css").read_bytes()).hexdigest()[:12]
 app_include_css.append(f"/assets/warehouse_core/css/interface_preferences.css?v={_preferences_css_version}")
+_layout_css_version = _sha256((_Path(__file__).parent / "public/css/layout_editor.css").read_bytes()).hexdigest()[:12]
+app_include_css.append(f"/assets/warehouse_core/css/layout_editor.css?v={_layout_css_version}")
+_stock_css_version = _sha256((_Path(__file__).parent / "public/css/stock_workspace.css").read_bytes()).hexdigest()[:12]
+app_include_css.append(f"/assets/warehouse_core/css/stock_workspace.css?v={_stock_css_version}")
+_print_css_version = _sha256((_Path(__file__).parent / "public/css/page_print.css").read_bytes()).hexdigest()[:12]
+app_include_css.append(f"/assets/warehouse_core/css/page_print.css?v={_print_css_version}")
+_pins_css_version = _sha256((_Path(__file__).parent / "public/css/menu_pins.css").read_bytes()).hexdigest()[:12]
+app_include_css.append(f"/assets/warehouse_core/css/menu_pins.css?v={_pins_css_version}")
 
 _settings_version = _sha256((_Path(__file__).parent / "public/js/settings_ui.js").read_bytes()).hexdigest()[:12]
 app_include_js.append(f"/assets/warehouse_core/js/settings_ui.js?v={_settings_version}")
@@ -50,22 +58,24 @@ _chat_css_version = _sha256((_Path(__file__).parent / "public/css/ai_chat.css").
 app_include_css.append(f"/assets/warehouse_core/css/ai_chat.css?v={_chat_css_version}")
 
 doctype_js = {
+    "Purchase Order": "public/js/purchase_customs.js",
     "Delivery Note": ["public/js/nova_poshta.js", "public/js/return_delivery.js"],
     "Nova Poshta Settings": "public/js/nova_poshta.js",
     "Nova Poshta Shipment": "public/js/nova_poshta.js",
-    "Sales Order": "public/js/sales_completion.js",
+    "Sales Order": ["public/js/sales_completion.js", "public/js/completion_estimate.js"],
     "Domain Settings": "public/js/domain_settings.js",
+    "Item": "public/js/item_suppliers.js",
     "Item Variant Settings": "public/js/item_variant_settings.js",
     "POS Settings": "public/js/pos_settings.js",
     "POS Profile": "public/js/loyalty_profile.js",
     "Serial No": "public/js/serial_assemblies.js",
-    "Work Order": "public/js/material_planning.js",
+    "Work Order": ["public/js/material_planning.js", "public/js/completion_estimate.js"],
     "Sales Invoice": "public/js/payment_evidence.js",
 }
 _loyalty_pos_version = _sha256((_Path(__file__).parent / "public/js/loyalty_pos.js").read_bytes()).hexdigest()[:12]
 app_include_js.append(f"/assets/warehouse_core/js/loyalty_pos.js?v={_loyalty_pos_version}")
 
-after_install = "warehouse_core.install.apply"
+after_install = ["warehouse_core.install.apply", "warehouse_core.navigation.install_daily_sidebars"]
 after_migrate = "warehouse_core.install.apply"
 auth_hooks = ["warehouse_core.telegram_access.restrict_api", "warehouse_core.agent_access.restrict_api"]
 flow_tools = ["warehouse_core.flow_tools.vector_module_records"]
@@ -74,12 +84,13 @@ scheduler_events = {"cron": {
     "*/30 * * * *": ["warehouse_core.cod_reconciliation.enqueue_tracking"],
 }}
 boot_session = ["warehouse_core.branding.boot_session", "warehouse_core.user_identity.boot_session",
-                "warehouse_core.dashboard.boot_session", "warehouse_core.ai_chat.boot_session",
-                "warehouse_core.automation.boot_session"]
+                "warehouse_core.ai_chat.boot_session", "warehouse_core.automation.boot_session",
+                "warehouse_core.module_preferences.boot_session"]
 override_whitelisted_methods = {
     "frappe.desk.query_report.run": "warehouse_core.report_fixes.run",
+    "frappe.desk.doctype.custom_sidebar.custom_sidebar.get_site_sidebar_layer": "warehouse_core.navigation.site_layer",
 }
-get_website_user_home_page = "warehouse_core.dashboard.website_home"
+get_website_user_home_page = "warehouse_core.module_preferences.website_home"
 
 from warehouse_core.operations import AUDITED_DOCTYPES as _AUDITED_DOCTYPES
 
@@ -119,5 +130,10 @@ permission_query_conditions["Knowledge Access User"] = "warehouse_core.knowledge
 permission_query_conditions["Knowledge Access Role"] = "warehouse_core.knowledge.access_role_query"
 doc_events["File"] = {"before_insert": "warehouse_core.knowledge.reject_standard_attachment",
                       "validate": "warehouse_core.knowledge.reject_standard_attachment"}
+_customs = "warehouse_core.warehouse_core.doctype.customs_shipment.customs_shipment"
+has_permission["Customs Shipment"] = _customs + ".has_permission"
+permission_query_conditions["Customs Shipment"] = _customs + ".permission_query"
+doc_events["Purchase Order"]["before_cancel"] = _customs + ".before_cancel_order"
+doc_events["File"]["validate"] = [doc_events["File"]["validate"], _customs + ".check_attachment"]
 doc_events["DocShare"] = {"before_insert": "warehouse_core.knowledge.reject_share",
                           "validate": "warehouse_core.knowledge.reject_share"}

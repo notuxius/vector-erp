@@ -43,7 +43,8 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
     const money = (value, currency) => new Intl.NumberFormat("uk-UA", {
         style: "currency", currency, maximumFractionDigits: 2,
     }).format(value);
-    const chartLabels = chart => chart.key === "stock" ? chart.labels : chart.labels.map(value => {
+    const chartLabels = chart => chart.labels.map(value => {
+        if (chart.key === "stock") return __(value, null, "Warehouse");
         const [year, month] = value.split("-").map(Number);
         return new Intl.DateTimeFormat("uk-UA", { month: "short", year: "2-digit" }).format(new Date(year, month - 1, 1));
     });
@@ -75,9 +76,9 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
             || charts.some(chart => chart.key === chartKeys[section.key]));
         const showSupport = Boolean(data.support_counts);
         $root.html(`
-            <section id="vo-attention" tabindex="-1" aria-labelledby="vo-attention-heading">
+            ${data.tables.length || showSupport ? `<section id="vo-attention" tabindex="-1" aria-labelledby="vo-attention-heading">
                 <h3 class="vo-section-heading" id="vo-attention-heading">${frappe.utils.escape_html(__("Потребує уваги"))}</h3>
-                <p class="vo-status">${escape(showSupport
+                <p class="vo-status">${escape(!data.tables.length ? __("Звернення в підтримку") : showSupport
                     ? __("Прострочені замовлення та невирішені звернення в підтримку. У списках замовлень — до 6 найдавніших записів.")
                     : __("Прострочені замовлення. У списках замовлень — до 6 найдавніших записів."))}</p>
                 <div class="vo-tables">
@@ -112,7 +113,7 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                         </a>`).join("")}</div>` : `<div class="vo-empty">${frappe.utils.escape_html(__("Невирішених звернень немає"))}</div>`}
                 </article>` : ""}
                 </div>
-            </section>
+            </section>` : ""}
             <div class="vo-status" role="status">${frappe.utils.escape_html(__("Оновлено:"))} ${escape(frappe.datetime.str_to_user(data.updated_at))} ${frappe.utils.escape_html(__("· Дані в межах вашого доступу"))}</div>
             ${chartData ? `<p class="vo-chart-range">${frappe.utils.escape_html(__("Графіки:"))} ${escape(frappe.datetime.str_to_user(chartData.start))} — ${escape(frappe.datetime.str_to_user(chartData.end))}${frappe.utils.escape_html(__(". Запаси — поточний стан."))}</p>` : ""}
             ${data.chartError ? `<p class="vo-chart-notice" role="status">${frappe.utils.escape_html(__("Не вдалося завантажити графіки. Спробуйте оновити дані."))}</p>`

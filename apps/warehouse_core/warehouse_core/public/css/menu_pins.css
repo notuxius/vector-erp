@@ -1,0 +1,83 @@
+.es-menu .vector-menu-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vector-menu-row > .es-menu__item {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.vector-menu-pin {
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 0;
+    padding: 0;
+    color: var(--ink-gray-6);
+    background: transparent;
+}
+
+.vector-menu-pin svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 1.7;
+}
+
+.vector-menu-pin:hover,
+.vector-menu-pin:focus-visible {
+    color: var(--ink-gray-9);
+    background: var(--surface-gray-3);
+}
+
+.vector-menu-pin[aria-pressed="true"] {
+    color: var(--ink-blue-8);
+    background: var(--surface-blue-2);
+}
+
+.vector-menu-pin:focus-visible {
+    outline: 2px solid var(--ink-blue-8);
+    outline-offset: -2px;
+}
+
+.page-head .vector-pinned-actions {
+    display: contents;
+}
+
+.page-head .vector-pinned-actions:empty,
+.page-head .vector-menu-unpinned,
+.page-container:has(.vector-pinned-actions):has(.vector-print-button) .form-print,
+.page-head:has(.vector-print-button) .page-icon-group button:has(use[href="#icon-printer"]) {
+    display: none !important;
+}
+
+.page-head:has(.vector-navigation-breadcrumbs) .standard-actions:has(.vector-pinned-action) {
+    flex-wrap: wrap;
+    row-gap: 6px;
+}
+
+.page-head .vector-pinned-action .es-button__label {
+    max-width: 124px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 575px) {
+    .standard-items-section:has(.vector-pinned-action) .vector-top-actions .sidebar-item-label {
+        display: none;
+    }
+    .page-head .vector-pinned-action .es-button__label {
+        max-width: 72px;
+    }
+}
+
+@media (pointer: coarse) {
+    .vector-menu-pin {
+        flex-basis: 36px;
+        height: 36px;
+    }
+}

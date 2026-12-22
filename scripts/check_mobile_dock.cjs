@@ -31,8 +31,8 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
     await prepare(page);
     let initial;
     async function ready() {
-        await page.waitForFunction(() => window.frappe?.app?.sidebar?.dock?.enabled);
-        await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
+        // Poll across route changes instead of retaining a callback on the outgoing page.
+        await page.waitForFunction(() => window.frappe?.app?.sidebar?.dock?.enabled && !frappe.request.ajax_count);
     }
     async function opened(value) {
         await page.waitForFunction(value => frappe.app.sidebar.dock.is_open === value, value);

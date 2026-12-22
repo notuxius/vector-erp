@@ -1,5 +1,6 @@
 .body-sidebar .vector-pinnable-row { position: relative; }
-.body-sidebar .vector-pinnable-row .item-anchor { padding-right: 32px; }
+.body-sidebar-container.expanded .vector-pinnable-row .item-anchor { padding-right: 32px; }
+.body-sidebar-container:not(.expanded) .vector-overview-pin { display: none; }
 .body-sidebar .vector-overview-pin {
     position: absolute;
     right: 4px;

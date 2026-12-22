@@ -3,6 +3,7 @@ frappe.ui.form.on("Serial No", {
         const field = frm.fields_dict.custom_assembly_details;
         if (!field) return;
         field.$wrapper.empty();
+        if (!frappe.boot.module_sidebars.Manufacturing) return;
         if (frm.is_new() || !frappe.model.can_read("Machine Assembly Installation")) return;
         const serial = frm.doc.name;
         const {message: data} = await frappe.call({method: "warehouse_core.assemblies.get_assemblies", args: {serial_no: serial}});

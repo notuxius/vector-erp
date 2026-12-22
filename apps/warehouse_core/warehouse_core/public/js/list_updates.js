@@ -5,7 +5,39 @@
     const getCount = list.get_count_str;
     const count = new Intl.NumberFormat(frappe.boot.lang);
     const totalLabel = total => __("Total records: {0}", [count.format(total)]);
+    const fitsOnePage = view => view.total_count === view.data.length && view.total_count <= 20
+        && view.total_count !== view.count_upper_bound;
     let subscribedList;
+
+    // Phone cards change at 576px, but the row renderer moves fields into mobile
+    // groups below 768px. Redraw once even when a resize crosses both thresholds.
+    list.setup_phone_card_change = function () {
+        const phone = matchMedia("(max-width: 576px)");
+        const mobile = matchMedia("(max-width: 767.98px)");
+        this.phone_card = phone.matches;
+        let grouped = mobile.matches;
+        const redraw = () => {
+            if (this.phone_card === phone.matches && grouped === mobile.matches) return;
+            this.phone_card = phone.matches;
+            grouped = mobile.matches;
+            if (frappe.get_route_str() !== this.page_name || !this.data?.length) return;
+            // Keep the count and its click handler when Frappe rebuilds the header.
+            const count = this.get_count_element().detach();
+            this.render_list();
+            this.get_count_element().replaceWith(count);
+            this.sync_right_width();
+            if (this.load_on_scroll) {
+                this.$paging_area.toggle(!grouped && !fitsOnePage(this));
+                // Returning to desktop can wrap the filters onto another line.
+                // Move the ID filter before measuring the space below the toolbar.
+                this.filter_area?.place_id_filter();
+                this.set_result_height();
+                if (grouped) this.observe_list_end();
+            }
+        };
+        phone.addEventListener("change", redraw);
+        mobile.addEventListener("change", redraw);
+    };
 
     list.setup_paging_area = function () {
         setupPaging.apply(this, arguments);
@@ -18,7 +50,7 @@
         const total = this.total_count;
         if (this.data !== rows || !this.$paging_area) return nativeCount;
         const exact = Number.isInteger(total) && (!this.count_upper_bound || total !== this.count_upper_bound) && total >= rows.length;
-        const singlePage = exact && total === rows.length && total <= 20;
+        const singlePage = fitsOnePage(this);
         this.paging_button_group?.$el.toggle(!singlePage);
         if (!exact) return nativeCount;
         this.$paging_area.find(".btn-more").toggle(rows.length > 0 && rows.length < total);

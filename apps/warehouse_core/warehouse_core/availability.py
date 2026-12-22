@@ -81,7 +81,7 @@ def resolve(value, rows, label):
     raise frappe.PermissionError(frappe._("Вибраний {0} не знайдено серед доступних записів.").format(label))
 
 
-def scopes(filters):
+def scopes(filters, *, choices=None):
     require_access()
     companies = permitted("Company", ["name"])
     company = resolve(filters["company"], companies, "компанію")
@@ -91,6 +91,8 @@ def scopes(filters):
     }) if companies else []
     # Transit stock is not physically ready for picking or machine assembly.
     warehouses = [w for w in warehouses if w.warehouse_type != "Transit"]
+    if choices is not None:
+        choices.extend(sorted(w.name for w in warehouses))
     warehouse = resolve(filters["warehouse"], warehouses, "склад")
     if warehouse:
         warehouses = [w for w in warehouses if w.name == warehouse]
@@ -186,9 +188,28 @@ def stock_row(stock, item, warehouse):
                        else "Є вільний фізичний залишок")}
 
 
-def search(filters, after=None):
+@frappe.whitelist(methods=["GET"])
+def stock_lookup(query="", warehouse="", after=None, stock_state=""):
+    """Desk lookup exposes only physical quantities and permitted warehouse names."""
+    choices = []
+    try:
+        if stock_state == "":
+            stock_state = "all" if query else "in_stock"
+        stock = search({"query": query, "warehouse": warehouse, "stock_state": stock_state},
+                       after, warehouse_choices=choices)
+    except frappe.PermissionError:
+        return {"denied": True}
+    except ValueError:
+        return {"refine_search": True, "rows": []}
+    fields = ("item_code", "item_name", "warehouse", "stock_uom", "actual_qty", "reserved_stock", "free_qty")
+    return {"rows": [{key: row[key] for key in fields} for row in stock["rows"]],
+            "warehouses": choices, "next_after": stock["next_after"],
+            "refine_search": stock["refine_search"]}
+
+
+def search(filters, after=None, *, warehouse_choices=None):
     filters = normalize(filters)
-    company, warehouses = scopes(filters)
+    company, warehouses = scopes(filters, choices=warehouse_choices)
     filters["company"] = company
     if filters["warehouse"]:
         filters["warehouse"] = warehouses[0].name

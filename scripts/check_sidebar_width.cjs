@@ -42,7 +42,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         };
         const openEditor = async () => {
             await page.locator('.body-sidebar .sidebar-header .header-title').click();
-            await page.getByText('Редагувати бічну панель', { exact: true }).click();
+            await page.getByText(await page.evaluate(() => __("Edit Sidebar")), { exact: true }).click();
             await page.locator('.vector-sidebar-width-slider').waitFor({ state: 'visible' });
         };
         const width = () => page.locator('.body-sidebar').evaluate(el => el.getBoundingClientRect().width);
@@ -95,7 +95,9 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         await number.press('Tab');
         await expectWidth(100);
         assert.equal(await number.inputValue(), '100');
-        assert(await page.locator('.body-sidebar .item-anchor:visible .sidebar-item-label').first().isVisible(), 'labels remain visible at the minimum');
+        // The separate Flow launcher can be disabled above the module's own links.
+        assert(await page.locator('.body-sidebar .sidebar-items .sidebar-item-label').first().isVisible(),
+            'module labels remain visible at the minimum');
         assert.equal(await page.locator('.sidebar-edge').isVisible(), false);
         await slider.click(); // Also wait for the dialog's opening animation to settle.
         await page.keyboard.press('End');
@@ -204,7 +206,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         assert.equal((await preferences()).sidebarFitText, true);
         await page.screenshot({ path: path.join(root, '.artifacts/overview-sidebar-settings.png') });
         await page.keyboard.press('Escape');
-        await page.locator('.modal:visible').waitFor({ state: 'hidden' });
+        // The overview removes its controls on hidden.bs.modal, after the fade.
         await page.locator('.vector-sidebar-width-controls').waitFor({ state: 'detached' });
         assert.equal(await page.locator('.body-sidebar [data-overview-section]').count(), overviewLinks);
         await page.reload();
@@ -215,7 +217,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
         await fit.uncheck();
         await expectWidth(333);
         await page.keyboard.press('Escape');
-        await page.locator('.modal:visible').waitFor({ state: 'hidden' });
+        await page.locator('.vector-sidebar-width-controls').waitFor({ state: 'detached' });
         await page.setViewportSize({ width: 390, height: 844 });
         await page.evaluate(() => frappe.app.sidebar.open());
         await openEditor();
@@ -271,7 +273,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
             if (viewportWidth < 768) {
                 const panelBox = await freshPage.locator('.body-sidebar').boundingBox();
                 assert(panelBox.height >= 900, 'mobile drawer remains visibly full-height');
-                assert(await freshPage.locator('.body-sidebar .item-anchor:visible .sidebar-item-label').first().isVisible(),
+                assert(await freshPage.locator('.body-sidebar .sidebar-item-label').first().isVisible(),
                     'mobile sidebar labels are visible');
                 assert.equal(await freshPage.locator('.body-sidebar').evaluate(el => {
                     const rect = el.getBoundingClientRect();

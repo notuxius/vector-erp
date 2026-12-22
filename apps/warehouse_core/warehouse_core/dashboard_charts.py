@@ -34,7 +34,7 @@ def monthly_totals(doctype, filters, amounts, split_by=None):
             .groupby(*groups).run(as_dict=True))
 
 
-def get_charts(companies, months=6, include_stock=True):
+def get_charts(companies, months=6, include_stock=True, modules=None):
     if str(months) not in {"3", "6", "12"}:
         frappe.throw(frappe._("Оберіть період: 3, 6 або 12 місяців."))
     months = int(months)
@@ -54,10 +54,12 @@ def get_charts(companies, months=6, include_stock=True):
         values = {row.month_key: number(row[field]) for row in rows}
         return [float(values.get(key, 0)) for key in month_keys]
 
-    for key, title, doctype, color in [
-        ("sales", frappe._("Продажі за місяцями"), "Sales Invoice", "#4b80d0"),
-        ("purchases", frappe._("Закупівлі за місяцями"), "Purchase Invoice", "#cc873d"),
+    for module, key, title, doctype, color in [
+        ("Selling", "sales", frappe._("Продажі за місяцями"), "Sales Invoice", "#4b80d0"),
+        ("Buying", "purchases", frappe._("Закупівлі за місяцями"), "Purchase Invoice", "#cc873d"),
     ]:
+        if modules is not None and module not in modules:
+            continue
         if not can_read(doctype, ["posting_date", "base_net_total"]):
             continue
         rows = monthly_totals(doctype, filters, ["base_net_total"])
@@ -66,7 +68,7 @@ def get_charts(companies, months=6, include_stock=True):
             colors=[color], has_data=bool(rows),
             description=frappe._("Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.")))
 
-    if can_read("Payment Entry", ["posting_date", "payment_type", "base_received_amount", "base_paid_amount"]):
+    if (modules is None or "Accounts" in modules) and can_read("Payment Entry", ["posting_date", "payment_type", "base_received_amount", "base_paid_amount"]):
         rows = monthly_totals("Payment Entry", {**filters, "payment_type": ["in", ["Receive", "Pay"]]},
             ["base_received_amount", "base_paid_amount"], split_by="payment_type")
         result["charts"].append(dict(key="payments", title=frappe._("Надходження та виплати"), type="bar", labels=month_keys,
@@ -75,7 +77,7 @@ def get_charts(companies, months=6, include_stock=True):
             colors=["#449780", "#9270c3"], has_data=bool(rows),
             description=frappe._("Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.")))
 
-    if (include_stock and can_read("Bin", ["warehouse", "item_code", "stock_value"])
+    if (include_stock and (modules is None or "Stock" in modules) and can_read("Bin", ["warehouse", "item_code", "stock_value"])
             and frappe.has_permission("Warehouse", "read") and frappe.has_permission("Item", "read")):
         warehouses = frappe.qb.get_query("Warehouse", fields=["name"],
             filters={"company": ["in", companies], "is_group": 0}, ignore_permissions=False)

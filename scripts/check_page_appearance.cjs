@@ -15,7 +15,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     if (process.env.VECTOR_TEST_LOCAL_ASSETS) {
         for (const asset of ['css/interface_preferences.css', 'css/navigation_position.css', 'js/navigation_mobile.js',
-            'js/navigation_resize.js']) {
+            'js/navigation_resize.js', 'js/interface_preferences.js', 'js/page_appearance.js', 'js/dialog_navigation.js']) {
             await context.route(`**/assets/warehouse_core/${asset}*`, route => route.fulfill({
                 path: path.join(root, 'apps/warehouse_core/warehouse_core/public', asset),
                 contentType: asset.endsWith('.js') ? 'application/javascript' : 'text/css',
@@ -105,8 +105,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         };
         await trigger().click();
         console.log('MENU', await menu().innerText());
-        assert.equal(await menu().getByRole('menuitemradio').count(), 5);
-        assert.equal(await menu().getByRole('menuitemradio', { checked: true }).count(), 2);
+        assert.equal(await menu().getByRole('menuitemradio').count(), 7);
+        assert.equal(await menu().getByRole('menuitemradio', { checked: true }).count(), 3);
         await page.screenshot({ path: path.join(root, '.artifacts/page-appearance-desktop.png'), animations: 'disabled' });
         await page.keyboard.press('Escape');
         assert.equal(await trigger().getAttribute('aria-expanded'), 'false');
@@ -122,8 +122,9 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             await trigger().click();
             const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme-mode'));
             const saved = before === value ? null : page.waitForResponse(r => r.url().includes('user.switch_theme') && r.request().method() === 'POST');
-            await menu().getByRole('menuitemradio', { name: label, exact: true }).click();
-            if (saved) assert.equal((await saved).status(), 200);
+            const [savedResponse] = await Promise.all([saved,
+                menu().getByRole('menuitemradio', { name: label, exact: true }).click()]);
+            if (savedResponse) assert.equal(savedResponse.status(), 200);
             assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme-mode')), value);
             await missing.emulateMedia({ colorScheme: value === 'light' ? 'dark' : 'light' });
             const response = await missing.goto(missingUrl);
@@ -312,7 +313,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         await trigger().waitFor({ state: 'visible' });
         assert.equal(await trigger().count(), 1, 'All apps header');
         await trigger().click();
-        assert.equal(await menu().getByRole('menuitemradio').count(), 5);
+        assert.equal(await menu().getByRole('menuitemradio').count(), 7);
         await page.evaluate(() => frappe.set_route('List', 'Item'));
         await page.waitForFunction(() => frappe.get_route()[0] === 'List');
         await page.evaluate(() => frappe.set_route('desktop'));
@@ -320,7 +321,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         await trigger().waitFor({ state: 'visible' });
         assert.equal(await trigger().count(), 1, 'All apps revisit has no duplicate button');
         await trigger().click();
-        assert.equal(await menu().getByRole('menuitemradio').count(), 5);
+        assert.equal(await menu().getByRole('menuitemradio').count(), 7);
         await page.screenshot({ path: path.join(root, '.artifacts/page-appearance-apps.png'), animations: 'disabled' });
         await page.keyboard.press('Escape');
         await page.setViewportSize({ width: 320, height: 720 });

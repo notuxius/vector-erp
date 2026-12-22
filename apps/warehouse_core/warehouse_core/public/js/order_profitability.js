@@ -1,5 +1,5 @@
 frappe.vector_order_profitability_actions = (frm, sales_order) => {
-    if (!frappe.user.has_role("Accounts Manager")) return;
+    if (!frappe.boot.module_sidebars.Accounts || !frappe.user.has_role("Accounts Manager")) return;
     const title = __("Order Profitability");
     frappe.vector_add_inner_button(frm, title, "chart-no-axes-combined", async () => {
         const {message: data} = await frappe.call({method: "warehouse_core.order_profitability.summarize",
