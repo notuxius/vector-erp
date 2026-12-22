@@ -19,6 +19,11 @@ body.has-mobile-nav.desktop-page .desktop-navbar > .vector-desktop-actions {
     display: flex !important;
     gap: 6px;
 }
+/* Reserve both sides for the wider pair of actions so the centered title cannot intercept taps. */
+body.has-mobile-nav.desktop-page .desktop-navbar:has(> .vector-desktop-actions) .desktop-navbar-title {
+    inset-inline: 86px;
+    pointer-events: none;
+}
 body.has-mobile-nav.desktop-page .desktop-navbar .vector-desktop-actions .es-button__label {
     display: none;
 }

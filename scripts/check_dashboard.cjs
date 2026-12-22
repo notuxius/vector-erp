@@ -255,7 +255,8 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
         limited.sections = limited.cards = limited.tables = limited.links = [];
         limited.chart_data.charts = [];
         await page.locator(".page-head:visible .primary-action").click();
-        await page.waitForFunction(() => document.querySelectorAll("[data-overview-section]").length === 1);
+        await page.waitForFunction(() => document.querySelectorAll("[data-overview-section]").length === 0
+            && !document.querySelector("#vo-attention"));
         assert.equal(await page.locator("#vo-support").count(), 0);
         limited.support_count = 5;
         limited.support_counts = {Open: 3, "In Progress": 2};

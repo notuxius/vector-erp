@@ -58,11 +58,15 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
                 }
                 const list = el.matches('.list-view:not(.disable-scrolling)');
                 const result = list && el.querySelector('.result-container');
+                // Desktop lists extend only their scrollbar through the end margin.
+                const end = result ? result.getBoundingClientRect().right : bounds.right;
+                const scrollEdge = Math.max(bounds.right, end);
                 return { route: container.dataset.pageRoute, left: bounds.left, width: bounds.width, list,
                     listOverflow: result ? result.scrollWidth - result.clientWidth : 0,
                     available: right - left,
                     centerOffset: Math.abs(bounds.left + bounds.right - left - right),
-                    fits: bounds.left >= 0 && bounds.right <= innerWidth + 1 && el.scrollWidth <= el.clientWidth + 1 };
+                    fits: bounds.left >= 0 && scrollEdge <= Math.min(right, innerWidth) + 1
+                        && el.scrollWidth <= el.clientWidth + scrollEdge - bounds.right + 1 };
             });
             assert(size.fits, JSON.stringify(size));
             assert(size.centerOffset < 2, `centered content: ${JSON.stringify(size)}`);
@@ -238,7 +242,7 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             await page.setViewportSize({ width, height: 894 });
             let first;
             const sidebarWidths = new Set();
-            for (const workspace of ['Quality', 'Home', 'Accounting', 'Selling']) {
+            for (const workspace of ['Quality', 'Home', 'Accounting', 'Buying']) {
                 await page.evaluate(workspace => frappe.set_route('Workspaces', workspace), workspace);
                 await page.waitForFunction(workspace => frappe.get_route()[1] === workspace
                     && frappe.get_current_page()?.vector_appearance, workspace);
@@ -249,6 +253,16 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
                     `${workspace} compact column moved at ${width}px: ${JSON.stringify({ first, size })}`);
             }
             assert(sidebarWidths.size > 1, `sidebar widths should vary at ${width}px`);
+            // Lookup tables center in the actual area beside the sidebar at each width.
+            for (const workspace of ['Selling', 'Stock']) {
+                await page.evaluate(workspace => frappe.set_route('Workspaces', workspace), workspace);
+                await page.waitForFunction(workspace => frappe.get_route()[1] === workspace
+                    && frappe.container.page.querySelector('.vs-active .vector-lookup:not([hidden])'), workspace);
+                await checkContent(false);
+                const padding = await page.locator('.layout-main:visible:has(.vs-active)').evaluate(el =>
+                    getComputedStyle(el).paddingInlineStart);
+                assert.equal(padding, '0px', workspace + ' lookup uses the entire available area');
+            }
         }
 
         await page.setViewportSize({ width: 1920, height: 1000 });
@@ -281,6 +295,11 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             for (const width of [1920, 1440, 390]) {
                 await page.setViewportSize({ width, height: 1000 });
                 if (width < 768) await page.waitForFunction(() => !frappe.app.sidebar.sidebar_expanded);
+                if (route[0] === 'desktop' && width < 768) {
+                    const title = await page.locator('.desktop-navbar-title:visible').boundingBox();
+                    const actions = await page.locator('.vector-desktop-actions:visible').boundingBox();
+                    assert(title.x + title.width <= actions.x, 'the title stays clear of the toolbar on phones');
+                }
                 for (const [label, full] of [['Компактний', false], ['Повна ширина', true]]) {
                     await trigger().click();
                     await menu().getByRole('menuitemradio', { name: label, exact: true }).click();
