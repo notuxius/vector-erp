@@ -62,8 +62,8 @@ identifiers and user-entered values must not be translated as prose.
 `coverage.json` and `coverage.ru.json` measure the Ukrainian and Russian
 catalogs against the installed `main.pot` files, the app's source tree, and
 the additional messages in `supplemental_sources.json` and `navigation_sources.json`.
-It also scans installed Dashboard Chart JSON files for `empty_state_message`,
-which the chart renderer translates dynamically but the gettext catalogs omit.
+It also scans installed Dashboard Chart JSON files for `empty_state_message`
+and standard Report JSON files for `description`. Upstream gettext omits both.
 All 44 chart descriptions in the installed version have Ukrainian translations
 in `navigation.uk.csv`, including quality inspection and asset value charts.
 `source_audit.json` is the

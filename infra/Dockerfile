@@ -1,10 +1,15 @@
-FROM frappe/erpnext:v16.60.0@sha256:3847babae025dae001e638b7fc5503c944fd968216b3074e60edfcc240fb2db6
+FROM frappe/erpnext:v16.64.0@sha256:12344f66d69c50183c6873a2cd0a20f0377b9e3945fde724e958a3ee43cb0fde
 USER root
 COPY infra/realtime_origin.conf /etc/nginx/conf.d/realtime_origin.conf
 RUN sed -i 's@proxy_set_header Origin .*;@proxy_set_header Origin $realtime_origin;@' /templates/nginx/frappe.conf.template
 COPY infra/patch_realtime.py /tmp/patch_realtime.py
 RUN python /tmp/patch_realtime.py \
     && ln -s /home/frappe/frappe-bench/assets sites/assets
+# Promotion reuses the sites volume without rerunning the configurator.
+# Frappe's Node services read bench defaults before the site's overrides.
+RUN test ! -e config.json \
+    && echo '{"webserver_host":"backend","webserver_port":8000}' > config.json \
+    && BACKEND=backend:8000 node /usr/local/lib/check-backend.js --realtime
 COPY infra/patch_banking.py /tmp/patch_banking.py
 RUN python /tmp/patch_banking.py
 COPY infra/patch_trend_translations.py /tmp/patch_trend_translations.py

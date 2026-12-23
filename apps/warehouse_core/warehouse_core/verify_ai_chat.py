@@ -13,6 +13,7 @@ import frappe
 from warehouse_core import ai_chat
 from warehouse_core import knowledge
 from warehouse_core.ai import AIUnavailable
+from warehouse_core.telegram_access import SERVICE_USERS, service_user
 
 
 class AllowanceFixture(unittest.TestCase):
@@ -144,7 +145,9 @@ class ChatTests(AllowanceFixture):
                 patch.object(ai_chat, "lookup", return_value={"ok": True, "text": "offline"}) as lookup:
             result = ai_chat.combined("Чи є сервопривід і яка гарантія?")
             self.assertEqual(len(result["results"]), 2)
-            frappe.set_user(ai_chat.TELEGRAM_USER)
+            for account in SERVICE_USERS:
+                self.assertEqual(ai_chat.quota_person(account), "Administrator")
+            frappe.set_user(service_user())
             self.assertEqual(ai_chat.question_usage()["remaining"], 99)
             self.assertTrue(ai_chat.send("/help")["ok"])
             self.assertEqual(ai_chat.question_usage()["remaining"], 99)

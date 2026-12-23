@@ -1,23 +1,17 @@
 // Exercise quick entry and list subscriptions on the local demo site.
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const { chromium } = require("playwright");
 
-const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), "utf8")
-    .split(/\r?\n/).filter(line => line && !line.startsWith("#")).map(line => {
-        const index = line.indexOf("=");
-        return [line.slice(0, index), line.slice(index + 1)];
-    }));
-const base = `http://localhost:${process.env.HTTP_PORT || env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require("./local_demo.cjs");
+const base = `http://localhost:${process.env.HTTP_PORT || httpPort}`;
 
 (async () => {
     const browser = await chromium.launch();
     try {
         const page = await browser.newPage();
         const login = await page.request.post(base + "/api/method/login", {
-            form: { usr: "Administrator", pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         });
         assert.equal((await login.json()).message, "Logged In");
         await page.goto(base + "/desk/selling/customer");

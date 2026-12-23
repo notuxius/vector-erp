@@ -1,13 +1,8 @@
 // Run against the laptop demo. The edited account preference is restored in finally.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const { chromium } = require('playwright');
-const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, '../.env'), 'utf8')
-    .split(/\r?\n/).filter(line => line.includes('=')).map(line => {
-        const i = line.indexOf('='); return [line.slice(0, i), line.slice(i + 1)];
-    }));
-const base = `http://localhost:${env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require('./local_demo.cjs');
+const base = `http://localhost:${httpPort}`;
 
 async function checkCloseIcon(button, headerSelector) {
     assert.equal(await button.innerText(), '');
@@ -35,7 +30,7 @@ async function checkCloseIcon(button, headerSelector) {
     let initial;
     try {
         assert.equal((await page.request.post(base + '/api/method/login', {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         })).status(), 200);
         await open();
         const label = await page.evaluate(() => __('Save'));

@@ -1,10 +1,8 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { resolve } = require("node:path");
 const { chromium } = require("playwright");
 
-const config = readFileSync(resolve(__dirname, "../.env"), "utf8");
-const base = `http://localhost:${config.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8080}`;
+const { httpPort, adminLogin } = require("./local_demo.cjs");
+const base = `http://localhost:${httpPort}`;
 
 (async () => {
     const browser = await chromium.launch({ headless: true });
@@ -13,7 +11,7 @@ const base = `http://localhost:${config.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() |
         const absentChannel = await context.request.get(`${base}/api/method/warehouse_core.messaging.receive?channel=verify-no-channel`);
         assert.equal(absentChannel.status(), 404);
         const reply = await context.request.post(`${base}/api/method/login`, {
-            form: { usr: "Administrator", pwd: config.match(/^ADMIN_PASSWORD=(.*)$/m)[1].trim() },
+            form: adminLogin,
         });
         assert.equal(reply.status(), 200);
         const page = await context.newPage();

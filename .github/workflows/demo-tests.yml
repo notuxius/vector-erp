@@ -24,6 +24,7 @@ jobs:
         id: start
         run: |
           python scripts/init_env.py
+          echo "ADMIN_LOGIN_EMAIL=demo-admin@example.test" >> .env
           # Only the local web proxy exposes a loopback port to the runner.
           cat > compose.override.yaml <<'YAML'
           services:

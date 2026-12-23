@@ -1,20 +1,16 @@
 // Pixel checks catch SVG <use> animations that document.getAnimations() can miss.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-const env = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-    .split(/\r?\n/).filter(line => line && !line.startsWith('#')).map(line => {
-        const i = line.indexOf('='); return [line.slice(0, i), line.slice(i + 1)];
-    }));
-const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require('./local_demo.cjs');
+const base = `http://127.0.0.1:${httpPort}`;
 (async () => {
     const browser = await chromium.launch({ headless: true });
     try {
         const context = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
         assert.equal((await context.request.post(`${base}/api/method/login`, {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         })).status(), 200);
         const page = await context.newPage();
         const errors = [];
@@ -29,12 +25,13 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
             await page.waitForFunction(() => window.frappe?.app?.sidebar?.dock?.enabled);
             await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
             await page.evaluate(() => frappe.vector_animations.set(false));
-            // Fresh installs use static soft icons. Render the native animated
-            // variant in the same dock without changing saved workspace icons.
+            // A fresh site uses static soft icons. Exercise the animated variant
+            // in the live dock without changing anyone's saved workspace icons.
             if (animated) await page.evaluate(() => {
                 const dock = frappe.app.sidebar.dock;
-                const button = dock.make_dock_item({ label: "Projects", icon: "gantt-chart-duotone" });
-                dock.$items.prepend(button);
+                if (!dock.$items.find('use[href="#icon-gantt-chart-duotone"]').length) {
+                    dock.$items.prepend(dock.make_dock_item({ label: "Projects", icon: "gantt-chart-duotone" }));
+                }
             });
             const buttons = page.locator('#desk-dock .dock-item');
             const index = await buttons.evaluateAll((elements, symbol) => elements.findIndex(el => {

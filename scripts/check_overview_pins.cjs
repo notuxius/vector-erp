@@ -5,17 +5,14 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const assets = path.join(root, 'apps/warehouse_core/warehouse_core/public');
-const env = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-    .split(/\r?\n/).filter(l => l && !l.startsWith('#')).map(l => {
-        const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1)];
-    }));
-const base = `http://localhost:${env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require('./local_demo.cjs');
+const base = `http://localhost:${httpPort}`;
 (async () => {
     const browser = await chromium.launch({ headless: true });
     try {
         const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
         assert.equal((await context.request.post(base + '/api/method/login', {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         })).status(), 200);
         if (process.env.VECTOR_TEST_LOCAL_ASSETS) {
             await context.route('**/assets/warehouse_core/js/dashboard_navigation.js*', route => route.fulfill({

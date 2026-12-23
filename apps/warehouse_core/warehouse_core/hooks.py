@@ -13,6 +13,7 @@ app_logo_url = _VECTOR_LOGO
 website_context = {"favicon": _MTECH_LOGO, "splash_image": _VECTOR_LOGO}
 update_website_context = ["warehouse_core.splash.update_website_context"]
 before_request = ["warehouse_core.website_localization.before_request"]
+before_login = ["warehouse_core.user_identity.before_login"]
 # Keep the internal package/module while consolidating its navigation in Vector ERP.
 code_only_modules = {"Warehouse Core": ["Stock"]}
 from hashlib import sha256 as _sha256
@@ -88,7 +89,7 @@ boot_session = ["warehouse_core.branding.boot_session", "warehouse_core.user_ide
                 "warehouse_core.module_preferences.boot_session"]
 override_whitelisted_methods = {
     "frappe.desk.query_report.run": "warehouse_core.report_fixes.run",
-    "frappe.desk.doctype.custom_sidebar.custom_sidebar.get_site_sidebar_layer": "warehouse_core.navigation.site_layer",
+    "frappe.desk.doctype.custom_sidebar.custom_sidebar.get_sidebar_layer": "warehouse_core.navigation.sidebar_layer",
 }
 get_website_user_home_page = "warehouse_core.module_preferences.website_home"
 

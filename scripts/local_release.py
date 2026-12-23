@@ -21,7 +21,7 @@ INPUTS = [".dockerignore", "compose.yaml", "compose.ai-telegram.yaml", "infra",
           "apps/warehouse_core", "services/ai_gateway", "services/telegram_ai_bridge",
           "services/telegram_worker", "services/telegram_bot/content.json", "scripts/local_release.py",
           "scripts/test_commerce_inputs.py", "scripts/check_automation_ui.cjs",
-          "scripts/check_new_page_translations.cjs"]
+          "scripts/check_new_page_translations.cjs", "scripts/check_local.py", "scripts/local_demo.cjs"]
 ERP = ["backend", "frontend", "websocket", "scheduler", "queue-long", "queue-short"]
 IMAGES = ["vector-erp", "vector-erp-ai-gateway", "vector-erp-telegram-ai-bridge"]
 

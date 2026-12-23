@@ -18,7 +18,7 @@ class KnowledgeTests(unittest.TestCase):
         self.users = {}
         for label, roles in (("writer", ["Knowledge Editor"]), ("reader", ["Stock User"]),
                              ("outsider", ["Sales User"]), ("publisher", ["Knowledge Publisher"])):
-            email = f"kb-{label}-{self.suffix}@example.invalid"
+            email = f"kb-{label}-{self.suffix}@example.test"
             user = frappe.get_doc({"doctype": "User", "email": email, "first_name": label,
                 "enabled": 1, "user_type": "System User", "send_welcome_email": 0,
                 "roles": [{"role": role} for role in roles]})

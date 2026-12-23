@@ -16,6 +16,14 @@
     }
     if (!["uk", "ru"].includes(frappe.boot.lang)) return;
 
+    // Desk hardcodes the empty sidebar text outside its translation calls.
+    const sidebar = frappe.ui.Sidebar.prototype;
+    const createSidebar = sidebar.create_sidebar;
+    sidebar.create_sidebar = function (items) {
+        createSidebar.call(this, items);
+        if (!items?.length) this.$items_container.children().first().text(__("Nothing on the sidebar"));
+    };
+
     // List breadcrumbs use the DocType description as an untranslated hover title.
     const list = frappe.views.BaseList.prototype;
     const breadcrumbs = list.get_breadcrumbs;

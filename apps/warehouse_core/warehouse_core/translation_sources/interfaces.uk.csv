@@ -1155,3 +1155,28 @@ Correction noted as {0}. Previous values were {1}.,Причина виправл
 Correction Reason,Причина виправлення
 Correct COD Terms,Виправити умови післяплати
 Correct NovaPay Payout,Виправити виплату NovaPay
+"An icon named {0} already ships with the desk, and it takes precedence.",Вбудована піктограма з назвою {0} уже є на робочому столі й має пріоритет.
+Content must be a single <svg> element,Вміст має складатися з одного елемента <svg>
+Custom Icon,Власна піктограма
+Icon Name,Назва піктограми
+"Icon Name can only contain letters, numbers, hyphens and underscores","Назва піктограми може містити лише літери, цифри, дефіси й символи підкреслення"
+SVG,SVG
+"A kind of sidebar item. Code-owned: an app ships each row as a file beside the code that draws and permits it, so a site cannot create one.",Тип елемента бічної панелі. Застосунок постачає кожен запис разом із кодом відображення та перевірки доступу. Створити такий запис на сайті не можна.
+Addable,Можна додавати
+Always Visible,Завжди видно
+"Copied onto an item's blank Link DocType. Blank for kinds whose items choose their own, and for kinds that open nothing.",Заповнює порожнє поле типу пов’язаного документа. Залиште порожнім для елементів із власним вибором типу та без переходу.
+Derived From Children,Визначається дочірніми елементами
+Permission Rule,Правило доступу
+Permitted Page,Дозволена сторінка
+Readable DocType,Тип документа з доступом на читання
+Sidebar Item Type,Тип елемента бічної панелі
+"The module this row is exported to and imported from. Its app decides which sidebars may add the type: Frappe's types go everywhere, another app's only to that app's sidebars.","Модуль експорту й імпорту цього рядка. Типи Frappe доступні для всіх бічних панелей, типи інших застосунків — лише для їхніх панелей."
+"What an item of this kind is, such as DocType, Report or View. Stored on `Sidebar Item.item_type`.","Вид елемента, наприклад тип документа, звіт або подання. Зберігається в `Sidebar Item.item_type`."
+Whether a site or a user may add an item of this kind to a sidebar.,Чи може сайт або користувач додати такий елемент до бічної панелі.
+Which rule decides whether a user sees an item of this kind. Custom hands every item of the kind to the type's own `can_see`.,Правило видимості елемента для користувача. Власне правило передає кожен елемент функції `can_see` відповідного типу.
+{0} is reserved. Pick another name.,Назву {0} зарезервовано. Виберіть іншу.
+Sidebar Allowed Item Type,Дозволений тип елемента бічної панелі
+MCP Access Role,Роль доступу до MCP
+{0} billed of {1} · {2},Виставлено рахунки на {0} із {1} · {2}
+Standard Valuation Rate,Нормативна облікова ціна
+Standard Valuation Rate must be greater than zero.,Нормативна облікова ціна має бути більшою за нуль.

@@ -160,14 +160,14 @@ def audit(language="uk"):
     flow = flow_messages()
     for source in flow:
         current[key(source)] = (normalize(source), None)
-    # These JSON descriptions are translated dynamically by ChartWidget and
-    # are absent from the upstream gettext catalogs.
+    # Upstream gettext omits chart empty states and standard report descriptions.
     for app in ("frappe", "erpnext"):
-        for path in Path(frappe.get_app_path(app)).glob("*/dashboard_chart/*/*.json"):
-            chart = json.loads(path.read_text(encoding="utf-8"))
-            source = chart.get("empty_state_message")
-            if source:
-                current[key(source)] = (normalize(source), None)
+        root = Path(frappe.get_app_path(app))
+        for folder, field in (("dashboard_chart", "empty_state_message"), ("report", "description")):
+            for path in root.glob(f"*/{folder}/*/*.json"):
+                source = json.loads(path.read_text(encoding="utf-8")).get(field)
+                if source:
+                    current[key(source)] = (normalize(source), None)
     missing = [(source, context) for identifier, (source, context) in current.items()
                if identifier not in translations and source not in preserved]
     report = {

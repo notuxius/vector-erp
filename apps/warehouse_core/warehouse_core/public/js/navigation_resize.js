@@ -310,7 +310,8 @@
             }
 
             async read() {
-                const rows = await frappe.xcall(this.layer_config.read, this.layer_args());
+                // Frappe also records the revision stamps and allowed item types here.
+                const rows = await super.read_items();
                 this.omitted = [];
                 this.entries = new Map();
                 this.originalLabels = new Map();

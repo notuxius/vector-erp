@@ -1,6 +1,5 @@
 // Exercise the deployed Desk widget. Only structured stock lookups reach ERP.
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
 
@@ -210,12 +209,8 @@ async function checkConsecutiveQuestions(browser, base, cookies) {
 }
 
 async function main() {
-    const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), "utf8")
-        .split(/\r?\n/).filter(line => line && !line.startsWith("#")).map(line => {
-            const i = line.indexOf("=");
-            return [line.slice(0, i), line.slice(i + 1)];
-        }));
-    const base = `http://localhost:${env.HTTP_PORT || 8080}`;
+    const { httpPort, adminLogin } = require("./local_demo.cjs");
+    const base = `http://localhost:${httpPort}`;
     const browser = await chromium.launch();
     try {
         const page = await browser.newPage();
@@ -230,7 +225,7 @@ async function main() {
             }));
         }
         const login = await page.request.post(base + "/api/method/login", {
-            form: {usr: "Administrator", pwd: env.ADMIN_PASSWORD},
+            form: adminLogin,
         });
         assert.equal(login.status(), 200);
         const calls = [];

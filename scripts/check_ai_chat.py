@@ -28,7 +28,7 @@ def main():
 
     blocked(guest, endpoint + "status", (403,))
     blocked(guest, Request(endpoint + "send", data=urlencode({"message": "guest test"}).encode()), (403,))
-    credentials = urlencode({"usr": "Administrator", "pwd": env["ADMIN_PASSWORD"]}).encode()
+    credentials = urlencode({"usr": env.get("ADMIN_LOGIN_EMAIL") or "Administrator", "pwd": env["ADMIN_PASSWORD"]}).encode()
     with session.open(base + "/api/method/login", data=credentials, timeout=15) as response:
         assert json.load(response)["message"] == "Logged In"
     try:

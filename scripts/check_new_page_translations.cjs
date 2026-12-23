@@ -1,17 +1,15 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { resolve } = require("node:path");
 const { chromium } = require("playwright");
 
-const env = readFileSync(resolve(__dirname, "../.env"), "utf8");
-const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8080}`;
+const { httpPort, adminLogin } = require("./local_demo.cjs");
+const base = `http://localhost:${httpPort}`;
 
 (async () => {
     const browser = await chromium.launch({ headless: true });
     try {
         const context = await browser.newContext({ viewport: { width: 1816, height: 900 } });
         const login = await context.request.post(`${base}/api/method/login`, {
-            form: { usr: "Administrator", pwd: env.match(/^ADMIN_PASSWORD=(.*)$/m)[1].trim() },
+            form: adminLogin,
         });
         assert.equal(login.status(), 200);
         const page = await context.newPage();
@@ -84,6 +82,15 @@ const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8
                 await page.getByRole("heading", {level: 3, name: {
                     en: "Needs attention", uk: "Потребує уваги", ru: "Требует внимания",
                 }[lang], exact: true}).waitFor();
+                const [bomPrompt, valuationPrompt] = {
+                    en: ["Select a BOM to see every level of it", "Choose an item and a warehouse"],
+                    uk: ["Виберіть специфікацію, щоб переглянути всі її рівні", "Виберіть товар і склад"],
+                    ru: ["Выберите спецификацию, чтобы увидеть все ее уровни", "Выберите товар и склад"],
+                }[lang];
+                await visit("/desk/bom-browser", lang);
+                await page.getByText(bomPrompt, { exact: true }).waitFor();
+                await visit("/desk/valuation-rate-breakdown", lang);
+                await page.getByText(valuationPrompt, { exact: true }).waitFor();
                 await visit("/studio", lang);
                 await page.getByRole("heading", { name: heading, exact: true }).waitFor();
                 const studioSearch = page.getByPlaceholder(search, { exact: true });
@@ -124,7 +131,7 @@ const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8
         }
 
         assert.deepEqual(errors.filter(message => message !== "/api/method/frappe.client.insert ValidationError"), []);
-        console.log("PASS: language picker, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
+        console.log("PASS: language picker, BOM Browser, Valuation Rate Breakdown, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
     } finally {
         await browser.close();
     }

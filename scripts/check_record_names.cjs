@@ -4,18 +4,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-const env = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-    .split(/\r?\n/).filter(line => line && !line.startsWith('#')).map(line => {
-        const i = line.indexOf('='); return [line.slice(0, i), line.slice(i + 1)];
-    }));
-const base = `http://localhost:${env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require('./local_demo.cjs');
+const base = `http://localhost:${httpPort}`;
 
 (async () => {
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     try {
         const login = await context.request.post(`${base}/api/method/login`, {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         });
         assert.equal(login.status(), 200);
         const page = await context.newPage();

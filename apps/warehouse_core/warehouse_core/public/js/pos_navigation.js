@@ -66,13 +66,9 @@
     prototype.show.vectorPosNavigation = true;
 
     frappe.router.on("change", () => {
-        if (!openingDialog) return;
-        if (!isPOS()) {
-            if (openingDialog.display || openingDialog.is_visible) openingDialog.hide();
-        } else if (!openingDialog.display && window.cur_pos && !cur_pos.pos_opening) {
-            // Upstream refresh only retries after scanner setup. Cancelling the
-            // opening dialog happens before that setup, so retry on a later visit.
-            cur_pos.check_opening_entry();
+        // ERPNext retries the opening check itself when a cashier returns.
+        if (openingDialog && !isPOS() && (openingDialog.display || openingDialog.is_visible)) {
+            openingDialog.hide();
         }
     });
 })();

@@ -1,13 +1,13 @@
 {
-  "current_messages": 23308,
-  "translated_current_messages": 23291,
+  "current_messages": 24381,
+  "translated_current_messages": 24364,
   "preserved_current_messages": 17,
-  "catalog_entries": 23362,
+  "catalog_entries": 24454,
   "missing": [],
   "missing_contexts": [],
   "missing_project_messages": [],
   "rejected_source_entries": [],
-  "frappe_version": "16.60.2",
-  "erpnext_version": "16.60.0",
+  "frappe_version": "16.67.1",
+  "erpnext_version": "16.64.0",
   "missing_flow_messages": []
 }

@@ -1,14 +1,21 @@
 """Restrict the Telegram service identity to read-only assistant endpoints."""
 import frappe
 
-USER = 'telegram.bot@vector-erp.invalid'
+USER = 'telegram.bot@vector-erp.test'
+LEGACY_USER = 'telegram.bot@vector-erp.invalid'
+SERVICE_USERS = (USER, LEGACY_USER)
 OPTIONS = '/api/method/warehouse_core.availability.options'
 SEND = '/api/method/warehouse_core.ai_chat.send'
 
 
+def service_user():
+    """Reuse the installed identity. Frappe no longer creates users on .invalid."""
+    return LEGACY_USER if frappe.db.exists("User", LEGACY_USER) else USER
+
+
 def restrict_api():
     # auth_hooks run after API-token authentication; before_request is too early.
-    if frappe.session.user != USER:
+    if frappe.session.user not in SERVICE_USERS:
         return
     request = frappe.local.request
     allowed = (request.path == OPTIONS and request.method == 'GET') or (

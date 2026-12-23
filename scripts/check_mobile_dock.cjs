@@ -1,14 +1,10 @@
 // Integration regression: mobile overlay drawer and attached desktop navigation.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
-const env = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-    .split(/\r?\n/).filter(line => line && !line.startsWith('#')).map(line => {
-        const i = line.indexOf('='); return [line.slice(0, i), line.slice(i + 1)];
-    }));
-const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require('./local_demo.cjs');
+const base = `http://127.0.0.1:${httpPort}`;
 
 (async () => {
     const browser = await chromium.launch({ headless: true });
@@ -58,7 +54,7 @@ const base = `http://127.0.0.1:${env.HTTP_PORT || 8080}`;
     }
     try {
         const login = await context.request.post(`${base}/api/method/login`, {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         });
         assert.equal(login.status(), 200);
         await page.goto(`${base}/desk/stock/item`);

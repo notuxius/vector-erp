@@ -29,7 +29,7 @@ def main():
     for action in ("search?query=test", "attachments?article=KB-00001", "download?name=missing"):
         blocked(guest, endpoint + action)
     checks.append("guest search, attachment listing and download denied")
-    credentials = urlencode({"usr": "Administrator", "pwd": env["ADMIN_PASSWORD"]}).encode()
+    credentials = urlencode({"usr": env.get("ADMIN_LOGIN_EMAIL") or "Administrator", "pwd": env["ADMIN_PASSWORD"]}).encode()
     session.open(base + "/api/method/login", data=credentials, timeout=20).close()
     csrf = None
     try:

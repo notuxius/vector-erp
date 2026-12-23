@@ -332,7 +332,7 @@ Chunk Overlap must be smaller than Chunk Size.,"Чунк-оверлап пови
 Chunk Size must be at least 1.,Розмір кольору повинен бути не менше 1 штуки.
 Chunk settings changed. The {0} existing chunks for this source will be deleted and rebuilt with the new settings. Re-process now?,Зміни в системі - це {0} існуючі шматочки для цього джерела будуть видалені та відновлені з новими налаштуваннями.
 Circular reference found for account {0},Циркулярні посилання знайдені для рахунку {0}
-Clear all,Все чітко
+Clear all,Очистити все
 Clear grouping,Яскраве групування
 Clear search,Яскраве пошук
 Click on the model where {0} goes.,"Натисніть на модель, де {0} йде йде."
@@ -1021,7 +1021,7 @@ No estimated cost,Не оцінюється вартість
 No fields are available from {0}.,Поля не доступні з {0}.
 No file content received,Файлів не отримують
 No files are waiting for review.,Ніякі дані не чекають на перегляд.
-No filters applied,Ніяких фільтрів не застосовується
+No filters applied,Фільтри не застосовано
 No invoices in this period,У цьому періоді немає рахунків
 No items,Немає предметів
 No ledger entries for this project in {0},У цьому проекті не входить жодного лідера. {0}
@@ -2199,3 +2199,902 @@ user,Користувач
 "{0}: this is the Last Step, so its Output Item must be {1}.","{0}: це останній крок, тому його вихідний елемент повинен бути {1}."
 {0}: {1} has an invalid {2},{0}: {1} має інвалідність {2}
 {0}: {1} moved out of {2},{0}: {1} Переміщено з {2}
+(opens in new tab),(відкриється в новій вкладці)
+(required),(обов’язково)
+... and {0} more,… і ще {0}
+1 batch that shares one value,1 партія зі спільною оцінкою
+1 entry,1 запис
+1 entry below was recalculated because of it.,Через це перераховано один запис нижче.
+1 entry has figures that don't add up,В одному записі суми не збігаються
+1 entry was posted with an earlier date,Один запис проведено заднім числом
+1 notice,1 сповіщення
+1 serial number,1 серійний номер
+<step key>,<ключ кроку>
+"A 16-character password you create in your Google Account, not your Gmail password. Needs 2-Step Verification.","Пароль із 16 символів, який ви створюєте в обліковому записі Google окремо від пароля Gmail. Потрібна двоетапна перевірка."
+A MariaDB-compatible backup can only be taken of a SQLite or MariaDB site.,"Резервну копію, сумісну з MariaDB, можна створити лише для сайту на SQLite або MariaDB."
+"A batch valued batch by batch keeps its own value per unit, and stock leaves it at that value.","За окремої оцінки партій кожна партія має свою вартість одиниці, за якою списують товар."
+A component cannot move to another app.,Компонент не можна перенести до іншого застосунку.
+A component script is named after its component.,Назва скрипту має збігатися з назвою компонента.
+"A global component cannot import a file of one app: {0}. Import only libraries such as ""vue"", or edit the component and uncheck ""Global Component"".","Глобальний компонент не може імпортувати файл окремого застосунку {0}. Імпортуйте лише бібліотеки, як-от «vue», або зніміть позначку «Глобальний компонент» у налаштуваннях компонента."
+A global component with the ID {0} already exists.,Глобальний компонент з ідентифікатором {0} уже існує.
+A later entry against {0} moved the stock this entry reserved. Cancel it first.,Пізніший запис за документом {0} перемістив зарезервований тут товар. Спочатку скасуйте той запис.
+A pending rename involving {0} is still being applied. Please try again later.,Перейменування за участю {0} ще триває. Спробуйте пізніше.
+A purchase return goes out at the rate on the receipt it reverses.,Повернення постачальнику списується за ціною з документа надходження.
+A recalculation is queued for this item and warehouse. The rates below may change once it finishes.,Для цього товару й складу заплановано перерахунок. Після нього наведені нижче ціни можуть змінитися.
+A repost is already queued for this item and warehouse.,Повторне проведення для цього товару й складу вже в черзі.
+"A return goes out at the rate on the document it reverses, {0}. Taking out a value different from the average changes the average of the stock left. If stock values are recalculated later, for example after a backdated entry or a Landed Cost Voucher, this return is valued at the average instead.","Повернення списується за ціною з початкового документа — {0}. Якщо ціна відрізняється від середньої, середня вартість залишку змінюється. Під час подальшого перерахунку, наприклад після проведення заднім числом або розподілу додаткових витрат, повернення оцінюється за середньою вартістю."
+A return takes the lot that came in at the same rate,"Для повернення береться партія, що надійшла за тією самою ціною"
+A run belongs to its chat. Delete the chat to remove it.,"Запуск належить чату. Щоб видалити запуск, видаліть чат."
+A trigger runs only when these filters match.,Тригер спрацьовує лише за відповідності цим фільтрам.
+API secret,Секретний ключ API
+Account name,Назва облікового запису
+Accounts Payable Ageing,Кредиторська заборгованість за строками
+Accounts Receivable Ageing,Дебіторська заборгованість за строками
+Actual qty in all warehouses of {0},Фактична кількість на всіх складах {0}
+Add Condition,Додати умову
+Add Condition Group,Додати групу умов
+Add Frappe as an app,Додати Frappe як застосунок
+Add one to start sending and receiving email.,"Додайте обліковий запис, щоб надсилати й отримувати листи."
+Add to {0} Users,Додати користувачам ({0})
+Adds up to,Разом
+All batches share one value per unit.,Вартість одиниці однакова для всіх партій.
+All batches together,Усі партії разом
+All filters must match.,Мають виконуватися умови всіх фільтрів.
+All rejected qty of {0} {1} is already returned.,Усю відхилену кількість {0} {1} уже повернуто.
+All serial numbers together,Усі серійні номери разом
+All units share one average rate.,Усі одиниці оцінюються за однією середньою ціною.
+"All users, or the group that has the support mailbox.","Усі користувачі або група, яка має доступ до скриньки підтримки."
+Allocate by Item-wise Tax,Розподілити за податком на кожен товар
+Allows operations in a BOM. Work Orders make Job Cards for these operations.,Дозволяє вказувати операції у специфікації. Для цих операцій виробниче замовлення створює робочі картки.
+An expert will reach out to you shortly.,Наш фахівець невдовзі зв’яжеться з вами.
+Another transaction changed the committed amount of Budget {0}. Please try again.,Інша транзакція змінила суму зобов’язань за бюджетом {0}. Спробуйте ще раз.
+Anything our consultant should know to help you better?,"Що варто знати нашому консультанту, щоб краще вам допомогти?"
+App password,Пароль застосунку
+Are you sure you want to delete the trigger and all workflow steps?,Видалити тригер і всі кроки процесу?
+Are you sure you want to delete this step?,Видалити цей крок?
+Are you sure you want to go back? Unsaved changes will be lost.,Повернутися назад? Незбережені зміни буде втрачено.
+Are you sure you want to leave? Unsaved changes will be lost.,Вийти? Незбережені зміни буде втрачено.
+Ask a Stock Manager to repost from this entry.,Попросіть керівника складу повторно провести операції з цього запису.
+"Ask stops at every confirmation-gated tool call. Auto lets the helper model approve the calls the user asked for and asks about the rest. Auto-approve runs everything; always so for Trigger sessions, and guest chats start in it.","У режимі запиту кожен виклик інструмента, що потребує підтвердження, очікує вашого дозволу. В автоматичному режимі допоміжна модель схвалює запитані дії та уточнює решту. Автосхвалення дозволяє всі дії. Воно завжди діє для сеансів тригерів і початково ввімкнене в гостьових чатах."
+Auth token,Токен автентифікації
+Automation saved,Автоматизацію збережено
+Automation title,Назва автоматизації
+Automations,Автоматизації
+Available to later steps,Доступно на наступних кроках
+Average per unit,Середня вартість одиниці
+BOM Browser,Перегляд специфікацій
+BOM {0} not found,Специфікацію {0} не знайдено
+Back:,Назад:
+Backdated,Заднім числом
+Bank {0} is not linked with Plaid,Банк {0} не підключено до Plaid
+Batch value,Вартість партії
+Batch {0} has no stock left in {1}.,На складі {1} не залишилося товару з партії {0}.
+"Batch {0} in {1} holds {2} worth {3}, so each unit is valued at {4}.",Партія {0} на складі {1} містить {2} загальною вартістю {3}. Вартість одиниці — {4}.
+"Batch {0} went out at {1}, not its own {2}.",Партію {0} списано за ціною {1} замість її власної ціни {2}.
+"Batches not valued batch by batch share one value per unit, and stock leaves them at that shared value.","Якщо партії не оцінюють окремо, вартість одиниці для них спільна. За нею й списують товар."
+Batches share one value,Партії мають спільну вартість одиниці
+Before the first step,До першого кроку
+Belonging to,Належить до
+Browse {0},Переглянути {0}
+Bulk role assignment is limited to 500 users at a time.,За раз можна призначити ролі щонайбільше 500 користувачам.
+Bulk role unassignment is limited to 500 users at a time.,За раз можна зняти ролі щонайбільше у 500 користувачів.
+Came back through {0} {1} on {2} at {3},Повернено за документом {0} {1} від {2} за ціною {3}
+"Came back through {0} {1} on {2} at {3}, but went out at {4}","Повернено за документом {0} {1} від {2} за ціною {3}, списано за {4}"
+Came in through {0} {1} on {2} at {3},Отримано за документом {0} {1} від {2} за ціною {3}
+"Came in through {0} {1} on {2} at {3}, but went out at {4}","Отримано за документом {0} {1} від {2} за ціною {3}, списано за {4}"
+Cannot Delete,Неможливо видалити
+Cannot cancel: receipts of {0} {1} already consumed the stock this entry reserved at the supplier. Cancel those receipts first.,"Скасування неможливе. Надходження за документом {0} {1} уже використали запас, зарезервований цим записом у постачальника. Спочатку скасуйте ці надходження."
+Cannot cancel: {0} {1} would then supply {2} less of Batch {3} of Item {4} than its receipts already consumed.,Після скасування за документом {0} {1} бракуватиме {2} з партії {3} товару {4} для вже проведених надходжень.
+Cannot cancel: {0} {1} would then supply {2} less of Item {3} than its receipts already consumed and its returns took back.,Після скасування за документом {0} {1} бракуватиме {2} товару {3} для вже проведених надходжень і повернень.
+Cannot create Intercompany Sales Invoice. Purchase Invoice {0} already has Sales Invoice {1}.,Неможливо створити міжфірмовий рахунок продажу. Для рахунку постачальника {0} уже є рахунок продажу {1}.
+Cannot create Intercompany {0}. {1} {2} was created from {0} {3}.,Неможливо створити міжфірмовий документ {0}. Документ {1} {2} уже створено на підставі {0} {3}.
+Cannot deactivate or cancel BOM as it is used in the active Subcontracting BOM {0},"Неможливо деактивувати або скасувати специфікацію, бо вона використовується в чинній специфікації субпідряду {0}"
+"Cannot delete {0}, it is in the Excluded DocTypes list","Неможливо видалити {0}, бо цей тип документа є у списку винятків"
+"Cannot disable {0}, as there are BOMs with operations.","Неможливо вимкнути {0}, бо є специфікації з операціями."
+"Cannot distribute Additional Costs based on {0}, as the finished goods have zero {0}.","Неможливо розподілити додаткові витрати за показником {0}, бо для готової продукції {0} дорівнює нулю."
+Cannot use {0} as {1} is disabled in {2},"Неможливо використати {0}, бо {1} вимкнено в {2}"
+Category-wise Asset Value,Вартість активів за категоріями
+Change and re-embed,Змінити й повторно створити вектори
+Change the embedding model?,Змінити модель векторизації?
+Change type and delete branches,Змінити тип і видалити гілки
+Changing this step type will delete all steps in both branches.,Зміна типу цього кроку видалить усі кроки в обох гілках.
+Characters per chunk for this source. Leave empty to use the default from Flow Knowledge Settings.,"Кількість символів у фрагменті для цього джерела. Залиште поле порожнім, щоб використати значення з налаштувань бази знань Потоку."
+Characters shared between consecutive chunks. Leave empty to use the default.,"Кількість спільних символів у сусідніх фрагментах. Залиште поле порожнім, щоб використати стандартне значення."
+Choose an event,Виберіть подію
+Choose an item and a warehouse,Виберіть товар і склад
+Choose value,Виберіть значення
+Choose what this step does,Виберіть дію для цього кроку
+Choose who can connect mailboxes,"Виберіть, хто може підключати поштові скриньки"
+"Choose who can connect mailboxes (all users, or the group with the support mailbox)","Виберіть, хто може підключати поштові скриньки (усі користувачі або група зі скринькою підтримки)"
+Choose {0},Виберіть {0}
+Clear to pick a record instead,"Очистьте поле, щоб вибрати запис"
+Click Configure new app and search for Frappe,Натисніть «Налаштувати новий застосунок» і знайдіть Frappe
+Click Configure new app and search for this client ID.,Натисніть «Налаштувати новий застосунок» і виконайте пошук за цим ідентифікатором клієнта.
+Click Configure new app and search for this client ID: {0},Натисніть «Налаштувати новий застосунок» і знайдіть клієнта за ідентифікатором {0}
+Client ID copied,Ідентифікатор клієнта скопійовано
+Close inspector,Закрити інспектор
+Collapse {0},Згорнути {0}
+Commitment Version,Версія зобов’язання
+Company Required,Потрібно вказати компанію
+Company must be text,Назва компанії має бути текстом
+Company {0} does not match the company of Maintenance Schedule {1},Компанія {0} не збігається з компанією в графіку обслуговування {1}
+Complete Work Order Based On,Підстава для завершення виробничого замовлення
+Component not deleted,Компонент не видалено
+Component {0} not found,Компонент {0} не знайдено
+Components Returned,Компоненти повернуто
+"Components can be returned only against a draft Job Card, or after Work Order {0} is Completed or Closed",Компоненти можна повернути лише за чернеткою робочої картки або після завершення чи закриття виробничого замовлення {0}
+Components cannot be merged.,Компоненти не можна об’єднати.
+Connect Gmail,Підключити Gmail
+Connect mailboxes to send and receive email.,"Підключіть поштові скриньки, щоб надсилати й отримувати листи."
+Connect to flow,Підключити до потоку
+Connected for receiving only,Підключено лише для отримання листів
+Connected {0} for receiving only,Скриньку {0} підключено лише для отримання листів
+Conversion,Перетворення
+Copy client ID,Скопіювати ідентифікатор клієнта
+Copy steps for your admin,Скопіювати інструкції для адміністратора
+Cost for {0} {1},Вартість {0} {1}
+Could not get directions from Google Maps. Please check the Error Log.,Не вдалося отримати маршрут із Google Maps. Перевірте журнал помилок.
+Could not load BOM {0},Не вдалося завантажити специфікацію {0}
+Could not load older entries,Не вдалося завантажити попередні записи
+Could not load the breakdown,Не вдалося завантажити деталізацію
+Could not reach Frappe Cloud. Please try again in a few minutes.,Не вдалося підключитися до Frappe Cloud. Повторіть спробу за кілька хвилин.
+Could not reach the daemon.,Не вдалося підключитися до фонової служби.
+Could not reach the server. Please try again.,Не вдалося підключитися до сервера. Спробуйте ще раз.
+Could not save automation,Не вдалося зберегти автоматизацію
+Could not work out what the stock is made of. Reload the page to try again.,"Не вдалося визначити склад запасів. Оновіть сторінку, щоб спробувати ще раз."
+Couldn't change the default account,Не вдалося змінити основний обліковий запис
+Couldn't copy. Select the text and copy it yourself.,Не вдалося скопіювати. Виділіть текст і скопіюйте його вручну.
+Couldn't create the email account,Не вдалося створити обліковий запис пошти
+Couldn't pull emails,Не вдалося отримати листи
+Couldn't save the email account,Не вдалося зберегти обліковий запис пошти
+Couldn't update the email account,Не вдалося оновити обліковий запис пошти
+Created by Scheduler,Створено планувальником
+Customer cannot be changed for Warehouse {0} as it has stock transactions,"Для складу {0} не можна змінити клієнта, бо на складі вже були операції із запасами"
+Daemon URL,URL фонової служби
+Date Offset,Зсув дати
+Default incoming,Основна вхідна пошта
+Default incoming account cleared,Основний обліковий запис для вхідної пошти скинуто
+Default incoming account updated,Основний обліковий запис для вхідної пошти оновлено
+Default outgoing,Основна вихідна пошта
+Default outgoing account cleared,Основний обліковий запис для вихідної пошти скинуто
+Default outgoing account updated,Основний обліковий запис для вихідної пошти оновлено
+Delete step,Видалити крок
+Delete trigger,Видалити тригер
+Delivered {0},Доставлено {0}
+Delivery Trends,Динаміка доставок
+Density,Щільність
+Did you mean {0}?,Ви мали на увазі {0}?
+Discard and exit,Вийти без збереження
+DocType resolved at runtime,Тип документа визначається під час виконання
+Dunning Letter Text of Dunning Type {0} could not be rendered: {1},Не вдалося сформувати текст нагадування про оплату типу {0}. Причина — {1}
+Duplicate Additional Cost,Повторення додаткових витрат
+"Each batch keeps its own value per unit, so the stock value is the sum of the batches.",Кожна партія має власну вартість одиниці. Вартість запасів дорівнює сумі вартостей партій.
+Each batch keeps its own value per unit.,Кожна партія має власну вартість одиниці.
+"Each serial number keeps the value it came in at, so the stock value is the sum of those values.",Для кожного серійного номера зберігається вартість надходження. Сума цих вартостей визначає вартість запасів.
+Each serial number keeps the value it came in at.,Для кожного серійного номера зберігається вартість надходження.
+Earlier lots are replaced by this one lot.,Ця партія замінює всі попередні.
+Effective Date,Дата набрання чинності
+Electric Current,Сила струму
+Electrical Charge,Електричний заряд
+Email Accounts,Облікові записи пошти
+Email account created,Обліковий запис пошти створено
+Email account saved,Обліковий запис пошти збережено
+Email address,Адреса електронної пошти
+Email domain,Поштовий домен
+Emails pulled,Листи отримано
+Empty,Порожня,Batch
+Enable Operations & Job Cards,Увімкнути операції та робочі картки
+Enter a password.,Введіть пароль.
+Enter a valid email address,Введіть коректну адресу електронної пошти
+Enter a valid http or https URL,Введіть коректну адресу з http або https
+"Entered on {0}, after {1} with a later date. {2}",Внесено {0} після запису {1} з пізнішою датою. {2}
+Entered on {0}. Changed later by: {1}.,Внесено {0}. Подальші зміни — {1}.
+"Entered on {0}. Until the recalculation runs, the figures above are not final. It will take these into account: {1}.",Внесено {0}. Показники вище попередні. Під час перерахунку буде враховано {1}.
+Entries added or cancelled with an earlier date changed {0} below.,Додавання або скасування записів заднім числом змінило {0} нижче.
+"Entries with an earlier date were added later, but this rate did not change","Пізніше додали записи заднім числом, але ця ціна не змінилася"
+Error: {0} ({1}) has been modified after you have opened it. Please refresh to get the latest document.,"Після відкриття документа {0} ({1}) його змінили. Оновіть сторінку, щоб побачити останню версію."
+"Every receipt is kept as its own lot, with its own rate.",Кожне надходження зберігається як окрема партія зі своєю ціною.
+Every unit is valued at one fixed standard cost.,Усі одиниці оцінюються за єдиною фіксованою нормативною собівартістю.
+Excluded DocType,Виключений тип документа
+Expand {0},Розгорнути {0}
+Expected End Date cannot be before the Expected End Date of child tasks {0}.,Очікувана дата завершення не може передувати очікуваній даті завершення підзавдань {0}.
+Exploded Materials,Матеріали всіх рівнів
+Extra check that must also pass; use Expression for Python logic.,Додаткова обов’язкова перевірка. Для логіки Python скористайтеся полем «Вираз».
+Fetch Value From {0} is not a {1} field of the parent document,Джерело значення {0} не є полем типу {1} у батьківському документі
+Field Values,Значення полів
+Find in tree,Знайти в дереві
+Find item or BOM,Знайти товар або специфікацію
+"First in, first out. The oldest lot is used first.",FIFO. Спочатку використовується найстаріша партія.
+Flow uses a third-party inference provider for its AI features. See the {0}.,Для функцій ШІ Потік використовує стороннього постачальника. Див. {0}.
+"For Quantity ({0}) cannot be more than {1}, the qty transferred to Work Order {2} that is not yet produced.","Кількість ({0}) не може перевищувати {1}. Стільки передано за виробничим замовленням {2}, але ще не вироблено."
+For {0} {1},Для {0} {1}
+Frappe Cloud could not accept your request. Please try again later.,Frappe Cloud не вдалося прийняти запит. Спробуйте пізніше.
+Frappe Mail site,Сайт Frappe Mail
+Frequency and Wavelength,Частота й довжина хвилі
+Global component uses an app's Vue component,Глобальний компонент використовує Vue-компонент застосунку
+Google Maps directions request failed,Не вдалося отримати маршрут із Google Maps
+Grove Turned Off,Grove вимкнено
+"Grove is turned off. Turn it on, or pick another model, in Settings → Models.",Grove вимкнено. Увімкніть його або виберіть іншу модель у розділі «Налаштування → Моделі».
+Guest Chats,Гостьові чати
+Guest Messages per Hour,Повідомлень від гостей за годину
+Guest Token,Гостьовий токен
+Guest messages per hour,Повідомлень від гостей за годину
+Hash of the key that opens a guest chat with a public agent.,"Хеш ключа, що відкриває гостьовий чат із публічним агентом."
+Help us prepare,Допоможіть нам підготуватися
+Hide calculation,Приховати розрахунок
+Hide until Insights dashboards can be switched on,"Приховати, доки не можна буде ввімкнути панелі Insights"
+How it works:,Як це працює:
+How many messages one address may send to public agents in an hour. Leave empty to use the default of 30.,Скільки повідомлень можна надіслати публічним агентам з однієї адреси за годину. Залиште поле порожнім для стандартного ліміту в 30 повідомлень.
+How to create one,Як створити
+How was this calculated?,Як це розраховано?
+"How we got here, newest first",Історія розрахунку від найновішого запису
+"I understand, continue","Розумію, продовжити"
+If / Else,Якщо / Інакше
+"If enabled, a weekly job checks the stock ledger entries of the current fiscal year. For each item and warehouse with an incorrect entry, it creates a Repost Item Valuation from that entry.","Щотижнева перевірка аналізує записи складського реєстру за поточний фінансовий рік. Для кожного товару й складу з помилкою вона створює документ переоцінки товару, починаючи з помилкового запису."
+"If set, only users with one of these roles can print with this format.","Якщо вказати ролі, друкувати в цьому форматі зможуть лише користувачі з однією з них."
+In BOM,У специфікації
+In Use,Використовується
+Incoming Bills (Purchase Invoice),Вхідні рахунки (рахунок постачальника)
+Incoming port,Порт вхідної пошти
+Incoming server (IMAP),Сервер вхідної пошти (IMAP)
+Input rows are deprecated,Рядки вхідних даних застаріли
+Insert field,Вставити поле
+Inter Company Purchase Invoice,Міжфірмовий рахунок постачальника
+Internal Purchase Invoice,Внутрішній рахунок постачальника
+Invalid Account Currency,Некоректна валюта рахунку
+Invalid Item Code,Некоректний код товару
+Invalid Item Code or Item Group,Некоректний код товару або група товарів
+Invalid Posting Date and Time,Некоректні дата й час проведення
+Invalid Preference,Некоректне налаштування
+Invalid Submission Queue Timeout,Некоректний час очікування в черзі проведення
+Invalid YouTube video ID,Некоректний ідентифікатор відео YouTube
+Invalid component script in copied content.,Скопійований вміст містить некоректний скрипт компонента.
+Invalid preference: {0},Некоректне налаштування — {0}
+Invalid prompt,Некоректний запит
+Invalid video URL,Некоректна адреса відео
+Issued {0},Видано {0}
+"It contains {0}, which cannot be used. Use only letters, numbers, spaces and {1}.","Недопустимі символи — {0}. Використовуйте лише літери, цифри, пробіли та {1}."
+"It has more than one running number ({0}), but only the first one is used. Keep only one.","Указано кілька порядкових номерів ({0}), але використовується лише перший. Залиште один номер."
+It is blended with the {0} already in stock.,Об’єднується з наявним запасом у кількості {0}.
+It is kept as a new lot.,Зберігається як нова партія.
+"It left {0} of value behind, because it went out at a different value than it came in at.",Через різницю між ціною надходження й ціною списання залишилася вартість {0}.
+It went out at {0}.,Списано за ціною {0}.
+Item Shortage Summary,Зведення дефіциту товарів
+Item row {0} does not belong to {1} {2}.,Рядок товару {0} не належить до {1} {2}.
+"Item {0}: cannot return {1} to the store, {2} {3} has only {4} of it left unconsumed.",Для товару {0} неможливо повернути на склад {1}. За документом {2} {3} невикористаний залишок становить лише {4}.
+Items of this Stock Entry come from Job Card {0}. Use Record Output on the Job Card instead of Get Items.,Товари цієї складської операції взято з робочої картки {0}. Скористайтеся дією «Зареєструвати випуск» у картці замість «Отримати товари».
+Its batches share one value per unit.,Усі партії цього товару мають спільну вартість одиниці.
+Job Card {0} has more components returned than transferred. Cancel its return entries first.,"За робочою карткою {0} повернуто більше компонентів, ніж передано. Спочатку скасуйте операції повернення."
+Job Card {0} is paused. Resume it instead.,Робочу картку {0} призупинено. Відновіть її виконання.
+"Job Card {0} still has a running time log. Set its To Time, then resume.",У робочій картці {0} ще триває облік часу. Укажіть час завершення та відновіть виконання.
+Keeps its own value per unit,Має власну вартість одиниці
+"Knowledge sources and memories will be embedded again with the new model. Knowledge search finds nothing until that finishes, and the model's provider charges for it. Files attached in earlier chats can no longer be searched.",Нова модель повторно векторизує джерела знань і пам’ять. Постачальник моделі стягує за це плату. До завершення обробки пошук у базі знань не даватиме результатів. Пошук у файлах із попередніх чатів стане недоступним.
+"Last in, first out. The newest lot is used first.",LIFO. Спочатку використовується найновіша партія.
+Leave empty to enter the server settings yourself.,"Залиште поле порожнім, щоб указати параметри сервера вручну."
+Leave empty unless the daemon requires one,"Залиште поле порожнім, якщо фонова служба цього не вимагає"
+Legacy input rows are kept for compatibility. Define new props in the component script.,Старі рядки вхідних даних збережено для сумісності. Визначайте нові властивості у скрипті компонента.
+"Let people who are not signed in chat with this agent through Flow's guest API. Its tools run as Guest and without asking for approval, as in a trigger's chat, so give it only tools that are safe for anyone to use. Global skills and memory are left out.","Дозволити користувачам без авторизації спілкуватися з цим агентом через гостьовий API Потоку. Інструменти працюють від імені гостя без підтвердження, як у чаті тригера. Надавайте лише інструменти, безпечні для загального доступу. Глобальні навички й пам’ять недоступні."
+Lets a later step act on what this one produced.,Дає змогу наступному кроку використати результат цього кроку.
+Levels,Рівні
+Light,Тонкий,Font weight
+Location-wise Asset Value,Вартість активів за розташуванням
+Lots after,Партії після операції
+Lots before,Партії до операції
+Magnetic Induction,Магнітна індукція
+Mail has stopped,Роботу пошти зупинено
+Mailboxes,Поштові скриньки
+Manufactured Qty + Process Loss Qty,Вироблена кількість + технологічні втрати
+MariaDB-compatible backup failed,"Не вдалося створити резервну копію, сумісну з MariaDB"
+Mass,Маса
+Material Request Analysis,Аналіз заявок на матеріали
+Maximum time in seconds that a document queued for submission or cancellation can run in the background. Cannot be more than 3600 seconds (1 hour).,Граничний час фонового проведення або скасування документа з черги в секундах. Максимум — 3600 секунд (1 година).
+Medium,Середній,Font weight
+Messages one address may send to public agents in an hour. Leave empty to use the default of 30.,"Кількість повідомлень, яку можна надіслати публічним агентам з однієї адреси за годину. Залиште поле порожнім для стандартного ліміту в 30 повідомлень."
+"Method '{0}' must be registered in the {1} hook, whitelisted and permit GET requests.","Метод «{0}» потрібно зареєструвати в обробнику {1}, додати до списку дозволених і дозволити для нього GET-запити."
+Method {0} is not registered in the {1} hook,Метод {0} не зареєстровано в обробнику {1}
+Microsoft doesn't let this mailbox send email from other apps. Replies go out from your default outgoing account.,Microsoft не дозволяє надсилати листи з цієї скриньки через інші застосунки. Відповіді надсилатимуться з основного облікового запису вихідної пошти.
+Microsoft doesn't let this mailbox send email from other apps. Replies go out from {0}.,Microsoft не дозволяє надсилати листи з цієї скриньки через інші застосунки. Відповіді надсилатимуться з {0}.
+"Microsoft doesn't let this mailbox send email from other apps. To send, connect a work Microsoft 365 account.",Microsoft не дозволяє надсилати листи з цієї скриньки через інші застосунки. Для надсилання підключіть робочий обліковий запис Microsoft 365.
+Model Deleted,Модель видалено
+Name the result,Назвіть результат
+Names this step in run logs and in its result path.,Визначає назву кроку в журналах запуску та шляху до результату.
+Needs reconnect,Потрібне повторне підключення
+Needs repost,Потрібне повторне проведення
+New custom email account,Новий обліковий запис пошти з ручним налаштуванням
+New email account,Новий обліковий запис пошти
+New {0} account,Новий обліковий запис {0}
+No Grove Key,Немає ключа Grove
+No definition,Немає визначення
+No email accounts yet,Облікових записів пошти ще немає
+"No exchange rate found for {0} to {1} on {2}. Create a Currency Exchange record, or enable live rates in Currency Exchange Settings.",Не знайдено курсу обміну {0} на {1} за {2}. Створіть запис обміну валют або ввімкніть отримання поточних курсів у налаштуваннях обміну валют.
+"No exchange rate was found for {0} to {1} on {2}. Please set the Exchange Rate, or create a Currency Exchange record for a rate of 1.",Не знайдено курсу обміну {0} на {1} за {2}. Укажіть курс або створіть запис обміну валют із курсом 1.
+No operations in this BOM,У цій специфікації немає операцій
+No result,Немає результату
+"No stock is left, so the stock value is {0}.","Запасів не залишилося, тому їхня вартість становить {0}."
+No stock movements,Немає руху запасів
+"No units are left, but {0} of value stayed behind, because it went out at a different value than it came in at.","Товару не залишилося, але через різницю між ціною надходження та списання залишилася вартість {0}."
+"No units moved, but the stock value changed by {0}.","Руху товару не було, але вартість запасів змінилася на {0}."
+No users found,Користувачів не знайдено
+Non stock item,Товар без складського обліку
+Not auto-approved: {0},Автоматично не схвалено — {0}
+Not permitted to read BOM {0},Немає дозволу на перегляд специфікації {0}
+Not something filters can express. Edit it below.,Цю умову неможливо задати фільтрами. Змініть її нижче.
+Nothing in this BOM matches {0},У цій специфікації не знайдено збігів для {0}
+Nothing to Produce,Немає продукції для виробництва
+Notices,Сповіщення
+Now {0} worth {1},Зараз {0} на суму {1}
+Older entries are not shown. The explanation picks up from here.,Попередні записи приховано. Пояснення починається звідси.
+Oldest Items,Найстаріші товари
+"On {0}, {1} has {2} in stock, valued at {3}.",Станом на {0} у {1} є {2} на суму {3}.
+"On {0}, {1} holds {2} worth {3}, so each unit is valued at {4}.",Станом на {0} у {1} є {2} на суму {3}. Вартість одиниці — {4}.
+"On {0}, {1} holds {2} worth {3}.",Станом на {0} у {1} є {2} на суму {3}.
+One {0} record,Один запис типу {0}
+"Only a POS Closing Entry that is Failed, or Queued with no running job, can be retried",Повторити закриття зміни POS можна лише після помилки або якщо документ у черзі й немає активного завдання
+Only a submitted Production Plan can be closed or re-opened,Закрити або повторно відкрити можна лише проведений виробничий план
+Only run when,Виконувати лише за умови
+Open API controls in the Admin console,Відкрити керування API в консолі адміністратора
+Open BOM,Відкрити специфікацію
+Open Google Admin console,Відкрити консоль адміністратора Google
+Open inspector,Відкрити інспектор
+Open {0} (Security > API controls > Manage Third-Party App Access),Відкрийте {0} (Безпека → Керування API → Керування доступом сторонніх застосунків)
+Opens the setup form with this address filled in.,Відкриває форму налаштування з уже заповненою адресою.
+Operations Not Enabled,Операції не ввімкнено
+Opportunities via Campaigns,Можливості продажу за кампаніями
+Opportunity Trends,Динаміка можливостей продажу
+Out,Вибуття,Valuation Rate Breakdown
+Outgoing port,Порт вихідної пошти
+Outgoing server (SMTP),Сервер вихідної пошти (SMTP)
+Personal Gmail connects with an app password,Для підключення особистої скриньки Gmail потрібен пароль застосунку
+Personal Trigger,Особистий тригер
+Phantom,Фантомний
+Phone Required,Потрібно вказати номер телефону
+Pick a {0},Виберіть {0}
+"Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):","Надайте Frappe доступ до Gmail для нашої команди (одноразово, близько 2 хвилин):"
+Please correct {0} in the {1} section of the {2} tab. {3} has these problems:,Виправте {0} у розділі «{1}» на вкладці «{2}». Виявлено такі проблеми з {3}:
+Please enter your company name.,Введіть назву компанії.
+Please enter your phone number.,Введіть номер телефону.
+Please select an Account,Виберіть рахунок
+Please set {0} in Company {1},Укажіть {0} у компанії {1}
+Please upgrade for uninterrupted services. {0} to get started.,"Щоб користуватися сервісом без перерв, оновіть тариф. Для початку — {0}."
+Point this UI at a running Flow daemon.,Підключіть цей інтерфейс до запущеної фонової служби Потоку.
+"Posting Date and Time {0} cannot be before {1}, when Stock Entry {2} manufactured this finished good.","Дата й час проведення {0} не можуть передувати {1}, коли за складською операцією {2} було виготовлено цю продукцію."
+"Posting Date and Time {0} cannot be before {1}, when Stock Entry {2} sent this material.","Дата й час проведення {0} не можуть передувати {1}, коли за складською операцією {2} було відправлено цей матеріал."
+"Posting Date and Time {0} cannot be before {1}, when {2} {3} sent this material.","Дата й час проведення {0} не можуть передувати {1}, коли за документом {2} {3} було відправлено цей матеріал."
+Power,Потужність
+Pressure,Тиск
+Pull emails,Отримати листи
+Pull incoming email from this mailbox.,Завантажувати вхідні листи з цієї скриньки.
+"Python, evaluated against doc, target and context.","Вираз Python з доступом до doc, target і context."
+Qty in BOM,Кількість у специфікації
+Qty to Produce ({0}),До виробництва ({0})
+Quantities are in the BOM row's UOM. The stock UOM equivalent is shown below when it differs.,"Кількість вказано в одиницях виміру рядка специфікації. Якщо складська одиниця інша, нижче показано перераховану кількість."
+Quantity Exceeded,Кількість перевищено
+Recalculated,Перераховано
+Recalculating those entries failed.,Не вдалося перерахувати ці записи.
+Receive email,Отримувати листи
+Received {0},Отримано {0}
+Received {0} at {1}.,Отримано {0} за ціною {1}.
+Received {0} back against {1},Отримано повернення {0} за документом {1}
+Received {0} back against {1} at {2}.,Отримано повернення {0} за документом {1} за ціною {2}.
+Reconnect it in Desk.,Повторно підключіть у робочому просторі.
+Record,Запис
+Regular,Звичайний,Font weight
+Reject,Відхилити
+Reject to connect your own provider instead.,"Відхиліть, щоб підключити власного постачальника."
+Remove Roles,Зняти ролі
+Remove branch steps?,Видалити кроки гілок?
+Remove from {0} Users,Зняти в користувачів ({0})
+Remove step,Прибрати крок
+Remove trigger,Прибрати тригер
+"Reports such as Stock Balance show this average, but a delivery or issue uses the value of the serial number it takes.",Звіти на кшталт «Залишки на складі» показують цю середню вартість. Для відвантаження або видачі береться вартість конкретного серійного номера.
+"Reports such as Stock Balance show this average, but a delivery or issue uses the value per unit of the batch it takes from.",Звіти на кшталт «Залишки на складі» показують цю середню вартість. Для відвантаження або видачі береться вартість одиниці з відповідної партії.
+Repost from this entry,Провести повторно з цього запису
+Repost from {0},Провести повторно з {0}
+Repost {0} queued,Повторне проведення {0} додано до черги
+Reposting from {0} recalculates it and every entry after it.,Повторне проведення з {0} перерахує цей запис і всі наступні.
+Request a call,Замовити дзвінок
+Return Against Packed Item,Повернення за упакованим товаром
+Return Warehouse,Склад повернення
+Return quantity {0} is more than the quantity {1} transferred against Job Card {2}.,"Кількість для повернення {0} перевищує кількість {1}, передану за робочою карткою {2}."
+Returned {0} against {1},Повернено {0} за документом {1}
+Returns of {0} would take back more of raw material {1} than it consumed. Use Reset Raw Materials Table to pick the raw materials again.,Повернення за документом {0} перевищить витрату сировини {1}. Скиньте таблицю сировини та виберіть матеріали знову.
+Role assignment for {0} users has been queued in the background.,Призначення ролей для користувачів ({0}) додано до черги фонових завдань.
+Role removal for {0} users has been queued in the background.,Зняття ролей у користувачів ({0}) додано до черги фонових завдань.
+Roles must be a list of string identifiers.,Ролі потрібно вказати списком текстових ідентифікаторів.
+Roles successfully added to {0} users.,Ролі призначено користувачам ({0}).
+Roles successfully removed from {0} users.,Ролі знято в користувачів ({0}).
+Row #{0}: Additional Costs account {1} is not in the company currency {2}. Select an account in {2}.,Рядок №{0}. Валюта рахунку додаткових витрат {1} відрізняється від валюти компанії {2}. Виберіть рахунок у валюті {2}.
+Row #{0}: Additional Costs row targets an item row that is not a finished good.,"Рядок №{0}. Додаткові витрати прив’язано до рядка товару, який не є готовою продукцією."
+Row #{0}: Asset {1} is not an asset of Item {2} in Company {3},Рядок №{0}. Актив {1} не належить до товару {2} у компанії {3}
+Row #{0}: Cannot change the item of an existing row from {1} to {2}. Remove the row and add a new one instead.,Рядок №{0}. У наявному рядку не можна замінити товар {1} на {2}. Видаліть цей рядок і додайте новий.
+Row #{0}: Cannot delete item {1} which is already ordered on {2} {3}.,"Рядок №{0}. Неможливо видалити товар {1}, уже замовлений за документом {2} {3}."
+Row #{0}: Item Template {1} cannot be planned.,Рядок №{0}. Для шаблону товару {1} планування недоступне.
+"Row #{0}: Item {1} exceeds the quantity in {2} {3} by {4} {5}, counting all documents made against it.",Рядок №{0}. З урахуванням усіх пов’язаних документів кількість товару {1} перевищує кількість у {2} {3} на {4} {5}.
+Row #{0}: Item {1} is not in Blanket Order {2},Рядок №{0}. Товару {1} немає в рамковому замовленні {2}
+Row #{0}: Item {1} is not the item {2} picked in {3}.,"Рядок №{0}. Товар {1} не збігається з товаром {2}, вибраним у {3}."
+Row #{0}: Item {1} is transferred more than the {2} allowed in {3}.,Рядок №{0}. Для товару {1} передано більше за дозволену кількість {2} у {3}.
+Row #{0}: Only {1} of Batch {2} delivered against Subcontracting Inward Order {3} is left to return.,"Рядок №{0}. З партії {2}, поставленої за вхідним замовленням субпідряду {3}, можна повернути лише {1}."
+Row #{0}: Only {1} of Item {2} can be returned against Subcontracting Order {3},Рядок №{0}. За замовленням субпідряду {3} можна повернути лише {1} товару {2}
+Row #{0}: Serial and Batch Bundle {1} belongs to {2} {3}. Select or create another bundle.,Рядок №{0}. Набір серійних номерів і партій {1} належить до {2} {3}. Виберіть або створіть інший набір.
+Row #{0}: Source Warehouse is required for item {1} before Submit,Рядок №{0}. Перед проведенням укажіть склад відправлення для товару {1}
+Row #{0}: The Finished Good row of Secondary Item {1} is not on this receipt. Remove the Secondary Item row.,Рядок №{0}. У цьому надходженні немає рядка готової продукції для побічного товару {1}. Видаліть рядок побічного товару.
+Row #{0}: The valuation rate of Item {1} rounds to 0 in the invoice currency. Increase the precision of Rate or enter the rate.,Рядок №{0}. Облікова ціна товару {1} округлюється до нуля у валюті рахунку. Збільште точність ціни або введіть її вручну.
+Row #{0}: This Additional Costs row repeats a cost of the Subcontracting Order. Remove it.,Рядок №{0}. Додаткові витрати дублюють витрати із замовлення субпідряду. Видаліть цей рядок.
+"Row #{0}: {1} does not hold enough of item {2} at the rate of {3}, at which {4} received it. Move the goods back to {5} and return them from there.","Рядок №{0}. У {1} недостатньо товару {2} за ціною {3}, за якою його отримано в {4}. Перемістіть товар назад до {5} і поверніть його звідти."
+Row #{0}: {1} {2} is not allocated against {3} {4},Рядок №{0}. Документ {1} {2} не розподілено на {3} {4}
+Row {0}: Finished Good {1} has no Service Item row.,Рядок {0}. Для готової продукції {1} немає рядка послуги.
+Row {0}: Subcontracted Item {1} is not a finished good of {2} {3},Рядок {0}. Товар на субпідряді {1} не є готовою продукцією за документом {2} {3}
+Row {0}: Timesheet {1} belongs to Customer {2},Рядок {0}. Табель {1} належить клієнту {2}
+Row {0}: {1} is a {2} account and cannot be used as {3} Account. Please select a different account.,"Рядок {0}. Рахунок {1} має тип {2}, тому його не можна використати як рахунок «{3}». Виберіть інший рахунок."
+Running Time Log,Активний запис обліку часу
+Save the Letter Head to preview your changes.,"Збережіть бланк, щоб переглянути зміни."
+Save the flow before testing it.,Збережіть потік перед перевіркою.
+Script not saved,Скрипт не збережено
+Search email domains,Пошук поштових доменів
+"See how the stock value and the value per unit were worked out, one entry at a time.",Перегляньте розрахунок вартості запасів і вартості одиниці за кожним записом.
+"Select Trusted and click Continue, then click Finish on the review screen","Виберіть «Довірений», натисніть «Продовжити», а на екрані перевірки — «Завершити»"
+"Select Trusted and click Continue, then click Finish on the review screen.","Виберіть «Довірений», натисніть «Продовжити», а на екрані перевірки — «Завершити»."
+Select a BOM to see every level of it,"Виберіть специфікацію, щоб переглянути всі її рівні"
+Select a record,Виберіть запис
+Select records to update roles,Виберіть записи для оновлення ролей
+Select users,Виберіть користувачів
+Send email,Надсилати листи
+Send outgoing email through this mailbox.,Надсилати вихідні листи через цю скриньку.
+"Serial and Batch Reservation cannot be updated as the Stock Reservation Entry has already been delivered, consumed or transferred.","Неможливо оновити резервування серійних номерів і партій, бо зарезервований товар уже відвантажено, використано або переміщено."
+"Serial number {0} is in {1}, valued at {2}. It keeps this value until it goes out.",Серійний номер {0} перебуває у {1} і має вартість {2}. Ця вартість зберігається до вибуття.
+Serial number {0} is no longer in {1}.,Серійного номера {0} більше немає у {1}.
+Set access to Trusted,Установити рівень доступу «Довірений»
+"Set more fields at once as JSON. These are applied together with the Field and Value above, in the same save.","Задайте додаткові поля у форматі JSON. Вони збережуться одночасно з полем і значенням, указаними вище."
+Set your first password from a signed-in browser.,"Установіть перший пароль у браузері, де вже виконано вхід."
+Setup is already in progress. Please try again in a moment.,Налаштування вже триває. Повторіть спробу трохи пізніше.
+Shares one value with other batches,Має спільну вартість одиниці з іншими партіями
+Short for This Run,Бракує для цього запуску
+Show all {0},Показати всі ({0})
+Show calculation,Показати розрахунок
+Show details,Показати подробиці
+Show fewer,Показати менше
+Show older entries,Показати попередні записи
+Show on Desktop,Показувати на робочому столі
+Show this app on the desktop and in the app switcher,Показувати застосунок на робочому столі та в меню перемикання застосунків
+Show what your admin needs,Показати інструкції для адміністратора
+Sign in again to keep email flowing.,"Увійдіть знову, щоб відновити роботу пошти."
+Sign in as a Google Workspace admin.,Увійдіть як адміністратор Google Workspace.
+"Signups were enabled by an old default setting, so anyone could create an account on this site. To allow signups again, clear Disable signups in Website Settings.","Старе стандартне налаштування дозволяло будь-кому зареєструватися на цьому сайті. Щоб знову дозволити реєстрацію, зніміть позначку «Вимкнути реєстрацію» в налаштуваннях сайту."
+Skip Unchanged Entries,Пропускати незмінені записи
+"Some batches keep their own value per unit and the rest share one, so the stock value is the sum of both.","Частина партій має власну вартість одиниці, решта — спільну. Вартість запасів дорівнює сумі вартостей обох груп."
+"Some batches keep their own value per unit, the rest share one.","Частина партій має власну вартість одиниці, решта — спільну."
+Some entries were recalculated,Деякі записи перераховано
+Something went wrong while working out the rates.,Під час розрахунку цін сталася помилка.
+Speed,Швидкість
+Start test run,Запустити перевірку
+Start: no stock in this warehouse,На початку на цьому складі не було запасів
+Start: {0} had nothing in this warehouse,На початку на цьому складі не було запасів {0}
+Start: {0} worth {1},Початковий залишок — {0} на суму {1}
+"Started by a Flow User's own trigger, so System Managers do not see it.","Запущено особистим тригером користувача Потоку, тому системні адміністратори цього не бачать."
+Step name,Назва кроку
+Steps copied,Кроки скопійовано
+Stock Ledger Entry {0} does not belong to this item and warehouse,Запис складського реєстру {0} не належить до цього товару й складу
+Stock Ledger Entry {0} does not exist,Запису складського реєстру {0} не існує
+Stock Reservation Entry {0} is already used by {1} {2}. Close the {1} to release the unused stock.,"Резерв запасів {0} уже використовується в {1} {2}. Закрийте {1}, щоб вивільнити невикористаний залишок."
+Stock count,Кількість у наявності
+"Stock is kept at the standard cost, {0} per unit.",Запаси обліковуються за нормативною собівартістю — {0} за одиницю.
+Stock is now below zero. It is valued at {0} per unit until new stock comes in.,Залишок став від’ємним. До наступного надходження його вартість становить {0} за одиницю.
+Stock value,Вартість запасів
+Stock values are being recalculated,Триває перерахунок вартості запасів
+Stock values could not be recalculated,Не вдалося перерахувати вартість запасів
+Stock values for {0} in {1} will be recalculated from {2} onward. Later entries and their accounting entries may change. The repost runs in the background.,Вартість запасів товару {0} у {1} буде перераховано з {2}. Подальші операції та їхні бухгалтерські проведення можуть змінитися. Повторне проведення виконується у фоновому режимі.
+"Stock values were recalculated after this return, so it now goes out at the average. All units here share one average, so the stock left keeps the same average.","Після цього повернення вартість запасів перерахували, тому повернення тепер списується за середньою вартістю. Вона однакова для всіх одиниць, тому середня вартість залишку не змінюється."
+"Stock was below zero, so this first covers the shortage.","Залишок був від’ємним, тому спочатку покривається нестача."
+Stock was counted and set to {0} at {1} each.,Після інвентаризації встановлено залишок {0} за ціною {1} за одиницю.
+"Stop reposting an item and warehouse at a later Stock Reconciliation, or when its balance is the same as the saved ledger. Reposts made by stock transactions set this.","Зупиняти повторне проведення для товару й складу на наступній інвентаризації або коли залишок збігається з реєстром. Цей параметр встановлюють складські операції, що запускають повторне проведення."
+Structure,Структура
+"Studio has no prop definition for {0}. Component names are case sensitive. Some components that work only inside another one, such as SidebarItem, have no definition.","У Студії немає опису властивостей для {0}. Регістр літер у назвах компонентів важливий. Деякі вкладені компоненти, наприклад SidebarItem, не мають окремого опису."
+Sub-assemblies,Підвузли
+Sub-assembly,Підвузол
+Subcontracting Order Cost,Вартість замовлення субпідряду
+Submission Queue Timeout,Час очікування в черзі проведення
+Talk to us,Зв’язатися з нами
+Team size,Розмір команди
+Temperature,Температура
+Template row {0}: {1},Рядок шаблону {0} — {1},Financial Report Template
+Territory Wise Opportunity Count,Кількість можливостей продажу за територіями
+Territory Wise Sales,Продажі за територіями
+Thank you for taking time to contact us,"Дякуємо, що звернулися до нас"
+"Thanks, we have added this for your consultant. An expert will reach out to you shortly.","Дякуємо, ми передали інформацію консультанту. Фахівець невдовзі зв’яжеться з вами."
+That is the same rate it went out at.,Саме за цією ціною відбулося списання.
+The Gmail or Google Workspace email ID you're connecting.,"Адреса Gmail або Google Workspace, яку ви підключаєте."
+The STEP file has more than {0} parts.,Файл STEP містить понад {0} деталей.
+The Subcontracting Order additional cost row this cost is a share of,"Рядок додаткових витрат замовлення субпідряду, частка якого припадає на ці витрати"
+The app that owns the component. A component without an app is available in every app.,"Застосунок, якому належить компонент. Компонент без прив’язки доступний у всіх застосунках."
+"The average per unit is the value of all batches divided by all units. Reports show this average, but stock goes out at a batch's own value or at the shared value.","Середня вартість одиниці дорівнює вартості всіх партій, поділеній на кількість одиниць. У звітах видно середнє значення, а списання відбувається за власною або спільною ціною партії."
+"The average per unit is the value of all batches divided by all units. Reports show this average, but stock never goes out at it.","Середня вартість одиниці дорівнює вартості всіх партій, поділеній на кількість одиниць. Це значення відображається у звітах і не використовується для списання."
+"The average per unit is the value of all serial numbers in stock divided by their count. Reports show this average, but stock never goes out at it.","Середня вартість одиниці дорівнює вартості всіх наявних серійних номерів, поділеній на їх кількість. Це значення відображається у звітах і не використовується для списання."
+The background process for this POS Closing Entry stopped before it finished. You can retry the process again.,Фоновий процес закриття зміни POS перервався. Його можна запустити повторно.
+The batch values recorded on each entry add up to a different total than the stock ledger.,Сума вартостей партій за записами відрізняється від підсумку складського реєстру.
+The daemon refused the auth token.,Фонова служба відхилила токен автентифікації.
+The database cannot be restored on MariaDB as it is. Fix these values and take the backup again:,Базу даних у поточному вигляді неможливо відновити на MariaDB. Виправте наведені значення та створіть резервну копію знову:
+The difference from the purchase rate is booked to the Purchase Price Variance account.,Різниця із закупівельною ціною відображається на рахунку відхилення закупівельної ціни.
+The explanation starts from the last time stock was zero or was counted.,Пояснення починається з останнього нульового залишку або інвентаризації.
+The finished good row that takes all of this cost,"Рядок готової продукції, на який повністю віднесено ці витрати"
+The folder of the app in the studio folder of its Frappe app,Папка застосунку в каталозі studio відповідного застосунку Frappe
+"The last recalculation for this item and warehouse failed, so the rates below may be out of date.",Останній перерахунок для цього товару й складу завершився помилкою. Наведені нижче ціни можуть бути застарілими.
+"The lots add up to {0} worth {1}, not {2} worth {3}.",Разом у партіях {0} на суму {1} замість {2} на суму {3}.
+The other {0} comes from older entries this page cannot trace.,"Решта {0} походить із попередніх записів, які неможливо відстежити на цій сторінці."
+The purchase rate does not change the stock value. Each unit is kept at the standard cost.,Закупівельна ціна не змінює вартості запасів. Кожна одиниця обліковується за нормативною собівартістю.
+The running number {0} must be separated from the text next to it by a dot (.). Write it as {1}.,Відокремте порядковий номер {0} від сусіднього тексту крапкою (.). Запишіть так — {1}.
+"The script of the component. Its default export declares the props, the emits and the setup function, as in a Vue component.","Скрипт компонента. Як і у Vue-компоненті, його стандартний експорт оголошує props, emits і функцію setup."
+The stock value is {0} less than its {1} add up to,Вартість запасів на {0} менша за суму вартостей ({1})
+The stock value is {0} more than its {1} add up to,Вартість запасів на {0} більша за суму вартостей ({1})
+"The value per unit is the value of the lots left, divided by the units left.","Вартість одиниці дорівнює вартості залишків партій, поділеній на кількість одиниць у залишку."
+"There are no letters or numbers before the running number, so every {0} would look like {1} for every item. Add a prefix before it, for example {2}.","Перед порядковим номером немає літер чи цифр, тому для всіх товарів {0} матиме вигляд {1}. Додайте префікс, наприклад {2}."
+There are no stock entries for {0} in {1}.,Для товару {0} у {1} немає складських операцій.
+"There was no stock before, so the value per unit is simply {0}.","Попереднього залишку не було, тому вартість одиниці дорівнює {0}."
+"There was no stock left to take from, so it goes out at {0}.","Залишку для списання вже не було, тому застосовано ціну {0}."
+"These batches are not valued batch by batch, so they share one value per unit.","Ці партії не оцінюються окремо, тому в них спільна вартість одиниці."
+These cannot be reposted and are left out:,"Наступні записи пропущено, бо їх не можна провести повторно:"
+This alias is not available at this step,Цей псевдонім недоступний на цьому кроці
+This chat is not available.,Цей чат недоступний.
+This chat's model was deleted. Pick another model.,Модель цього чату видалено. Виберіть іншу.
+This file is attached to a protected document and cannot be changed or deleted.,Файл прикріплено до захищеного документа. Його не можна змінити або видалити.
+"This global component will not work in other apps. It uses {0} from this app. To keep it local to this app, edit the component and uncheck ""Global Component"".","Цей глобальний компонент не працюватиме в інших застосунках, бо використовує {0} з цього застосунку. Щоб зробити його локальним, зніміть позначку «Глобальний компонент» у його налаштуваннях."
+This happens when stock goes out at a different value than it came in at.,"Так трапляється, коли ціна списання відрізняється від ціни надходження."
+"This is a one-time step. Send these steps to your admin, or follow them if you are the admin.","Цю дію виконують один раз. Надішліть інструкції адміністратору або виконайте їх самостійно, якщо ви адміністратор."
+"This is now deprecated, please use the `indexing_refresh_token_secret` field instead.",Цей параметр застарів. Використовуйте поле `indexing_refresh_token_secret`.
+This is the whole history of {0} in this warehouse.,Це вся історія товару {0} на цьому складі.
+This mailbox needs to be reconnected,Потрібно повторно підключити цю поштову скриньку
+"This receipt has a zero rate, so it adds no value.","Ціна надходження нульова, тому вартість не збільшується."
+This site no longer has a Grove key. Connect another provider in Settings → Models.,Цей сайт більше не має ключа Grove. Підключіть іншого постачальника в розділі «Налаштування → Моделі».
+This site's setup must run through the built-in wizard.,Скористайтеся вбудованим майстром налаштування цього сайту.
+"This started earlier, on {0}. Reposting starts there.",Початок був раніше — {0}. Повторне проведення почнеться звідти.
+This was recalculated after earlier-dated entries changed,Перераховано після змін у записах із ранішою датою
+Those entries are waiting to be recalculated.,Ці записи очікують на перерахунок.
+Those entries were recalculated.,Ці записи перераховано.
+To Make,Потрібно виготовити
+"To use operations, enable {0} in {1}.","Щоб використовувати операції, увімкніть {0} у {1}."
+Too large to show here,Завеликий обсяг для відображення тут
+Top Suppliers,Провідні постачальники
+Total {0},Усього {0}
+Try again,Спробувати ще раз
+"Turn on 2-Step Verification, then create a 16-character app password in your Google Account.","Увімкніть двоетапну перевірку, а потім створіть в обліковому записі Google пароль застосунку з 16 символів."
+UOM {0} cannot be removed from the Item as Item Price {1} uses it.,"Неможливо видалити одиницю виміру {0} з картки товару, бо вона використовується в ціні товару {1}."
+UOMs,Одиниці виміру
+Unable to repost incorrect Stock Ledger Entry {0},Не вдалося повторно провести помилковий запис складського реєстру {0}
+Under FIFO the oldest lot goes out first,За методом FIFO першою списується найстаріша партія
+Under LIFO the newest lot goes out first,За методом LIFO першою списується найновіша партія
+"Units don't add up: should be {0}, the ledger says {1}.","Кількість не збігається. Очікується {0}, у реєстрі — {1}."
+Units in batch,Одиниць у партії
+Units in stock,Одиниць у наявності
+Unsaved,Не збережено
+Untitled automation,Автоматизація без назви
+Update Insights to v3.50 or later to use them.,Для їх використання оновіть Insights до версії 3.50 або новішої.
+Use SSL for incoming,SSL для вхідної пошти
+Use SSL for outgoing,SSL для вихідної пошти
+Use STARTTLS for incoming,STARTTLS для вхідної пошти
+Use TLS for outgoing,TLS для вихідної пошти
+Users must be a list of string identifiers.,Користувачів потрібно вказати списком текстових ідентифікаторів.
+Valuation Rate Breakdown,Розрахунок облікової ціни
+Value change,Зміна вартості
+"Value doesn't add up: should be {0}, the ledger says {1}.","Вартість не збігається. Очікується {0}, у реєстрі — {1}."
+Value per unit,Вартість одиниці
+"Value per unit × units gives {0}, but the ledger says {1}.","Добуток вартості одиниці й кількості становить {0}, у реєстрі — {1}."
+Valued batch by batch,Окрема оцінка кожної партії
+Valued by {0},Оцінка за методом {0}
+Valued per serial number,Оцінка за серійним номером
+View Repost Item Valuation,Переглянути повторне проведення оцінки товару
+Volume,Об’єм
+Wait,Очікування
+Wait for,Чекати на
+Wait for event,Очікувати на подію
+Waiting for recalculation after an earlier-dated entry,Очікується перерахунок після запису заднім числом
+Waiting for recalculation. These figures are not final yet.,Очікується перерахунок. Ці показники ще не остаточні.
+Warehouse wise Stock Value,Вартість запасів за складами
+Warranty Claims {0} do not belong to Customer {1} and Company {2},Гарантійні звернення {0} не належать клієнту {1} та компанії {2}
+Website signups are now disabled,Реєстрацію на сайті вимкнено
+"Went out at {0} each, not the average {1}.",Списано по {0} за одиницю замість середньої ціни {1}.
+"Went out at {0}, not the batch's own {1}.",Списано за ціною {0} замість власної ціни партії {1}.
+What do you run your business on today?,Якою системою ви зараз користуєтеся для ведення бізнесу?
+What the stock is made of,З чого складаються запаси
+"When a serial number comes in, it keeps the value it came in at.",Під час надходження за серійним номером закріплюється його початкова вартість.
+"When it goes out, it leaves at that same value, whatever the average is.",Під час вибуття зберігається та сама вартість незалежно від середньої.
+"When stock comes in, its value is added to what you already have, and the total is divided by the new quantity.",Вартість надходження додається до вартості наявних запасів. Сума ділиться на нову загальну кількість.
+"When stock comes into a batch, its value is added to that batch only.",Вартість надходження до партії додається лише до вартості цієї партії.
+"When stock comes into any batch, its value is added to the shared value.",Вартість надходження до будь-якої партії додається до спільної вартості.
+"When stock goes out of a batch, it leaves at that batch's value per unit: the batch's value divided by its units.","Товар списується за вартістю одиниці в партії, яка дорівнює вартості партії, поділеній на кількість одиниць."
+"When stock goes out of any batch, it leaves at the shared value per unit, not at the rate that batch was bought at.",Товар з будь-якої партії списується за спільною вартістю одиниці незалежно від закупівельної ціни партії.
+"When stock goes out, it also leaves at the standard cost.",Запаси також списуються за нормативною собівартістю.
+"When stock goes out, it leaves at that average, so the average does not move.","Товар списується за середньою вартістю, тому вона не змінюється."
+"When stock goes out, units are taken from the newest lot first.",Під час списання спочатку беруть одиниці з найновішої партії.
+"When stock goes out, units are taken from the oldest lot first.",Під час списання спочатку беруть одиниці з найстарішої партії.
+When this was entered it went out at {0}. It is {1} now.,На момент внесення запису ціна списання становила {0}. Зараз вона становить {1}.
+When this was entered the value per unit after it was {0}. It is {1} now.,На момент внесення запису вартість одиниці після операції становила {0}. Зараз вона становить {1}.
+Why {0} and not the average of {1}?,Чому {0} замість середньої ціни {1}?
+Why {0} and not the {1} on {2}?,Чому {0} замість ціни {1} з документа {2}?
+You already have a password. Change it from your settings.,У вас уже є пароль. Змініть його в налаштуваннях.
+You are not allowed to print with {0},У вас немає дозволу на друк у форматі {0}
+You can still connect with an app password.,Ви можете підключитися за допомогою пароля застосунку.
+You can still set it up manually.,Ви можете налаштувати це вручну.
+You cannot add or edit input rows. Define props in the component's script instead.,Додавати або редагувати рядки вхідних даних не можна. Визначте властивості у скрипті компонента.
+You do not have access to this workspace.,У вас немає доступу до цього робочого простору.
+You do not have permission to read BOM {0},У вас немає дозволу на перегляд специфікації {0}
+You do not have permission to select Mode of Payment {0},У вас немає дозволу на вибір способу оплати {0}
+You have unsaved changes. Do you wish to exit?,Є незбережені зміни. Вийти?
+You need read permission on {0} and {1} to get advances.,Для отримання авансів потрібен дозвіл на читання {0} і {1}.
+You opened this entry from the Stock Ledger,Ви відкрили цей запис зі складського реєстру
+You signed in with another Google account,Ви ввійшли через інший обліковий запис Google
+"You signed in with another Google account. Sign in with {0}, or set up manually.",Ви ввійшли через інший обліковий запис Google. Увійдіть через {0} або налаштуйте підключення вручну.
+"You signed in with another account. That isn't {0}, so it wasn't added. Sign in with {0}, or set up manually.","Ви ввійшли через інший обліковий запис, тому {0} не додано. Увійдіть через {0} або налаштуйте підключення вручну."
+Your Google Workspace admin hasn't allowed Frappe yet.,Ваш адміністратор Google Workspace ще не надав доступ Frappe.
+Your Google Workspace admin must allow Frappe first,Спочатку адміністратор Google Workspace має надати доступ Frappe
+Your LDAP account has no email address. Please contact your LDAP administrator.,У вашому обліковому записі LDAP немає електронної адреси. Зверніться до адміністратора LDAP.
+Your details,Ваші дані
+and {0} more that you cannot access,і ще {0} без доступу для вас
+batches,партії
+deal,угода
+docs.frappe.io answered HTTP {0},docs.frappe.io повернув код HTTP {0}
+"e.g. what your business does, what you use today, what you want sorted before your trial ends","Наприклад, чим займається ваша компанія, якими засобами користується та що потрібно вирішити до завершення пробного періоду"
+level {0},рівень {0}
+list of data processors,перелік обробників даних
+makes {0} {1},виробляє {0} {1}
+per {0} {1},на {0} {1}
+same origin (dev proxy),те саме джерело (проксі для розробки)
+serial numbers,серійні номери
+{0} (component),{0} (компонент)
+{0} (page),{0} (сторінка)
+{0} Account Not Allowed,Рахунок типу {0} не дозволено
+{0} account {1} does not belong to company {2},Рахунок типу {0} з номером {1} не належить компанії {2}
+"{0} at the current value per unit, {1}.",{0} за поточною вартістю одиниці {1}.
+"{0} at the standard cost, {1}.",{0} за нормативною собівартістю {1}.
+"{0} at the value each serial number came in at, {1} in total.","{0} за вартістю надходження кожного серійного номера, разом {1}."
+{0} at {1},{0} за ціною {1}
+"{0} at {1} each, the value the serial number came in at.","{0} по {1} за одиницю, за вартістю надходження серійного номера."
+{0} at {1} each.,{0} по {1} за одиницю.
+"{0} at {1}, the rate it came in at.",{0} за ціною надходження {1}.
+{0} average per unit,{0} у середньому за одиницю
+{0} batches that share one value,Партій зі спільною вартістю — {0}
+{0} cannot be 0. Using the default.,Значення {0} не може бути нульовим. Застосовано стандартне значення.
+{0} cannot be more than {1} seconds (1 hour),Значення {0} не може перевищувати {1} секунд (1 годину)
+{0} cannot be used in Dunning Letter Text,У тексті нагадування про оплату не можна використовувати {0}
+{0} entries,Записів — {0}
+{0} entries below were recalculated because of it.,Кількість перерахованих через це записів нижче — {0}.
+{0} entries have figures that don't add up,Записів із розбіжностями в сумах — {0}
+{0} entries were posted with an earlier date,"Записів, проведених заднім числом, — {0}"
+{0} for {1} in total.,{0} на загальну суму {1}.
+"{0} from batch {1} at {2} each, the batch's own value per unit.",{0} з партії {1} по {2} за одиницю за власною ціною партії.
+"{0} from batch {1} at {2} each, the value it shares with other batches.",{0} з партії {1} по {2} за одиницю за спільною ціною кількох партій.
+"{0} from {1} batches, each at its own value per unit: {2} in total.","{0} із {1} партій за власною ціною кожної, разом {2}."
+{0} into batch {1} at {2} each.,{0} у партію {1} по {2} за одиницю.
+"{0} into {1} batches, worth {2}.",{0} у {1} партій на суму {2}.
+{0} is missing an opening {{ or a closing }}.,У {0} бракує відкривальних {{ або закривальних }}.
+"{0} is not a field of {1}, so it would be left blank.","У {1} немає поля {0}, тому воно залишиться порожнім."
+{0} is used in: {1}. Remove it from there first.,Поле {0} використовується в {1}. Спочатку видаліть його звідти.
+{0} knowledge chunks were embedded with the current model. Delete all knowledge sources before removing the embedding model.,Поточна модель векторизувала фрагменти знань ({0}). Перед видаленням моделі векторизації видаліть усі джерела знань.
+{0} materials,Матеріалів — {0}
+{0} min,{0} хв
+{0} more did the same.,Ще {0} виконали ту саму дію.
+{0} must be a non-negative integer,Значення {0} має бути невід’ємним цілим числом
+{0} must be between 0 and 100,Значення {0} має бути від 0 до 100
+"{0} must be on its own between dots, otherwise it is left blank. Write it as {1}.","Розмістіть {0} окремо між крапками, інакше значення буде порожнім. Правильний запис — {1}."
+{0} notices,Сповіщень — {0}
+{0} of {1} steps ran,Виконано кроків — {0} із {1}
+{0} per unit,{0} за одиницю
+{0} per {1},{0} за {1}
+{0} place that you cannot access,Недоступне місце — {0}
+{0} places that you cannot access,Недоступних місць — {0}
+{0} serial numbers,Серійних номерів — {0}
+{0} short,Бракує {0}
+{0} size exceeded the maximum allowed size.,Розмір {0} перевищує максимально дозволений.
+"{0} still waiting, so their figures are not final yet.",Ще очікують на обробку — {0}. Їхні показники поки не остаточні.
+{0} worth {1}.,{0} на суму {1}.
+"{0} {1} dated {2}, cancelled on {3}","{0} {1} від {2}, скасовано {3}"
+"{0} {1} dated {2}, entered on {3}","{0} {1} від {2}, внесено {3}"
+{0} {1} does not belong to Company {2},Документ {0} {1} не належить компанії {2}
+{0} {1} does not belong to item {2},Документ {0} {1} не належить до товару {2}
+{0} {1} does not belong to {2} {3},Документ {0} {1} не належить до {2} {3}
+{0} {1} on {2} sent out {3} at {4} each instead of {5}.,За документом {0} {1} від {2} відвантажено {3} по {4} за одиницю замість {5}.
+{0} ÷ {1} = {2},{0} ÷ {1} = {2}
+"{0}, so {1} per unit, was {2}.","{0}, тобто {1} за одиницю. Раніше — {2}."
+"{0}, so {1} per unit.","{0}, тобто {1} за одиницю."
+"{0}, was {1}.","{0}, раніше — {1}."
+"{0}, {1} in total.","{0}, разом {1}."
+{0}. The value per unit did not change.,{0}. Вартість одиниці не змінилася.
+{0}.{1}: empty value in a NOT NULL date/time column (row {2}),{0}.{1} — порожнє значення у стовпці дати або часу з обмеженням NOT NULL (рядок {2})
+{0}.{1}: value of {2} bytes exceeds {3} (row {4}),{0}.{1} — розмір {2} байтів перевищує ліміт {3} (рядок {4})
+{0}.{1}: value of {2} characters exceeds {3} (row {4}),{0}.{1} — довжина {2} символів перевищує ліміт {3} (рядок {4})
+{0}.{1}: {2!r} is not a number (row {3}),{0}.{1} — значення {2!r} не є числом (рядок {3})
+{0}.{1}: {2!r} is not valid JSON (row {3}),{0}.{1} — значення {2!r} не є коректним JSON (рядок {3})
+{0}.{1}: {2} cannot be stored in MariaDB,{0}.{1} — значення {2} неможливо зберегти в MariaDB
+{0}.{1}: {2} is outside the range of {3} (row {4}),{0}.{1} — значення {2} виходить за межі діапазону {3} (рядок {4})
+{0}: Excluded DocType,{0} — виключений тип документа
+{0}: {1} values {2} and {3} are equal under MariaDB's case- and accent-insensitive collation,{0} — значення {2} і {3} у {1} однакові за правилами порівняння MariaDB без урахування регістру й діакритичних знаків
+"Account balances for a period split into a column per value of an accounting dimension or cost center, as an account tree.",Сальдо рахунків за період у вигляді дерева з окремою колонкою для кожного значення облікового виміру або центру витрат.
+"Accounts Payable Summary across several companies at once: each supplier's ageing per company, with a total per supplier.",Кредиторська заборгованість за строками й компаніями з підсумком для кожного постачальника.
+"Accounts Payable across several companies at once, one row per invoice with the company shown, grouped by supplier or company.",Рахунки до сплати кількох компаній із групуванням за постачальником або компанією. Кожен рахунок подано окремо.
+"Accounts Receivable Summary across several companies at once: each customer's ageing per company, with a total per customer.",Дебіторська заборгованість за строками й компаніями з підсумком для кожного клієнта.
+"Accounts Receivable across several companies at once, one row per invoice with the company shown, grouped by customer or company.",Рахунки до отримання кількох компаній із групуванням за клієнтом або компанією. Кожен рахунок подано окремо.
+"Addresses and contacts linked to each customer, supplier, sales partner or lead, one row per address and contact pair. Parties with none are listed too.","Адреси та контакти клієнтів, постачальників, партнерів із продажу й потенційних клієнтів. Включено також записи без адрес і контактів."
+"All stock ledger entries of one item and warehouse with checks on balance qty, stock value, valuation rate and FIFO queue, to find where the ledger went wrong.","Перевірка залишку, вартості, облікової ціни та черги FIFO за кожним записом товару на складі для пошуку помилок у реєстрі."
+"Assets with purchase amount, opening and period depreciation, and current value, with category, location and cost center. Can show totals by asset category or location.","Первісна вартість активів, початкова амортизація, амортизація за період і поточна вартість за категоріями, розташуванням і центрами витрат."
+"Assets, liabilities and equity at the end of each period, as an account tree. Shows the company's financial position on a date.","Активи, зобов’язання та власний капітал на кінець кожного періоду у вигляді дерева рахунків."
+"Average first response time on opportunities, per day the opportunities were created.",Середній час першої відповіді за можливостями продажу в розрізі дат їх створення.
+"Average time to first response on issues, per day the issue was created.",Середній час першої відповіді на звернення за датою його створення.
+"Balance Sheet, Profit and Loss or Cash Flow for a parent company and its subsidiaries, with a column per company converted to one currency.","Баланс, фінансові результати або рух коштів материнської та дочірніх компаній. Показники кожної компанії наведено в окремій колонці у спільній валюті."
+"Balance of each account as on a date, filtered by root type or account type. Income and expense balances run from the start of the fiscal year.",Сальдо рахунків на дату з фільтром за видом або типом рахунку. Доходи й витрати накопичуються з початку фінансового року.
+"Balance qty of each item in a period with one column per warehouse, plus total stock value and average age.","Кількість товарів за складами в окремих колонках, загальна вартість запасів і середній строк зберігання."
+"Bank entries posted after the report date but given a clearance date on or before it, which distort the bank reconciliation.","Банківські операції, проведені після дати звіту із датою підтвердження до неї включно, які спотворюють звірку."
+"Batches whose stored batch qty differs from the qty in the stock ledger, with a button to update the batch qty.",Партії з розбіжностями між збереженою кількістю й даними складського реєстру та можливістю оновити кількість.
+"Batches with stock on a given date, per item and warehouse, with expiry date and balance qty. Expired batches are left out unless asked for.",Залишки партій за товарами й складами на дату зі строками придатності. Прострочені партії можна включити окремо.
+"Batches with stock that expire within a date range, with batch qty, expiry date and days left until expiry.","Партії в наявності, строк придатності яких завершується у вибраному періоді, із кількістю та залишком днів."
+"Budgeted versus actual expense per account for each cost center, project or dimension, with the variance by month, quarter, half-year or year.","Бюджет, фактичні витрати та відхилення за рахунками й центрами витрат, проєктами або вимірами за місяць, квартал, півріччя чи рік."
+"Cash inflows and outflows from operating, investing and financing activities per period, derived from net profit and balance changes (indirect method).","Рух коштів від операційної, інвестиційної та фінансової діяльності за періодами, розрахований непрямим методом."
+"Closing stock qty or value of each item at the end of each week, month, quarter or year in a period, to see stock trends over time.","Динаміка кількості або вартості залишків товарів на кінець тижня, місяця, кварталу чи року."
+"Commission earned by each sales partner over a period, with invoiced amount, amount eligible for commission and average rate.","Комісія партнерів із продажу за період із сумами рахунків, базою для нарахування та середньою ставкою."
+"Cost of goods sold debited to the company's default COGS account in a period, split by item group as a tree.",Собівартість реалізації на основному рахунку собівартості компанії за період у вигляді дерева груп товарів.
+"Current actual, ordered, requested, planned, reserved and projected qty of each item per warehouse, with reorder level and shortage qty.","Фактична, замовлена, запитана, планова, зарезервована й прогнозована кількість товарів за складами з порогами поповнення та дефіцитом."
+Current buying and selling price list rates of items next to the stock available in each warehouse.,Поточні ціни закупівлі й продажу за прайс-листами та наявність товарів на кожному складі.
+"Current stock qty of every item in each warehouse from the bin, with item group, brand and description. No date or filters.","Поточні залишки товарів за складами з групою, брендом та описом без фільтрів і вибору дати."
+"Current total qty of each item per warehouse or per company. Qty only, no values.",Поточна кількість кожного товару за складом або компанією без вартісних показників.
+"Customer-provided raw materials still to be received against open Subcontracting Inward Orders: required, received, returned, process loss and pending qty.","Давальницька сировина за відкритими замовленнями клієнтів на субпідряд, включно з потребою, надходженням, поверненням, втратами й очікуваною кількістю."
+"Customers who have never bought: no submitted sales order, delivery note, sales invoice or POS invoice.","Клієнти без проведених замовлень, видаткових накладних, рахунків продажу чи чеків POS."
+"Customers whose last sales order or invoice is older than a given number of days, with last order date and amount, order count and total value.","Клієнти без замовлень або рахунків протягом заданої кількості днів із датою та сумою останнього замовлення, кількістю й загальною сумою замовлень."
+"Customers with a credit limit for the company, showing the limit, the current outstanding amount and the credit balance left.","Кредитний ліміт кожного клієнта в компанії, поточна заборгованість і доступний залишок ліміту."
+"Daily sales and returns, taxes and payments received per user, with the modes of payment used. Can show POS invoices only.","Щоденні продажі, повернення, податки та отримані платежі за користувачами й способами оплати. Можна показати лише чеки POS."
+"Deferred revenue or expense from invoices with service periods, showing the amount recognised in each period and optionally future postings.",Доходи й витрати майбутніх періодів за рахунками на послуги із сумами визнання за періодами. Можна включити майбутні проведення.
+"Delivered qty and amount from Delivery Notes per month, quarter, half-year or year of a fiscal year, by item, customer, territory or other basis.","Обсяг і сума відвантажень за накладними в розрізі періодів фінансового року, товарів, клієнтів, територій та інших ознак."
+"Delivered serial nos sorted by warranty expiry date, with customer and maintenance status.",Відвантажені серійні номери за датою завершення гарантії із зазначенням клієнта та стану обслуговування.
+"Delivered serial nos with an annual maintenance contract, sorted by AMC expiry date, with maintenance status.",Відвантажені серійні номери за датою завершення річного договору обслуговування зі статусом обслуговування.
+"Delivery Note or Sales Invoice items delivered after the delivery date of their Sales Order item, with days of delay.","Позиції накладних і рахунків, доставлені пізніше за дату в замовленні клієнта, із кількістю днів затримки."
+"Delivery note items delivered to customers but not yet fully invoiced, with billed, returned and pending amounts.","Відвантажені товари, за які ще не повністю виставлено рахунки, із сумами до оплати, повернень і залишку до виставлення."
+"Each item's last purchase rate, average valuation rate, BOM rate and its current selling and buying price list rates in one row.","Остання закупівельна ціна, середня облікова ціна, ціна за специфікацією та чинні ціни продажу й закупівлі кожного товару."
+"Each posted depreciation entry per asset in a period, with opening and accumulated depreciation and value after depreciation.","Проведена амортизація за активами за період, початкова й накопичена амортизація та залишкова вартість."
+"Each sales partner's target versus achieved quantity or amount by item group, per period of a fiscal year, with the variance.","План, фактичний обсяг або сума продажів і відхилення за партнерами, групами товарів та періодами фінансового року."
+"Each sales person's target versus achieved quantity or amount by item group, per period of a fiscal year, with the variance.","План, фактичний обсяг або сума продажів і відхилення за продавцями, групами товарів та періодами фінансового року."
+"Each territory's target versus achieved quantity or amount by item group, per period of a fiscal year, with the variance.","План, фактичний обсяг або сума продажів і відхилення за територіями, групами товарів та періодами фінансового року."
+"Each transaction with tax withheld (TDS or TCS): party, category, taxable amount, rate, tax amount and the withholding voucher.","Операції з утриманням податку TDS або TCS із контрагентом, категорією, базою, ставкою, сумою податку та документом."
+"Every ledger posting with debit, credit and running balance for accounts, parties or vouchers in a period. Can group by account, party or voucher.","Проведення за період із дебетом, кредитом і поточним сальдо. Доступне групування за рахунком, контрагентом або документом."
+"Every serial no and batch no moved by each voucher, from Serial and Batch Bundles, with warehouse, qty, incoming rate and value change.","Рух серійних номерів і партій за документами із зазначенням складу, кількості, ціни надходження й зміни вартості."
+"Every stock transaction line by line for a period, with in and out qty, balance qty, rates, value change, voucher and serial or batch details.","Складські операції за період із надходженням, вибуттям, залишками, цінами, змінами вартості, документами, серійними номерами та партіями."
+"Every submitted purchase order line with item, supplier, rate, amount, received quantity and billed amount. Line-level history, not period totals like Purchase Analytics.","Рядки проведених замовлень постачальникам із товаром, постачальником, ціною, сумою, отриманою кількістю й сумою рахунків."
+"Every submitted sales order line with item, customer, rate, amount, delivered quantity and billed amount. Line-level order history, not period totals like Sales Analytics.","Рядки проведених замовлень клієнтів із товаром, клієнтом, ціною, сумою, відвантаженою кількістю й сумою рахунків."
+"Every voucher posted in a date range in date order, one line per voucher with its main party or account and amount, optionally with each ledger leg.",Документи за період у хронологічному порядку з контрагентом або рахунком і сумою. Можна включити деталі проведень.
+"Financial statement laid out by a user-defined Financial Report Template, such as a custom Balance Sheet or P&L format, per period.","Фінансовий звіт за періодами за власним шаблоном, наприклад баланс або звіт про фінансові результати."
+"Finds Serial and Batch Bundles not linked to any stock ledger entry, or cancelled while still linked to an active ledger entry, and lets you fix them.",Пошук і виправлення наборів серійних номерів та партій без записів у складському реєстрі або скасованих наборів із чинними записами.
+"Finds serial nos with wrong valuation: value left over after the serial no went out of stock, or negative stock, with their ledger entries.","Серійні номери з помилками оцінки, зокрема залишковою вартістю після вибуття чи від’ємним залишком, та їхні записи в реєстрі."
+"Finds stock ledger entries still active although their voucher is cancelled, and lets you cancel them and repost.",Активні складські записи за скасованими документами з можливістю скасування й повторного проведення.
+"Finds submitted BOMs and Product Bundles that contain all of up to five given items, optionally searching exploded sub-assembly items.","Проведені специфікації та комплекти, що містять усі вибрані товари (до п’яти), з можливістю пошуку у вкладених вузлах."
+"Finds the first stock ledger entry per item and warehouse in a company where balance qty, stock value or valuation rate is inconsistent, with repost actions.","Перший помилковий запис кількості, вартості або облікової ціни за товаром і складом компанії з можливістю повторного проведення."
+Finds the first stock ledger entry per item and warehouse where the FIFO/LIFO queue qty or value no longer matches the balance qty or stock value.,"Перший запис товару на складі, де кількість або вартість черги FIFO чи LIFO розходиться із залишком або вартістю запасів."
+Finds the first stock ledger entry per item and warehouse whose balance qty after transaction differs from the running total of qty changes.,"Перший запис товару на складі, де залишок після операції відрізняється від накопиченої суми змін кількості."
+"Finds where a batch's balance in a warehouse went below zero, with the qty before and after and the document that caused it.","Момент появи від’ємного залишку партії на складі з кількістю до й після операції та документом, що її спричинив."
+"Finished goods on open Subcontracting Inward Orders (jobs done for customers) still to be delivered back, with ordered, produced, delivered and pending qty.","Готова продукція за відкритими замовленнями клієнтів на субпідряд із замовленою, виробленою, відвантаженою та невідвантаженою кількістю."
+"Finished goods on open subcontracting orders with a supplier that are not yet fully received, with the pending quantity.","Готова продукція, яку ще потрібно отримати від постачальника за відкритими замовленнями субпідряду, із залишком до отримання."
+"Fixed asset roll-forward by asset category or asset: opening value, purchases, sales, scrapping, depreciation and closing net value for a period.","Рух основних засобів за активами або категоріями з початковою вартістю, придбанням, продажем, списанням, амортизацією та кінцевою залишковою вартістю."
+"For leads that became paying customers, days from first contact to first sales invoice, with the number of interactions and support tickets.","Дні від першого контакту до першого рахунку для клієнтів, які здійснили покупку, з кількістю взаємодій і звернень до підтримки."
+"Hours worked vs billable hours and billing amount from timesheets, per employee and project. Can be grouped by date, project or employee.","Відпрацьовані та оплачувані години й сума до оплати за табелями працівників і проєктів із групуванням за датою, проєктом або працівником."
+"How long stock has been held: available qty and value per item (or warehouse) split into age ranges, with average, earliest and latest age, based on FIFO.","Кількість і вартість запасів за строками зберігання за методом FIFO з мінімальним, середнім і максимальним строком за товарами або складами."
+"How many complete product bundles can be packed in each warehouse, based on the projected quantity of each bundle's component items.","Кількість повних комплектів, які можна зібрати на кожному складі з прогнозованих залишків компонентів."
+How many units of each Product Bundle can be made in each warehouse from the stock of its component items on a date.,"Кількість комплектів, які можна зібрати на кожному складі з наявних на вибрану дату компонентів."
+"Income, expense and gross profit or loss per cost center, project or accounting dimension for a period.","Доходи, витрати й валовий прибуток або збиток за центрами витрат, проєктами чи обліковими вимірами за період."
+"Income, expenses and net profit or loss for each period, as an account tree.","Доходи, витрати та чистий прибуток або збиток за періодами у вигляді дерева рахунків."
+"Issue counts by status and SLA status, with average first response, hold and resolution times, grouped by customer, assignee, issue type or priority.","Кількість звернень за статусом і SLA, середній час відповіді, очікування й вирішення за клієнтом, виконавцем, типом або пріоритетом."
+"Item and warehouse pairs with negative projected qty, with actual, requested, reserved and ordered qty. A simpler, filterless version of Item Shortage Report.","Товари з від’ємним прогнозованим залишком за складами з фактичною, запитаною, зарезервованою й замовленою кількістю без фільтрів."
+"Item demand forecast per period, in qty or amount, from past Sales Orders, Sales Invoices, Delivery Notes or Quotations, using exponential smoothing.","Прогноз попиту за періодами в одиницях або грошах методом експоненційного згладжування за замовленнями, рахунками, накладними чи пропозиціями."
+"Item lines of documents that have a sales partner, with quantity, rate, amount and commission per item. Item-level version of Sales Partner Commission Summary.","Товари в документах із партнером із продажу з кількістю, ціною, сумою та комісією за кожну позицію."
+"Item lines of sales orders, delivery notes or invoices per sales person, with each person's contribution % and contributed quantity and amount.","Позиції замовлень клієнтів, накладних або рахунків за продавцями з часткою внеску кожного, кількістю та сумою."
+"Items in submitted Material Transfer or Material Issue requests that are not fully transferred, with requested, transferred and pending qty.","Невиконані позиції проведених заявок на переміщення чи видачу матеріалів із запитаною, переданою та залишковою кількістю."
+Items in submitted Purchase Material Requests that have no submitted Supplier Quotation yet.,"Товари з проведених заявок на закупівлю, для яких ще немає проведеної пропозиції постачальника."
+"Items not sold in each territory for more than a given number of days, with the last customer, date and quantity, based on sales orders or invoices.","Товари без продажів на території понад задану кількість днів з останнім клієнтом, датою та кількістю за замовленнями чи рахунками."
+"Items whose projected qty in a warehouse is below zero, with actual, ordered, requested, planned and reserved qty. Use it to find what to order.","Товари з від’ємним прогнозованим залишком за складами з фактичною, замовленою, запитаною, плановою та зарезервованою кількістю для планування закупівель."
+"Job cards in a period with status, operation, workstation, completed qty, time spent and actual start and end times, plus a monthly chart of open vs completed job cards.","Робочі картки за період зі статусом, операцією, робочим місцем, випуском і часом виконання та місячною діаграмою відкритих і завершених карток."
+"Leads created in a period with status, owner, territory, source, contact details and primary address.","Потенційні клієнти за період зі статусом, відповідальним, територією, джерелом, контактами й основною адресою."
+"Leads not converted after a set number of days, with their latest received messages on the lead or its opportunities, quotations and open issues.","Потенційні клієнти без конверсії за заданий строк з останніми повідомленнями, можливостями продажу, пропозиціями та відкритими зверненнями."
+"Leads per UTM campaign and how many became opportunities, quotations and sales orders, with order value and conversion rates.","Потенційні клієнти за UTM-кампаніями, кількість можливостей, пропозицій і замовлень, вартість замовлень та коефіцієнти конверсії."
+"Leads per lead owner and how many became opportunities, quotations and sales orders, with order value and conversion rates.","Потенційні клієнти за відповідальними, кількість можливостей, пропозицій і замовлень, вартість замовлень та коефіцієнти конверсії."
+"Liquidity, solvency and turnover ratios per fiscal year, such as current ratio, debt-equity, net profit ratio and debtor turnover.","Показники ліквідності, платоспроможності, прибутковості й оборотності за фінансовими роками, включно з оборотністю дебіторської заборгованості."
+"List of Item Price records with price list, currency and rate for each item.","Ціни товарів із зазначенням прайс-листа, валюти й ціни за одиницю."
+"List of serial nos with their item, status, current warehouse, customer and last reference document.","Серійні номери з товаром, статусом, поточним складом, клієнтом і останнім пов’язаним документом."
+"Log of events on each asset, such as creation, submission, movement, repair, depreciation, scrapping and restoring, with date and user.",Журнал подій за кожним активом від створення до списання й відновлення з датами та користувачами.
+"Lost quotations in a period grouped by lost reason or competitor, with count, value and share of all lost quotations.","Втрачені комерційні пропозиції за причинами або конкурентами з кількістю, сумою та часткою за період."
+"Machine downtime from Downtime Entries: hours each workstation was stopped, with operator and stop reason, and a chart of total downtime per workstation.","Години простою за робочими місцями з операторами, причинами зупинки й діаграмою загального простою."
+"Maintenance tasks per asset with maintenance type, assignee, status, next due date and last completion date.","Завдання з обслуговування активів із типом робіт, виконавцем, статусом, наступним строком і датою останнього виконання."
+"Material requests and their purchase orders item by item, with requestor, estimated versus actual cost, expected versus actual delivery date, and order status.","Позиції заявок на матеріали й замовлень постачальникам із заявником, плановою та фактичною вартістю, датами постачання й статусом."
+"Material requirements from a Master Production Schedule: net need per finished good and raw material after stock, open orders and safety stock, with release dates. Can create POs and work orders.","Чиста потреба в готовій продукції та сировині за основним виробничим графіком з урахуванням запасів, відкритих замовлень і резерву. Можна створити замовлення постачальникам і виробничі замовлення."
+"Multi-level tree of one BOM: every component and sub-assembly down to the lowest level, with qty needed per unit of the top item. Shows structure only, not stock or cost.",Дерево специфікації з компонентами та підвузлами всіх рівнів і потребою на одиницю готового виробу без залишків та вартості.
+"New versus repeat customers and their sales invoice revenue, by month or by territory. A customer counts as new in the period of their first invoice.",Нові й постійні клієнти та дохід за рахунками за місяцями або територіями. Клієнт вважається новим у періоді першого рахунку.
+"Number of issues created in each 3-hour slot of the day, per day. Shows when support load peaks.",Кількість звернень за трьохгодинними інтервалами кожного дня для визначення пікових навантажень підтримки.
+"Number of issues opened per period (weekly to yearly) by customer, assignee, issue type or priority. A trend view of issue volume.","Динаміка нових звернень за періодами від тижня до року за клієнтом, виконавцем, типом або пріоритетом."
+"Number of work orders per period by status: not started, pending, overdue, completed, stopped and closed. A trend view, not a list of work orders.",Динаміка кількості виробничих замовлень за періодами й статусами від очікування запуску до завершення та закриття.
+"Number or amount of opportunities in each sales stage, split by owner, source or opportunity type. A snapshot by stage, not a trend over time.","Кількість або сума можливостей на кожному етапі продажу за відповідальним, джерелом або типом можливості."
+"Number or amount of opportunities per month or quarter, by assigned owner or sales stage. Shows how the pipeline moves over time.",Динаміка кількості або суми можливостей продажу за місяцями чи кварталами в розрізі відповідальних або етапів продажу.
+"Open sales orders, material requests or work orders with qty still to make, and whether their raw materials are in stock: required and allotted qty, and expected arrivals from POs.","Відкриті замовлення клієнтів, заявки на матеріали й виробничі замовлення із залишком до випуску, потребою в сировині, резервами та очікуваними поставками."
+"Opening balance, debit, credit and closing balance of every account for a period, as an account tree. Checks that the books balance.","Дерево рахунків із початковим і кінцевим сальдо, дебетом і кредитом за період для перевірки балансу."
+"Opening balance, debit, credit and closing balance per customer, supplier or other party for a period.","Початкове й кінцеве сальдо, дебет і кредит за період за клієнтами, постачальниками або іншими контрагентами."
+"Opening, in, out and balance qty and value of each batch per item and warehouse for a period, with currently reserved batch qty.","Кількість і вартість початкових залишків, надходжень, вибуття й кінцевих залишків партій за товарами та складами з поточними резервами."
+"Operations of active BOMs with workstation and time per operation in minutes, plus how many other BOMs use each BOM as a sub-assembly.","Операції чинних специфікацій із робочим місцем, тривалістю в хвилинах і кількістю інших специфікацій, де виріб є підвузлом."
+"Opportunities marked lost in a period with party, opportunity type, sales stage, territory and lost reasons.","Втрачені за період можливості продажу з контрагентом, типом, етапом продажу, територією та причинами втрати."
+"Outstanding payables totalled per supplier, split into ageing buckets with advances and paid amounts. Use Accounts Payable for invoice-level detail.",Кредиторська заборгованість за постачальниками та строками з авансами й оплатами. Деталі рахунків є у звіті про кредиторську заборгованість.
+"Outstanding receivables totalled per customer, split into ageing buckets with advances and paid amounts. Use Accounts Receivable for invoice-level detail.",Дебіторська заборгованість за клієнтами та строками з авансами й оплатами. Деталі рахунків є у звіті про дебіторську заборгованість.
+"Payment Ledger entries for receivable and payable accounts: each invoice, payment and allocation against its voucher, by party.","Рахунки, платежі та їх розподіл за документами й контрагентами в реєстрі платежів за дебіторською та кредиторською заборгованістю."
+"Payment terms of open sales orders with due date, amount, amount paid through linked invoices, and status: Overdue, Unpaid, Partly Paid or Completed.","Умови оплати відкритих замовлень клієнтів зі строком, сумою, оплатою за пов’язаними рахунками й статусом виконання."
+"Payments matched to invoices, aged by the days between invoice date and payment date, with the delay past the due date.",Платежі за рахунками зі строком від виставлення до оплати та кількістю днів прострочення.
+"Payments, journal entries and paid invoices posted to a bank account in a period, with their cheque or reference number and clearance date.","Платежі, журнальні проведення й оплачені рахунки за банківським рахунком за період із номером чека або посиланням та датою підтвердження."
+"Per territory, total value of opportunities and of the quotations, sales orders and invoices made from them. Follows the opportunity-to-invoice chain.","Загальна сума можливостей продажу за територіями та суми створених на їх основі пропозицій, замовлень і рахунків."
+"Per-customer movement for a period: opening balance, invoiced, paid, credit notes, other adjustments and closing balance. Not aged; use Accounts Receivable for that.","Рух коштів за клієнтами за період із початковим і кінцевим сальдо, рахунками, оплатами, кредит-нотами й іншими коригуваннями."
+"Per-supplier movement for a period: opening balance, invoiced, paid, debit notes, other adjustments and closing balance. Not aged; use Accounts Payable for that.","Рух коштів за постачальниками за період із початковим і кінцевим сальдо, рахунками, оплатами, дебет-нотами й іншими коригуваннями."
+"Planned maintenance visits from submitted Maintenance Schedules: date, item, serial no, sales person, customer and sales order.","Візити за затвердженими графіками обслуговування з датою, товаром, серійним номером, продавцем, клієнтом і замовленням."
+"Point of sale invoices with POS profile, cashier, customer, payment method and paid amount, optionally grouped by profile, cashier, method or customer.","Чеки POS із профілем, касиром, клієнтом, способом оплати та сплаченою сумою з можливістю групування."
+"Profit and loss split into gross profit, from income and expense accounts marked to include in gross, and net profit, per period.","Валовий і чистий прибуток за періодами з урахуванням рахунків доходів та витрат, позначених для розрахунку валового прибутку."
+"Progress of one Production Plan: each planned finished good and sub-assembly with its work orders or subcontract purchase orders, and planned, produced and pending qty.","Виконання виробничого плану за продукцією й підвузлами з виробничими та субпідрядними замовленнями, планом, випуском і залишком."
+"Projects with status, % complete, start and end dates, and counts of total, completed and overdue tasks, plus average completion across projects.","Проєкти зі статусом, відсотком виконання, датами, кількістю всіх, завершених і прострочених завдань та середнім відсотком виконання."
+"Purchase invoice items billed by suppliers but not yet fully received, with invoiced, received and returned quantities.","Товари за рахунками постачальників, отримані не повністю, із кількістю за рахунком, отриманою та повернутою кількістю."
+"Purchase invoice lines, one row per item, with quantity, rate, amount, expense account and item-level taxes.","Позиції рахунків постачальників із кількістю, ціною, сумою, рахунком витрат і податками за кожним товаром."
+"Purchase invoice quantity and amount by item, item group, supplier, supplier group or project, compared across months, quarters or years.","Порівняння обсягів і сум рахунків постачальників за місяцями, кварталами чи роками за товарами, постачальниками, групами або проєктами."
+"Purchase invoices, one row per invoice, with net total, a column per expense account and tax, grand total and outstanding amount.","Рахунки постачальників із сумами без податків, колонками за рахунками витрат і податками, підсумком та заборгованістю."
+"Purchase material request items not fully received, with ordered and received quantities and the quantity still to order and to receive.",Не повністю отримані товари за заявками на закупівлю із замовленою й отриманою кількістю та залишком до замовлення й отримання.
+"Purchase order items with ordered, received and billed quantities and amounts, and what is still to receive or bill. Tracks order fulfilment, not purchase volume.","Виконання замовлень постачальникам за позиціями з кількістю й сумами за замовленням, надходженнями та рахунками і залишком до отримання й оплати."
+"Purchase order quantity and amount per month, quarter, half-year or year of a fiscal year, by item, supplier, group or project. Fixed fiscal-year layout, unlike Purchase Analytics.","Кількість і сума замовлень постачальникам за місяцями, кварталами, півріччями чи роком у розрізі товарів, постачальників, груп або проєктів."
+"Purchase receipt items received from suppliers but not yet fully invoiced, with billed, returned and pending amounts.","Товари, отримані від постачальників без повного виставлення рахунків, із сумами за рахунками, поверненнями та залишком."
+"Purchase value or quantity per week, month, quarter or year by supplier, supplier group, item or item group. Based on purchase orders, receipts or invoices.","Динаміка вартості або обсягу закупівель за постачальниками, товарами та групами від тижня до року за замовленнями, надходженнями чи рахунками."
+"Qty and value of each item consumed by stock issues and manufacturing and delivered to customers in a period, with the suppliers it was bought from.","Кількість і вартість товарів, виданих зі складу, використаних у виробництві й доставлених клієнтам за період, із зазначенням постачальників."
+"Quality actions raised from quality reviews, with corrective or preventive type, date and status.",Коригувальні та запобіжні дії за результатами перевірок якості з датою й статусом.
+"Quantity and value of each item in each warehouse for a period, with opening, in, out and closing balances, valuation rate and reserved stock.","Кількість і вартість товарів за складами за період, початкові й кінцеві залишки, надходження, вибуття, облікова ціна та резерв."
+"Quoted quantity and amount per month, quarter, half-year or year of a fiscal year, by item, customer, territory, group or project. Fixed fiscal-year layout, unlike Sales Analytics.","Кількість і сума комерційних пропозицій за періодами фінансового року, товарами, клієнтами, територіями, групами або проєктами."
+"Raw materials issued to work orders by stock entry: item, qty, value, source and target warehouse, and projected qty left in the source warehouse. Returns show as negative.","Сировина, видана на виробничі замовлення, із кількістю, вартістю, складами та прогнозованим залишком на складі відправлення. Повернення від’ємні."
+"Raw materials per work order: required, transferred and consumed qty, and qty consumed beyond the requirement. Can show only work orders with excess consumption.","Потреба, передача, фактичне й понаднормове споживання сировини за виробничими замовленнями з фільтром за перевитратою."
+"Raw materials still to send to a supplier for open subcontracting orders, with required, transferred, returned and pending quantity.","Сировина до відправлення постачальнику за відкритими замовленнями субпідряду з потребою, переданою й повернутою кількістю та залишком."
+Receivable and payable vouchers whose outstanding amount differs between the General Ledger and the Payment Ledger. A data consistency check.,Документи дебіторської й кредиторської заборгованості з розбіжностями між головною книгою та реєстром платежів.
+"Received qty and amount from Purchase Receipts per month, quarter, half-year or year of a fiscal year, by item, supplier, project or other basis.","Кількість і сума надходжень за періодами фінансового року в розрізі товарів, постачальників, проєктів та інших ознак."
+Reconciles a bank account's balance in the books with the bank statement balance by listing entries not yet cleared by the bank as on a date.,"Звірка залишку на банківському рахунку за обліком і випискою з переліком операцій, ще не підтверджених банком на дату звіту."
+"Replays the stock ledger to recompute expected qty, valuation rate and value per entry and shows differences, fixable by repost or Adjustment Entry.","Перевірка складського реєстру через перерахунок кількості, облікової ціни й вартості кожного запису з можливістю повторного проведення чи коригування."
+"Required vs actually consumed raw material qty per work order, with required scaled to the qty produced. Use it to spot over or under consumption against the BOM.",Планова й фактична витрата сировини за виробничими замовленнями з перерахунком норми за специфікацією на фактичний випуск.
+"Sales Orders whose last delivery (Delivery Note or Sales Invoice) came after the order's delivery date, with days of delay. Order level, unlike Delayed Item Report.",Замовлення клієнтів із запізненням останньої доставки за накладною або рахунком із кількістю днів затримки.
+"Sales invoice lines, one row per item, with quantity, rate, amount, income account and item-level taxes.","Позиції рахунків продажу із кількістю, ціною, сумою, рахунком доходів і податками за товаром."
+"Sales invoice quantity and amount by item, item group, customer, customer group, territory or project, compared across months, quarters or years.","Порівняння обсягів і сум рахунків продажу за місяцями, кварталами чи роками за товарами, клієнтами, групами, територіями або проєктами."
+"Sales invoices, one row per invoice, with net total, a column per income account and tax, grand total and outstanding amount.","Рахунки продажу із сумами без податків, колонками за рахунками доходів і податками, підсумком та заборгованістю."
+"Sales order items (and bundle components) not yet delivered or covered by a material request, with the quantity still to request.","Невідвантажені позиції замовлень і компоненти комплектів, які ще не покривають заявки на матеріали, із залишком до замовлення."
+"Sales order items with ordered, delivered and billed quantities and amounts, what is pending, and delivery delay. Tracks order fulfilment, not sales volume.","Виконання замовлень клієнтів за позиціями з кількістю й сумами за замовленням, відвантаженнями та рахунками, залишками й затримками доставки."
+"Sales order quantity and amount per month, quarter, half-year or year of a fiscal year, by item, customer, territory, group or project. Fixed fiscal-year layout, unlike Sales Analytics.","Кількість і сума замовлень клієнтів за періодами фінансового року в розрізі товарів, клієнтів, територій, груп або проєктів."
+"Sales orders, delivery notes or invoices per sales person, one row per document, with contribution %, commission rate, contribution amount and incentives.","Замовлення, накладні чи рахунки за продавцями з відсотком і сумою внеску, ставкою комісії та винагородами за документом."
+"Sales orders, delivery notes or invoices that have a sales partner, one row per document, with net amount, commission rate and total commission.","Замовлення, накладні чи рахунки з партнером із продажу із сумою без податків, ставкою та загальною комісією за документом."
+"Sales value or quantity per week, month, quarter or year by customer, item, territory, group, order type or project. Based on quotations, orders, delivery notes, invoices or payments.","Динаміка вартості або обсягу продажів за клієнтами, товарами, територіями, групами, типами замовлень чи проєктами за даними від пропозицій до оплат."
+"Selling amount, buying cost and gross profit with margin on sales invoices, viewable by invoice, item, customer, territory, sales person and other groupings.","Сума продажу, собівартість, валовий прибуток і маржа за рахунками продажу з групуванням за товарами, клієнтами, територіями або продавцями."
+"Selling rate one customer gets for each sales item from their price list (or the default one), with total stock on hand.",Ціни продажу товарів для клієнта за його прайс-листом або основним прайс-листом із загальним залишком.
+"Share transfers (issue, purchase, transfer) of each shareholder up to a date, with number of shares, rate and amount.","Операції з акціями кожного акціонера до вказаної дати, зокрема випуск, купівля й передача з кількістю, ціною та сумою."
+"Shares held by each shareholder on a date, by share type, with number of shares, average rate and amount.","Акції кожного акціонера на дату за типами з кількістю, середньою ціною та сумою."
+"South Africa only: sales and purchase invoices with net, tax and gross amounts, grouped by VAT rate, for a VAT audit.","Для ПАР. Рахунки продажу й закупівлі за ставками ПДВ із сумами без податку, податками й загальними сумами для перевірки ПДВ."
+"Started work orders not yet fully produced: at least one stock entry made, not stopped or closed. Shows item, qty to produce and produced qty.","Розпочаті й незавершені виробничі замовлення зі складськими операціями, товаром, планом і фактичним випуском."
+"Stock Reservation Entries with reserved, delivered, transferred, consumed and available qty against their Sales Order, Work Order or other voucher.","Резерви запасів за замовленнями клієнтів, виробничими замовленнями чи іншими документами з резервом, відвантаженням, переміщенням, витратою й доступною кількістю."
+"Stock check for one BOM: each component's qty per unit and available stock, and the most finished goods that stock can make. Given a qty to make, adds shortfall and last purchase rate.","Потреба в компонентах за специфікацією, наявність і максимально можливий випуск. Для заданого обсягу показано дефіцит і останню закупівельну ціну."
+"Stock cost per project: value of items purchased, issued through stock entries and delivered, next to project value and dates.","Вартість закуплених, виданих зі складу й відвантажених товарів за проєктами разом із вартістю та датами проєктів."
+"Stock ledger entries of serialized items for a period, with the serial nos moved in or out and the serial nos still in stock after each entry.","Записи складського реєстру за період із серійними номерами, які надійшли, вибули або залишилися після кожної операції."
+"Stock qty of each serialized item in a warehouse against its count of active serial nos, with the difference and a serial no status sync.",Порівняння залишків серійних товарів із кількістю активних серійних номерів за складом із можливістю синхронізації статусів.
+"Subcontracting Inward Orders with each finished good's ordered, produced, delivered and returned qty, and each customer-provided raw material's required, received, consumed and returned qty.","Замовлення клієнтів на субпідряд із рухом готової продукції та потребою, надходженням, витратою й поверненням давальницької сировини."
+"Subcontracting orders with finished goods ordered and received, and raw materials required, supplied, consumed and returned.","Замовлення субпідряду із замовленою та отриманою продукцією і потребою, передачею, витратою й поверненням сировини."
+Submitted Landed Cost Vouchers with the landed cost allocated to each purchase receipt or invoice and the vendor invoices that carry the charges.,Проведені документи розподілу додаткових витрат за надходженнями або рахунками та пов’язані рахунки постачальників.
+"Submitted quality inspections in a period with item, inspection type, reference document, inspector and accepted or rejected status, plus an accepted vs rejected chart.","Проведені перевірки якості за період із товаром, типом перевірки, документом, інспектором, результатом і діаграмою прийнятих та відхилених перевірок."
+"Submitted timesheet time logs in a date range: employee, from and to time, hours, activity type, task and project. One row per log, no billing figures.","Записи проведених табелів за період із працівником, початком, завершенням, годинами, видом роботи, завданням і проєктом без сум до оплати."
+"Submitted work orders not started yet: no stock entry made against them and not completed, stopped or closed. Shows item, qty to produce and company.","Проведені виробничі замовлення без складських операцій, які ще не розпочато, із товаром, плановою кількістю та компанією."
+"Suggested reorder level for each stock item, from its average daily consumption and deliveries in a period, lead time days and safety stock.","Рекомендований поріг поповнення товару на основі середньоденної витрати й відвантажень, строку постачання та страхового запасу."
+"Supplier quotation prices for the same items side by side, by item or supplier, with price per stock unit, lead time and validity. Flags the cheapest quote.","Порівняння цін постачальників на однакові товари за складською одиницею зі строком постачання, чинністю та позначкою найдешевшої пропозиції."
+"Tasks with expected and actual end dates and delay in days, most delayed first, plus an on track vs delayed chart.",Завдання за тривалістю затримки з плановою та фактичною датами завершення й діаграмою своєчасних і прострочених завдань.
+"Tax withheld (TDS or TCS) totalled per party and withholding category for a period, with total taxable amount and tax amount.",Утримані податки TDS або TCS за контрагентами та категоріями за період із загальною базою й сумою податку.
+"Time and operating cost spent on corrective (rework) job cards, by job card, work order, operation and workstation. Can be traced to a serial or batch number.","Час і витрати на виправлення браку за робочими картками, замовленнями, операціями та робочими місцями з відстеженням за серійним номером або партією."
+"Total debit and credit per account per posting date, from the General Ledger, without opening or closing balances.",Сумарний дебет і кредит рахунків за датами проведення в головній книзі без початкового й кінцевого сальдо.
+"Total stock value of each warehouse as a warehouse tree, with group warehouses summing their children. Value only, no items or qty.",Дерево складів із загальною вартістю запасів кожного складу та підсумками за групами без деталізації за товарами й кількістю.
+"Traces serial nos or batches backward to the raw material batches and receipts they came from, or forward to the products and deliveries they went into.",Відстеження серійних номерів або партій до вихідної сировини та надходжень або до готової продукції й відвантажень.
+"Transaction history of an item's serial nos up to a date, with voucher, warehouse, status, rate and the supplier or customer involved.","Історія операцій із серійними номерами товару до вказаної дати з документом, складом, статусом, ціною та контрагентом."
+"Trial Balance combined across companies of a group, converted to one reporting currency with a foreign currency translation reserve.",Зведена оборотно-сальдова відомість компаній групи в єдиній валюті звітності з резервом курсових різниць.
+"UAE only: amount and VAT for each box of the VAT 201 return, including standard rated supplies by emirate, zero rated, exempt, reverse charge and tourist refunds.","Для ОАЕ. Суми та ПДВ за полями декларації VAT 201, зокрема за еміратами, пільгами, нульовою ставкою, зворотним нарахуванням і поверненнями туристам."
+"US only: total payments to each supplier marked for IRS 1099 in a fiscal year, with supplier group and tax ID, for 1099 filing.","Для США. Виплати за фінансовий рік постачальникам із позначкою IRS 1099, їхні групи й податкові номери для форми 1099."
+"Unpaid purchase invoices and other payables, one row per invoice or payment term, grouped into ageing buckets. Use Accounts Payable Summary for one row per supplier.",Неоплачені рахунки постачальників та інша кредиторська заборгованість за строками з окремим рядком для кожного рахунку чи умови оплати.
+"Unpaid sales invoices and other receivables, one row per invoice or payment term, grouped into ageing buckets. Use Accounts Receivable Summary for one row per customer.",Неоплачені рахунки продажу та інша дебіторська заборгованість за строками з окремим рядком для кожного рахунку чи умови оплати.
+"Variants of item templates with their attribute values, average buying and selling price list rates, current stock, qty in production and open Sales Order qty.","Варіанти товарів зі значеннями атрибутів, середніми цінами закупівлі й продажу, залишком, кількістю у виробництві й відкритих замовленнях клієнтів."
+"Views, likes, dislikes and comments of YouTube videos saved as Video records, by publish date. Needs YouTube tracking on in Video Settings.","Перегляди, уподобання, негативні оцінки й коментарі збережених відео YouTube за датою публікації. Потрібно ввімкнути відстеження YouTube."
+Vouchers that still have active General or Payment Ledger rows although the voucher is cancelled or no longer exists. A data consistency check.,"Скасовані або відсутні документи, за якими залишилися активні записи в головній книзі чи реєстрі платежів."
+Vouchers whose General Ledger debit and credit totals do not match. A data consistency check.,Документи з розбіжностями між сумами дебету й кредиту в головній книзі.
+"Vouchers whose stock ledger value change differs from the amount booked to stock accounts in the general ledger, with the difference and repost actions.",Розбіжності між зміною вартості запасів у складському реєстрі та сумами на складських рахунках головної книги з можливістю повторного проведення.
+"Where an item is used: as BOM component, output or secondary item, in Product Bundles, subcontracting BOMs, as a variant and as an alternative item.","Використання товару в специфікаціях як компонента, продукції або побічного товару, у комплектах, субпідряді, варіантах і замінах."
+"Whether open work orders can be built from current stock: per raw material, the finished good qty that available stock can build, and whether the full order qty is buildable.",Можливість виконати відкриті виробничі замовлення з наявної сировини та максимальний випуск за кожним матеріалом.
+"With perpetual inventory, finds stock ledger entries whose balance stock value is not the previous value plus the value change, from when the stock account went out of sync.","За постійного обліку запасів знаходить записи, де вартість залишку не дорівнює попередній вартості з урахуванням зміни, від моменту розходження зі складським рахунком."
+"Work orders that had process loss: qty to manufacture, manufactured qty, process loss qty and its value, with finished goods and raw material values.","Виробничі замовлення з технологічними втратами, планом і випуском, кількістю й вартістю втрат, готової продукції та сировини."
+"Work orders with qty to produce, produced and pending qty, planned and actual start and end dates, age and lead time, plus charts by status, age or qty.","Виробничі замовлення з плановим і фактичним випуском, залишком, датами, тривалістю й діаграмами за статусом, віком або кількістю."
+"Work orders with status Completed, with item, qty to produce and produced qty. A plain list; Work Order Summary adds dates, age and pending qty.","Завершені виробничі замовлення з товаром, плановою та фактично виробленою кількістю."

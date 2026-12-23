@@ -1,21 +1,15 @@
 // Read-only acceptance check for translated price lists and immutable history.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 const { chromium } = require('playwright');
-const root = path.resolve(__dirname, '..');
-const env = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-    .split(/\r?\n/).filter(line => line && !line.startsWith('#')).map(line => {
-        const i = line.indexOf('='); return [line.slice(0, i), line.slice(i + 1)];
-    }));
-const base = `http://localhost:${env.HTTP_PORT || 8080}`;
+const { httpPort, adminLogin } = require('./local_demo.cjs');
+const base = `http://localhost:${httpPort}`;
 
 (async () => {
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
     try {
         const login = await context.request.post(`${base}/api/method/login`, {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         });
         assert.equal(login.status(), 200);
         const page = await context.newPage();
@@ -28,10 +22,10 @@ const base = `http://localhost:${env.HTTP_PORT || 8080}`;
             const html = items.map(item => item.content).join('\n');
             timeline.refresh();
             return {
-                version: timeline.doc_info.versions.find(v => JSON.parse(v.data).changed?.some(
-                    ([field, , value]) => field === 'selling_price_list' && value === 'Standard Selling'))?.name,
                 html, unchanged: before === JSON.stringify(cur_frm.get_docinfo().versions),
                 value: cur_frm.doc.selling_price_list,
+                version: timeline.doc_info.versions.find(v => JSON.parse(v.data).changed?.some(
+                    ([field, , value]) => field === 'selling_price_list' && value === 'Standard Selling'))?.name,
                 label: __('Standard Selling', null, 'Price List'),
                 rendered: timeline.wrapper.text(),
             };

@@ -40,7 +40,7 @@ try {
             if ($LASTEXITCODE -ne 0) { throw 'Vector ERP startup failed.' }
             Write-Host 'Containers started. Site installation may take several minutes.'
             Write-Host 'Run .\scripts\erp.ps1 logs to inspect installation progress.'
-            Write-Host 'Open http://localhost:8080 (or HTTP_PORT in .env). User: Administrator; password: ADMIN_PASSWORD in .env.'
+            Write-Host 'Open http://localhost:8080 (or HTTP_PORT in .env). Use ADMIN_LOGIN_EMAIL (default Administrator) and ADMIN_PASSWORD from .env.'
         }
         'stop' { & docker @ComposeArgs stop }
         'status' { & docker @ComposeArgs ps -a }

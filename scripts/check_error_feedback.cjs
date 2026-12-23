@@ -1,20 +1,15 @@
 // Exercise the real Desk request handlers without creating a test notification.
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
 const {chromium} = require("playwright");
-const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), "utf8")
-    .split(/\r?\n/).filter(line => line.includes("=")).map(line => {
-        const i = line.indexOf("="); return [line.slice(0, i), line.slice(i + 1)];
-    }));
+const { httpPort, adminLogin } = require("./local_demo.cjs");
 
 (async () => {
     const browser = await chromium.launch();
     try {
-        const page = await browser.newPage({baseURL: "http://localhost:" + (env.HTTP_PORT || 8080)});
+        const page = await browser.newPage({baseURL: "http://localhost:" + httpPort});
         page.setDefaultTimeout(15000);
         assert.equal((await page.request.post("/api/method/login", {
-            form: {usr: "Administrator", pwd: env.ADMIN_PASSWORD},
+            form: adminLogin,
         })).status(), 200);
         await page.goto("/desk/operations-overview");
         await page.waitForFunction(() => window.frappe?.app && window.frappe?.get_route_str()?.includes("operations-overview"));

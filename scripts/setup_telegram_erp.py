@@ -5,7 +5,6 @@ import secrets
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-USER = 'telegram.bot@vector-erp.invalid'
 ROLE = 'Telegram ERP Reader'
 PROVISION = r'''
 import os,sys,json
@@ -14,7 +13,8 @@ import frappe
 from frappe.permissions import add_permission
 frappe.init(site='frontend');frappe.connect();frappe.set_user('Administrator')
 payload=json.load(sys.stdin)
-user,role=payload['user'],payload['role']
+from warehouse_core.telegram_access import service_user
+user,role=service_user(),payload['role']
 doctypes=('Company','Warehouse','Item','Bin','Item Group')
 def roles():
     return sorted((r.parent,r.role) for r in frappe.get_all('Has Role',fields=['parent','role']) if r.parent!=user)
@@ -68,7 +68,7 @@ def main():
     values = dict(line.split('=', 1) for line in original.splitlines() if '=' in line and not line.startswith('#'))
     existing = values.get('ERP_API_TOKEN', '')
     key, secret = existing.split(':', 1) if existing else (secrets.token_hex(16), secrets.token_hex(24))
-    payload = {'user': USER, 'role': ROLE, 'api_key': key, 'api_secret': secret}
+    payload = {'role': ROLE, 'api_key': key, 'api_secret': secret}
     result = subprocess.run(['docker', 'compose', 'exec', '-T', 'backend',
         '/home/frappe/frappe-bench/env/bin/python', '-c', PROVISION], cwd=ROOT,
         input=json.dumps(payload), capture_output=True, text=True, encoding='utf-8')

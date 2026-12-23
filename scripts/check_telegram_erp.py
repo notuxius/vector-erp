@@ -14,7 +14,9 @@ class NoRedirect(HTTPRedirectHandler):
 
 def main():
     values = dict(line.split('=', 1) for line in (ROOT / '.env.ai-telegram').read_text().splitlines() if '=' in line)
-    base = 'http://localhost:8080'
+    env = dict(line.split('=', 1) for line in (ROOT / '.env').read_text().splitlines()
+               if line and not line.startswith('#') and '=' in line)
+    base = f"http://localhost:{int(env.get('HTTP_PORT', '8080'))}"
     opener = build_opener(ProxyHandler({}), NoRedirect())
     count = 0
 

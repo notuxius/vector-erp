@@ -1,16 +1,14 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { resolve } = require("node:path");
 const { chromium } = require("playwright");
-const env = readFileSync(resolve(__dirname, "../../../.env"), "utf8");
-const base = "http://localhost:" + (env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8080);
+const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const base = "http://localhost:" + httpPort;
 
 (async () => {
     const browser = await chromium.launch({headless: true});
     try {
         const context = await browser.newContext({viewport: {width: 1440, height: 900}});
         const reply = await context.request.post(base + "/api/method/login", {
-            form: {usr: "Administrator", pwd: env.match(/^ADMIN_PASSWORD=(.*)$/m)[1].trim()},
+            form: adminLogin,
         });
         assert.equal(reply.status(), 200);
         const page = await context.newPage();
@@ -213,7 +211,9 @@ const base = "http://localhost:" + (env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() |
                 const before = preview();
                 const previewIcons = editor.$preview.find(".ws-item-icon use").get().map(el => el.getAttribute("href"));
                 const entries = labels(editor.$arrangement.find(".ws-item:not(.ws-item-hidden) .ws-item-label").get());
-                const saved = JSON.parse(editor.save_args().items);
+                const args = editor.save_args();
+                if (!("modified" in args && "site_modified" in args)) throw Error("Missing sidebar revision stamps");
+                const saved = JSON.parse(args.items);
                 const transfers = saved.filter(row => row.link_to === "Stock Entry");
                 if (editor.shell === "Stock") {
                     const filtered = transfers.find(row => row.filters);

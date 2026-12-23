@@ -887,7 +887,7 @@ Classic Format Data,Классический формат данных
 Clear Customizations,Яркие приспособления
 Clear Grouping,Яркие группировки
 Clear Link,Яркий линк
-Clear all,Ясно все
+Clear all,Очистить все
 Clear cache and reload,Чистый кеш и перезагрузка
 Clear grouping,Яркие группировки
 Clear search,четкое поиск
@@ -2145,7 +2145,7 @@ Italic,Итальянский
 Item Group for New Items,Группа элементов для новых элементов
 Item Price cannot be created for the template item {0},Стоимость не может быть создана для шаблона {0}
 Item Search Index needs SQLite {0} or later. This server has SQLite {1}.,Индекс поисковой информации требует SQLite {0} У этого сервера есть SQLite. {1}.
-Item Standard Cost,Стандартные расходы
+Item Standard Cost,Нормативная себестоимость товара
 Item Tax Row {0}: Account {1} is a group account,Статья Налоговое поле {0}• Счет {1} Это групповый счет
 Item Tax Template {0} does not belong to Company {1},Статья Налоговый шаблон {0} Не принадлежит к Компании {1}
 Item Tax Template {0} is disabled,Статья Налоговый шаблон {0} инвалид
@@ -2619,7 +2619,7 @@ No file content received,Никакого файлового контента н
 No file open,Никаких открытых файлов
 No files are waiting for review.,Никакие файлы не ждут пересмотра.
 No files here,Никаких файлов здесь
-No filters applied,Никаких фильтров не применяется
+No filters applied,Фильтры не применены
 No folder dialog on this host — use /cwd <path> instead.,Никакого диалога в папке на этом хостеле — использование /cwd <path> Вместо этого.
 No global skills yet.,Глобальных навыков пока нет.
 No image — set one in the panel,Нет изображения — в панели поместит один
@@ -5542,3 +5542,939 @@ wkhtmltopdf is deprecated; Chrome is the supported renderer.,wkhtmltopdf деп�
 “{0}” will be removed from disk.,“{0}«Это будет удалено с диска.
 “{0}” will be removed.,“{0}«Это будет удалено.
 ⏎ send · esc cancel,⁇  Послать · Esc отменить
+(opens in new tab),(откроется в новой вкладке)
+(required),(обязательно)
+... and {0} more,... и еще {0}
+1 batch that shares one value,1 партия с общей оценкой
+1 entry,1 запись
+1 entry below was recalculated because of it.,Из-за этого пересчитана одна запись ниже.
+1 entry has figures that don't add up,В одной записи суммы не совпадают
+1 entry was posted with an earlier date,Одна запись сделана задним числом
+1 notice,1 уведомление
+1 serial number,1 серийный номер
+<step key>,<ключ шага>
+"A 16-character password you create in your Google Account, not your Gmail password. Needs 2-Step Verification.","Пароль из 16 символов, который вы создаете в учетной записи Google отдельно от пароля Gmail."
+A MariaDB-compatible backup can only be taken of a SQLite or MariaDB site.,"Резервную копию, совместимую с MariaDB, можно создать только для сайта на SQLite или MariaDB."
+"A batch valued batch by batch keeps its own value per unit, and stock leaves it at that value.","При отдельной оценке партий каждая партия имеет свою стоимость единицы, по которой списывают товар."
+A component cannot move to another app.,Компонент нельзя перенести в другое приложение.
+A component script is named after its component.,Название скрипта должно совпадать с названием компонента.
+"A global component cannot import a file of one app: {0}. Import only libraries such as ""vue"", or edit the component and uncheck ""Global Component"".","Глобальный компонент не может импортировать файл отдельного приложения {0}. Импортируйте только библиотеки, например «vue», или удалите отметку «Глобальный компонент» в настройках компонента."
+A global component with the ID {0} already exists.,Глобальный компонент с идентификатором {0} уже существует.
+A later entry against {0} moved the stock this entry reserved. Cancel it first.,Позднее запись по документу {0} переместил зарезервированный здесь товар. Сначала отмените эту запись.
+A pending rename involving {0} is still being applied. Please try again later.,Переключение с участием {0} еще продолжается. Попробуйте позже.
+A purchase return goes out at the rate on the receipt it reverses.,Возврат поставщику списывается по цене с документа поступления.
+A recalculation is queued for this item and warehouse. The rates below may change once it finishes.,Для этого товара и склада запланирован перерасчет. После него приведенные ниже цены могут измениться.
+A repost is already queued for this item and warehouse.,Повторное проведение для этого товара и склада уже в очереди.
+"A return goes out at the rate on the document it reverses, {0}. Taking out a value different from the average changes the average of the stock left. If stock values are recalculated later, for example after a backdated entry or a Landed Cost Voucher, this return is valued at the average instead.","Возврат списывается по цене из первоначального документа — {0}. Если цена отличается от средней, средняя стоимость остатка изменяется. Во время последующего пересчета, например после проведения задним числом или распределения дополнительных затрат, возврат оценивается по средней стоимости."
+A return takes the lot that came in at the same rate,"Для возврата берется партия, поступившая по той же цене."
+A run belongs to its chat. Delete the chat to remove it.,"Запуск принадлежит чату. Чтобы удалить запуск, удалите чат."
+A trigger runs only when these filters match.,Тригер работает только при соответствии этим фильтрам.
+API secret,Секретный ключ API
+Account name,Название учетной записи
+Actual qty in all warehouses of {0},Фактическое количество на всех складах {0}
+Add Condition,Добавить условие
+Add Condition Group,Добавить группу условий
+Add Frappe as an app,Добавить Frappe как приложение
+Add one to start sending and receiving email.,Добавьте учетную запись для отправки и получения писем.
+Add to {0} Users,Добавить пользователям ({0})
+Adds up to,Итого
+All batches share one value per unit.,Стоимость единицы одинакова для всех партий.
+All batches together,Все партии вместе
+All filters must match.,Необходимо выполнять условия всех фильтров.
+All rejected qty of {0} {1} is already returned.,Все отклоненное количество {0} {1} уже возвращено.
+All serial numbers together,Все серийные номера вместе
+All units share one average rate.,Все единицы оцениваются по одной средней цене.
+"All users, or the group that has the support mailbox.","Все пользователи или группа, имеющие доступ к окну поддержки."
+Allocate by Item-wise Tax,Распределить по налогу на каждый товар
+Allows operations in a BOM. Work Orders make Job Cards for these operations.,Позволяет указывать операции в спецификации. Для этих операций производственный заказ создает рабочие карточки.
+An expert will reach out to you shortly.,Наш специалист вскоре свяжется с вами.
+Another transaction changed the committed amount of Budget {0}. Please try again.,Другая транзакция изменила сумму обязательств по бюджету {0}. Попробуйте еще раз.
+Anything our consultant should know to help you better?,"Что нужно знать нашему консультанту, чтобы лучше вам помочь?"
+App password,Пароль приложения
+Are you sure you want to delete the trigger and all workflow steps?,Удалить триггер и все шаги процесса?
+Are you sure you want to delete this step?,Удалить этот шаг?
+Are you sure you want to go back? Unsaved changes will be lost.,Вернуться назад? Несохранённые изменения будут потеряны.
+Are you sure you want to leave? Unsaved changes will be lost.,Выйти? Несохранённые изменения будут потеряны.
+Ask a Stock Manager to repost from this entry.,Попросите руководителя склада повторно осуществить операции с этой записи.
+"Ask stops at every confirmation-gated tool call. Auto lets the helper model approve the calls the user asked for and asks about the rest. Auto-approve runs everything; always so for Trigger sessions, and guest chats start in it.","В режиме запроса каждый вызов инструмента, требующего подтверждения, ждет вашего разрешения. В автоматическом режиме вспомогательная модель одобряет запрошенные действия и уточняет остальное. Автоодобрение позволяет все действия. Оно всегда действует для сеансов триггеров и первоначально включено в гостевых чатах."
+Auth token,Токен аутентификации
+Automation saved,Автоматизация сохранена
+Automation title,Название автоматизации
+Automations,Автоматизации
+Available to later steps,Доступно на следующих шагах
+Average per unit,Средняя стоимость единицы
+BOM Browser,Просмотр спецификаций
+BOM {0} not found,Спецификация {0} не найдена
+Back:,Назад:
+Backdated,Задним числом
+Bank {0} is not linked with Plaid,Банк {0} не подключен к Plaid
+Batch value,Стоимость партии
+Batch {0} has no stock left in {1}.,На складе {1} не осталось товара из партии {0}.
+"Batch {0} in {1} holds {2} worth {3}, so each unit is valued at {4}.",Партия {0} на складе {1} содержит {2} общей стоимостью {3}. Стоимость единицы — {4}.
+"Batch {0} went out at {1}, not its own {2}.",Партия {0} списана по цене {1} вместо ее собственной цены {2}.
+"Batches not valued batch by batch share one value per unit, and stock leaves them at that shared value.","Если партии не оценивают отдельно, стоимость единицы для них общая."
+Batches share one value,Партии имеют общую стоимость единицы
+Before the first step,До первого шага
+Belonging to,Принадлежит
+Browse {0},Просмотреть {0}
+Bulk role assignment is limited to 500 users at a time.,Одновременно можно присвоить роли до 500 пользователей.
+Bulk role unassignment is limited to 500 users at a time.,За один раз можно снять роли до 500 пользователей.
+Came back through {0} {1} on {2} at {3},Возвращено по документу {0} {1} от {2} по цене {3}
+"Came back through {0} {1} on {2} at {3}, but went out at {4}","Возвращено по документу {0} {1} от {2} по цене {3}, списано по {4}"
+Came in through {0} {1} on {2} at {3},Получено по документу {0} {1} от {2} по цене {3}
+"Came in through {0} {1} on {2} at {3}, but went out at {4}","Получено по документу {0} {1} от {2} по цене {3}, списано по {4}"
+Cannot Delete,Невозможно удалить
+Cannot cancel: receipts of {0} {1} already consumed the stock this entry reserved at the supplier. Cancel those receipts first.,"Отмена невозможна. Доходы по документу {0} {1} уже использовали запас, зарезервированный этой записью у поставщика. Сначала отменить эти поступления."
+Cannot cancel: {0} {1} would then supply {2} less of Batch {3} of Item {4} than its receipts already consumed.,После отмены по документу {0} {1} будет отсутствовать {2} из партии {3} товара {4} для уже проведенных поступлений.
+Cannot cancel: {0} {1} would then supply {2} less of Item {3} than its receipts already consumed and its returns took back.,После отмены по документу {0} {1} будет отсутствовать {2} товара {3} для уже проведенных поступлений и возвращений.
+Cannot create Intercompany Sales Invoice. Purchase Invoice {0} already has Sales Invoice {1}.,Невозможно создать межфирменный счет продажи. Для счета поставщика {0} уже есть счет продажи {1}.
+Cannot create Intercompany {0}. {1} {2} was created from {0} {3}.,Невозможно создать межфирменный документ {0}. Документ {1} {2} уже создан на основании {0} {3}.
+Cannot deactivate or cancel BOM as it is used in the active Subcontracting BOM {0},"Невозможно деактивировать или отменить спецификацию, так как она используется в действующей спецификации субподряда {0}"
+"Cannot delete {0}, it is in the Excluded DocTypes list","Невозможно удалить {0}, так как этот тип документа находится в списке исключений"
+"Cannot disable {0}, as there are BOMs with operations.","Невозможно выключить {0}, так как есть спецификации с операциями."
+"Cannot distribute Additional Costs based on {0}, as the finished goods have zero {0}.","Невозможно распределить дополнительные затраты по показателю {0}, так как для готовой продукции {0} равняется нулю."
+Cannot use {0} as {1} is disabled in {2},"Невозможно использовать {0}, потому что {1} выключено в {2}"
+Change and re-embed,Изменить и заново создать векторы
+Change the embedding model?,Изменить модель векторизации?
+Change type and delete branches,Изменить тип и удалить ветки
+Changing this step type will delete all steps in both branches.,Изменение типа этого шага удалит все шаги в обеих ветвях.
+Characters per chunk for this source. Leave empty to use the default from Flow Knowledge Settings.,"Количество символов в фрагменте для этого источника. Оставьте поле пустым, чтобы использовать значения из настроек базы знаний потока."
+Characters shared between consecutive chunks. Leave empty to use the default.,"Количество общих символов в соседних фрагментах. Оставьте поле пустым, чтобы использовать стандартное значение."
+Choose an event,Выберите событие
+Choose an item and a warehouse,Выберите товар и склад
+Choose value,Выберите значение
+Choose what this step does,Выберите действие для этого шага
+Choose who can connect mailboxes,"Выберите, кто может подключать почтовые ящики"
+"Choose who can connect mailboxes (all users, or the group with the support mailbox)","Выберите, кто может подключать почтовые ящики (все пользователи или группа с ящиком поддержки)"
+Choose {0},Выберите {0}
+Clear to pick a record instead,"Очистите поле, чтобы выбрать запись"
+Click Configure new app and search for Frappe,Нажмите «Настроить новое приложение» и найдите Frappe
+Click Configure new app and search for this client ID.,Нажмите «Настроить новое приложение» и выполните поиск по этому идентификатору клиента.
+Click Configure new app and search for this client ID: {0},Нажмите «Настроить новое приложение» и найдите клиента по идентификатору {0}
+Client ID copied,Идентификатор клиента скопирован
+Close inspector,Закрыть инспектор
+Collapse {0},Свернуть {0}
+Commitment Version,Версия обязательства
+Company Required,Нужно указать компанию
+Company must be text,Название компании должно быть текстом
+Company {0} does not match the company of Maintenance Schedule {1},Компания {0} не совпадает с компанией в графике обслуживания {1}
+Complete Work Order Based On,Основание для завершения производственного заказа
+Component not deleted,Компонент не удален
+Component {0} not found,Компонент {0} не найден
+Components Returned,Компоненты возвращены
+"Components can be returned only against a draft Job Card, or after Work Order {0} is Completed or Closed",Компоненты можно вернуть только по чертежу рабочей карты или после завершения или закрытия производственного заказа {0}
+Components cannot be merged.,Компоненты нельзя объединять.
+Connect Gmail,Подключить Gmail
+Connect mailboxes to send and receive email.,Подключите почтовые ящики для отправки и получения писем.
+Connect to flow,Подключить к потоку
+Connected for receiving only,Подключено только для получения писем
+Connected {0} for receiving only,Коробка {0} подключена только для получения писем
+Conversion,Преобразование
+Copy client ID,Копировать идентификатор клиента
+Copy steps for your admin,Копировать инструкции для администратора
+Cost for {0} {1},Стоимость {0} {1}
+Could not get directions from Google Maps. Please check the Error Log.,Не удалось получить маршрут с Google Maps. Проверьте журнал ошибок.
+Could not load BOM {0},Не удалось загрузить спецификацию {0}
+Could not load older entries,Не удалось загрузить предыдущие записи
+Could not load the breakdown,Не удалось загрузить детали.
+Could not reach Frappe Cloud. Please try again in a few minutes.,Не удалось подключиться к Frappe Cloud. Повторите попытку через несколько минут.
+Could not reach the daemon.,Не удалось подключиться к фоновой службе.
+Could not reach the server. Please try again.,Не удалось подключиться к серверу. Попробуйте еще раз.
+Could not save automation,Не удалось сохранить автоматизацию
+Could not work out what the stock is made of. Reload the page to try again.,"Не удалось определить склад запасов. Обновите страницу, чтобы попробовать еще раз."
+Couldn't change the default account,Не удалось изменить основную учетную запись
+Couldn't copy. Select the text and copy it yourself.,Не удалось скопировать. Выберите текст и скопируйте его вручную.
+Couldn't create the email account,Не удалось создать почтовую запись
+Couldn't pull emails,Не удалось получить письма
+Couldn't save the email account,Не удалось сохранить почтовую запись
+Couldn't update the email account,Не удалось обновить учетную запись почты
+Created by Scheduler,Создано планировщиком
+Customer cannot be changed for Warehouse {0} as it has stock transactions,"Для склада {0} нельзя изменить клиента, так как на складе уже были операции с запасами"
+Daemon URL,URL фоновой службы
+Date Offset,Сдвиг даты
+Default incoming,Основная входящая почта
+Default incoming account cleared,Основной аккаунт для входящей почты снят
+Default incoming account updated,Основная учетная запись для входящей почты обновлена
+Default outgoing,Основная исходящая почта
+Default outgoing account cleared,Основной аккаунт для исходящей почты снят
+Default outgoing account updated,Основная учетная запись для исходящей почты обновлена
+Delete step,Удалить шаг
+Delete trigger,Удалить триггер
+Delivered {0},Доставлено {0}
+Delivery Trends,Динамика доставки
+Density,Плотность
+Did you mean {0}?,Вы имели в виду {0}?
+Discard and exit,Выйти без сохранения
+DocType resolved at runtime,Тип документа определяется при выполнении
+Dunning Letter Text of Dunning Type {0} could not be rendered: {1},Не удалось сформировать текст напоминания о оплате типа {0}. Причина — {1}
+Duplicate Additional Cost,Дублирование дополнительных затрат
+"Each batch keeps its own value per unit, so the stock value is the sum of the batches.",Каждая партия имеет собственную стоимость единицы. Стоимость запасов равна сумме стоимости партий.
+Each batch keeps its own value per unit.,Каждая партия имеет собственную стоимость единицы.
+"Each serial number keeps the value it came in at, so the stock value is the sum of those values.",Для каждого серийного номера сохраняется стоимость поступления. Сумма этих значений определяет стоимость запасов.
+Each serial number keeps the value it came in at.,Для каждого серийного номера сохраняется стоимость поступления.
+Earlier lots are replaced by this one lot.,Эта партия заменяет все предыдущие.
+Electric Current,Сила тока
+Electrical Charge,Электрический заряд
+Email Accounts,Учетные записи почты
+Email account created,Учетная запись почты создана
+Email account saved,Учётная запись почты сохранена
+Email address,Адрес электронной почты
+Email domain,Почтовый домен
+Emails pulled,Письма получены
+Enable Operations & Job Cards,Включить операции и рабочие карты
+Enter a password.,Введите пароль.
+Enter a valid email address,Введите правильный адрес электронной почты
+Enter a valid http or https URL,Введите правильный адрес с http или https
+"Entered on {0}, after {1} with a later date. {2}",Внесено {0} после записи {1} с более поздней датой {2}.
+Entered on {0}. Changed later by: {1}.,Внесены {0}. Дальнейшие изменения - {1}
+"Entered on {0}. Until the recalculation runs, the figures above are not final. It will take these into account: {1}.",Внесены {0}. Показатели выше предыдущие. Во время пересчета будет учтено {1}.
+Entries added or cancelled with an earlier date changed {0} below.,Добавление или отмена записей заднем числом изменило {0} ниже.
+"Entries with an earlier date were added later, but this rate did not change","Позже добавили записи заднем числом, но эта цена не изменилась"
+Error: {0} ({1}) has been modified after you have opened it. Please refresh to get the latest document.,"После открытия документа {0} ({1}) его изменили. Обновите страницу, чтобы увидеть последнюю версию."
+"Every receipt is kept as its own lot, with its own rate.",Каждое поступление сохраняется как отдельная партия со своей ценой.
+Every unit is valued at one fixed standard cost.,Все единицы оцениваются по единой фиксированной нормативной себестоимости.
+Excluded DocType,Исключённый тип документа
+Expand {0},Развернуть {0}
+Expected End Date cannot be before the Expected End Date of child tasks {0}.,Ожидаемая дата завершения не может предшествовать ожидаемой дате завершения подзадач {0}.
+Exploded Materials,Материалы всех уровней
+Extra check that must also pass; use Expression for Python logic.,Дополнительная обязательная проверка. Для логики Python используйте поле «Выражение».
+Fetch Value From {0} is not a {1} field of the parent document,Источник значения {0} не является полем типа {1} в родительском документе
+Field Values,Значения полей
+Find in tree,Найти в дереве
+Find item or BOM,Найти товар или спецификацию
+"First in, first out. The oldest lot is used first.",FIFO. Сначала используется старейшая партия.
+Flow uses a third-party inference provider for its AI features. See the {0}.,Для функций ИИ Flow использует стороннего поставщика. См. {0}.
+"For Quantity ({0}) cannot be more than {1}, the qty transferred to Work Order {2} that is not yet produced.","Количество ({0}) не может превышать {1}. Столько передано по производственному заказу {2}, но еще не произведено."
+For {0} {1},Для {0} {1}
+Frappe Cloud could not accept your request. Please try again later.,Frappe Cloud не смог принять запрос. Попробуйте позже.
+Frappe Mail site,Сайт Frappe Mail
+Frequency and Wavelength,Частота и длина волны
+Global component uses an app's Vue component,Глобальный компонент использует Vue-компонент приложения
+Google Maps directions request failed,Не удалось найти маршрут с Google Maps
+Grove Turned Off,Grove отключён
+"Grove is turned off. Turn it on, or pick another model, in Settings → Models.",Grove отключено. Включите его или выберите другую модель в разделе «Настройки → Модели».
+Guest Chats,Гостевые чаты
+Guest Messages per Hour,Сообщений от гостей в час
+Guest Token,Гостевой токен
+Guest messages per hour,Сообщений от гостей в час
+Hash of the key that opens a guest chat with a public agent.,"Хеш ключ, открывающий гостевой чат с публичным агентом."
+Help us prepare,Помогите нам подготовиться
+Hide calculation,Скрыть расчет
+Hide until Insights dashboards can be switched on,"Скрыть, пока нельзя будет включить панели Insights"
+How it works:,Как это работает:
+How many messages one address may send to public agents in an hour. Leave empty to use the default of 30.,Сколько сообщений можно отправить публичным агентам с одного адреса за час. Оставьте поле пустым для стандартного лимита в 30 сообщений.
+How to create one,Как создать
+How was this calculated?,Как это рассчитано?
+"How we got here, newest first",История расчета от последней записи
+"I understand, continue","Понимаю, продолжить"
+If / Else,Если / Иначе
+"If enabled, a weekly job checks the stock ledger entries of the current fiscal year. For each item and warehouse with an incorrect entry, it creates a Repost Item Valuation from that entry.","Еженедельная проверка анализирует записи складского реестра за текущий финансовый год. Для каждого товара и склада с ошибкой она создает документ переоценки товара, начиная с ошибочной записи."
+"If set, only users with one of these roles can print with this format.","Если указать роли, печатать в этом формате смогут только пользователи с одной из них."
+In BOM,В спецификации
+In Use,Используется
+Incoming Bills (Purchase Invoice),Входные счета (счет поставщика)
+Incoming port,Порт входящей почты
+Incoming server (IMAP),Сервер входящей почты (IMAP)
+Input rows are deprecated,Строки входных данных устарели
+Insert field,Вставить поле
+Inter Company Purchase Invoice,Межфирменный счет поставщика
+Internal Purchase Invoice,Внутренний счет поставщика
+Invalid Account Currency,Неправильная валюта счета
+Invalid Item Code,Неправильный код товара
+Invalid Item Code or Item Group,Неправильный код товара или группы товаров
+Invalid Posting Date and Time,Неправильная дата и время проведения
+Invalid Preference,Неправильная настройка
+Invalid Submission Queue Timeout,Неправильное время ожидания в очереди
+Invalid YouTube video ID,Неправильный идентификатор видео YouTube
+Invalid component script in copied content.,Скопированный контент содержит некорректный скрипт компонента.
+Invalid preference: {0},Неправильная настройка — {0}
+Invalid prompt,Неправильный запрос
+Invalid video URL,Неправильный адрес видео
+Issued {0},Выдано {0}
+"It contains {0}, which cannot be used. Use only letters, numbers, spaces and {1}.","Недопустимые символы — {0}. Используйте только буквы, цифры, пробелы и {1}."
+"It has more than one running number ({0}), but only the first one is used. Keep only one.","Указано несколько порядковых номеров ({0}), но используется только первый. Оставьте один номер."
+It is blended with the {0} already in stock.,Соединяется с имеющимся запасом в количестве {0}.
+It is kept as a new lot.,Сохраняется как новая партия.
+"It left {0} of value behind, because it went out at a different value than it came in at.",Из-за разницы между ценой поступления и ценой списания осталась стоимость {0}.
+It went out at {0}.,Списано по цене {0}
+Item Shortage Summary,Сводка дефицита товаров
+Item row {0} does not belong to {1} {2}.,Ряд товара {0} не принадлежит к {1} {2}.
+"Item {0}: cannot return {1} to the store, {2} {3} has only {4} of it left unconsumed.",Для товара {0} невозможно вернуть на склад {1}. По документу {2} {3} неиспользованный остаток составляет только {4}.
+Items of this Stock Entry come from Job Card {0}. Use Record Output on the Job Card instead of Get Items.,Товары этой складской операции взяты с рабочей карточки {0}. Воспользуйтесь действием «Зарегистрировать выпуск» в карточке вместо «Получить товары».
+Its batches share one value per unit.,Все партии этого товара имеют общую стоимость единицы.
+Job Card {0} has more components returned than transferred. Cancel its return entries first.,"На рабочей карте {0} возвращено больше компонентов, чем передано. Сначала отмените операции возвращения."
+Job Card {0} is paused. Resume it instead.,Рабочую карту {0} приостановлено. Возобновите ее выполнение.
+"Job Card {0} still has a running time log. Set its To Time, then resume.",На рабочей карточке {0} еще продолжается учет времени. Введите время завершения и возобновите выполнение.
+Keeps its own value per unit,Имеет собственную стоимость единицы.
+"Knowledge sources and memories will be embedded again with the new model. Knowledge search finds nothing until that finishes, and the model's provider charges for it. Files attached in earlier chats can no longer be searched.",Новая модель повторно векторизует источники знаний и память. Поставщик модели взимает за это плату. До завершения обработки поиск в базе знаний не даст результатов. Поиск в файлах из предыдущих чатов станет недоступным.
+"Last in, first out. The newest lot is used first.",LIFO. Сначала используется новейшая партия.
+Leave empty to enter the server settings yourself.,"Оставьте поле пустым, чтобы указать параметры сервера вручную."
+Leave empty unless the daemon requires one,"Оставьте поле пустым, если фоновая служба этого не требует"
+Legacy input rows are kept for compatibility. Define new props in the component script.,Старые строки входных данных сохраняются для совместимости. Определите новые свойства в скрипте компонента.
+"Let people who are not signed in chat with this agent through Flow's guest API. Its tools run as Guest and without asking for approval, as in a trigger's chat, so give it only tools that are safe for anyone to use. Global skills and memory are left out.","Позволить пользователям без авторизации общаться с этим агентом через гостевой API потока. Инструменты работают от имени гостя без подтверждения, как в чате триггера. Предоставляйте только инструменты, безопасные для общего доступа. Глобальные навыки и память недоступны."
+Lets a later step act on what this one produced.,Дает возможность следующему шагу использовать результат этого шага.
+Levels,Уровни
+Light,Тонкий,Font weight
+Location-wise Asset Value,Стоимость активов по размещению
+Lots after,Партии после операции
+Lots before,Партии до операции
+Magnetic Induction,Магнитная индукция
+Mail has stopped,Работа почты остановлена
+Mailboxes,Почтовые ящики
+Manufactured Qty + Process Loss Qty,Произведенное количество + технологические потери
+MariaDB-compatible backup failed,"Не удалось создать резервную копию, совместимую с MariaDB"
+Mass,Масса
+Material Request Analysis,Анализ заявок на материалы
+Maximum time in seconds that a document queued for submission or cancellation can run in the background. Cannot be more than 3600 seconds (1 hour).,Предельное время фонового проведения или отмены документа с очереди в секундах. Максимум — 3600 секунд (1 час).
+Medium,Средний,Font weight
+Messages one address may send to public agents in an hour. Leave empty to use the default of 30.,"Количество сообщений, которое можно отправить публичным агентам с одного адреса в час. Оставьте поле пустым для стандартного лимита в 30 сообщений."
+"Method '{0}' must be registered in the {1} hook, whitelisted and permit GET requests.","Метод «{0}» нужно зарегистрировать в процессоре {1}, добавить в список разрешенных и разрешить для него GET-запросы."
+Method {0} is not registered in the {1} hook,Метод {0} не зарегистрирован в обработчике {1}
+Microsoft doesn't let this mailbox send email from other apps. Replies go out from your default outgoing account.,Microsoft не разрешает отправлять письма из этого ящика через другие приложения. Ответы будут отправляться с основного учетной записи исходной почты.
+Microsoft doesn't let this mailbox send email from other apps. Replies go out from {0}.,Microsoft не разрешает отправлять письма из этого ящика через другие приложения. Ответы будут отправляться с {0}.
+"Microsoft doesn't let this mailbox send email from other apps. To send, connect a work Microsoft 365 account.",Microsoft не разрешает отправлять письма из этого ящика через другие приложения. Для отправки подключите рабочую учетную запись Microsoft 365.
+Model Deleted,Модель удалена
+Name the result,Назовите результат
+Names this step in run logs and in its result path.,Определяет название шага в журналах запуска и пути к результату.
+Needs reconnect,Требуется повторное подключение
+Needs repost,Требуется повторное проведение
+New custom email account,Новый почтовый аккаунт с ручной настройкой
+New email account,Новая учётная запись почты
+New {0} account,Новая учетная запись {0}
+No Grove Key,Нет ключа Grove
+No definition,Нет определения
+No email accounts yet,Учетных записей почты пока нет.
+"No exchange rate found for {0} to {1} on {2}. Create a Currency Exchange record, or enable live rates in Currency Exchange Settings.",Не найден обменный курс {0} на {1} по {2}. Создайте запись обмена валют или включите получение текущих курсов в настройках обмена валют.
+"No exchange rate was found for {0} to {1} on {2}. Please set the Exchange Rate, or create a Currency Exchange record for a rate of 1.",Не найден обменный курс {0} на {1} по {2}. Введите курс или создайте запись обмена валют с курсом 1.
+No operations in this BOM,В этой спецификации нет операций
+No result,Нет результата
+"No stock is left, so the stock value is {0}.","Запасов не осталось, поэтому их стоимость составляет {0}."
+No stock movements,Нет движения запасов
+"No units are left, but {0} of value stayed behind, because it went out at a different value than it came in at.","Товара не осталось, но из-за разницы между ценой поступления и списания осталась стоимость {0}."
+"No units moved, but the stock value changed by {0}.","Движения товара не было, но стоимость запасов изменилась на {0}."
+No users found,Пользователей не найдено
+Non stock item,Товар без складского учёта
+Not auto-approved: {0},Автоматически не одобрено — {0}
+Not permitted to read BOM {0},Нет разрешения на просмотр спецификации {0}
+Not something filters can express. Edit it below.,Это условие невозможно задать фильтрами. Измените его ниже.
+Nothing in this BOM matches {0},В этой спецификации не найдено совпадений для {0}
+Nothing to Produce,Нет продуктов для производства
+Notices,Уведомления
+Now {0} worth {1},Сейчас {0} на сумму {1}
+Older entries are not shown. The explanation picks up from here.,Предыдущие записи скрыты. Объяснение начинается отсюда.
+Oldest Items,Самые старые товары
+"On {0}, {1} has {2} in stock, valued at {3}.",На {0} в {1} есть {2} на сумму {3}.
+"On {0}, {1} holds {2} worth {3}, so each unit is valued at {4}.",На {0} в {1} есть {2} на сумму {3}. Стоимость единицы — {4}.
+"On {0}, {1} holds {2} worth {3}.",На {0} в {1} есть {2} на сумму {3}.
+One {0} record,Одна запись типа {0}
+"Only a POS Closing Entry that is Failed, or Queued with no running job, can be retried",Повторить закрытие изменения POS можно только после ошибки или если документ в очереди и нет активного задания
+Only a submitted Production Plan can be closed or re-opened,Закрыть или повторно открыть можно только выполненный производственный план.
+Only run when,Выполнять только при условии
+Open API controls in the Admin console,Открыть управление API в консоли администратора
+Open BOM,Открыть спецификацию
+Open Google Admin console,Открыть консоль администратора Google
+Open inspector,Открыть инспектор
+Open {0} (Security > API controls > Manage Third-Party App Access),Откройте {0} (Безопасность → Управление API → Управление доступом сторонних приложений)
+Opens the setup form with this address filled in.,Открывает форму настройки с уже заполненным адресом.
+Operations Not Enabled,Операции не включены
+Opportunities via Campaigns,Возможности продаж по кампаниям
+Opportunity Trends,Динамика возможностей продажи
+Out,Выбытие,Valuation Rate Breakdown
+Outgoing port,Порт исходящей почты
+Outgoing server (SMTP),Сервер исходящей почты (SMTP)
+Personal Gmail connects with an app password,Для подключения личного ящика Gmail требуется пароль приложения
+Personal Trigger,Личный триггер
+Phantom,Фантомный
+Phone Required,Нужно указать номер телефона
+Pick a {0},Выберите {0}
+"Please allow Frappe to access Gmail for our team (one-time, about 2 minutes):","Предоставьте Frappe доступ к Gmail для нашей команды (однократно, около 2 минут):"
+Please correct {0} in the {1} section of the {2} tab. {3} has these problems:,Исправьте {0} в разделе «{1}» на вкладке «{2}». Обнаружены такие проблемы с {3}:
+Please enter your company name.,Введите название компании.
+Please enter your phone number.,Введите номер телефона.
+Please select an Account,Выберите счет
+Please set {0} in Company {1},Укажите {0} в компании {1}
+Please upgrade for uninterrupted services. {0} to get started.,"Чтобы пользоваться сервисом без перерывов, обновите тариф. Для начала — {0}."
+Point this UI at a running Flow daemon.,Подключите этот интерфейс к запущенной фоновой службе потока.
+"Posting Date and Time {0} cannot be before {1}, when Stock Entry {2} manufactured this finished good.","Дата и время проведения {0} не могут предшествовать {1}, когда по складской операции {2} была изготовлена эта продукция."
+"Posting Date and Time {0} cannot be before {1}, when Stock Entry {2} sent this material.","Дата и время проведения {0} не могут предшествовать {1}, когда по складской операции {2} был отправлен этот материал."
+"Posting Date and Time {0} cannot be before {1}, when {2} {3} sent this material.","Дата и время проведения {0} не могут предшествовать {1}, когда по документу {2} {3} был отправлен этот материал."
+Power,Мощность
+Pressure,Давление
+Pull emails,Получить письма
+Pull incoming email from this mailbox.,Загрузить входящие письма из этого ящика.
+"Python, evaluated against doc, target and context.","Выражение Python с доступом к doc, target и context."
+Qty in BOM,Количество в спецификации
+Qty to Produce ({0}),К производству ({0})
+Quantities are in the BOM row's UOM. The stock UOM equivalent is shown below when it differs.,"Количество указано в единицах измерения строки спецификации. Если складская единица другая, ниже показано пересчитанное количество."
+Quantity Exceeded,Количество превышено
+Recalculated,Пересчитано
+Recalculating those entries failed.,Не удалось пересчитать эти записи.
+Receive email,Получать письма
+Received {0},Получено {0}
+Received {0} at {1}.,Получено {0} по цене {1}.
+Received {0} back against {1},Получен возврат {0} по документу {1}
+Received {0} back against {1} at {2}.,Получено возврат {0} по документу {1} по цене {2}.
+Reconnect it in Desk.,Снова подключите в рабочее пространство.
+Record,Запись
+Regular,Обычный,Font weight
+Reject,Отклонить
+Reject to connect your own provider instead.,"Отклоните, чтобы подключить собственного поставщика."
+Remove Roles,Снять роли
+Remove branch steps?,Удалить шаги веток?
+Remove from {0} Users,Снять у пользователей ({0})
+Remove step,Убрать шаг
+Remove trigger,Убрать триггер
+"Reports such as Stock Balance show this average, but a delivery or issue uses the value of the serial number it takes.",Отчеты вроде «Остатки на складе» показывают эту среднюю стоимость. Для отправки или выдачи берется стоимость конкретного серийного номера.
+"Reports such as Stock Balance show this average, but a delivery or issue uses the value per unit of the batch it takes from.",Отчеты вроде «Остатки на складе» показывают эту среднюю стоимость. Для отгрузки или выдачи берется стоимость единицы из соответствующей партии.
+Repost from this entry,Провести повторно с этой записи
+Repost from {0},Провести повторно с {0}
+Repost {0} queued,Повторное проведение {0} добавлено к очереди
+Reposting from {0} recalculates it and every entry after it.,Повторное проведение с {0} перечисляет эту запись и все последующие.
+Request a call,Заказать звонок
+Return Against Packed Item,Возврат по упакованному товару
+Return Warehouse,Склад возврата
+Return quantity {0} is more than the quantity {1} transferred against Job Card {2}.,"Количество для возврата {0} превышает количество {1}, переданное по рабочей карте {2}."
+Returned {0} against {1},Вернуто {0} по документу {1}
+Returns of {0} would take back more of raw material {1} than it consumed. Use Reset Raw Materials Table to pick the raw materials again.,Возврат по документу {0} превысит расход сырья {1}. Сбросьте таблицу сырья и выберите материалы снова.
+Role assignment for {0} users has been queued in the background.,Назначение ролей для пользователей ({0}) добавлено к очереди фоновых задач.
+Role removal for {0} users has been queued in the background.,Снятие ролей у пользователей ({0}) добавлено к очереди фоновых задач.
+Roles must be a list of string identifiers.,Роли должны быть указаны списком текстовых идентификаторов.
+Roles successfully added to {0} users.,Роли назначены пользователям ({0}).
+Roles successfully removed from {0} users.,Роли сняты у пользователей ({0}).
+Row #{0}: Additional Costs account {1} is not in the company currency {2}. Select an account in {2}.,Строка №{0}. Валюта счёта дополнительных затрат {1} отличается от валюты компании {2}. Выберите счёт в валюте {2}.
+Row #{0}: Additional Costs row targets an item row that is not a finished good.,"Строка №{0}. Дополнительные расходы привязаны к строке товара, который не является готовой продукцией."
+Row #{0}: Asset {1} is not an asset of Item {2} in Company {3},Строка №{0}. Актив {1} не принадлежит к товару {2} в компании {3}
+Row #{0}: Cannot change the item of an existing row from {1} to {2}. Remove the row and add a new one instead.,Строка №{0}. В существующей строке нельзя заменить товар {1} на {2}. Удалите эту строку и добавьте новую.
+Row #{0}: Cannot delete item {1} which is already ordered on {2} {3}.,"Строка №{0}. Невозможно удалить товар {1}, уже заказанный по документу {2} {3}."
+Row #{0}: Item Template {1} cannot be planned.,Строка №{0}. Для шаблона товара {1} планирование недоступно.
+"Row #{0}: Item {1} exceeds the quantity in {2} {3} by {4} {5}, counting all documents made against it.",Строка №{0}. С учётом всех связанных документов количество товара {1} превышает количество в {2} {3} на {4} {5}.
+Row #{0}: Item {1} is not in Blanket Order {2},Строка №{0}. Товара {1} нет в рамковом заказе {2}
+Row #{0}: Item {1} is not the item {2} picked in {3}.,"Строка №{0}. Товар {1} не совпадает с товаром {2}, выбранным в {3}."
+Row #{0}: Item {1} is transferred more than the {2} allowed in {3}.,Строка №{0}. Для товара {1} передано больше разрешенного количества {2} в {3}.
+Row #{0}: Only {1} of Batch {2} delivered against Subcontracting Inward Order {3} is left to return.,"Строка №{0}. Из партии {2}, поставленной по входящему заказу субподряда {3}, можно вернуть только {1}."
+Row #{0}: Only {1} of Item {2} can be returned against Subcontracting Order {3},Строка №{0}. По заказу субподряда {3} можно вернуть только {1} товара {2}
+Row #{0}: Serial and Batch Bundle {1} belongs to {2} {3}. Select or create another bundle.,Строка №{0}. Набор серийных номеров и партий {1} относится к {2} {3}. Выберите или создайте другой набор.
+Row #{0}: Source Warehouse is required for item {1} before Submit,Строка №{0}. Перед проведением укажите склад отправки для товара {1}
+Row #{0}: The Finished Good row of Secondary Item {1} is not on this receipt. Remove the Secondary Item row.,Строка №{0}. В этом поступлении нет строки готовой продукции для побочного товара {1}. Удалите строку побочного товара.
+Row #{0}: The valuation rate of Item {1} rounds to 0 in the invoice currency. Increase the precision of Rate or enter the rate.,Строка №{0}. Бухгалтерская цена товара {1} округляется до нуля в валюте счета. Увеличить точность цены или ввести ее вручную.
+Row #{0}: This Additional Costs row repeats a cost of the Subcontracting Order. Remove it.,Строка №{0}. Дополнительные расходы дублируют расходы по заказу субподрядчика. Удалите эту строку.
+"Row #{0}: {1} does not hold enough of item {2} at the rate of {3}, at which {4} received it. Move the goods back to {5} and return them from there.","Строка №{0}. В {1} недостаточно товара {2} по цене {3}, по которой он получен в {4}. Переместите товар обратно в {5} и верните его оттуда."
+Row #{0}: {1} {2} is not allocated against {3} {4},Строка №{0}. Документ {1} {2} не распределен на {3} {4}
+Row {0}: Finished Good {1} has no Service Item row.,Строка {0}. Для готовой продукции {1} нет строки услуги.
+Row {0}: Subcontracted Item {1} is not a finished good of {2} {3},Строка {0}. Товар на субподряде {1} не является готовой продукцией по документу {2} {3}
+Row {0}: Timesheet {1} belongs to Customer {2},Строка {0}. Табель {1} принадлежит клиенту {2}
+Row {0}: {1} is a {2} account and cannot be used as {3} Account. Please select a different account.,"Строка {0}. Счет {1} имеет тип {2}, поэтому его нельзя использовать в качестве счета «{3}». Выберите другой счет."
+Running Time Log,Активная запись времени
+Save the Letter Head to preview your changes.,"Сохраните бланк, чтобы просмотреть изменения."
+Save the flow before testing it.,Сохраните поток перед проверкой.
+Script not saved,Скрипт не сохранен
+Search email domains,Поиск почтовых доменов
+"See how the stock value and the value per unit were worked out, one entry at a time.",Посмотрите расчет стоимости запасов и стоимости единицы по каждой записи.
+"Select Trusted and click Continue, then click Finish on the review screen","Выберите «Доверенный», нажмите «Продолжить», а на экране проверки — «Завершить»"
+"Select Trusted and click Continue, then click Finish on the review screen.","Выберите «Доверенный», нажмите «Продолжить», а на экране проверки — «Завершить»."
+Select a BOM to see every level of it,"Выберите спецификацию, чтобы увидеть все ее уровни"
+Select a record,Выберите запись
+Select records to update roles,Выберите записи для обновления ролей
+Select users,Выберите пользователей
+Send email,Отправить письма
+Send outgoing email through this mailbox.,Отправлять выходные письма через этот ящик.
+"Serial and Batch Reservation cannot be updated as the Stock Reservation Entry has already been delivered, consumed or transferred.","Невозможно обновить резервирование серийных номеров и партий, так как зарезервированный товар уже отгружен, использован или перемещен."
+"Serial number {0} is in {1}, valued at {2}. It keeps this value until it goes out.",Серийный номер {0} находится в {1} и имеет стоимость {2}. Эта стоимость сохраняется до выбытия.
+Serial number {0} is no longer in {1}.,Серийного номера {0} больше нет в {1}.
+Set access to Trusted,Установить уровень доступа «Доверенный»
+"Set more fields at once as JSON. These are applied together with the Field and Value above, in the same save.","Укажите дополнительные поля в формате JSON. Они сохранятся одновременно с полем и значением, указанным выше."
+Set your first password from a signed-in browser.,"Установите первый пароль в браузере, где уже выполнен вход."
+Setup is already in progress. Please try again in a moment.,Настройка уже продолжается. Попробуйте повторить попытку немного позже.
+Shares one value with other batches,Общая стоимость единицы с другими партиями.
+Short for This Run,Не хватает для этого запуска
+Show all {0},Показать все ({0})
+Show calculation,Показать расчет
+Show details,Показать детали
+Show fewer,Показать меньше
+Show older entries,Показать предыдущие записи
+Show on Desktop,Показать на рабочем столе
+Show this app on the desktop and in the app switcher,Показать приложения на рабочем столе и в меню переключения приложений
+Show what your admin needs,Показать инструкции для администратора
+Sign in again to keep email flowing.,"Войдите в систему, чтобы возобновить работу почты."
+Sign in as a Google Workspace admin.,Войдите как администратор Google Workspace.
+"Signups were enabled by an old default setting, so anyone could create an account on this site. To allow signups again, clear Disable signups in Website Settings.","Старая стандартная настройка позволяла любому зарегистрироваться на этом сайте. Чтобы вновь разрешить регистрацию, снимайте отметку «Отключить регистрацию» в настройках сайта."
+Skip Unchanged Entries,Пропустить неизменные записи
+"Some batches keep their own value per unit and the rest share one, so the stock value is the sum of both.","Часть партий имеет собственную стоимость единицы, остальная — общую. Стоимость запасов равна сумме ценностей обеих групп."
+"Some batches keep their own value per unit, the rest share one.","Часть партий имеет собственную стоимость единицы, остальная - общую."
+Some entries were recalculated,Некоторые записи пересчитаны
+Something went wrong while working out the rates.,Во время расчета цен произошла ошибка.
+Speed,Скорость
+Start test run,Запустить проверку
+Start: no stock in this warehouse,Вначале на этом складе не было запасов
+Start: {0} had nothing in this warehouse,В начале на этом складе не было запасов {0}
+Start: {0} worth {1},Первоначальный остаток — {0} на сумму {1}
+"Started by a Flow User's own trigger, so System Managers do not see it.","Запущено личным триггером пользователя потока, поэтому системные администраторы этого не видят."
+Step name,Название шага
+Steps copied,Шаги скопированы
+Stock Ledger Entry {0} does not belong to this item and warehouse,Запись складского реестра {0} не принадлежит к этому товару и складу
+Stock Ledger Entry {0} does not exist,Записи складского реестра {0} не существует
+Stock Reservation Entry {0} is already used by {1} {2}. Close the {1} to release the unused stock.,"Резерв запасов {0} уже используется в {1} {2}. Закройте {1}, чтобы освободить неиспользованный остаток."
+Stock count,Количество в наличии
+"Stock is kept at the standard cost, {0} per unit.",Запасы учитываются по нормативной себестоимости - {0} за единицу.
+Stock is now below zero. It is valued at {0} per unit until new stock comes in.,Остаток стал отрицательным. До следующего поступления его стоимость составляет {0} за единицу.
+Stock value,Стоимость запасов
+Stock values are being recalculated,Продолжается пересчет запасов.
+Stock values could not be recalculated,Не удалось перечислить стоимость запасов
+Stock values for {0} in {1} will be recalculated from {2} onward. Later entries and their accounting entries may change. The repost runs in the background.,Стоимость запасов товара {0} в {1} будет пересчитана с {2}. Дальнейшие операции и их бухгалтерское проведение могут измениться. Повторное проведение выполняется в фоновом режиме.
+"Stock values were recalculated after this return, so it now goes out at the average. All units here share one average, so the stock left keeps the same average.","После этого возврата стоимость запасов пересчитали, поэтому возврат теперь списывается по средней стоимости. Она одинакова для всех единиц, поэтому средняя стоимость остатка не меняется."
+"Stock was below zero, so this first covers the shortage.","Остаток был отрицательным, поэтому сначала покрывается недостаток."
+Stock was counted and set to {0} at {1} each.,После инвентаризации установлен остаток {0} по цене {1} за единицу.
+"Stop reposting an item and warehouse at a later Stock Reconciliation, or when its balance is the same as the saved ledger. Reposts made by stock transactions set this.","Остановить повторное проведение для товара и склада на следующей инвентаризации или когда остаток совпадает с реестром. Этот параметр устанавливают складские операции, запускающие повторное проведение."
+Structure,Структура
+"Studio has no prop definition for {0}. Component names are case sensitive. Some components that work only inside another one, such as SidebarItem, have no definition.","В Студии нет описания свойств для {0}. Регистр букв в названиях компонентов важен. Некоторые вложенные компоненты, например SidebarItem, не имеют отдельного описания."
+Sub-assemblies,Подузлы
+Sub-assembly,Подузел
+Subcontracting Order Cost,Стоимость заказа субподряда
+Submission Queue Timeout,Время ожидания в очереди проведения
+Talk to us,Связаться с нами
+Team size,Размер команды
+Temperature,Температура
+Template row {0}: {1},Строка шаблона {0} — {1},Financial Report Template
+Territory Wise Opportunity Count,Количество возможностей продажи по территориям
+Thank you for taking time to contact us,"Спасибо, что обратились к нам"
+"Thanks, we have added this for your consultant. An expert will reach out to you shortly.","Спасибо, мы передали информацию консультанту. Специалист вскоре свяжется с вами."
+That is the same rate it went out at.,Именно по этой цене произошло написание.
+The Gmail or Google Workspace email ID you're connecting.,"Адрес Gmail или Google Workspace, к которому вы подключаетесь."
+The STEP file has more than {0} parts.,Файл STEP содержит более {0} деталей.
+The Subcontracting Order additional cost row this cost is a share of,"Ряд дополнительных затрат заказа субподряда, доля которого приходится на эти затраты"
+The app that owns the component. A component without an app is available in every app.,"Приложение, которому принадлежит компонент. Компонент без привязки доступен во всех приложениях."
+"The average per unit is the value of all batches divided by all units. Reports show this average, but stock goes out at a batch's own value or at the shared value.","Средняя стоимость единицы равна стоимости всех партий, разделенной на количество единиц. В отчетах видно среднее значение, а списание происходит по собственной или общей цене партии."
+"The average per unit is the value of all batches divided by all units. Reports show this average, but stock never goes out at it.","Средняя стоимость единицы равна стоимости всех партий, разделенной на количество единиц. Это значение отображается в отчетах и не используется для списания."
+"The average per unit is the value of all serial numbers in stock divided by their count. Reports show this average, but stock never goes out at it.","Средняя стоимость единицы равна стоимости всех имеющихся серийных номеров, поделенной на их количество. Это значение отображается в отчетах и не используется для списания."
+The background process for this POS Closing Entry stopped before it finished. You can retry the process again.,Фундаментальный процесс закрытия изменения POS прервался. Его можно запустить повторно.
+The batch values recorded on each entry add up to a different total than the stock ledger.,Сумма ценностей партий по записям отличается от результата складского реестра.
+The daemon refused the auth token.,Фоновая служба отклонила токен аутентификации.
+The database cannot be restored on MariaDB as it is. Fix these values and take the backup again:,Базу данных в текущем виде нельзя восстановить на MariaDB. Исправьте приведенные значения и создайте резервную копию снова:
+The difference from the purchase rate is booked to the Purchase Price Variance account.,Разница с закупочной ценой отражается на счете отклонения закупочной цены.
+The explanation starts from the last time stock was zero or was counted.,Объяснение начинается с последнего нулевого остатка или инвентаризации.
+The finished good row that takes all of this cost,"Линия готовой продукции, на которую полностью отнесены эти затраты"
+The folder of the app in the studio folder of its Frappe app,Папка приложения в каталоге студия соответствующего приложения Frappe
+"The last recalculation for this item and warehouse failed, so the rates below may be out of date.",Последний перерасчет для этого товара и склада завершился ошибкой. Приведенные ниже цены могут быть устаревшими.
+"The lots add up to {0} worth {1}, not {2} worth {3}.",Вместе в партиях {0} на сумму {1} вместо {2} на сумму {3}.
+The other {0} comes from older entries this page cannot trace.,"Остальная {0} происходит из предыдущих записей, которые невозможно отследить на этой странице."
+The purchase rate does not change the stock value. Each unit is kept at the standard cost.,Покупная цена не изменяет стоимости запасов. Каждая единица учитывается по нормативной себестоимости.
+The running number {0} must be separated from the text next to it by a dot (.). Write it as {1}.,Отделите порядковый номер {0} от соседнего текста точкой (.). Запишите так — {1}.
+"The script of the component. Its default export declares the props, the emits and the setup function, as in a Vue component.","Скрипт компонента. Как и в Vue-компоненте, его стандартный экспорт объявляет props, emits и функцию setup."
+The stock value is {0} less than its {1} add up to,Стоимость запасов на {0} меньше суммы ценностей ({1})
+The stock value is {0} more than its {1} add up to,Стоимость запасов на {0} больше суммы ценностей ({1})
+"The value per unit is the value of the lots left, divided by the units left.","Стоимость единицы равна стоимости остатков партий, поделенной на количество единиц в остатке."
+"There are no letters or numbers before the running number, so every {0} would look like {1} for every item. Add a prefix before it, for example {2}.","Перед порядковым номером нет букв или цифр, поэтому для всех товаров {0} будет иметь вид {1}. Добавьте префикс, например {2}."
+There are no stock entries for {0} in {1}.,Для товара {0} в {1} нет складских операций.
+"There was no stock before, so the value per unit is simply {0}.","Предыдущего остатка не было, поэтому стоимость единицы равна {0}."
+"There was no stock left to take from, so it goes out at {0}.","Остатка для списания уже не было, поэтому применена цена {0}."
+"These batches are not valued batch by batch, so they share one value per unit.","Эти партии не оцениваются отдельно, поэтому у них общая стоимость единицы."
+These cannot be reposted and are left out:,"Следующие записи пропущены, потому что их нельзя повторить:"
+This alias is not available at this step,Этот псевдоним недоступен на этом шагу
+This chat is not available.,Этот чат недоступен.
+This chat's model was deleted. Pick another model.,Модель этого чата удалена. Выберите другую.
+This file is attached to a protected document and cannot be changed or deleted.,Файл прикреплен к защищенному документу. Его нельзя изменить или удалить.
+"This global component will not work in other apps. It uses {0} from this app. To keep it local to this app, edit the component and uncheck ""Global Component"".","Этот глобальный компонент не будет работать в других приложениях, потому что использует {0} из этого приложения. Чтобы сделать его локальным, удалите отметку «Глобальный компонент» в его настройках."
+This happens when stock goes out at a different value than it came in at.,"Так случается, когда цена списания отличается от цены поступления."
+"This is a one-time step. Send these steps to your admin, or follow them if you are the admin.","Отправьте инструкции администратору или выполните их самостоятельно, если вы администратор."
+"This is now deprecated, please use the `indexing_refresh_token_secret` field instead.",Этот параметр устарел. Используйте поле `indexing_refresh_token_secret`.
+This is the whole history of {0} in this warehouse.,Это вся история товара {0} на этом складе.
+This mailbox needs to be reconnected,Нужно повторно подключить этот почтовый ящик
+"This receipt has a zero rate, so it adds no value.","Цена поступления нулевая, поэтому стоимость не увеличивается."
+This site no longer has a Grove key. Connect another provider in Settings → Models.,Этот сайт больше не имеет ключа Grove. Подключите другого поставщика в разделе «Настройки → Модели».
+This site's setup must run through the built-in wizard.,Воспользуйтесь встроенным мастером настройки этого сайта.
+"This started earlier, on {0}. Reposting starts there.",Начало было раньше — {0}. Повторное проведение начнется отсюда.
+This was recalculated after earlier-dated entries changed,Перечислено после изменений в записях с более ранней датой
+Those entries are waiting to be recalculated.,Эти записи ожидают пересчета.
+Those entries were recalculated.,Эти записи пересчитаны.
+To Make,Нужно изготовить
+"To use operations, enable {0} in {1}.","Чтобы использовать операции, включите {0} в {1}."
+Too large to show here,Слишком большой объем для отображения здесь
+Top Suppliers,Ведущие поставщики
+Total {0},Всего {0}
+Try again,Попробовать еще раз
+"Turn on 2-Step Verification, then create a 16-character app password in your Google Account.","Включите двухэтапную проверку, а затем создайте в учетной записи Google пароль приложения из 16 символов."
+UOM {0} cannot be removed from the Item as Item Price {1} uses it.,"Невозможно удалить единицу измерения {0} с карточки товара, так как она используется в цене товара {1}."
+Unable to repost incorrect Stock Ledger Entry {0},Не удалось повторно провести ошибочную запись складского реестра {0}
+Under FIFO the oldest lot goes out first,По методу FIFO первой списывается старейшая партия
+Under LIFO the newest lot goes out first,По методу LIFO первой списывается новейшая партия
+"Units don't add up: should be {0}, the ledger says {1}.","Количество не совпадает. Ожидается {0}, в реестре — {1}."
+Units in batch,Единиц в партии
+Units in stock,Единиц в наличии
+Unsaved,Не сохранено
+Untitled automation,Автоматизация без названия
+Update Insights to v3.50 or later to use them.,Для их использования обновьте Insights до версии 3.50 или более поздней.
+Use SSL for incoming,SSL для входящей почты
+Use SSL for outgoing,SSL для исходящей почты
+Use STARTTLS for incoming,STARTTLS для входящей почты
+Use TLS for outgoing,TLS для исходящей почты
+Users must be a list of string identifiers.,Пользователей нужно указать списком текстовых идентификаторов.
+Valuation Rate Breakdown,Расчет учетной цены
+Value change,Изменение стоимости
+"Value doesn't add up: should be {0}, the ledger says {1}.","Цена не совпадает. Ожидается {0}, в реестре — {1}."
+Value per unit,Стоимость единицы
+"Value per unit × units gives {0}, but the ledger says {1}.","Добыча стоимости единицы и количества составляет {0}, в реестре — {1}."
+Valued batch by batch,Оценка каждой партии
+Valued by {0},Оценка по методу {0}
+Valued per serial number,Оценка по серийному номеру
+View Repost Item Valuation,Просмотреть повторное проведение оценки товара
+Volume,Объём
+Wait,Ожидание
+Wait for,Ждать
+Wait for event,Ожидать событие
+Waiting for recalculation after an earlier-dated entry,Ожидается пересчет после записи задним числом
+Waiting for recalculation. These figures are not final yet.,Ожидается пересчет. Эти показатели еще не окончательные.
+Warranty Claims {0} do not belong to Customer {1} and Company {2},Гарантийные обращения {0} не принадлежат клиенту {1} и компании {2}
+Website signups are now disabled,Регистрация на сайте отключена
+"Went out at {0} each, not the average {1}.",Списано по {0} за единицу вместо средней цены {1}.
+"Went out at {0}, not the batch's own {1}.",Списано по цене {0} вместо собственной цены партии {1}.
+What do you run your business on today?,Какую систему вы используете для ведения бизнеса?
+What the stock is made of,Из чего состоят запасы
+"When a serial number comes in, it keeps the value it came in at.",При поступлении по серийному номеру закрепляется его начальная стоимость.
+"When it goes out, it leaves at that same value, whatever the average is.",Во время выбытия сохраняется одна и та же стоимость независимо от средней.
+"When stock comes in, its value is added to what you already have, and the total is divided by the new quantity.",Стоимость поступления добавляется к стоимости имеющихся запасов. Сумма делится на новое общее количество.
+"When stock comes into a batch, its value is added to that batch only.",Стоимость поступления в партию добавляется только к стоимости этой партии.
+"When stock comes into any batch, its value is added to the shared value.",Стоимость поступления в любую партию добавляется к общей стоимости.
+"When stock goes out of a batch, it leaves at that batch's value per unit: the batch's value divided by its units.","Товар списывается по стоимости единицы в партии, равной стоимости партии, разделенной на количество единиц."
+"When stock goes out of any batch, it leaves at the shared value per unit, not at the rate that batch was bought at.",Товар из любой партии списывается по общей стоимости единицы независимо от закупочной цены партии.
+"When stock goes out, it also leaves at the standard cost.",Запасы также списываются по нормативной себестоимости.
+"When stock goes out, it leaves at that average, so the average does not move.","Товар списывается по средней стоимости, поэтому она не изменяется."
+"When stock goes out, units are taken from the newest lot first.",Во время списания сначала берут единицы из последней партии.
+"When stock goes out, units are taken from the oldest lot first.",Во время списания сначала берут единицы из старейшей партии.
+When this was entered it went out at {0}. It is {1} now.,На момент внесения записи цена списания составляла {0}. Сейчас она составляет {1}.
+When this was entered the value per unit after it was {0}. It is {1} now.,На момент внесения записи стоимость единицы после операции составляла {0}. Сейчас она составляет {1}.
+Why {0} and not the average of {1}?,Почему {0} вместо средней цены {1}?
+Why {0} and not the {1} on {2}?,Почему {0} вместо цены {1} из документа {2}?
+You already have a password. Change it from your settings.,У вас уже есть пароль. Измените его в настройках.
+You are not allowed to print with {0},У вас нет разрешения на печать в формате {0}
+You can still connect with an app password.,Вы можете подключиться с помощью пароля приложения.
+You can still set it up manually.,Вы можете настроить это вручную.
+You cannot add or edit input rows. Define props in the component's script instead.,Добавлять или редактировать строки входных данных нельзя. Определите свойства в скрипте компонента.
+You do not have access to this workspace.,У вас нет доступа к этому рабочему пространству.
+You do not have permission to read BOM {0},У вас нет разрешения на просмотр спецификации {0}
+You do not have permission to select Mode of Payment {0},У вас нет разрешения на выбор способа оплаты {0}
+You have unsaved changes. Do you wish to exit?,Есть несохранённые изменения. Выйти?
+You need read permission on {0} and {1} to get advances.,Для получения авансов требуется разрешение на чтение {0} и {1}.
+You opened this entry from the Stock Ledger,Вы открыли эту запись из складского реестра
+You signed in with another Google account,Вы вошли с помощью другой учетной записи Google
+"You signed in with another Google account. Sign in with {0}, or set up manually.",Вы вошли через другую учетную запись Google. Войдите через {0} или настройте подключение вручную.
+"You signed in with another account. That isn't {0}, so it wasn't added. Sign in with {0}, or set up manually.","Вы вошли через другую учетную запись, поэтому {0} не добавлено. Войдите через {0} или настройте подключение вручную."
+Your Google Workspace admin hasn't allowed Frappe yet.,Ваш администратор Google Workspace еще не предоставил доступ Frappe.
+Your Google Workspace admin must allow Frappe first,Сначала администратор Google Workspace должен предоставить доступ Frappe
+Your LDAP account has no email address. Please contact your LDAP administrator.,В вашей учетной записи LDAP нет электронного адреса. Свяжитесь с администратором LDAP.
+Your details,Ваши данные
+and {0} more that you cannot access,и еще {0} без доступа для вас
+deal,сделка
+docs.frappe.io answered HTTP {0},docs.frappe.io вернул код HTTP {0}
+"e.g. what your business does, what you use today, what you want sorted before your trial ends","Например, чем занимается ваша компания, какими средствами пользуется и что нужно решить до окончания пробного периода"
+level {0},уровень {0}
+list of data processors,список обработчиков данных
+makes {0} {1},производит {0} {1}
+per {0} {1},на {0} {1}
+same origin (dev proxy),тот же источник (прокси для разработки)
+serial numbers,серийные номера
+{0} (component),{0} (компонент)
+{0} (page),{0} (страница)
+{0} Account Not Allowed,Счет типа {0} не разрешен
+{0} account {1} does not belong to company {2},Счет типа {0} с номером {1} не принадлежит компании {2}
+"{0} at the current value per unit, {1}.",{0} по текущей стоимости единицы {1}
+"{0} at the standard cost, {1}.",{0} по нормативной себестоимости {1}.
+"{0} at the value each serial number came in at, {1} in total.","{0} по стоимости поступления каждого серийного номера, вместе {1}."
+{0} at {1},{0} по цене {1}
+"{0} at {1} each, the value the serial number came in at.","{0} по {1} за единицу, по стоимости поступления серийного номера."
+{0} at {1} each.,{0} по {1} за единицу.
+"{0} at {1}, the rate it came in at.",{0} по цене поступления {1}.
+{0} average per unit,{0} в среднем за единицу
+{0} batches that share one value,Партий с общей стоимостью — {0}
+{0} cannot be 0. Using the default.,Значение {0} не может быть нулевым. Применяется стандартное значение.
+{0} cannot be more than {1} seconds (1 hour),Значение {0} не может превышать {1} секунд (1 час)
+{0} cannot be used in Dunning Letter Text,В тексте напоминание о оплате нельзя использовать {0}
+{0} entries,Записи — {0}
+{0} entries below were recalculated because of it.,Количество пересчитанных из-за этого записей ниже — {0}.
+{0} entries have figures that don't add up,Записей с расхождениями в суммах — {0}
+{0} entries were posted with an earlier date,"Записи, проведенные задним числом, — {0}"
+{0} for {1} in total.,{0} на общую сумму {1}.
+"{0} from batch {1} at {2} each, the batch's own value per unit.",{0} из партии {1} по {2} за единицу по собственной цене партии.
+"{0} from batch {1} at {2} each, the value it shares with other batches.",{0} из партии {1} по {2} за единицу по общей цене нескольких партий.
+"{0} from {1} batches, each at its own value per unit: {2} in total.","{0} из {1} партий по собственной цене каждой, вместе {2}."
+{0} into batch {1} at {2} each.,{0} в партию {1} по {2} за единицу.
+"{0} into {1} batches, worth {2}.",{0} в {1} партий на сумму {2}.
+{0} is missing an opening {{ or a closing }}.,В {0} не хватает открывающих {{ или закрывающих }}.
+"{0} is not a field of {1}, so it would be left blank.","В {1} нет поля {0}, поэтому оно останется пустым."
+{0} is used in: {1}. Remove it from there first.,Поле {0} используется в {1}. Сначала удалите его оттуда.
+{0} knowledge chunks were embedded with the current model. Delete all knowledge sources before removing the embedding model.,Текущая модель векторизировала фрагменты знаний ({0}). Перед удалением модели векторизации удалите все источники знаний.
+{0} materials,Материалы — {0}
+{0} min,{0} мин
+{0} more did the same.,Еще {0} выполнили то же действие.
+{0} must be a non-negative integer,Значение {0} должно быть неотъемлемым целым числом
+{0} must be between 0 and 100,Значение {0} должно быть от 0 до 100
+"{0} must be on its own between dots, otherwise it is left blank. Write it as {1}.","Поместите {0} отдельно между точками, иначе значение будет пустым. Правильная запись — {1}."
+{0} notices,Уведомлений — {0}
+{0} of {1} steps ran,Выполненные шаги — {0} из {1}
+{0} per unit,{0} за единицу
+{0} per {1},{0} за {1}
+{0} place that you cannot access,Недоступное место — {0}
+{0} places that you cannot access,Недоступные места — {0}
+{0} serial numbers,Серийных номеров — {0}
+{0} short,Не хватает {0}
+{0} size exceeded the maximum allowed size.,Размер {0} превышает максимально допустимый.
+"{0} still waiting, so their figures are not final yet.",Еще ждут на обработку — {0}. Их показатели пока не окончательные.
+{0} worth {1}.,{0} на сумму {1}
+"{0} {1} dated {2}, cancelled on {3}","{0} {1} от {2}, отменено {3}"
+"{0} {1} dated {2}, entered on {3}","{0} {1} от {2}, внесено {3}"
+{0} {1} does not belong to Company {2},Документ {0} {1} не принадлежит компании {2}
+{0} {1} does not belong to item {2},Документ {0} {1} не принадлежит к товару {2}
+{0} {1} does not belong to {2} {3},Документ {0} {1} не относится к {2} {3}
+{0} {1} on {2} sent out {3} at {4} each instead of {5}.,По документу {0} {1} от {2} отгружено {3} по {4} за единицу вместо {5}.
+{0} ÷ {1} = {2},{0} ÷ {1} = {2}
+"{0}, so {1} per unit, was {2}.","{0}, то есть {1} за единицу. Раньше — {2}."
+"{0}, so {1} per unit.","{0}, то есть {1} за единицу."
+"{0}, was {1}.","{0}, ранее — {1}"
+"{0}, {1} in total.","{0}, итого {1}."
+{0}. The value per unit did not change.,{0}. Стоимость единицы не изменилась.
+{0}.{1}: empty value in a NOT NULL date/time column (row {2}),{0}.{1} — пустое значение в столбце даты или времени с ограничением NOT NULL (рядь {2})
+{0}.{1}: value of {2} bytes exceeds {3} (row {4}),{0}.{1} — размер {2} байтов превышает лимит {3} (рядок {4})
+{0}.{1}: value of {2} characters exceeds {3} (row {4}),{0}.{1} — длина {2} символов превышает лимит {3} (линия {4})
+{0}.{1}: {2!r} is not a number (row {3}),{0}.{1} — значение {2!r} не является числом (рядок {3})
+{0}.{1}: {2!r} is not valid JSON (row {3}),{0}.{1} — значение {2!r} не является корректным JSON (линия {3})
+{0}.{1}: {2} cannot be stored in MariaDB,{0}.{1} — значение {2} невозможно сохранить в MariaDB
+{0}.{1}: {2} is outside the range of {3} (row {4}),{0}.{1} — значение {2} выходит за пределы диапазона {3} (линия {4})
+{0}: Excluded DocType,{0} — исключенный тип документа
+{0}: {1} values {2} and {3} are equal under MariaDB's case- and accent-insensitive collation,{0} — значения {2} и {3} в {1} одинаковы по правилам сравнения MariaDB без учета реестра и диакритических знаков
+Company,Компания
+Components,Компоненты
+Drag to reorder,"Перетащите, чтобы изменить порядок"
+Invalid Password,Неверный пароль
+Item Standard Cost {0} was created by Stock Reconciliation {1}. Cancel the Stock Reconciliation instead.,Нормативная себестоимость товара {0} создана при инвентаризации {1}. Отмените эту инвентаризацию.
+Item {0} has negative stock in {1}. Bring the stock to zero or above before setting a new Standard Valuation Rate.,У товара {0} отрицательный остаток на складе {1}. Перед установкой новой нормативной цены доведите остаток до нуля или выше.
+Post this entry after the revaluation on {0}.,Проведите эту запись после переоценки от {0}.
+Receive,Получить
+"Row #{0}: UOM {1} has no conversion factor in Item {2}. Add it to the Item's UOMs table, or disable {3} in Stock Settings.",Строка №{0}. Для единицы измерения {1} в карточке товара {2} нет коэффициента пересчёта. Добавьте его в таблицу единиц измерения или отключите {3} в настройках склада.
+"The Standard Cost of Item {0} applies to the whole company. Add rows for warehouses {1} that hold its stock, or change the rate through Item Standard Cost.",Нормативная себестоимость товара {0} действует для всей компании. Добавьте строки для складов {1} с остатками товара или измените цену в документе нормативной себестоимости.
+"The planned cost of an item, to compare with what it actually cost.",Плановая себестоимость товара для сравнения с фактической.
+The reposting data file {0} is corrupted. Resuming this repost without it would silently skip the affected transactions during GL reposting. Restart the repost to regenerate it.,Файл повторного проведения {0} повреждён. При продолжении связанные транзакции будут пропущены в главной книге без предупреждения. Запустите повторное проведение заново для создания файла.
+The reposting data file {0} is missing. Resuming this repost without it would silently skip the affected transactions during GL reposting. Restart the repost to regenerate it.,Файл повторного проведения {0} отсутствует. При продолжении связанные транзакции будут пропущены в главной книге без предупреждения. Запустите повторное проведение заново для создания файла.
+Updating...,Обновление…
+Working,В работе
+top level,верхний уровень
+{0} cancelled,{0} отменено
+{0} completed,{0} завершено
+"{0} {1} has no conversion factor in this Item. Add it to the UOMs table, or disable {2} in Stock Settings.",Для {0} {1} в карточке товара нет коэффициента пересчёта. Добавьте его в таблицу единиц измерения или отключите {2} в настройках склада.
+"Account balances for a period split into a column per value of an accounting dimension or cost center, as an account tree.",Сальдо счетов за период в виде дерева с отдельной колонкой для каждого значения учетного измерения или центра расходов.
+"Accounts Payable Summary across several companies at once: each supplier's ageing per company, with a total per supplier.",Кредиторская задолженность по срокам и компаниям с итогом для каждого поставщика.
+"Accounts Payable across several companies at once, one row per invoice with the company shown, grouped by supplier or company.",Счета до оплаты нескольких компаний с группировкой по поставщику или компании. Каждый счет представлен отдельно.
+"Accounts Receivable Summary across several companies at once: each customer's ageing per company, with a total per customer.",Дебиторская задолженность по срокам и компаниям с итогом для каждого клиента.
+"Accounts Receivable across several companies at once, one row per invoice with the company shown, grouped by customer or company.",Счета до получения нескольких компаний с группировкой по клиенту или компании. Каждый счет представлен отдельно.
+"Addresses and contacts linked to each customer, supplier, sales partner or lead, one row per address and contact pair. Parties with none are listed too.","Адреса и контакты клиентов, поставщиков, партнеров по продажам и потенциальных клиентов. Включены также записи без адресов и контактов."
+"All stock ledger entries of one item and warehouse with checks on balance qty, stock value, valuation rate and FIFO queue, to find where the ledger went wrong.","Проверка остатка, стоимости, учетной цены и очереди FIFO по каждой записи товара на складе для поиска ошибок в реестре."
+"Assets with purchase amount, opening and period depreciation, and current value, with category, location and cost center. Can show totals by asset category or location.","Первоначальная стоимость активов, начальная амортизация, амортизация за период и текущая стоимость по категориям, расположению и центрам затрат."
+"Assets, liabilities and equity at the end of each period, as an account tree. Shows the company's financial position on a date.","Активы, обязательства и собственный капитал на конец каждого периода в виде дерева счетов."
+"Average first response time on opportunities, per day the opportunities were created.",Среднее время первого ответа по возможностям продажи в разрезе дат их создания.
+"Average time to first response on issues, per day the issue was created.",Среднее время первого ответа на обращение по дате его создания.
+"Balance Sheet, Profit and Loss or Cash Flow for a parent company and its subsidiaries, with a column per company converted to one currency.","Баланс, финансовые результаты или движение средств материнской и дочерних компаний. Показатели каждой компании приведены в отдельной колонке в общей валюте."
+"Balance of each account as on a date, filtered by root type or account type. Income and expense balances run from the start of the fiscal year.",Сальдо счетов на дату с фильтром по типу или типу счета. Доходы и расходы накапливаются с начала финансового года.
+"Balance qty of each item in a period with one column per warehouse, plus total stock value and average age.","Количество товаров по складам в отдельных колонках, общая стоимость запасов и средний срок хранения."
+"Bank entries posted after the report date but given a clearance date on or before it, which distort the bank reconciliation.","Банковские операции, проведенные после даты отчета с датой подтверждения к ней включительно, которые искажают сверку."
+"Batches whose stored batch qty differs from the qty in the stock ledger, with a button to update the batch qty.",Партии с различиями между сохраненным количеством и данными складского реестра и возможностью обновить количество.
+"Batches with stock on a given date, per item and warehouse, with expiry date and balance qty. Expired batches are left out unless asked for.",Остатки партий по товарам и складам на дату со сроками годности. Просроченные партии можно включить отдельно.
+"Batches with stock that expire within a date range, with batch qty, expiry date and days left until expiry.","Партии в наличии, срок годности которых завершается в выбранном периоде, с количеством и остатком дней."
+"Budgeted versus actual expense per account for each cost center, project or dimension, with the variance by month, quarter, half-year or year.","Бюджет, фактические расходы и отклонения по счетам и центрам расходов, проектам или измерениям за месяц, квартал, полугодие или год."
+"Cash inflows and outflows from operating, investing and financing activities per period, derived from net profit and balance changes (indirect method).","Движение средств от операционной, инвестиционной и финансовой деятельности по периодам, рассчитанное косвенным методом."
+"Closing stock qty or value of each item at the end of each week, month, quarter or year in a period, to see stock trends over time.","Динамика количества или стоимости остатков товаров на конец недели, месяца, квартала или года."
+"Commission earned by each sales partner over a period, with invoiced amount, amount eligible for commission and average rate.","Комиссия партнеров по продажам за период с суммами счетов, базой для начисления и средней ставкой."
+"Cost of goods sold debited to the company's default COGS account in a period, split by item group as a tree.",Собственность реализации на основном счете себестоимости компании за период в виде дерева групп товаров.
+"Current actual, ordered, requested, planned, reserved and projected qty of each item per warehouse, with reorder level and shortage qty.","Фактическое, заказанное, запрошенное, плановое, зарезервированное и прогнозируемое количество товаров по складам с порогами пополнения и дефицитом."
+Current buying and selling price list rates of items next to the stock available in each warehouse.,Текущие цены закупки и продажи по прайс-листам и наличие товаров на каждом складе.
+"Current stock qty of every item in each warehouse from the bin, with item group, brand and description. No date or filters.","Текущие остатки товаров по складам с группой, брендом и описанием без фильтров и выбора даты."
+"Current total qty of each item per warehouse or per company. Qty only, no values.",Текущее количество каждого товара по складу или компании без стоимостных показателей.
+"Customer-provided raw materials still to be received against open Subcontracting Inward Orders: required, received, returned, process loss and pending qty.","Давальническое сырье по открытым заказам клиентов на субподряд, включая потребность, поступление, возврат, потери и ожидаемое количество."
+"Customers who have never bought: no submitted sales order, delivery note, sales invoice or POS invoice.","Клиенты без сделанных заказов, расходных накладных, счетов продажи или чеков POS."
+"Customers whose last sales order or invoice is older than a given number of days, with last order date and amount, order count and total value.","Клиенты без заказов или счетов в течение заданного количества дней с датой и суммой последнего заказа, количеством и общей суммой заказов."
+"Customers with a credit limit for the company, showing the limit, the current outstanding amount and the credit balance left.","Кредитный лимит каждого клиента в компании, текущая задолженность и доступный остаток лимита."
+"Daily sales and returns, taxes and payments received per user, with the modes of payment used. Can show POS invoices only.","Ежедневные продажи, возврат, налоги и полученные платежи по пользователям и способам оплаты. Можно показать только POS чеки."
+"Deferred revenue or expense from invoices with service periods, showing the amount recognised in each period and optionally future postings.",Доходы и расходы будущих периодов по счетам на услуги с суммами признания по периодам.
+"Delivered qty and amount from Delivery Notes per month, quarter, half-year or year of a fiscal year, by item, customer, territory or other basis.","Объем и сумма отгрузок по накладным в разрезе периодов финансового года, товаров, клиентов, территорий и других признаков."
+"Delivered serial nos sorted by warranty expiry date, with customer and maintenance status.",Отгруженные серийные номера по дате завершения гарантии с указанием клиента и состояния обслуживания.
+"Delivered serial nos with an annual maintenance contract, sorted by AMC expiry date, with maintenance status.",Отгруженные серийные номера по дате завершения годового договора обслуживания со статусом обслуживания.
+"Delivery Note or Sales Invoice items delivered after the delivery date of their Sales Order item, with days of delay.","Позиции накладных и счетов, доставленные позже даты в заказе клиента, с количеством дней задержки."
+"Delivery note items delivered to customers but not yet fully invoiced, with billed, returned and pending amounts.","Отгруженные товары, за которые еще не полностью выставлены счета, с суммами до оплаты, возвратов и остатка до выставления."
+"Each item's last purchase rate, average valuation rate, BOM rate and its current selling and buying price list rates in one row.","Последняя закупочная цена, средняя учетная цена, цена по спецификации и действующие цены продажи и закупки каждого товара."
+"Each posted depreciation entry per asset in a period, with opening and accumulated depreciation and value after depreciation.","Проведена амортизация по активам за период, начальная и накопленная амортизация и остаточная стоимость."
+"Each sales partner's target versus achieved quantity or amount by item group, per period of a fiscal year, with the variance.","План, фактический объем или сумма продаж и отклонения по партнерам, группам товаров и периодам финансового года."
+"Each sales person's target versus achieved quantity or amount by item group, per period of a fiscal year, with the variance.","План, фактический объем или сумма продаж и отклонения по продавцам, группам товаров и периодам финансового года."
+"Each territory's target versus achieved quantity or amount by item group, per period of a fiscal year, with the variance.","План, фактический объем или сумма продаж и отклонения по территориям, группам товаров и периодам финансового года."
+"Each transaction with tax withheld (TDS or TCS): party, category, taxable amount, rate, tax amount and the withholding voucher.","Операции с удержанием налога TDS или TCS с контрагентом, категорией, базой, ставкой, суммой налога и документом."
+"Every ledger posting with debit, credit and running balance for accounts, parties or vouchers in a period. Can group by account, party or voucher.","Проведение за период с дебетом, кредитом и текущим сальдо. Доступная группировка по счету, контрагенту или документу."
+"Every serial no and batch no moved by each voucher, from Serial and Batch Bundles, with warehouse, qty, incoming rate and value change.","Движение серийных номеров и партий по документам с указанием состава, количества, цены поступления и изменения стоимости."
+"Every stock transaction line by line for a period, with in and out qty, balance qty, rates, value change, voucher and serial or batch details.","Складские операции за период с поступлением, выбытием, остатками, ценами, изменениями стоимости, документами, серийными номерами и партиями."
+"Every submitted purchase order line with item, supplier, rate, amount, received quantity and billed amount. Line-level history, not period totals like Purchase Analytics.","Ряды сделанных заказов поставщикам с товаром, поставщиком, ценой, суммой, полученным количеством и суммой счетов."
+"Every submitted sales order line with item, customer, rate, amount, delivered quantity and billed amount. Line-level order history, not period totals like Sales Analytics.","Ряды сделанных заказов клиентов с товаром, клиентом, ценой, суммой, отгруженным количеством и суммой счетов."
+"Every voucher posted in a date range in date order, one line per voucher with its main party or account and amount, optionally with each ledger leg.",Документы за период в хронологическом порядке с контрагентом или счетом и суммой. Можно включить детали сделок.
+"Financial statement laid out by a user-defined Financial Report Template, such as a custom Balance Sheet or P&L format, per period.","Финансовая отчетность по периодам по собственному шаблону, например баланс или отчет о финансовых результатах."
+"Finds Serial and Batch Bundles not linked to any stock ledger entry, or cancelled while still linked to an active ledger entry, and lets you fix them.",Поиск и исправление наборов серийных номеров и партий без записей в складском реестре или отмененных наборов с действующими записями.
+"Finds serial nos with wrong valuation: value left over after the serial no went out of stock, or negative stock, with their ledger entries.","Серийные номера с ошибками оценки, в том числе остаточной стоимостью после выбытия или отрицательным остатком, и их записи в реестре."
+"Finds stock ledger entries still active although their voucher is cancelled, and lets you cancel them and repost.",Активные складские записи по отмененым документам с возможностью отмены и повторного проведения.
+"Finds submitted BOMs and Product Bundles that contain all of up to five given items, optionally searching exploded sub-assembly items.","Проведены спецификации и комплекты, содержащие все выбранные товары (до пяти), с возможностью поиска в вложенных узлах."
+"Finds the first stock ledger entry per item and warehouse in a company where balance qty, stock value or valuation rate is inconsistent, with repost actions.","Первая ошибочная запись количества, стоимости или учетной цены по товару и составу компании с возможностью повторного проведения."
+Finds the first stock ledger entry per item and warehouse where the FIFO/LIFO queue qty or value no longer matches the balance qty or stock value.,"Первая запись товара на складе, где количество или стоимость очереди FIFO или LIFO расходится с остатком или стоимостью запасов."
+Finds the first stock ledger entry per item and warehouse whose balance qty after transaction differs from the running total of qty changes.,"Первая запись товара на складе, где остаток после операции отличается от накопленной суммы изменений количества."
+"Finds where a batch's balance in a warehouse went below zero, with the qty before and after and the document that caused it.","Момент появления отрицательного остатка партии на складе с количеством до и после операции и документом, который ее вызвал."
+"Finished goods on open Subcontracting Inward Orders (jobs done for customers) still to be delivered back, with ordered, produced, delivered and pending qty.","Готовая продукция по открытым заказам клиентов на субподряд с заказанным, произведенным, отгруженным и неотгруженным количеством."
+"Finished goods on open subcontracting orders with a supplier that are not yet fully received, with the pending quantity.","Готовая продукция, которую еще нужно получить от поставщика по открытым заказам субподряда, с остатком до получения."
+"Fixed asset roll-forward by asset category or asset: opening value, purchases, sales, scrapping, depreciation and closing net value for a period.","Движение основных средств по активам или категориям с начальной стоимостью, приобретением, продажей, списанием, амортизацией и конечной остаточной стоимостью."
+"For leads that became paying customers, days from first contact to first sales invoice, with the number of interactions and support tickets.","Дни от первого контакта до первого счета для клиентов, совершивших покупку, с количеством взаимодействий и обращений к поддержке."
+"Hours worked vs billable hours and billing amount from timesheets, per employee and project. Can be grouped by date, project or employee.","Отработанные и оплачиваемые часы и сумма до оплаты по табелям работников и проектов с группировкой по дате, проекту или работнику."
+"How long stock has been held: available qty and value per item (or warehouse) split into age ranges, with average, earliest and latest age, based on FIFO.","Количество и стоимость запасов по срокам хранения по методу FIFO с минимальным, средним и максимальным сроком по товарам или складам."
+"How many complete product bundles can be packed in each warehouse, based on the projected quantity of each bundle's component items.","Количество полных комплектов, которые можно собрать на каждом складе из прогнозируемых остатков компонентов."
+How many units of each Product Bundle can be made in each warehouse from the stock of its component items on a date.,"Количество комплектов, которые можно собрать на каждом складе из доступных на выбранную дату компонентов."
+"Income, expense and gross profit or loss per cost center, project or accounting dimension for a period.","Доходы, расходы и валовая прибыль или убыток по центрам расходов, проектам или учетным измерениям за период."
+"Income, expenses and net profit or loss for each period, as an account tree.","Доходы, расходы и чистая прибыль или убыток по периодам в виде дерева счетов."
+"Issue counts by status and SLA status, with average first response, hold and resolution times, grouped by customer, assignee, issue type or priority.","Количество обращений по статусу и SLA, среднее время ответа, ожидания и решения по клиенту, исполнителю, типу или приоритету."
+"Item and warehouse pairs with negative projected qty, with actual, requested, reserved and ordered qty. A simpler, filterless version of Item Shortage Report.","Товары с отрицательным прогнозируемым остатком по складам с фактическим, запрошенным, зарезервированным и заказанным количеством без фильтров."
+"Item demand forecast per period, in qty or amount, from past Sales Orders, Sales Invoices, Delivery Notes or Quotations, using exponential smoothing.","Прогноз спроса по периодам в единицах или деньгах методом экспоненциального сглаживания по заказам, счетам, накладным или предложениям."
+"Item lines of documents that have a sales partner, with quantity, rate, amount and commission per item. Item-level version of Sales Partner Commission Summary.","Товары в документах с партнером по продаже с количеством, ценой, суммой и комиссией за каждую позицию."
+"Item lines of sales orders, delivery notes or invoices per sales person, with each person's contribution % and contributed quantity and amount.","Позиции заказов клиентов, накладных или счетов по продавцам с долей вклада каждого, количеством и суммой."
+"Items in submitted Material Transfer or Material Issue requests that are not fully transferred, with requested, transferred and pending qty.","Невыполненные позиции проведенных заявок на перемещение или выдачу материалов с запрошенным, переданным и остаточным количеством."
+Items in submitted Purchase Material Requests that have no submitted Supplier Quotation yet.,"Товары из проведенных заявок на закупку, для которых еще нет проведенного предложения поставщика."
+"Items not sold in each territory for more than a given number of days, with the last customer, date and quantity, based on sales orders or invoices.","Товары без продаж на территории более заданного количества дней с последним клиентом, датой и количеством по заказам или счетам."
+"Items whose projected qty in a warehouse is below zero, with actual, ordered, requested, planned and reserved qty. Use it to find what to order.","Товары с отрицательным прогнозируемым остатком по складам с фактическим, заказанным, запрошенным, плановым и зарезервированным количеством для планирования закупок."
+"Job cards in a period with status, operation, workstation, completed qty, time spent and actual start and end times, plus a monthly chart of open vs completed job cards.","Рабочие карточки за период со статусом, операцией, рабочим местом, выпуском и временем выполнения и месячной диаграммой открытых и завершенных карточек."
+"Leads created in a period with status, owner, territory, source, contact details and primary address.","Потенциальные клиенты по периоду со статусом, ответственным, территорией, источником, контактами и основным адресом."
+"Leads not converted after a set number of days, with their latest received messages on the lead or its opportunities, quotations and open issues.","Потенциальные клиенты без конверсии за заданный срок с последними сообщениями, возможностями продажи, предложениями и открытыми обращениями."
+"Leads per UTM campaign and how many became opportunities, quotations and sales orders, with order value and conversion rates.","Потенциальные клиенты по UTM-кампаниям, количество возможностей, предложений и заказов, стоимость заказов и коэффициенты конверсии."
+"Leads per lead owner and how many became opportunities, quotations and sales orders, with order value and conversion rates.","Потенциальные клиенты по ответственным, количество возможностей, предложений и заказов, стоимость заказов и коэффициенты конверсии."
+"Liquidity, solvency and turnover ratios per fiscal year, such as current ratio, debt-equity, net profit ratio and debtor turnover.","Показатели ликвидности, платежеспособности, прибыльности и оборотности по финансовым годам, включая оборотность дебиторской задолженности."
+"List of Item Price records with price list, currency and rate for each item.","Цены товаров с указанием прайс-листа, валюты и цены за единицу."
+"List of serial nos with their item, status, current warehouse, customer and last reference document.","Серийные номера с товаром, статусом, текущим составом, клиентом и последним связанным документом."
+"Log of events on each asset, such as creation, submission, movement, repair, depreciation, scrapping and restoring, with date and user.",Журнал событий по каждому активу от создания до списания и восстановления с датами и пользователями.
+"Lost quotations in a period grouped by lost reason or competitor, with count, value and share of all lost quotations.","Утраченные коммерческие предложения по причинам или конкурентам с количеством, суммой и долей за период."
+"Machine downtime from Downtime Entries: hours each workstation was stopped, with operator and stop reason, and a chart of total downtime per workstation.","Часы простоя по рабочим местам с операторами, причинами остановки и диаграммой общего простоя."
+"Maintenance tasks per asset with maintenance type, assignee, status, next due date and last completion date.","Задачи по обслуживанию активов с типом работ, исполнителем, статусом, следующим сроком и датой последнего выполнения."
+"Material requests and their purchase orders item by item, with requestor, estimated versus actual cost, expected versus actual delivery date, and order status.","Позиции заявок на материалы и заказов поставщикам с заявителем, плановой и фактической стоимостью, датами поставки и статусом."
+"Material requirements from a Master Production Schedule: net need per finished good and raw material after stock, open orders and safety stock, with release dates. Can create POs and work orders.","Чистая потребность в готовой продукции и сырье по основному производственному графику с учетом запасов, открытых заказов и резерва. Можно создать заказы поставщикам и производственные заказы."
+"Multi-level tree of one BOM: every component and sub-assembly down to the lowest level, with qty needed per unit of the top item. Shows structure only, not stock or cost.",Дерево спецификации с компонентами и подузлами всех уровней и потребностью на единицу готового изделия без остатков и стоимости.
+"New versus repeat customers and their sales invoice revenue, by month or by territory. A customer counts as new in the period of their first invoice.",Новые и постоянные клиенты и доход по счетам по месяцам или территориям. Клиент считается новым в период первого счета.
+"Number of issues created in each 3-hour slot of the day, per day. Shows when support load peaks.",Количество обращений по трехчасовым интервалам каждый день для определения пиковых нагрузок поддержки.
+"Number of issues opened per period (weekly to yearly) by customer, assignee, issue type or priority. A trend view of issue volume.","Динамика новых обращений по периодам от недели до года по клиенту, исполнителю, типу или приоритету."
+"Number of work orders per period by status: not started, pending, overdue, completed, stopped and closed. A trend view, not a list of work orders.",Динамика количества производственных заказов по периодам и статусам от ожидания запуска до завершения и закрытия.
+"Number or amount of opportunities in each sales stage, split by owner, source or opportunity type. A snapshot by stage, not a trend over time.","Количество или сумма возможностей на каждом этапе продажи по ответственному, источнику или типу возможности."
+"Number or amount of opportunities per month or quarter, by assigned owner or sales stage. Shows how the pipeline moves over time.",Динамика количества или суммы возможностей продажи по месяцам или кварталам в разрезе ответственных или этапов продажи.
+"Open sales orders, material requests or work orders with qty still to make, and whether their raw materials are in stock: required and allotted qty, and expected arrivals from POs.","Открытые заказы клиентов, заявки на материалы и производственные заказы с остатком до выпуска, потребностью в сырье, резервами и ожидаемыми поставками."
+"Opening balance, debit, credit and closing balance of every account for a period, as an account tree. Checks that the books balance.","Дерево счетов с начальным и конечным сальдо, дебетом и кредитом за период для проверки баланса."
+"Opening balance, debit, credit and closing balance per customer, supplier or other party for a period.","Начальное и конечное сальдо, дебет и кредит за период по клиентам, поставщикам или другим контрагентам."
+"Opening, in, out and balance qty and value of each batch per item and warehouse for a period, with currently reserved batch qty.","Количество и стоимость начальных остатков, поступлений, выбытия и конечных остатков партий по товарам и складам с текущими резервами."
+"Operations of active BOMs with workstation and time per operation in minutes, plus how many other BOMs use each BOM as a sub-assembly.","Операции действующих спецификаций с рабочим местом, продолжительностью в минутах и количеством других спецификаций, где изделие является подузлом."
+"Opportunities marked lost in a period with party, opportunity type, sales stage, territory and lost reasons.","Потерянные за период возможности продажи с контрагентом, типом, этапом продажи, территорией и причинами потери."
+"Outstanding payables totalled per supplier, split into ageing buckets with advances and paid amounts. Use Accounts Payable for invoice-level detail.",Кредиторская задолженность по поставщикам и сроками с авансами и платежами. Подробности счетов есть в отчете о кредиторской задолженности.
+"Outstanding receivables totalled per customer, split into ageing buckets with advances and paid amounts. Use Accounts Receivable for invoice-level detail.",Дебеторская задолженность по клиентам и срокам с авансами и платежами. Подробности счетов есть в отчете о дебеторской задолженности.
+"Payment Ledger entries for receivable and payable accounts: each invoice, payment and allocation against its voucher, by party.","Счета, платежи и их распределение по документам и контрагентам в реестре платежей по дебиторской и кредиторской задолженности."
+"Payment terms of open sales orders with due date, amount, amount paid through linked invoices, and status: Overdue, Unpaid, Partly Paid or Completed.","Условия оплаты открытых заказов клиентов с сроком, суммой, оплатой по связанным счетам и статусом выполнения."
+"Payments matched to invoices, aged by the days between invoice date and payment date, with the delay past the due date.",Платежи по счетам со сроком от выставления до оплаты и количеством дней просрочки.
+"Payments, journal entries and paid invoices posted to a bank account in a period, with their cheque or reference number and clearance date.","Платежи, журнальные проведения и оплаченные счета по банковскому счету за период с номером чека или ссылкой и датой подтверждения."
+"Per territory, total value of opportunities and of the quotations, sales orders and invoices made from them. Follows the opportunity-to-invoice chain.","Общая сумма возможностей продажи по территориям и суммы созданных на их основе предложений, заказов и счетов."
+"Per-customer movement for a period: opening balance, invoiced, paid, credit notes, other adjustments and closing balance. Not aged; use Accounts Receivable for that.","Движение средств по клиентам за период с начальным и конечным сальдо, счетами, оплатами, кредитными нотами и другими корректировками."
+"Per-supplier movement for a period: opening balance, invoiced, paid, debit notes, other adjustments and closing balance. Not aged; use Accounts Payable for that.","Движение средств по поставщикам за период с начальным и конечным сальдо, счетами, оплатами, дебет-нотами и другими корректировками."
+"Planned maintenance visits from submitted Maintenance Schedules: date, item, serial no, sales person, customer and sales order.","Визиты по утвержденным графикам обслуживания с датой, товаром, серийным номером, продавцом, клиентом и заказом."
+"Point of sale invoices with POS profile, cashier, customer, payment method and paid amount, optionally grouped by profile, cashier, method or customer.","POS чеки с профилем, кассиром, клиентом, способом оплаты и уплаченной суммой с возможностью группировки."
+"Profit and loss split into gross profit, from income and expense accounts marked to include in gross, and net profit, per period.","Валовая и чистая прибыль по периодам с учетом счетов доходов и расходов, обозначенных для расчета валовой прибыли."
+"Progress of one Production Plan: each planned finished good and sub-assembly with its work orders or subcontract purchase orders, and planned, produced and pending qty.","Выполнение производственного плана по продукции и подузлам с производственными и субподрядными заказами, планом, выпуском и остатком."
+"Projects with status, % complete, start and end dates, and counts of total, completed and overdue tasks, plus average completion across projects.","Проекты со статусом, процентом выполнения, датами, количеством всех, завершенных и просроченных задач и средним процентом выполнения."
+"Purchase invoice items billed by suppliers but not yet fully received, with invoiced, received and returned quantities.","Товары по счетам поставщиков, полученные не полностью, с количеством по счету, полученным и возвращенным количеством."
+"Purchase invoice lines, one row per item, with quantity, rate, amount, expense account and item-level taxes.","Позиции счетов поставщиков с количеством, ценой, суммой, счетом расходов и налогами за каждый товар."
+"Purchase invoice quantity and amount by item, item group, supplier, supplier group or project, compared across months, quarters or years.","Сравнение объемов и сумм счетов поставщиков по месяцам, кварталам или годам по товарам, поставщикам, группам или проектам."
+"Purchase invoices, one row per invoice, with net total, a column per expense account and tax, grand total and outstanding amount.","Счета поставщиков с суммами без налогов, колонками по счетам расходов и налогам, итогом и задолженностью."
+"Purchase material request items not fully received, with ordered and received quantities and the quantity still to order and to receive.",Не полностью полученные товары по заявкам на закупку с заказанным и полученным количеством и остатком до заказа и получения.
+"Purchase order items with ordered, received and billed quantities and amounts, and what is still to receive or bill. Tracks order fulfilment, not purchase volume.","Выполнение заказов поставщикам по позициям с количеством и суммами по заказу, поступлениями и счетами и остатком до получения и оплаты."
+"Purchase order quantity and amount per month, quarter, half-year or year of a fiscal year, by item, supplier, group or project. Fixed fiscal-year layout, unlike Purchase Analytics.","Количество и сумма заказов поставщикам по месяцам, кварталам, полугодиям или годом в разрезе товаров, поставщиков, групп или проектов."
+"Purchase receipt items received from suppliers but not yet fully invoiced, with billed, returned and pending amounts.","Товары, полученные от поставщиков без полного выставления счетов, с суммами по счетам, возвратами и остатком."
+"Purchase value or quantity per week, month, quarter or year by supplier, supplier group, item or item group. Based on purchase orders, receipts or invoices.","Динамика стоимости или объема закупок по поставщикам, товарам и группам от недели до года по заказам, поступлениям или счетам."
+"Qty and value of each item consumed by stock issues and manufacturing and delivered to customers in a period, with the suppliers it was bought from.","Количество и стоимость товаров, выданных со склада, использованных в производстве и доставленных клиентам за период, с указанием поставщиков."
+"Quality actions raised from quality reviews, with corrective or preventive type, date and status.",Корректирующие и превентивные действия по результатам проверок качества с датой и статусом.
+"Quantity and value of each item in each warehouse for a period, with opening, in, out and closing balances, valuation rate and reserved stock.","Количество и стоимость товаров по складам за период, начальные и конечные остатки, поступления, выбытия, учетная цена и резерв."
+"Quoted quantity and amount per month, quarter, half-year or year of a fiscal year, by item, customer, territory, group or project. Fixed fiscal-year layout, unlike Sales Analytics.","Количество и сумма коммерческих предложений по периодам финансового года, товарами, клиентами, территориями, группами или проектами."
+"Raw materials issued to work orders by stock entry: item, qty, value, source and target warehouse, and projected qty left in the source warehouse. Returns show as negative.","Сырье, выданное на производственные заказы, с количеством, стоимостью, складами и прогнозируемым остатком на складе отправки. Возврат отрицательный."
+"Raw materials per work order: required, transferred and consumed qty, and qty consumed beyond the requirement. Can show only work orders with excess consumption.","Потребность, передача, фактическое и избыточное потребление сырья по производственным заказам с фильтром по перерасходу."
+"Raw materials still to send to a supplier for open subcontracting orders, with required, transferred, returned and pending quantity.","Сырье до отправки поставщику по открытым заказам субподряда с потребностью, переданным и возвращенным количеством и остатком."
+Receivable and payable vouchers whose outstanding amount differs between the General Ledger and the Payment Ledger. A data consistency check.,Документы дебиторской и кредиторской задолженности с различиями между главной книгой и реестром платежей.
+"Received qty and amount from Purchase Receipts per month, quarter, half-year or year of a fiscal year, by item, supplier, project or other basis.","Количество и сумма поступлений по периодам финансового года в разрезе товаров, поставщиков, проектов и других признаков."
+Reconciles a bank account's balance in the books with the bank statement balance by listing entries not yet cleared by the bank as on a date.,"Зверка остатка на банковском счете по учету и выписке с перечнем операций, еще не подтвержденных банком на дату отчета."
+"Replays the stock ledger to recompute expected qty, valuation rate and value per entry and shows differences, fixable by repost or Adjustment Entry.","Проверка складского реестра через перерасчет количества, учетной цены и стоимости каждой записи с возможностью повторного проведения или корректировки."
+"Required vs actually consumed raw material qty per work order, with required scaled to the qty produced. Use it to spot over or under consumption against the BOM.",Плановая и фактическая расход сырья по производственным заказам с перерасчетом нормы по спецификации на фактический выпуск.
+"Sales Orders whose last delivery (Delivery Note or Sales Invoice) came after the order's delivery date, with days of delay. Order level, unlike Delayed Item Report.",Заказы клиентов с задержкой последней доставки по накладной или счету с количеством дней задержки.
+"Sales invoice lines, one row per item, with quantity, rate, amount, income account and item-level taxes.","Позиции счетов продажи с количеством, ценой, суммой, счетом доходов и налогами по товару."
+"Sales invoice quantity and amount by item, item group, customer, customer group, territory or project, compared across months, quarters or years.","Сравнение объемов и сумм счетов продаж по месяцам, кварталам или годам по товарам, клиентам, группам, территориям или проектам."
+"Sales invoices, one row per invoice, with net total, a column per income account and tax, grand total and outstanding amount.","Счета продажи с суммами без налогов, колонками по счетам доходов и налогам, итогом и задолженностью."
+"Sales order items (and bundle components) not yet delivered or covered by a material request, with the quantity still to request.","Неотгруженные позиции заказов и компоненты комплектов, которые еще не покрывают заявки на материалы, с остатком до заказа."
+"Sales order items with ordered, delivered and billed quantities and amounts, what is pending, and delivery delay. Tracks order fulfilment, not sales volume.","Выполнение заказов клиентов по позициям с количеством и суммами по заказу, отгрузками и счетами, остатками и задержками доставки."
+"Sales order quantity and amount per month, quarter, half-year or year of a fiscal year, by item, customer, territory, group or project. Fixed fiscal-year layout, unlike Sales Analytics.","Количество и сумма заказов клиентов по периодам финансового года в разрезе товаров, клиентов, территорий, групп или проектов."
+"Sales orders, delivery notes or invoices per sales person, one row per document, with contribution %, commission rate, contribution amount and incentives.","Заказы, накладные или счета по продавцам с процентом и суммой взноса, ставкой комиссии и вознаграждениями по документу."
+"Sales orders, delivery notes or invoices that have a sales partner, one row per document, with net amount, commission rate and total commission.","Заказы, накладные или счета с партнером по продаже с суммой без налогов, ставкой и общей комиссией по документу."
+"Sales value or quantity per week, month, quarter or year by customer, item, territory, group, order type or project. Based on quotations, orders, delivery notes, invoices or payments.","Динамика стоимости или объема продаж по клиентам, товарам, территориям, группам, типам заказов или проектам по данным от предложений к оплате."
+"Selling amount, buying cost and gross profit with margin on sales invoices, viewable by invoice, item, customer, territory, sales person and other groupings.","Сумма продаж, себестоимость, валовая прибыль и маржа по счетам продажи с группировкой по товарам, клиентам, территориям или продавцам."
+"Selling rate one customer gets for each sales item from their price list (or the default one), with total stock on hand.",Цены продажи товаров для клиента по его прайс-листу или основному прайс-листу с общим остатком.
+"Share transfers (issue, purchase, transfer) of each shareholder up to a date, with number of shares, rate and amount.","Операции с акциями каждого акционера до указанной даты, в том числе выпуск, покупка и передача с количеством, ценой и суммой."
+"Shares held by each shareholder on a date, by share type, with number of shares, average rate and amount.","Акции каждого акционера на дату по типам с количеством, средней ценой и суммой."
+"South Africa only: sales and purchase invoices with net, tax and gross amounts, grouped by VAT rate, for a VAT audit.","Для ЮАР. Счета продажи и закупки по ставкам НДС с суммами без налога, налогами и общими суммами для проверки НДС."
+"Started work orders not yet fully produced: at least one stock entry made, not stopped or closed. Shows item, qty to produce and produced qty.","Начатые и незавершенные производственные заказы со складскими операциями, товаром, планом и фактическим выпуском."
+"Stock Reservation Entries with reserved, delivered, transferred, consumed and available qty against their Sales Order, Work Order or other voucher.","Резервы запасов по заказам клиентов, производственным заказам или другим документам с резервом, отгрузкой, перемещением, расходом и доступным количеством."
+"Stock check for one BOM: each component's qty per unit and available stock, and the most finished goods that stock can make. Given a qty to make, adds shortfall and last purchase rate.","Потребность в компонентах по спецификации, наличие и максимально возможный выпуск. Для заданного объема показана дефицит и последняя закупочная цена."
+"Stock cost per project: value of items purchased, issued through stock entries and delivered, next to project value and dates.","Стоимость закупленных, выданных со склада и отгруженных товаров по проектам вместе с стоимостью и датами проектов."
+"Stock ledger entries of serialized items for a period, with the serial nos moved in or out and the serial nos still in stock after each entry.","Записи складского реестра за период с серийными номерами, которые поступили, выбыли или остались после каждой операции."
+"Stock qty of each serialized item in a warehouse against its count of active serial nos, with the difference and a serial no status sync.",Сравнение остатков серийных товаров с количеством активных серийных номеров по составу с возможностью синхронизации статусов.
+"Subcontracting Inward Orders with each finished good's ordered, produced, delivered and returned qty, and each customer-provided raw material's required, received, consumed and returned qty.","Заказ клиентов на субподряд с движением готовой продукции и потребностью, поступлением, расходом и возвратом давальческого сырья."
+"Subcontracting orders with finished goods ordered and received, and raw materials required, supplied, consumed and returned.","Заказ субподряда с заказанной и полученной продукцией и потребностью, передачей, расходом и возвратом сырья."
+Submitted Landed Cost Vouchers with the landed cost allocated to each purchase receipt or invoice and the vendor invoices that carry the charges.,Проведены документы распределения дополнительных затрат по поступлениям или счетам и связанные с ними счета поставщиков.
+"Submitted quality inspections in a period with item, inspection type, reference document, inspector and accepted or rejected status, plus an accepted vs rejected chart.","Проведены проверки качества за период с товаром, типом проверки, документом, инспектором, результатом и диаграммой принятых и отклоненных проверок."
+"Submitted timesheet time logs in a date range: employee, from and to time, hours, activity type, task and project. One row per log, no billing figures.","Записи проведенных табелей за период с работником, началом, завершением, часами, видом работы, заданием и проектом без сумм к оплате."
+"Submitted work orders not started yet: no stock entry made against them and not completed, stopped or closed. Shows item, qty to produce and company.","Проведены производственные заказы без складских операций, которые еще не начаты, с товаром, плановым количеством и компанией."
+"Suggested reorder level for each stock item, from its average daily consumption and deliveries in a period, lead time days and safety stock.","Рекомендуемый порог пополнения товара на основе среднедневной затраты и отгрузок, срока поставки и страхового запаса."
+"Supplier quotation prices for the same items side by side, by item or supplier, with price per stock unit, lead time and validity. Flags the cheapest quote.","Сравнение цен поставщиков на одинаковые товары по складской единице со сроком поставки, действительностью и отметкой самого дешевого предложения."
+"Tasks with expected and actual end dates and delay in days, most delayed first, plus an on track vs delayed chart.",Задания по продолжительности задержки с плановой и фактической датами завершения и диаграммой своевременных и просроченных задач.
+"Tax withheld (TDS or TCS) totalled per party and withholding category for a period, with total taxable amount and tax amount.",Удержанные налоги TDS или TCS по контрагентам и категориям за период с общей базой и суммой налога.
+"Time and operating cost spent on corrective (rework) job cards, by job card, work order, operation and workstation. Can be traced to a serial or batch number.","Время и затраты на исправление брака по рабочим картам, заказам, операциям и рабочим местам с отслеживанием по серийному номеру или партии."
+"Total debit and credit per account per posting date, from the General Ledger, without opening or closing balances.",Суммарный дебет и кредит счетов по датам проведения в главной книге без начального и конечного сальдо.
+"Total stock value of each warehouse as a warehouse tree, with group warehouses summing their children. Value only, no items or qty.",Дерево складов с общей стоимостью запасов каждого склада и итогами по группам без детализации по товарам и количеству.
+"Traces serial nos or batches backward to the raw material batches and receipts they came from, or forward to the products and deliveries they went into.",Отслеживание серийных номеров или партий до исходного сырья и поступлений или до готовой продукции и отгрузок.
+"Transaction history of an item's serial nos up to a date, with voucher, warehouse, status, rate and the supplier or customer involved.","История операций с серийными номерами товара до указанной даты с документом, составом, статусом, ценой и контрагентом."
+"Trial Balance combined across companies of a group, converted to one reporting currency with a foreign currency translation reserve.",Сведена оборотно-сальдовая известность компаний группы в единой валюте отчетности с резервом курсовых различий.
+"UAE only: amount and VAT for each box of the VAT 201 return, including standard rated supplies by emirate, zero rated, exempt, reverse charge and tourist refunds.","Для ОАЭ. Суммы и НДС по полям декларации VAT 201, в частности по эмиратам, льготам, нулевой ставке, обратным начислением и возвратам туристам."
+"US only: total payments to each supplier marked for IRS 1099 in a fiscal year, with supplier group and tax ID, for 1099 filing.","Для США. Выплаты за финансовый год поставщикам с обозначением IRS 1099, их группы и налоговые номера для формы 1099."
+"Unpaid purchase invoices and other payables, one row per invoice or payment term, grouped into ageing buckets. Use Accounts Payable Summary for one row per supplier.",Неоплаченные счета поставщиков и другая кредиторская задолженность по срокам с отдельной строкой для каждого счета или условия оплаты.
+"Unpaid sales invoices and other receivables, one row per invoice or payment term, grouped into ageing buckets. Use Accounts Receivable Summary for one row per customer.",Неоплаченные счета продажи и другая дебиторская задолженность по срокам с отдельной строкой для каждого счета или условия оплаты.
+"Variants of item templates with their attribute values, average buying and selling price list rates, current stock, qty in production and open Sales Order qty.","Варианты товаров с значениями атрибутов, средними ценами закупки и продажи, остатком, количеством в производстве и открытыми заказами клиентов."
+"Views, likes, dislikes and comments of YouTube videos saved as Video records, by publish date. Needs YouTube tracking on in Video Settings.","Просмотры, предпочтения, отрицательные оценки и комментарии сохраненных видео YouTube по дате публикации."
+Vouchers that still have active General or Payment Ledger rows although the voucher is cancelled or no longer exists. A data consistency check.,"Отменены или отсутствуют документы, за которыми остались активные записи в главной книге или реестре платежей."
+Vouchers whose General Ledger debit and credit totals do not match. A data consistency check.,Документы с различиями между суммами дебета и кредита в главной книге.
+"Vouchers whose stock ledger value change differs from the amount booked to stock accounts in the general ledger, with the difference and repost actions.",Различия между изменением стоимости запасов в складском реестре и суммами на складских счетах главной книги с возможностью повторного проведения.
+"Where an item is used: as BOM component, output or secondary item, in Product Bundles, subcontracting BOMs, as a variant and as an alternative item.","Использование товара в спецификациях как компонента, продукции или побочного товара, в комплектах, субподряде, вариантах и заменах."
+"Whether open work orders can be built from current stock: per raw material, the finished good qty that available stock can build, and whether the full order qty is buildable.",Возможность выполнить открытые производственные заказы из имеющегося сырья и максимальный выпуск по каждому материалу.
+"With perpetual inventory, finds stock ledger entries whose balance stock value is not the previous value plus the value change, from when the stock account went out of sync.","При постоянном учете запасов находит записи, где стоимость остатка не равна предыдущей стоимости с учетом изменения, от момента расхождения со складским счетом."
+"Work orders that had process loss: qty to manufacture, manufactured qty, process loss qty and its value, with finished goods and raw material values.","Производственные заказы с технологическими потерями, планом и выпуском, количеством и стоимостью потерь, готовой продукции и сырья."
+"Work orders with qty to produce, produced and pending qty, planned and actual start and end dates, age and lead time, plus charts by status, age or qty.","Производственные заказы с плановым и фактическим выпуском, остатком, датами, продолжительностью и диаграммами по статусу, возрасту или количеству."
+"Work orders with status Completed, with item, qty to produce and produced qty. A plain list; Work Order Summary adds dates, age and pending qty.","Завершенные производственные заказы с товаром, плановым и фактически произведенным количеством."
+"An icon named {0} already ships with the desk, and it takes precedence.",Встроенный значок с именем {0} уже есть на рабочем столе и имеет приоритет.
+Content must be a single <svg> element,Содержимое должно состоять из одного элемента <svg>
+Custom Icon,Собственный значок
+Icon Name,Название значка
+"Icon Name can only contain letters, numbers, hyphens and underscores","Название значка может содержать только буквы, цифры, дефисы и знаки подчёркивания"
+SVG,SVG
+"A kind of sidebar item. Code-owned: an app ships each row as a file beside the code that draws and permits it, so a site cannot create one.",Тип элемента боковой панели. Приложение поставляет каждую запись вместе с кодом отображения и проверки доступа. Создать такую запись на сайте нельзя.
+Addable,Можно добавлять
+Always Visible,Всегда виден
+"Copied onto an item's blank Link DocType. Blank for kinds whose items choose their own, and for kinds that open nothing.",Заполняет пустое поле типа связанного документа. Оставьте пустым для элементов с собственным выбором типа и без перехода.
+Derived From Children,Определяется дочерними элементами
+Permission Rule,Правило доступа
+Permitted Page,Доступная страница
+Readable DocType,Тип документа с доступом на чтение
+Sidebar Item Type,Тип элемента боковой панели
+"The module this row is exported to and imported from. Its app decides which sidebars may add the type: Frappe's types go everywhere, another app's only to that app's sidebars.","Модуль экспорта и импорта строки. Типы Frappe доступны для всех боковых панелей, типы других приложений — только для их панелей."
+"What an item of this kind is, such as DocType, Report or View. Stored on `Sidebar Item.item_type`.","Вид элемента, например тип документа, отчёт или представление. Хранится в `Sidebar Item.item_type`."
+Whether a site or a user may add an item of this kind to a sidebar.,Может ли сайт или пользователь добавить такой элемент на боковую панель.
+Which rule decides whether a user sees an item of this kind. Custom hands every item of the kind to the type's own `can_see`.,Правило видимости элемента для пользователя. Собственное правило передаёт каждый элемент функции `can_see` соответствующего типа.
+{0} is reserved. Pick another name.,Имя {0} зарезервировано. Выберите другое.
+Sidebar Allowed Item Type,Разрешённый тип элемента боковой панели
+MCP Access Role,Роль доступа к MCP
+{0} billed of {1} · {2},Выставлено счетов на {0} из {1} · {2}
+Standard Valuation Rate,Нормативная учётная цена
+Standard Valuation Rate must be greater than zero.,Нормативная учётная цена должна быть больше нуля.
+BOM,Спецификация
+Mandatory Missing,Не заполнены обязательные поля

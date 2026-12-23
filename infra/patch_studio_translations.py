@@ -65,8 +65,8 @@ studio.config.globalProperties.$studioTranslate = (message: string, args: unknow
 		args[index] == null ? match : String(args[index]),
 	)
 }""")
-socket = studio / "socket.js"
-replace(socket, 'import { socketio_port } from "../../../../../sites/common_site_config.json"\n', "")
+socket = studio / "runtime/socket.js"
+replace(socket, 'import { socketio_port } from "../../../../../../sites/common_site_config.json"\n', "")
 replace(socket, 'let { protocol, hostname, port } = window.location\n'
         '\tlet host = port ? `${hostname}:${socketio_port}` : hostname\n'
         '\tlet url = `${protocol}//${host}/${window.site_name}`',
@@ -86,8 +86,10 @@ replace(
                        ', [app?.app_title || $studioTranslate("This app")]') + " }}",
 )
 
-for name in ("Home", "NotFound", "NotPermitted", "NotEditable", "ErrorPage", "StudioPage"):
+for name in ("Home", "NotPermitted", "NotEditable", "StudioPage"):
     localize_template(studio / f"pages/{name}.vue")
+for name in ("NotFound", "ErrorPage"):
+    localize_template(studio / f"runtime/pages/{name}.vue")
 for name in ("AppDialog", "AppExportSettings", "StudioToolbar", "PublishButton", "PageOptions",
              "PageMetaFields", "PagesPanel", "StudioLeftPanel", "StudioRightPanel"):
     localize_template(studio / f"components/{name}.vue")
@@ -96,7 +98,7 @@ for name in ("AppDialog", "AppExportSettings", "StudioToolbar", "PublishButton",
 for file, expression in (
     ("components/AppDialog.vue", "isEditing ? 'Edit App' : 'New App'"),
     ("components/AppDialog.vue", "isEditing ? 'Update' : 'Create'"),
-    ("pages/ErrorPage.vue", "showError ? 'Hide Error' : 'Show Error'"),
+    ("runtime/pages/ErrorPage.vue", "showError ? 'Hide Error' : 'Show Error'"),
     ("components/StudioToolbar.vue",
      "store.activeApp?.is_standard ? 'App Export is enabled' : 'App Export Settings'"),
 ):
@@ -114,7 +116,7 @@ replace(left_panel, "{{ activeTab }}", "{{ $studioTranslate(activeTab) }}")
 replace(studio / "components/StudioRightPanel.vue", "{{ tab }}", "{{ $studioTranslate(tab) }}")
 
 for file, target, replacement in (
-    ("pages/ErrorPage.vue", ':label="showError', ':icon="showError ? \'lucide-eye-off\' : \'lucide-eye\'" :label="showError'),
+    ("runtime/pages/ErrorPage.vue", ':label="showError', ':icon="showError ? \'lucide-eye-off\' : \'lucide-eye\'" :label="showError'),
     ("pages/NotEditable.vue", '<Button variant="outline"', '<Button variant="outline" icon-left="lucide-arrow-left"'),
     ("pages/NotEditable.vue", '<Button v-if="app?.route"', '<Button v-if="app?.route" icon-left="lucide-arrow-up-right"'),
     ("components/AppDialog.vue", ':label="isEditing', ':icon-left="isEditing ? \'lucide-check\' : \'lucide-plus\'" :label="isEditing'),

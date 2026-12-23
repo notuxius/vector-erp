@@ -49,20 +49,22 @@ def apply():
         frappe.clear_cache(user=name)
 
 
-@frappe.whitelist()
-def site_layer(module: str):
+@frappe.whitelist(methods=["GET"])
+def sidebar_layer(layer: str = "user", sidebar: str | None = None, module: str | None = None):
     """Keep shared labels in their original language when a manager saves a reorder."""
-    from frappe.desk.doctype.custom_sidebar.custom_sidebar import get_customization, get_site_sidebar_layer
+    from frappe.desk.doctype.custom_sidebar.custom_sidebar import SidebarAddress, get_sidebar_layer
     from frappe.desk.doctype.sidebar.sidebar import item_key
 
-    rows = get_site_sidebar_layer(module)  # Enforces Workspace Manager.
-    site = get_customization(module, None)
+    state = get_sidebar_layer(layer, sidebar, module)  # Enforces the sidebar's editor roles.
+    if layer != "site":
+        return state
+    site = SidebarAddress.of(sidebar, module).layer(None)
     if site:
         labels = {item_key(row): row.label for row in site.sidebar_items if row.added}
-        for row in rows:
+        for row in state["items"]:
             if row["key"] in labels:
                 row["source_label"] = labels[row["key"]]
-    return rows
+    return state
 
 
 def install_daily_sidebars():

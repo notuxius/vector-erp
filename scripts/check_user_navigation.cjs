@@ -1,20 +1,16 @@
 // Profile fixtures stay in this browser; no User records or preferences are saved.
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
 (async () => {
-    const env = Object.fromEntries(fs.readFileSync(path.join(root, '.env'), 'utf8')
-        .split(/\r?\n/).filter(l => l && !l.startsWith('#')).map(l => {
-            const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1)];
-        }));
+    const { httpPort, adminLogin } = require('./local_demo.cjs');
     const browser = await chromium.launch({ headless: true });
     try {
         const context = await browser.newContext({ viewport: { width: 1920, height: 900 } });
-        const base = `http://localhost:${env.HTTP_PORT || 8080}`;
+        const base = `http://localhost:${httpPort}`;
         assert.equal((await context.request.post(base + '/api/method/login', {
-            form: { usr: 'Administrator', pwd: env.ADMIN_PASSWORD },
+            form: adminLogin,
         })).status(), 200);
         if (process.env.VECTOR_TEST_LOCAL_ASSETS) {
             for (const asset of ['js/styled_tooltips.js', 'js/user_navigation.js', 'js/navigation_position.js',

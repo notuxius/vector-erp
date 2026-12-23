@@ -23,7 +23,7 @@ def main():
                if line and not line.startswith("#"))
     base = f"http://localhost:{int(env.get('HTTP_PORT', '8080'))}"
     session = build_opener(ProxyHandler({}), HTTPCookieProcessor(http.cookiejar.CookieJar()))
-    session.open(base + "/api/method/login", data=urlencode({"usr": "Administrator", "pwd": env["ADMIN_PASSWORD"]}).encode(), timeout=20).close()
+    session.open(base + "/api/method/login", data=urlencode({"usr": env.get("ADMIN_LOGIN_EMAIL") or "Administrator", "pwd": env["ADMIN_PASSWORD"]}).encode(), timeout=20).close()
     csrf = None
     try:
         with session.open(base + "/desk/knowledge-base", timeout=30) as response:

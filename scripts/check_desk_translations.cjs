@@ -1,10 +1,8 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { resolve } = require("node:path");
 const { chromium } = require("playwright");
 
-const env = readFileSync(resolve(__dirname, "../.env"), "utf8");
-const base = `http://localhost:${env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8080}`;
+const { httpPort, adminLogin } = require("./local_demo.cjs");
+const base = `http://localhost:${httpPort}`;
 const overview = `${base}/desk/operations-overview`;
 const method = "/api/method/warehouse_core.desk_translations.ukrainian";
 const isCatalog = url => url.pathname === method;
@@ -28,7 +26,7 @@ const isCatalog = url => url.pathname === method;
     let override;
     try {
         const login = await context.request.post(`${base}/api/method/login`, {
-            form: { usr: "Administrator", pwd: env.match(/^ADMIN_PASSWORD=(.*)$/m)[1].trim() },
+            form: adminLogin,
         });
         assert.equal(login.status(), 200);
         const fetched = page.waitForResponse(response => response.url().includes(method));

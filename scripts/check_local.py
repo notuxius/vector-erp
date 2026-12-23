@@ -6,6 +6,7 @@ import json
 import os
 import re
 from pathlib import Path
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -13,6 +14,7 @@ import urllib.request
 def check_realtime(opener, base):
     """Exercise Socket.IO authentication through the actual reverse proxy."""
     port = urllib.parse.urlsplit(base).port
+    other_port = 8081 if port != 8081 else 8082
     endpoint = base + "/socket.io/?EIO=4&transport=polling"
     for host, origin, fetch_site, accepted in [
         (f"127.0.0.1:{port}", f"http://127.0.0.1:{port}", None, True),
@@ -21,6 +23,8 @@ def check_realtime(opener, base):
         (f"localhost:{port}", None, "cross-site", False),
         (f"localhost:{port}", None, None, False),
         (f"localhost:{port}", "http://untrusted.example.test", "same-origin", False),
+        (f"localhost:{port}", f"https://localhost:{port}", "same-origin", False),
+        (f"localhost:{port}", f"http://localhost:{other_port}", "same-origin", False),
     ]:
         headers = {"Host": host, "Content-Type": "text/plain;charset=UTF-8"}
         if origin:
@@ -32,6 +36,15 @@ def check_realtime(opener, base):
             with opener.open(urllib.request.Request(url, data=data, headers=headers), timeout=15) as response:
                 return response.read().decode()
 
+        # The proxy rejects an explicit mismatched origin before Engine.IO.
+        # Missing Origin still reaches the Socket.IO authentication middleware.
+        if origin and not accepted:
+            try:
+                request(endpoint)
+            except urllib.error.HTTPError as error:
+                assert error.code == 403, f"Unexpected realtime status for {origin}: {error.code}"
+                continue
+            raise AssertionError(f"Proxy accepted an invalid realtime origin: {origin}")
         handshake = request(endpoint)
         assert handshake.startswith("0"), "Missing Engine.IO handshake"
         session_url = endpoint + "&sid=" + urllib.parse.quote(json.loads(handshake[1:])["sid"])
@@ -126,9 +139,19 @@ def main():
     with opener.open(base + "/assets/warehouse_core/js/user_navigation.js", timeout=30) as response:
         assert response.status == 200 and "vectorUserLabel" in response.read().decode(), \
             "User navigation asset is unavailable from the frontend"
-    data = urllib.parse.urlencode(
-        {"usr": "Administrator", "pwd": values["ADMIN_PASSWORD"]}
-    ).encode()
+
+    def credentials(login):
+        return urllib.parse.urlencode({"usr": login, "pwd": values["ADMIN_PASSWORD"]}).encode()
+
+    email = values.get("ADMIN_LOGIN_EMAIL", "").strip()
+    if email:
+        try:
+            public.open(base + "/api/method/login", data=credentials("Administrator"), timeout=30).close()
+        except urllib.error.HTTPError as error:
+            assert error.code == 401, "Expected an authentication failure for the old login"
+        else:
+            raise AssertionError("The old Administrator login is still accepted")
+    data = credentials(email or "Administrator")
     with opener.open(base + "/api/method/login", data=data, timeout=30) as response:
         result = json.load(response)
         assert result.get("message") == "Logged In", "Administrator login failed"

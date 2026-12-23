@@ -3,10 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const {chromium} = require("playwright");
-const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, "../.env"), "utf8")
-    .split(/\r?\n/).filter(line => line.includes("=")).map(line => {
-        const i = line.indexOf("="); return [line.slice(0, i), line.slice(i + 1)];
-    }));
+const { httpPort, adminLogin } = require("./local_demo.cjs");
 const api = "warehouse_core.warehouse_core.doctype.vectoria_feedback.vectoria_feedback.";
 
 async function checkAttachmentPicker(page) {
@@ -119,10 +116,10 @@ async function checkPagination(page) {
 (async () => {
     const browser = await chromium.launch();
     try {
-        const page = await browser.newPage({baseURL: "http://localhost:" + (env.HTTP_PORT || 8080)});
+        const page = await browser.newPage({baseURL: "http://localhost:" + httpPort});
         page.setDefaultTimeout(20000);
         assert.equal((await page.request.post("/api/method/login", {
-            form: {usr: "Administrator", pwd: env.ADMIN_PASSWORD},
+            form: adminLogin,
         })).status(), 200);
         await page.goto("/desk/support-tickets");
         await page.locator(".vector-support [data-status]").first().waitFor();

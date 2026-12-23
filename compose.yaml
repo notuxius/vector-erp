@@ -53,6 +53,7 @@ services:
       - flow-runtime:/home/frappe/frappe-bench/flow-server
     environment:
       GUNICORN_TIMEOUT: 240
+      ADMIN_LOGIN_EMAIL: ${ADMIN_LOGIN_EMAIL:-}
       DB_HOST: db
       DB_PORT: "3306"
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Run scripts/init_env.py first}
@@ -201,6 +202,7 @@ services:
       BACKEND: backend:8000
       FRAPPE_SITE_NAME_HEADER: frontend
       SOCKETIO: websocket:9000
+      TRUST_UPSTREAM_FORWARDED_PROTO: "${TRUST_UPSTREAM_FORWARDED_PROTO:-off}"
       UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
       UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
       UPSTREAM_REAL_IP_RECURSIVE: "off"
@@ -302,9 +304,8 @@ services:
       - node
       - /home/frappe/frappe-bench/apps/frappe/socketio.js
     environment:
-      # Authenticate over the Docker network; a browser's localhost is not the
-      # websocket container's loopback. Origin validation still uses real headers.
-      FRAPPE_REALTIME_BACKEND_URL: http://frontend:8080
+      # Socket.IO verifies the internal address before accepting connections.
+      BACKEND: backend:8000
       FRAPPE_REDIS_CACHE: redis://redis-cache:6379
       FRAPPE_REDIS_QUEUE: redis://redis-queue:6379
     volumes:

@@ -20,6 +20,12 @@ The laptop helper starts at Windows sign-in. Leave the laptop online through sta
 - Post-deployment checks cover image digests, services, workers, Flow, administrator login, the dashboard, version, reports, realtime origin checks, guest restrictions, public assets and HTTPS. No site credentials, private files, production database or application logs are sent to GitHub.
 - Check the private server status under `/var/lib/vector-releases/RUN-ATTEMPT/` and `/var/backups/vector-erp/VERSION/automation.log` for details. Before maintenance, failures leave the live site unchanged. During draining or image replacement the recovery handler attempts to restart the old services. After migration starts, a failure requires operator inspection of the database and backups before retrying. An automatic restore could overwrite new transactions. The workflow refuses to downgrade or blindly repeat a started switch.
 
+## Email sign-in and proxy checks
+
+Set `ADMIN_LOGIN_EMAIL` in the private server `.env` to an unused address. The private HTTP check must sign in with that setting when enabled and still check that the authenticated session belongs to `Administrator`. Leave the existing password unchanged. To restore the default login, clear the setting and recreate the backend. Test that signing in with the email works and the old login is rejected.
+
+For the Frappe 16.67 upgrade, install the matching `read-only.py` before the first deployment. The new frontend rejects mismatched origins with HTTP 403 at the handshake. Keep the frontend bound to loopback and set `TRUST_UPSTREAM_FORWARDED_PROTO=on` only behind the trusted HTTPS proxy. Check an authenticated Socket.IO connection on the public site after deployment.
+
 ## Installed components
 
 The Windows helper is installed with `ops/contabo/install-laptop.ps1 -Project "PATH_TO_CONFIGURED_DEMO"`. It uses the existing local release watcher, Git and the laptop's existing SSH host alias. Code is installed under the current user's local application data folder in `Vector ERP/Release`. Its Startup shortcut is **Vector ERP stage release**. Installing an update while the helper is running takes effect at the next sign-in.

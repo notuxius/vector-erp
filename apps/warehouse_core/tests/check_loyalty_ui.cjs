@@ -1,10 +1,8 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { resolve } = require("node:path");
 const { chromium } = require("playwright");
 
-const env = readFileSync(resolve(__dirname, "../../../.env"), "utf8");
-const base = "http://localhost:" + (env.match(/^HTTP_PORT=(.*)$/m)?.[1].trim() || 8080);
+const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const base = "http://localhost:" + httpPort;
 const code = "VC-" + "A".repeat(32);
 
 (async () => {
@@ -18,7 +16,7 @@ const code = "VC-" + "A".repeat(32);
         ]) {
             const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
             const response = await context.request.post(base + "/api/method/login", {
-                form: { usr: "Administrator", pwd: env.match(/^ADMIN_PASSWORD=(.*)$/m)[1].trim() },
+                form: adminLogin,
             });
             assert.equal(response.status(), 200);
             const page = await context.newPage();

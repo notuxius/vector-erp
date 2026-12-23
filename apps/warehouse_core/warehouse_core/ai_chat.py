@@ -11,7 +11,7 @@ import frappe
 from frappe.utils import cint
 
 from warehouse_core import chat_allowance
-from warehouse_core.telegram_access import USER as TELEGRAM_USER
+from warehouse_core.telegram_access import SERVICE_USERS
 from warehouse_core.ai import AIUnavailable, NoRedirect, generate_text
 from warehouse_core.assistant_routing import CLARIFY, exact_item, plan, specification_subject
 
@@ -119,10 +119,10 @@ def status():
 
 
 def quota_person(user):
-    if user != TELEGRAM_USER:
+    if user not in SERVICE_USERS:
         return user
     owner = frappe.conf.get("vector_telegram_quota_user")
-    if not owner or owner in ("Guest", TELEGRAM_USER) or not frappe.get_cached_value("User", owner, "enabled"):
+    if not owner or owner in ("Guest", *SERVICE_USERS) or not frappe.get_cached_value("User", owner, "enabled"):
         frappe.throw(frappe._("Не налаштовано зв’язок із лімітом власника."), frappe.PermissionError)
     return owner
 
