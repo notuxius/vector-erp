@@ -389,6 +389,7 @@ async function main() {
             await page.waitForFunction(() => frappe.msg_dialog?.display && window.cur_dialog === frappe.msg_dialog);
             await popup.locator(".btn-modal-close").click();
             await popup.waitFor({state: "hidden"});
+            await page.locator(".modal-backdrop").first().waitFor({state: "detached"});
         }
         await popup.getByText(/Не вдалося підтвердити надсилання/).waitFor();
         assert.ok(await inlineReport.isEnabled());
