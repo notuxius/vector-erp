@@ -18,7 +18,7 @@ const base = `http://localhost:${httpPort}`;
         const page = await context.newPage();
         page.setDefaultTimeout(30000);
         const errors = [];
-        page.on("pageerror", e => errors.push(e.message));
+        page.on("pageerror", e => errors.push(e.stack || e.message));
         const chartsApi = "**/api/method/warehouse_core.dashboard.get_overview_charts";
         let releaseCharts;
         const pausedCharts = new Promise(resolve => { releaseCharts = resolve; });
@@ -156,6 +156,32 @@ const base = `http://localhost:${httpPort}`;
         await page.goto(`${base}/desk/stock/operations-overview`);
         await page.locator(".vo-domains .vo-metric").first().waitFor();
         assert.equal(new URL(page.url()).pathname, "/desk/operations-overview");
+        // A native workspace can finish loading after Stock has taken over the shared page.
+        const desktop = "**/api/method/frappe.desk.desktop.get_desktop_page*";
+        let resumeBuying;
+        const pausedBuying = new Promise(resolve => { resumeBuying = resolve; });
+        await page.route(desktop, async route => {
+            await pausedBuying;
+            await route.continue();
+        }, {times: 1});
+        try {
+            await Promise.all([
+                page.waitForRequest(desktop),
+                page.locator('.vo-domain a[href="/desk/buying"]').click(),
+            ]);
+            await page.evaluate(() => { frappe.set_route("Workspaces", "Stock"); });
+            await page.locator(".vector-stock:visible").waitFor();
+        } finally {
+            resumeBuying();
+        }
+        await page.waitForFunction(() => frappe.workspace.pages.Buying);
+        await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
+        assert.equal(await page.evaluate(() => frappe.workspace.page.title), "Склад");
+        assert.deepEqual(errors, []);
+        await page.evaluate(() => { frappe.set_route("Workspaces", "Buying"); });
+        await page.waitForFunction(() => frappe.workspace.page.title === "Закупівлі" && frappe.workspace.$page.is(":visible"));
+        await page.locator("#desk-dock .vector-dashboard-link").click();
+        await page.locator(".vo-domains .vo-metric").first().waitFor();
         for (const workspace of ["selling", "accounting", "buying", "stock"]) {
             await page.locator(`.vo-domain a[href="/desk/${workspace}"]`).click();
             await page.waitForFunction(() => frappe.get_route()[0] === "Workspaces");

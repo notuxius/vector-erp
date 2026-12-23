@@ -144,8 +144,13 @@
         this.$page.toggle(!page);
         this.dailyLookup?.panel.prop("hidden", true);
         if (this.workspace_actions_button) $(this.workspace_actions_button).toggle(!page);
-        if (!page) return show.call(this);
-        this._page = null;
+        if (!page) {
+            // Frappe still reads _page when an earlier request finishes behind the lookup.
+            // Invalidate it only when returning to the editor, so its title is restored.
+            this.dailyLookup = null;
+            this._page = null;
+            return show.call(this);
+        }
         this.page.set_title(page.title);
         this.page.set_breadcrumbs([{label: page.title}]);
         page.lookup ||= makeLookup(this.body, page);
