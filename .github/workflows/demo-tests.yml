@@ -37,21 +37,22 @@ jobs:
               internal: true
           YAML
           docker compose build backend ai-gateway
-          # Setup queues a time zone update for Administrator. Run it only
-          # after the demo has committed its changes to the same user.
+          # The setup wizard queues updates to users. Keep workers stopped
+          # until all demo users and their permissions are committed.
           docker compose up -d --quiet-pull --scale queue-long=0 --scale queue-short=0 --scale scheduler=0
           docker compose wait create-site || { docker compose logs --tail 60 create-site; exit 1; }
           pwsh -File scripts/erp.ps1 demo
           docker compose exec -T backend bench --site frontend execute warehouse_core.production_demo.rehearse
           pwsh -File scripts/erp.ps1 demo-production
-          docker compose up -d --no-deps --wait queue-long queue-short scheduler
           curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
       - name: Provision a read-only test user on the temporary site
         run: |
           touch .env.ai-telegram
           python scripts/setup_telegram_erp.py
       - name: Enable all modules for the cross-module checks on the disposable site
-        run: docker compose exec -T backend bench --site frontend execute warehouse_core.verify_modules.enable_all
+        run: |
+          docker compose exec -T backend bench --site frontend execute warehouse_core.verify_modules.enable_all
+          docker compose up -d --no-deps --wait queue-long queue-short scheduler
       - name: Check the ERP site and business workflows
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
         run: |
