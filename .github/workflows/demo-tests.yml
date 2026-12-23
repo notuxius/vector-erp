@@ -23,6 +23,10 @@ jobs:
       - name: Start a disposable ERPNext demo with no external service credentials
         id: start
         run: |
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            export VECTOR_ERP_RELEASE="${GITHUB_REF_NAME#v}"
+            echo "VECTOR_ERP_RELEASE=$VECTOR_ERP_RELEASE" >> "$GITHUB_ENV"
+          fi
           python scripts/init_env.py
           echo "ADMIN_LOGIN_EMAIL=demo-admin@example.test" >> .env
           # Only the local web proxy exposes a loopback port to the runner.
@@ -37,14 +41,12 @@ jobs:
               internal: true
           YAML
           docker compose build backend ai-gateway
-          # Setup queues a time zone update for Administrator. Run it only
-          # after the demo has committed its changes to the same user.
+          # Keep queued user updates out of both demo seeding and account provisioning.
           docker compose up -d --quiet-pull --scale queue-long=0 --scale queue-short=0 --scale scheduler=0
           docker compose wait create-site || { docker compose logs --tail 60 create-site; exit 1; }
           pwsh -File scripts/erp.ps1 demo
           docker compose exec -T backend bench --site frontend execute warehouse_core.production_demo.rehearse
           pwsh -File scripts/erp.ps1 demo-production
-          docker compose up -d --no-deps --wait queue-long queue-short scheduler
           curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
       - name: Provision a read-only test user on the temporary site
         run: |
@@ -52,6 +54,8 @@ jobs:
           python scripts/setup_telegram_erp.py
       - name: Enable all modules for the cross-module checks on the disposable site
         run: docker compose exec -T backend bench --site frontend execute warehouse_core.verify_modules.enable_all
+      - name: Start workers after the demo users and their preferences have committed
+        run: docker compose up -d --no-deps --wait queue-long queue-short scheduler
       - name: Check the ERP site and business workflows
         if: ${{ !cancelled() && steps.start.outcome == 'success' }}
         run: |
@@ -72,6 +76,7 @@ jobs:
               failed=1
             fi
           done
+          docker compose exec -T backend bench --site frontend execute warehouse_core.localization.verify_upgrade || failed=1
           python scripts/check_local.py || failed=1
           exit "$failed"
       - name: Test chat and read-only ERP access without external messages

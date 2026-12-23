@@ -76,7 +76,7 @@ jobs:
           }
       - name: Test Pages deployment accounting
         run: |
-          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ./.venv/Scripts/python.exe -m unittest -v services.quota_guard.test_pages_deploy }
+          & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ./.venv/Scripts/python.exe -m unittest discover -s services/quota_guard -t . -v }
       - name: Test the Telegram simulator
         run: |
           & "$env:GITHUB_WORKSPACE/.github/require-tests.ps1" { & ./.venv/Scripts/python.exe -m unittest discover -s services/telegram_bot -t . -v }
