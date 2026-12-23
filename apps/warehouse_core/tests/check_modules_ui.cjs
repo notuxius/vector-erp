@@ -79,6 +79,11 @@ const base = "http://localhost:" + httpPort;
             await toggle.click();
             await page.locator(".body-sidebar .sidebar-item-label:visible").first().waitFor();
         }
+        async function collapsedLabels(sidebar) {
+            // The closing animation keeps nested links visible until the slide ends.
+            await sidebar.locator(".nested-container .sidebar-item-label:visible").first().waitFor({state: "hidden"});
+            return (await sidebar.locator(".sidebar-item-label:visible").allTextContents()).map(label => label.trim());
+        }
         async function checkStock(uk) {
             const lookup = page.locator(".vector-stock");
             const rows = lookup.locator("tbody tr");
@@ -94,8 +99,7 @@ const base = "http://localhost:" + httpPort;
             }
             assert.equal(await page.locator(".ce-block, svg.frappe-chart").count(), 0);
             const sidebar = page.locator(".body-sidebar .sidebar-items");
-            const labels = sidebar.locator(".sidebar-item-label:visible");
-            assert.deepEqual((await labels.allTextContents()).map(label => label.trim()), uk
+            assert.deepEqual(await collapsedLabels(sidebar), uk
                 ? ["Залишки", "Надходження", "Переміщення", "Відправлення", "Ще"]
                 : ["Stock on hand", "Receipts", "Transfers", "Dispatch", "More"]);
             const more = sidebar.locator("button.drop-icon").first();
@@ -150,7 +154,7 @@ const base = "http://localhost:" + httpPort;
             await rows.first().waitFor();
             assert.equal(await lookup.locator("h2").textContent(), uk ? "Замовлення" : "Orders");
             assert.equal(await page.locator(".ce-block, svg.frappe-chart").count(), 0);
-            assert.deepEqual((await sidebar.locator(".sidebar-item-label:visible").allTextContents()).map(t => t.trim()),
+            assert.deepEqual(await collapsedLabels(sidebar),
                 uk ? ["Замовлення", "Клієнти", "Комерційні пропозиції", "Видаткові накладні", "Ще"]
                     : ["Orders", "Customers", "Quotations", "Delivery Notes", "More"]);
             assert.equal(await lookup.locator(".vs-actions button svg").count(), 2);
