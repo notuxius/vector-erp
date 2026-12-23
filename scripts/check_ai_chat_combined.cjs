@@ -384,11 +384,16 @@ async function main() {
         const inlineReport = error.getByRole("button", {name: reportLabel});
         await inlineReport.press("Enter");
         const popup = page.locator(".modal:visible");
+        async function closePopup() {
+            // Bootstrap ignores close clicks during the opening fade. Frappe sets display on shown.bs.modal.
+            await page.waitForFunction(() => frappe.msg_dialog?.display && window.cur_dialog === frappe.msg_dialog);
+            await popup.locator(".btn-modal-close").click();
+            await popup.waitFor({state: "hidden"});
+        }
         await popup.getByText(/Не вдалося підтвердити надсилання/).waitFor();
         assert.ok(await inlineReport.isEnabled());
         assert.equal(await inlineReport.locator("use").getAttribute("href"), "#icon-send");
-        await popup.locator(".btn-modal-close").click();
-        await popup.waitFor({state: "hidden"});
+        await closePopup();
         await inlineReport.click();
         const confirmation = popup.getByRole("status").filter({hasText: receipt});
         const reload = popup.getByRole("button", {name: /^(Оновити|Reload)$/});
@@ -403,8 +408,7 @@ async function main() {
         const sent = error.getByRole("button", {name: "Надіслано в підтримку", exact: true});
         assert.ok(await sent.isDisabled());
         assert.equal(await sent.locator("use").getAttribute("href"), "#icon-check");
-        await popup.locator(".btn-modal-close").click();
-        await popup.waitFor({state: "hidden"});
+        await closePopup();
         assert.equal(await input.inputValue(), "Моя чернетка");
         await input.fill("");
         const disabledStyle = el => {
@@ -457,8 +461,7 @@ async function main() {
         await dialog.locator(".btn-modal-primary").click();
         await dialog.waitFor({state: "hidden"});
         await checkReceipt();
-        await popup.locator(".btn-modal-close").click();
-        await popup.waitFor({state: "hidden"});
+        await closePopup();
         assert.equal(report.message, "Моя пропозиція");
         assert.equal(report.category, "Пропозиція");
         assert.equal(report.context, submittedContext);
@@ -471,8 +474,7 @@ async function main() {
         assert.ok(!report.message);
         assert.match(report.context, /DM542/);
         await checkReceipt();
-        await popup.locator(".btn-modal-close").click();
-        await popup.waitFor({state: "hidden"});
+        await closePopup();
         failKnowledge = false;
         const quotaMessage = "Залишилося запитань: 0 зі 100 за останні 60 хв.";
         await page.route("**/api/method/warehouse_core.ai_chat.send*", route => {
