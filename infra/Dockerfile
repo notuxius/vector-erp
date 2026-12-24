@@ -28,9 +28,13 @@ RUN cd apps/frappe/flow && node build-islands.mjs --production
 RUN apt-get update && apt-get install -y --no-install-recommends procps && rm -rf /var/lib/apt/lists/*
 USER frappe
 RUN mkdir -m 700 flow-server
-RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps defusedxml==0.7.1 openpyxl==3.1.5
-RUN /home/frappe/frappe-bench/env/bin/pip install --no-deps -e /home/frappe/frappe-bench/apps/warehouse_core
-RUN env/bin/python -m pip check
+# The pinned Frappe image requires the vulnerable versions. Refresh its editable
+# metadata and let the app and photo tools select the actual package versions.
+COPY infra/pillow-requirements.txt /tmp/pillow-requirements.txt
+RUN sed -i 's/"pypdf==6.21.4"/"pypdf>=7.2.0,<8"/; s/"Pillow~=13.0.0"/"Pillow>=13.1.0.dev0,<13.2"/' apps/frappe/pyproject.toml \
+    && env/bin/pip install --no-deps -e apps/frappe \
+    && env/bin/pip install --only-binary=pillow -r /tmp/pillow-requirements.txt -e apps/warehouse_core \
+    && env/bin/python -m pip check
 # The base image points sites/assets outside the shared sites volume. Include
 # the app asset link in every service image, including the Nginx frontend.
 RUN ln -s /home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/public /home/frappe/frappe-bench/assets/warehouse_core

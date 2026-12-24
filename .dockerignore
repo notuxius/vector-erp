@@ -1,6 +1,7 @@
 *
 !infra/
 !infra/Dockerfile
+!infra/pillow-requirements.txt
 !infra/realtime_origin.conf
 !infra/patch_banking.py
 !infra/patch_realtime.py

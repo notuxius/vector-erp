@@ -1,0 +1,3 @@
+# GHSA-rr9w-vmjp-9cg9 is fixed upstream after 13.0.0. Prefer stable 13.1 once available.
+--find-links https://pypi.anaconda.org/scientific-python-nightly-wheels/simple/pillow/
+Pillow>=13.1.0.dev0,<13.2

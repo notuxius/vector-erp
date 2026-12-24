@@ -1,0 +1,12 @@
+name: Pull request checks
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  offline:
+    name: Offline
+    uses: ./.github/workflows/offline-tests.yml
+  demo:
+    name: ERPNext
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: ./.github/workflows/demo-tests.yml

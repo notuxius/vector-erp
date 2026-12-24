@@ -1,0 +1,43 @@
+name: Merge tested dependency fixes
+on:
+  workflow_run:
+    workflows: [Pull request checks]
+    branches: ['dependabot/**']
+    types: [completed]
+
+# Only security updates are enabled. Never check out PR code or load its artifacts
+# in this workflow. The two suites run separately with read-only permissions.
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge the signed Dependabot commit only if both suites passed on current master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          number=$(jq -er '.workflow_run.pull_requests | select(length == 1) | .[0].number' "$GITHUB_EVENT_PATH")
+          gh api "$repo/actions/runs/$RUN_ID/jobs?filter=latest" | jq -e --arg sha "$SHA" '
+            .total_count == 3 and ([.jobs[].name] | sort) == ["ERPNext / demo","Offline / scripts","Offline / services"] and
+            all(.jobs[]; .head_sha == $sha and .conclusion == "success" and all(.steps[]; .conclusion == "success"))'
+          base=$(gh api "$repo/commits/master" --jq .sha)
+          gh api "$repo/pulls/$number" | jq -e --arg sha "$SHA" --arg base "$base" --arg repo "$GITHUB_REPOSITORY" '
+            .user.login == "dependabot[bot]" and .state == "open" and (.draft | not) and .commits == 1 and
+            .base.ref == "master" and .base.sha == $base and .head.repo.full_name == $repo and .head.sha == $sha'
+          gh api "$repo/commits/$SHA" | jq -e --arg base "$base" '
+            .author.login == "dependabot[bot]" and .commit.verification.verified and [.parents[].sha] == [$base] and
+            (.files | length) > 0 and all(.files[]; .status == "modified" and
+              (.filename | test("^(apps/warehouse_core/pyproject\\.toml|(scripts|infra)/[a-z-]+requirements\\.txt|services/(telegram_worker|quota_guard)/package(-lock)?\\.json|services/telegram_worker/test/requirements\\.txt)$")))'
+          gh api --method PUT "$repo/pulls/$number/merge" -f sha="$SHA" -f merge_method=squash --jq .merged | grep -qx true
