@@ -1,6 +1,7 @@
 [
   "  ",
   "!=",
+  "#rrggbb",
   "#{0}",
   ".csv, .xlsx",
   ".print-format p { margin: 0; }",
@@ -66,6 +67,7 @@
   "ISSN",
   "Kh",
   "L",
+  "MCP",
   "MIT License",
   "OAuth",
   "OpenLDAP",
@@ -74,6 +76,7 @@
   "POS-CLO-",
   "PRLE-.####",
   "PROJ-.####",
+  "Print Designer",
   "SABB-.########",
   "SQL",
   "Security.txt",

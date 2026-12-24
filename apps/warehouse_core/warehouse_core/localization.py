@@ -9,6 +9,7 @@ import csv
 import json
 import re
 from collections import Counter
+from functools import cache
 from pathlib import Path
 
 import frappe
@@ -66,13 +67,26 @@ def flow_messages():
     return messages
 
 
-def project_messages():
+def source_messages(root):
     from frappe.gettext.translate import PYTHON_KEYWORDS, get_method_map
 
-    messages = {(normalize(message), context) for filename, _, message, _, context in extract_from_dir(
-        ROOT, get_method_map("frappe"), keywords=PYTHON_KEYWORDS,
-        directory_filter=lambda path: not Path(path).name.startswith((".", "_")),
-    ) if isinstance(message, str) and not Path(filename).name.startswith(("test_", "verify"))}
+    return {(normalize(message), context) for filename, _, message, _, context in extract_from_dir(
+        root, get_method_map("frappe"), keywords=PYTHON_KEYWORDS,
+        directory_filter=lambda path: not Path(path).name.startswith((".", "_"))
+        and Path(path).name not in {"test", "tests", "node_modules", "dist", "libs", "patches"},
+    ) if isinstance(message, str) and not Path(filename).name.startswith(("test_", "test.", "verify"))}
+
+
+@cache
+def framework_messages():
+    """Installed JS, forms and validations can be ahead of the bundled main.pot."""
+    return {(source, context) for app in ("frappe", "erpnext")
+            for source, context in source_messages(Path(frappe.get_app_path(app)))
+            if re.search(r"[a-zA-Z]", source)}
+
+
+def project_messages():
+    messages = source_messages(ROOT)
     # Custom fields and navigation can be registered by Python rather than DocType JSON.
     for path in ROOT.glob("*.py"):
         if path.name.startswith(("test_", "verify")):
@@ -149,6 +163,7 @@ def audit(language="uk"):
                 if row:
                     source, context = normalize(row[0]), row[2] if len(row) == 3 else None
                     current[key(source, context)] = (source, context)
+    current.update({key(source, context): (source, context) for source, context in framework_messages()})
     project = project_messages()
     current.update({key(source, context): (source, context) for source, context in project})
     preserved = set(json.loads((SOURCES / "keep_english.json").read_text(encoding="utf-8")))

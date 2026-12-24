@@ -264,7 +264,7 @@ export class Engine {
     if (['/start', '/menu', '/cancel'].includes(command) || text === this.label('home')) this.s.draft ? this.exitDraft() : this.menu();
     else if (command === '/help') {
       const assistantHelp = this.customer.erp ? 'help_ai' : this.customer.aiPaused ? 'help_ai_paused' : '';
-      this.send(this.text('help') + (assistantHelp ? '\n\n' + this.text(assistantHelp) : ''));
+      this.send(this.text('help') + (assistantHelp ? '\n\n' + this.text(assistantHelp) + '\n\n' + this.text('help_layout') : ''));
       if (this.customer.staff) this.send(this.text('help_staff'));
     }
     else if (this.customer.aiPaused && ['/ai', '/erp', '/usage'].includes(command)) this.send(this.text('help_ai_paused'));

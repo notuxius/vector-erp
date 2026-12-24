@@ -66,7 +66,8 @@
         const results = panel.find(".vs-results");
         const status = panel.find(".vs-status");
         for (const [key, label] of page.columns) {
-            $('<th scope="col">').attr("data-column", key).text(label).appendTo(panel.find("thead tr"));
+            $('<th scope="col">').attr("data-column", key)
+                .append($('<span class="vs-column-title">').text(label)).appendTo(panel.find("thead tr"));
         }
         const tbody = panel.find("tbody");
         const more = frappe.ui.button({label: __("Load More"), icon: "chevron-down", variant: "subtle",
@@ -97,7 +98,8 @@
                 const {rows, nextAfter} = page.results(data, {values, fields, status, tbody, after});
                 for (const row of rows) {
                     const line = $("<tr>");
-                    const cells = page.columns.map(([, label]) => $("<td>").attr("data-label", label).appendTo(line));
+                    const cells = page.columns.map(([key, label]) =>
+                        $("<td>").attr({"data-column": key, "data-label": label}).appendTo(line));
                     page.render(row, cells);
                     tbody.append(line);
                 }
@@ -153,7 +155,7 @@
         }
         this.page.set_title(page.title);
         this.page.set_breadcrumbs([{label: page.title}]);
-        page.lookup ||= makeLookup(this.body, page);
+        page.lookup ||= page.mount ? page.mount(this.body) : makeLookup(this.body, page);
         this.dailyLookup = page.lookup;
         this.dailyLookup.panel.prop("hidden", false);
         this.dailyLookup.refresh();

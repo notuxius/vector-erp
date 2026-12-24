@@ -42,6 +42,19 @@ body:not(.full-width) [data-page-route="Workspaces"] .layout-main { max-width: n
     min-width: 0;
 }
 
+/* Keep header and value padding equal. Show the menu chevron above the label. */
+.datatable .dt-cell--header .dt-cell__content { padding-right: var(--dt-spacer-2); }
+.datatable .dt-cell--header .dt-dropdown { top: 0; right: 3px; bottom: 0; }
+.datatable .dt-cell--header .dt-dropdown__toggle { display: flex; background: transparent; }
+.datatable .dt-cell--header .dt-dropdown__toggle svg { margin-top: -3px; }
+
+/* The virtual rows and their viewport must follow the page, even after a sidebar or layout change. */
+.vector-table > .dt-scrollable { width: 100% !important; }
+.vector-table .dt-scrollable > .dt-row { min-width: 100%; }
+.vector-table .dt-cell > :is(.dt-cell__content, .dt-cell__edit) { min-width: 100%; }
+/* Keep the entire last resize handle inside the viewport. */
+.vector-table .dt-cell--header:last-child .dt-cell__resize-handle { right: -1px !important; }
+
 .section-head > .collapse-indicator {
     display: inline-flex;
     align-items: center;

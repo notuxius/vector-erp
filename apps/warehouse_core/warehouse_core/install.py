@@ -60,7 +60,10 @@ def apply():
     from warehouse_core.knowledge_setup import apply as apply_knowledge
     from warehouse_core.loyalty import install_fields as install_loyalty_fields
 
+    from warehouse_core.purchasing import install as install_purchasing
+
     migrate_legacy_names()
+    install_purchasing()
     apply_knowledge()
     install_loyalty_fields()
     if not frappe.db.exists("Role", "Vector Agent"):

@@ -34,12 +34,16 @@ SECTION_ICONS = {
     "Звіти операцій": "sheet",
     "Automation": "settings",
     "Customs": "truck",
+    "Replenishment": "package-plus",
 }
 
 
 def apply():
     _apply_sidebar("Setup", ADMINISTRATION_SECTIONS)
-    _apply_sidebar("Buying", (("Customs", "DocType", (("Customs shipments", "Customs Shipment"),)),))
+    _apply_sidebar("Buying", (
+        ("Replenishment", "DocType", (("Stock minimums", "Stock Minimum"),)),
+        ("Customs", "DocType", (("Customs shipments", "Customs Shipment"),)),
+    ))
 
     # Retire the old entry, retaining its layout and all business records. The
     # code_only_modules hook makes bare document/report routes resolve to Stock.

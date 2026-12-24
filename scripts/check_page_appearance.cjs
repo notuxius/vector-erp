@@ -238,7 +238,7 @@ const base = `http://localhost:${httpPort}`;
             await page.setViewportSize({ width, height: 894 });
             let first;
             const sidebarWidths = new Set();
-            for (const workspace of ['Quality', 'Home', 'Accounting', 'Buying']) {
+            for (const workspace of ['Quality', 'Home', 'Accounting']) {
                 await page.evaluate(workspace => frappe.set_route('Workspaces', workspace), workspace);
                 await page.waitForFunction(workspace => frappe.get_route()[1] === workspace
                     && frappe.get_current_page()?.vector_appearance, workspace);
@@ -250,7 +250,7 @@ const base = `http://localhost:${httpPort}`;
             }
             assert(sidebarWidths.size > 1, `sidebar widths should vary at ${width}px`);
             // Lookup tables center in the actual area beside the sidebar at each width.
-            for (const workspace of ['Selling', 'Stock']) {
+            for (const workspace of ['Selling', 'Stock', 'Buying']) {
                 await page.evaluate(workspace => frappe.set_route('Workspaces', workspace), workspace);
                 await page.waitForFunction(workspace => frappe.get_route()[1] === workspace
                     && frappe.container.page.querySelector('.vs-active .vector-lookup:not([hidden])'), workspace);

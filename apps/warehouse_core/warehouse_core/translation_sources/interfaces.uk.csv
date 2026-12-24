@@ -1180,3 +1180,258 @@ MCP Access Role,Роль доступу до MCP
 {0} billed of {1} · {2},Виставлено рахунки на {0} із {1} · {2}
 Standard Valuation Rate,Нормативна облікова ціна
 Standard Valuation Rate must be greater than zero.,Нормативна облікова ціна має бути більшою за нуль.
+Retry Task,Повторити завдання
+Waiting for a worker to pick up this task...,"Очікуємо, поки фоновий процес візьме завдання в роботу…"
+Cancel Task,Скасувати завдання
+{0} sent an email on {1} {2},{0} надіслав(-ла) лист щодо {1} {2}
+New Email on {0},Новий лист щодо {0}
+You can only change emails you scheduled,"Ви можете змінювати лише листи, надсилання яких запланували самі"
+This email is no longer scheduled,Надсилання цього листа вже не заплановано
+This email is already being sent,Цей лист уже надсилається
+"Only Administrator can change this, in developer mode",Лише адміністратор може змінити це налаштування в режимі розробника
+DocType files can only be written in developer mode.,Записувати файли типів документів можна лише в режимі розробника.
+Length of {0} must be between {1} and {2},Довжина {0} має бути від {1} до {2}
+Invalid Length,Неприпустима довжина
+Child Table {0} cannot have a Table field {1},Дочірня таблиця {0} не може містити поле таблиці {1}
+Invalid Field Type,Неприпустимий тип поля
+Document Naming Rule {0} already has the same priority and conditions,Правило найменування документів {0} уже має такий самий пріоритет і умови
+Duplicate Naming Rule,Дублікат правила найменування
+Set Print Defaults,Налаштувати друк за замовчуванням
+What the report shows and which questions it answers,Що показує звіт і на які запитання він відповідає
+Selected Print Format is invalid for this Report.,Вибрана друкована форма не підходить для цього звіту.
+SMS could not be sent to {0},Не вдалося надіслати SMS на номер {0}
+"For more information, see the {0}.",Докладніше див. {0}.
+Additional Allowed MCP Roles,Додаткові ролі з доступом до MCP
+These roles can connect to MCP in addition to Desk User.,"Окрім користувачів робочого столу, до MCP можуть підключатися користувачі з цими ролями."
+{0} is not a valid email address.,{0} — некоректна адреса електронної пошти.
+"{0} is a table field. Use one of its fields instead, for example {1}.","{0} — табличне поле. Виберіть одне з його полів, наприклад {1}."
+Invalid Field,Неприпустиме поле
+Email Activity,Активність електронної пошти
+{0} is not a sidebar of {1}.,{0} не є бічною панеллю модуля {1}.
+{0} is not a sidebar.,{0} не є бічною панеллю.
+Name the sidebar to customize.,"Укажіть назву бічної панелі, яку хочете налаштувати."
+Someone saved this sidebar after you opened it. Reload it and make your change again.,"Поки ви редагували бічну панель, хтось зберіг зміни. Перезавантажте панель і внесіть зміни ще раз."
+Sidebar Changed,Бічну панель змінено
+This sidebar was changed for everyone after you opened it. Reload it and make your change again.,"Після того як ви відкрили бічну панель, її змінили для всіх. Перезавантажте панель і внесіть зміни ще раз."
+The sidebar this layer changes. Blank on layers stored before layers were keyed by sidebar: those apply to every sidebar of their module that has no layer of its own.,"Бічна панель, яку змінює цей шар. У старих шарах без прив’язки до панелі поле порожнє. Вони діють на всі панелі свого модуля, які не мають власного шару."
+"Which module's sidebar this layer arranges, for a layer stored before layers were keyed by sidebar. Set from the sidebar on a layer that has one.","Модуль, для якого цей шар визначає розташування елементів бічної панелі. Для старих шарів модуль указано окремо, для нових він визначається за панеллю."
+"Rows that name an item and say what this layer changes about it, and items this layer added (`added` set). A layer saved by the editor stores only its changes: each row lists the fields it sets in `overrides` and where it moves in `anchors`, and everything else follows the layer below, so an item an app ships later lands where the app put it. A layer stored before that holds the whole arrangement: base items it does not name follow the ones it does.","Рядки описують зміни елементів і містять додані елементи з позначкою `added`. Редактор зберігає лише зміни. У кожному рядку `overrides` містить змінені поля, а `anchors` — нове розташування. Решта успадковується з нижнього шару, тому нові елементи застосунку з’являються на своїх місцях. Старі шари зберігають увесь макет, а не вказані в них базові елементи йдуть після вказаних."
+You need the {0} role to move this sidebar's layer for everyone.,"Щоб перемістити спільний шар цієї бічної панелі, потрібна роль «{0}»."
+A customization needs the sidebar or the module it changes.,"Укажіть бічну панель або модуль, яких стосуються зміни."
+{0} items cannot be added to this sidebar.,На цю бічну панель не можна додавати елементи типу «{0}».
+Untyped,Без типу
+Item Type Not Allowed,Недозволений тип елемента
+You need the {0} role to change this sidebar for everyone.,"Щоб змінити бічну панель для всіх, потрібна роль «{0}»."
+{0} is not a layer. A sidebar has a user layer and a site layer.,{0} не є шаром. Бічна панель має шар користувача та шар сайту.
+Log in to customize this sidebar.,"Увійдіть, щоб налаштувати бічну панель."
+{0} is on this sidebar more than once. Remove one of them and save again.,Елемент «{0}» повторюється на бічній панелі. Видаліть дублікат і збережіть зміни ще раз.
+Item Already on the Sidebar,Елемент уже є на бічній панелі
+An arrangement is a list of items.,Макет має бути списком елементів.
+Not an Arrangement,Неприпустимий макет
+Roles That Customize For Everyone,Ролі з правом налаштовувати для всіх
+Who may customize this sidebar for everyone. Blank means Workspace Manager. An app sets it for a sidebar it draws itself.,"Хто може налаштовувати бічну панель для всіх. Якщо поле порожнє, це може робити керівник робочого простору. Для власної панелі роль задає застосунок."
+Not a Desk Shell,Панель поза робочим столом
+"Drawn by its own app outside desk, such as CRM's. Desk gives it no /desk/<title> page and leaves it out of the sidebars it draws; its layers are still customized through Frappe.","Панель відображає сам застосунок, наприклад CRM. Вона не має сторінки /desk/<title> і не відображається на робочому столі. Її шари можна налаштовувати через Frappe."
+Allowed Item Types,Дозволені типи елементів
+The kinds of item a site or a user may add to this sidebar. Blank means every addable kind Frappe or this sidebar's app ships.,"Типи елементів, які сайт або користувач може додавати на цю панель. Якщо поле порожнє, доступні всі типи, які дозволяють додавати Frappe або застосунок панелі."
+Row {0}: {1} items belong to another app's sidebars.,Рядок {0}. Елементи типу «{1}» належать до бічних панелей іншого застосунку.
+Row {0}: {1} cannot be a key. Keys are unique within a sidebar and hold no |.,Рядок {0}. Значення «{1}» не може бути ключем. Ключ має бути унікальним у межах бічної панелі й не містити вертикальної риски.
+Invalid Key,Неприпустимий ключ
+"What kind of item this is: DocType, Report, Section, View... The kinds are records apps ship (`Sidebar Item Type`). Rows written before it existed said this with `type` and `link_type`, which import still reads.","Тип елемента, наприклад тип документа, звіт, розділ або подання. Застосунки постачають типи як записи `Sidebar Item Type`. Для старих рядків імпорт досі читає поля `type` і `link_type`."
+The DocType `Link To` names a record of. Filled from the item type when left blank.,"Тип документа, до якого належить запис із поля `Link To`. Якщо поле порожнє, значення береться з типу елемента."
+Overrides,Перевизначення
+"On a customization row: the JSON list of fields this layer sets on the item, so a field not listed follows the layer below. Blank on rows saved before layers stored only their changes, where a non-empty label or icon overrides.","У рядку налаштувань це список полів у форматі JSON, значення яких задає цей шар. Решта успадковується з нижнього шару. У старих рядках список порожній, а непорожні підпис і піктограма замінюють попередні значення."
+Anchors,Точки прив’язки
+"On a customization row: an ordered JSON list of where this layer puts the item, each naming after, before or parent_key (a section). The first that resolves wins. A layer whose rows carry this stores only its changes; one whose rows do not is a whole arrangement, resolved as it always was.","Упорядкований список місць для елемента у форматі JSON. Кожне місце задає after, before або parent_key (розділ). Використовується перше доступне місце. Шар із такими рядками зберігає лише зміни, без них — увесь макет за старими правилами."
+"Which item this row is. On a shipped row, a fixed key the app gives it, such as `leads` or `public_views`: the row is then recognised by it whatever its label or link, so an app may rename a section without detaching what sites and users changed. Blank on a shipped row means it is recognised by its own columns, as before. On a `Custom Sidebar` row, the key of the item a reference names when its columns cannot: a fixed key, or the hash of an unlinked row's type and label.","Ключ елемента рядка. Сталий ключ застосунку, наприклад `leads` або `public_views`, дає змогу змінити назву чи посилання без втрати налаштувань. Якщо ключ порожній, елемент визначається за стовпцями. У `Custom Sidebar` для посилань, які не можна визначити за стовпцями, використовується сталий ключ або хеш типу й підпису рядка без посилання."
+"What this row was before item types: Link, Section Break or Spacer. Kept filled from Item Type on every save and import, for code that reads it from a stored row; can be removed on develop with the retired batch in frappe/desk/RETIRING.md.","Попередній вид рядка до появи типів елементів — посилання, розділ або відступ. Для сумісності значення оновлюється за типом елемента під час кожного збереження й імпорту. У гілці develop поле можна вилучити разом із застарілими полями з frappe/desk/RETIRING.md."
+"The kind of link this row was before item types. Blank for an item type with no old equivalent, such as View. Kept filled from Item Type on every save and import, for code that reads it from a stored row; can be removed on develop with the retired batch in frappe/desk/RETIRING.md.","Попередній тип посилання рядка. Поле порожнє для нових типів без відповідника, наприклад подання. Значення оновлюється за типом елемента під час кожного збереження й імпорту. У гілці develop поле можна вилучити разом із застарілими полями з frappe/desk/RETIRING.md."
+{0} is shipped by an app and can only be edited in developer mode. An app adds a kind of sidebar item by shipping this record with the code that draws it.,"Запис «{0}» постачається із застосунком. Його можна змінювати лише в режимі розробника. Щоб додати тип елемента бічної панелі, застосунок постачає цей запис разом із кодом відображення."
+You need to be Workspace Manager to move this layer to another user.,"Щоб передати цей шар іншому користувачеві, потрібна роль керівника робочого простору."
+Send this notification's content from an Email Template instead of Subject/Message.,Брати вміст сповіщення з шаблону листа замість полів теми й повідомлення.
+Session Retention Days,Строк зберігання сеансів у днях
+"Delete each chat with this agent once it has been idle this many days, a person's own chats included. 0 keeps them as Log Settings does. Deleting the agent drops this, so disable it instead.","Видаляти чати з цим агентом після вказаної кількості днів бездіяльності, зокрема особисті чати користувачів. Якщо вказано 0, діють налаштування журналів. Щоб зберегти це правило, вимкніть агента замість видалення."
+Session Retention Days can be at most {0}.,Строк зберігання сеансів не може перевищувати {0} дн.
+Invalid Session Retention Days,Некоректний строк зберігання сеансів
+Connection Failed,Не вдалося підключитися
+Google Contacts - Could not import a contact,Не вдалося імпортувати контакт із Google Контактів
+"{0} Google Contacts could not be imported, see the Error Log.",Не вдалося імпортувати записи з Google Контактів ({0}). Докладніше див. у журналі помилок.
+The MCP scope must be used by itself.,Область доступу MCP слід використовувати окремо.
+Only a Frappe Cloud trial can send feedback to Frappe.,Лише з пробної версії Frappe Cloud можна надіслати відгук до Frappe.
+{0} is not installed on this site.,На цьому сайті не встановлено {0}.
+Migrate Print Designer Formats,Перенести друковані форми з Print Designer
+Convert All,Перетворити всі
+"Converting turns a Print Designer format into a print format editor format with the same name, so everything that prints with it keeps working. Convert shows both side by side first.","Після перетворення форма з Print Designer відкриватиметься в редакторі друкованих форм під тією самою назвою. Усі налаштування друку з нею працюватимуть і далі. Натисніть «Перетворити», щоб спершу порівняти обидві версії."
+Nothing to migrate,Немає форм для перенесення
+This site has no Print Designer formats.,На цьому сайті немає друкованих форм Print Designer.
+Converted to {0},Перетворено на {0}
+Still used: {0},Досі використовується {0}
+Use Copy,Використати копію
+Delete Design,Видалити макет
+Convert,Перетворити
+Convert {0},Перетворити {0}
+After converting,Після перетворення
+Converted {0},Перетворено {0}
+{0} now prints with {1},Для друку {0} тепер використовується {1}
+Delete the Print Designer design of <b>{0}</b>?,Видалити макет <b>{0}</b> із Print Designer?
+Deleted the Print Designer design of {0},Макет {0} видалено з Print Designer
+Converted with changes,Перетворено зі змінами
+Convert every Print Designer format on this list?,Перетворити всі форми Print Designer у цьому списку?
+Converted 1 format,Перетворено одну форму
+Converted {0} formats,Кількість перетворених форм — {0}
+Some formats were not converted,Деякі форми не вдалося перетворити
+{0}. The details are in the Error Log.,{0}. Докладніше див. у журналі помилок.
+Upgrade to continue.,"Щоб продовжити, перейдіть на платний тариф."
+partners,партнерів
+Please upgrade for uninterrupted services. Take help from our {0} to get started.,"Щоб користуватися сервісом без перерв, перейдіть на платний тариф. Зверніться по допомогу до наших {0}."
+Upgrade,Підвищити тариф
+Trial ends today,Пробний період завершується сьогодні
+Trial ends in 1 day,Пробний період завершується завтра
+Trial ends in {0} days,До завершення пробного періоду залишилося {0} дн.
+Your trial ends today,Ваш пробний період завершується сьогодні
+Your trial ends in 1 day,Ваш пробний період завершується завтра
+Your trial ends in {0} days,До завершення вашого пробного періоду залишилося {0} дн.
+{0} has no page to open.,"Для елемента «{0}» немає сторінки, яку можна відкрити."
+Save as Template,Зберегти як шаблон
+Apply template <strong>{0}</strong>? This will modify the current document.,Застосувати шаблон <strong>{0}</strong>? Поточний документ буде змінено.
+Replace template <strong>{0}</strong> with the current form values? This cannot be undone.,Замінити шаблон <strong>{0}</strong> поточними значеннями форми? Цю дію не можна скасувати.
+No data to save. Change at least one field first.,Немає даних для збереження. Спочатку змініть хоча б одне поле.
+Template <strong>{0}</strong> updated,Шаблон <strong>{0}</strong> оновлено
+Delete template <strong>{0}</strong>?,Видалити шаблон <strong>{0}</strong>?
+Template <strong>{0}</strong> deleted,Шаблон <strong>{0}</strong> видалено
+Please enter a template name,Уведіть назву шаблону
+No data to save. Change at least one field before saving.,Немає даних для збереження. Перед збереженням змініть хоча б одне поле.
+Template <strong>{0}</strong> saved,Шаблон <strong>{0}</strong> збережено
+No saved templates. Try saving the current form as a template.,Збережених шаблонів немає. Спробуйте зберегти поточну форму як шаблон.
+Replace with current form values,Замінити поточними значеннями форми
+Open template,Відкрити шаблон
+Delete template,Видалити шаблон
+Template not found,Шаблон не знайдено
+Template <strong>{0}</strong> applied,Шаблон <strong>{0}</strong> застосовано
+Template applied,Шаблон застосовано
+Remove this file from review?,Вилучити цей файл із черги на перевірку?
+Column width cannot be saved because Disable Scrolling is enabled in List Settings,"Неможливо зберегти ширину стовпця, оскільки в налаштуваннях списку вимкнено прокручування"
+MCP guide,Посібник із MCP
+Connect AI,Підключити ШІ
+Let AI agents such as Claude or ChatGPT work on this site for you.,"Дозвольте ШІ-агентам, як-от Claude або ChatGPT, працювати на цьому сайті від вашого імені."
+"Connect AI clients that support MCP. For more information, see the {0}.",Підключіть ШІ-клієнти з підтримкою MCP. Докладніше див. {0}.
+Add this URL as a remote MCP server in your AI client:,Додайте цю адресу до ШІ-клієнта як віддалений сервер MCP.
+The client opens the login page of this site and asks you to allow access.,Клієнт відкриє сторінку входу на цей сайт і попросить вас надати доступ.
+{0} queued,Завдання «{0}» додано до черги
+{0} started,Завдання «{0}» запущено
+No background tasks,Немає фонових завдань
+Looks like there are no background tasks running or completed recently.,Зараз немає активних або нещодавно завершених фонових завдань.
+View All Tasks,Переглянути всі завдання
+Shown,Видимі
+Column label,Заголовок стовпця
+No shown column matches,Серед видимих стовпців збігів немає
+No column shown,Немає видимих стовпців
+No hidden field matches,Серед прихованих полів збігів немає
+Every field is shown,Усі поля відображаються
+Confirm reset,Підтвердити скидання
+Saturation and brightness,Насиченість і яскравість
+Pick a color from the screen,Вибрати колір з екрана
+Hue,Відтінок
+Hex color,Шістнадцятковий код кольору
+Pick a color,Вибрати колір
+{0} more icons: type more to narrow,"Ще {0} піктограм. Уточніть запит, щоб звузити пошук"
+No icon matches “{0}”,Піктограм за запитом «{0}» не знайдено
+Search icons,Пошук піктограм
+New Row,Новий рядок
+Row Actions,Дії з рядком
+Set location,Указати розташування
+Sort field,Поле сортування
+then by,потім за
+Pick a field,Вибрати поле
+Add another sort,Додати рівень сортування
+"Replies to this email do not reach {0}. To reply, open the document.","Відповіді на цей лист не дійдуть до {0}. Щоб відповісти, відкрийте документ."
+Jan,Січ
+Feb,Лют
+Mar,Бер
+Apr,Кві
+May,Тра
+Jun,Чер
+Jul,Лип
+Aug,Сер
+Sep,Вер
+Oct,Жов
+Nov,Лис
+Dec,Гру
+Login Failed,Не вдалося ввійти
+Login was cancelled or could not be completed. Please try again.,Вхід скасовано або не вдалося його завершити. Спробуйте ще раз.
+Expressions cannot use {0} of a document,У виразах не можна використовувати {0} документа
+Webpage Views,Перегляди вебсторінки
+"Row #{0}: Cannot allocate {1} against {2} {3}, only {4} is remaining",Рядок №{0}. Неможливо зарахувати {1} за документом {2} {3}. Залишилося лише {4}
+Cannot change Report Type of {0} while the GL Entry Processing Status of Period Closing Voucher {1} is {2}. Try again after it is Completed.,"Неможливо змінити тип звіту для {0}, поки обробка записів головної книги за документом закриття періоду {1} має статус «{2}». Спробуйте ще раз після завершення обробки."
+"Cannot change Report Type of {0} from {1} to {2} because Period Closing Voucher {3} has closed a period with ledger entries of the account or its child accounts. Cancel {3} and the Period Closing Vouchers after it, starting with the latest, and try again.","Не можна змінити тип звіту для {0} з «{1}» на «{2}». Документ {3} закрив період із записами за цим рахунком або його субрахунками. Скасуйте {3} і всі подальші документи закриття періоду, починаючи з останнього, і спробуйте ще раз."
+Party Type must be Customer or Supplier,Тип контрагента має бути «Клієнт» або «Постачальник»
+Currency must be same as {0} {1} ({2}),Валюта має збігатися з валютою документа {0} {1} ({2})
+Calendar Event is set by the appointment and cannot be set by hand.,Подія календаря створюється під час запису на зустріч. Її не можна задати вручну.
+"Job Card {0} has no running time log. Start the job, or add a time log with a From Time, then complete it.","У робочій картці {0} немає активного запису часу. Розпочніть роботу або додайте запис із часом початку, а потім завершіть роботу."
+No Running Time Log,Немає активного запису часу
+You do not have permission to create {0}.,У вас немає дозволу на створення {0}.
+Go Back,Повернутися
+Row #{0}: Only {1} {2} of {3} returned in {4} can still be credited. Invoices or credit notes of {5} already cover the rest.,Рядок №{0}. Із повернутих за документом {4} товарів «{3}» можна зарахувати лише {1} {2}. Решту вже враховано в рахунках або кредит-нотах за документом {5}.
+Row #{0}: {1} {2} must be in the company currency {3}.,Рядок №{0}. Значення {1} {2} має бути у валюті компанії ({3}).
+Finished Good Quantity {0} is more than the {1} that the returned components cover. Set it to {1} or less.,"Кількість готової продукції ({0}) перевищує кількість, яку покривають повернені комплектуючі ({1}). Укажіть не більше ніж {1}."
++ {0} more rows in this document — all print in the real output,Ще {0} рядків у документі. Усі вони будуть надруковані
+Add a short description to tell users what this form is for...,Коротко поясніть користувачам призначення цієї форми…
+Add more now,Додати ще зараз
+Delete the version {0}? This cannot be undone.,Видалити версію {0}? Цю дію не можна скасувати.
+"File ""{0}"" was skipped because only {1} uploads are allowed",Файл «{0}» пропущено. Дозволена кількість завантажень — {1}
+"File ""{0}"" was skipped because only {1} uploads are allowed for DocType ""{2}""",Файл «{0}» пропущено. Для типу документа «{2}» дозволена кількість завантажень — {1}
+"File ""{0}"" was skipped because size exceeds {1} MB","Файл «{0}» пропущено, оскільки його розмір перевищує {1} МБ"
+Move to {0},Перемістити до {0}
+Permissions have been customized.,Права доступу налаштовано вручну.
+Skip all rows,Пропустити всі рядки
+"To use Serial / Batch feature, enable {0} in {1}.","Щоб використовувати серійні номери чи партії, увімкніть «{0}» у розділі «{1}»."
+Viewing {0} ({1}). Editing is off.,Перегляд {0} ({1}). Редагування вимкнено.
+"You cannot read {0} documents, so there is nothing to preview","Немає доступу до читання документів «{0}», тому попередній перегляд недоступний"
+e.g. doc.status == 'Paid',"Наприклад, doc.status == 'Paid'"
+visit the workspace,перейти до робочого простору
+"{0}: a grid of icons you can arrange, which is what you use today.","{0} — звична вам сітка піктограм, які можна впорядковувати."
+"{0}: your modules sit in a dock, and each one has its own sidebar.","{0} — модулі розташовано на панелі запуску, кожен має власну бічну панель."
+Ref DocType,Пов’язаний тип документа
+Disable Prepared Report Automation,Вимкнути автоматичну підготовку звіту
+Warehouse Stock Summary,Зведення залишків за складами
+Bank and Cash Payment Voucher,Документ банківської або готівкової оплати
+Cheque Printing Format,Форма друку чека
+Customer Balance Confirmation,Підтвердження сальдо клієнта
+Customer Bill-wise Pending,Заборгованість клієнта за рахунками
+Detailed Tax Invoice,Деталізована податкова накладна
+Drop Shipping Format,Друкована форма для прямої доставки
+IRS 1099 Form,Форма IRS 1099
+Journal Auditing Voucher,Перевірка записів журналу операцій
+Payment Receipt Voucher,Документ про отримання оплати
+Purchase Auditing Voucher,Документ перевірки закупівель
+Purchase Orders Outstanding,Невиконані замовлення постачальникам
+Purchase Receipt Serial and Batch Bundle Print,Друк серійних номерів і партій надходження товарів
+Purchase eInvoice,Електронний рахунок постачальника
+Return POS Invoice,Повернення за касовим рахунком
+Sales Auditing Voucher,Документ перевірки продажів
+Sales Invoice Return,Повернення за рахунком продажу
+Sales Orders Outstanding,Невиконані замовлення клієнтів
+Simplified Tax Invoice,Спрощена податкова накладна
+Statement of Account,Виписка з рахунку
+Supplier Balance Confirmation,Підтвердження сальдо постачальника
+Supplier Bill-wise Pending,Заборгованість перед постачальником за рахунками
+Tax Invoice,Податкова накладна
+As on {0},Станом на {0}
+No pending balance to confirm,Немає непогашеної заборгованості для підтвердження
+No pending bills,Немає неоплачених рахунків
+No pending orders,Немає невиконаних замовлень
+No purchase invoices in this period,За цей період немає рахунків постачальників
+No stock in hand,Немає товарів у наявності
+No transactions in this period,За цей період немає операцій
+No vouchers in this period,За цей період немає документів
+Pick one party or one account in the report filters to print a ledger statement with running balance.,"Щоб надрукувати виписку з поточним сальдо, виберіть у фільтрах звіту одного контрагента або один рахунок."
+{0} item,{0} товар
+{0} order,{0} замовлення
+{0} invoice,{0} рахунок
+{0} bill,{0} рахунок
+{0} voucher,{0} документ
+{0} vouchers,Документів — {0}
+Letter,Letter (216 × 279 мм),Print Format
+Legal,Legal (216 × 356 мм),Print Format
+Letter,Letter (216 × 279 мм),Print Settings
+Ledger,Ledger (432 × 279 мм),Print Settings

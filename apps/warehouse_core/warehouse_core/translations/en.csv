@@ -83,7 +83,7 @@
 API-ключ,API-ключ
 Company Abbreviation (requires ERPNext to be installed),Company Abbreviation (requires Vector ERP to be installed)
 Ctrl+Enter — новий рядок,Ctrl+Enter – a new line
-ERP відхилила звернення.,ERP refused the appeal.
+ERP відхилила звернення.,ERP declined the report.
 ERPNext,Vector ERP
 ERPNext Integrations,Vector ERP Integrations
 ERPNext Settings,Vector ERP Settings
@@ -198,7 +198,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Вкажіть справжню 14-значну ТТН.,Show the real 14-significant TTN.
 Вкладення,Investment
 Вкладення недоступне.,The deposit is unavailable.
-Включити прострочені,Include the extended
+Включити прострочені,Include Overdue Orders
 Вміст файлу,The file
 Внутрішні правила,Internal rules
 Внутрішній аналіз,Internal analysis
@@ -253,7 +253,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Дата встановлення,Date of installation
 Дата встановлення не може передувати попередньому зняттю цього вузла.,The date of installation cannot be preceded by the previous extinction of this nod.
 Дата встановлення обов’язкова й не може бути в майбутньому.,The date is mandatory and cannot be in the future.
-Дата відправлення,Date of Delivery
+Дата відправлення,Dispatch Date
 Дата відправлення не може бути в минулому.,The date of delivery cannot be in the past.
 Дата зняття,Date of removal
 Дата публікації,Date of publication
@@ -269,16 +269,16 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 "Для нової ТТН потрібне проведене відвантаження без ТТН, яке не є поверненням.","For the new TDN, a carried out with no TDN is required, which is not a return."
 Для сервісного обслуговування верстата вкажіть серійний номер.,"For the service of the verstat, enter the serial number."
 Для іншої компанії створіть окремі налаштування.,Create separate settings for another company.
-"До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.","Up to 5 files per 4 MB. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."
+"До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.","Up to 5 files, 4 MB each. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."
 До 6 найновіших невирішених звернень усіх користувачів,Up to 6 latest unresolved reviews of all users
-До відправлення,to sending
+До відправлення,Qty to Dispatch
 До звернення можна додати до 5 файлів.,You can add up to 5 files.
 До однієї статті можна додати не більше 10 файлів.,You can add no more than 10 files to one article.
 "Додайте повідомлення, контекст або файл.","Add a message, context or file."
 Додайте файл розміром понад 0 байтів і до 4 МБ.,Add a file of more than 0 bytes and up to 4 MB.
 Додано символів: {0}.,Characters added: {0}.
 Додати захищений файл,Add a protected file
-Додати файли,Adding files
+Додати файли,Add files
 "Дозволені PDF, DOCX, XLSX, TXT та MD.","PDF, DOCX, XLSX, TXT and MD are permitted."
 Дозволити використання тексту в ШІ,Permit the use of the text
 Дозволяє передавати знайдені уривки до OpenAI. Вкладення не передаються. Без цієї позначки стаття доступна лише для локального перегляду та пошуку.,"It allows you to transfer the found errors to OpenAI. Deposits are not transferred. Without this label, the article is only available for local viewing and search."
@@ -310,7 +310,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Залишок DM542,Receipt of DM542
 Залишок SBR16UU,The SBR16UU
 Залишок SERVO-1,The SERVO-1
-Замовлення,Ordered
+Замовлення,Order
 Замовлення до відвантаження,Order to remove
 Замовлення закрито — перевірте розрахунки та причину закриття,Order closed – check the calculations and the cause of closure
 Замовлення клієнтів,Order of Customers
@@ -376,7 +376,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Код міста,The City Code
 Код міста отримувача,City Code of the recipient
 Код статусу Нової пошти,Status of New Post
-Код товару,Code of goods
+Код товару,Item Code
 Компанія,Company
 Компанія відправлення не відповідає відвантаженню.,The shipping company does not respond to the charging.
 Компанія має відповідати відвантаженню.,The company must respond to the load.
@@ -385,7 +385,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Контакт відправника,Contact of the sender
 Контактна особа,Contact Persons
 Контекст відправника,Contest of the sender
-Контекст для аналізу,Context for Analysis
+Контекст для аналізу,Details shared with support
 Контроль виконання,Control of performance
 Контроль виконання замовлення,Control of the order
 Користувач,User
@@ -409,7 +409,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 На перевірці,At the check
 На сайті є інша компанія; навчальні операції не створено.,There is another company on the site; educational operations are not created.
 На сьогодні,for today
-Надсилання…,The assignment...
+Надсилання…,Sending…
 Надходження,Arrival
 Надходження та виплати,Arrival and Payment
 "Надходження, що потребують уваги",A source that requires attention
@@ -430,7 +430,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Налаштування Нової пошти,Nova Poshta Settings
 Налаштування автоматизації,Automation Settings
 Налаштуйте Нову пошту для цієї компанії.,Set a new mail for this company.
-Написати в підтримку,Writing in support
+Написати в підтримку,Contact support
 Наявність,Presence
 "Наявність, оплати та залишок до відправлення","Availability, payment and residues before shipping"
 Не вдалося відкрити помічницю. Спробуйте ще раз.,I didn’t get the help. try again.
@@ -445,9 +445,9 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Не вдалося прочитати файл.,I couldn’t read the file.
 Не вдалося прочитати файл. Спробуйте ще раз.,I didn't read the file. try again.
 Не вдалося підготувати відповідь. Повторіть запит.,I did not answer. repeat the question.
-Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз.,I didn't confirm the post. Your text remained in form. Try again.
+Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз.,We couldn’t confirm delivery. Your message is still here. Please try again.
 "Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз.","You can't confirm the link. Press ""Send in support"" to try again."
-Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.,I did not confirm the link. Text and selected files remained in the form. Try again.
+Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.,We couldn’t confirm delivery. Your message and files are still here. Please try again.
 Не вдалося розпізнати звернення. Відкрийте форму ще раз.,I did not recognize the address. open the form again.
 Не вказано склад,No storage
 Не відвантажено,Not loaded
@@ -476,7 +476,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Немає доступу.,There is no access.
 Немає запасів із ненульовою вартістю.,There are no reserves with non-zero value.
 Немає звернень для показу.,There is no appeal to show.
-Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.,The storage positions of the orders made on the date of shipping are incomplete. The list does not book or list the goods.
+Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.,Stock items still to ship from submitted orders by dispatch date. This list does not reserve or deduct stock.
 Непідтримуваний довідник.,Untold the witness.
 Нова пошта,New Post
 "Нова пошта відхилила запит. Перевірте ключ, реквізити та дані відправлення в кабінеті перевізника.","New mail rejected the request. Check the key, the records and the shipping data in the shipping office."
@@ -494,8 +494,8 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Огляд,Overview
 Огляд напрямів,Operations overview
 "Оголошена вартість, грн","The price, UAH"
-Од. виміру,A. Dimension
-Оновити,renew
+Од. виміру,UOM
+Оновити,Refresh
 Оновити залишки,Remaining the remains
 Оновити перевірку,Repeat the check
 Оновити статус ТТН,Renew the status of TTN
@@ -526,10 +526,10 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Перевірте оплату та інші умови завершення,Check the payment and other terms of completion
 "Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).","Check the type of address, message (up to 4000 characters) and context (up to 8000)."
 Перевіряємо доступність…,Check the availability...
-Перевіряємо стан звернення…,We check the state of departure...
+Перевіряємо стан звернення…,Checking report status…
 Перед перевіркою або публікацією додайте текст статті чи завантажте PDF/DOCX/XLSX/TXT.,"Before checking or publishing, add the text of the article or venture PDF/DOCX/XLSX/TXT."
 Перед публікацією вкажіть користувачів або робочі ролі з доступом.,"Before publication, indicate users or work roles with access."
-Перейти до моїх звернень,Go to my turnover.
+Перейти до моїх звернень,Go to my support tickets
 Переміщення між складами,Moving between the warehouses
 "Переміщення, надходження та списання","Movement, arrival and recording"
 Період графіків,Period of Graphics
@@ -543,11 +543,11 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Платіжні реквізити для друку,Payments for printing
 По батькові,by Father
 Повернення,Return of
-Повторюємо надсилання автоматично…,Repeat the message automatically.
+Повторюємо надсилання автоматично…,Retrying automatically…
 Повідом клієнту довжину й діаметр RECI W4 за карткою трубки.,Inform the customer the length and diameter of the RECI W4 on the tube card.
-Повідомити підтримку,Notify support
+Повідомити підтримку,Report to support
 Повідомлення,Notification
-Повідомлення (необов’язково),Notification (unnecessary)
+Повідомлення (необов’язково),Message (optional)
 Повідомлення чату,Communication of Chat
 Пов’язаних документів повернення не знайдено,The returns documents are not found.
 Подання,Submission
@@ -557,7 +557,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Показати залишки,Showing the remains
 Показати ще,Showing more
 Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків.,We show the ERP account. The MTech temporary catalog is not the source of residues.
-Помилка,Mistake
+Помилка,Error
 Попроси клієнта звірити напругу живлення DM542 з паспортом конкретної модифікації.,Ask the customer to report the DM542 power voltage with a specific modification passport.
 Попроси клієнта надати дані для гарантійного звернення через бот MTech.,Requests the customer to provide data for guaranteed reference through the MTech bot.
 Попроси клієнта уточнити артикул і потрібну кількість для перевірки вільного залишку.,Ask the customer to specify the item and the amount required to check the free remains.
@@ -599,7 +599,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Продажі,Sales
 Продажі за місяцями,Sales in Months
 Продажі та строки відвантаження,Sales and Delivery Deadlines
-Пропозиція,Proposal
+Пропозиція,Suggestion
 Прострочених відвантажень немає,There are no extended downloads.
 Прострочених надходжень немає,There are no extended arrivals.
 Прострочено,extended
@@ -619,7 +619,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.,I will prepare the customer's response according to approved articles. Check it before sending.
 Підтверджені замовлення з невідвантаженим залишком,Confirmed orders with untold remains
 Підтверджені замовлення з неотриманим залишком,Confirmed orders with unrecoverable remains
-Підтримка отримає повідомлення та доданий контекст.,The support will receive the message and the added context.
+Підтримка отримає повідомлення та доданий контекст.,Support will receive your message and the details above.
 Після запиту до перевізника дані відправлення заблоковані.,"After the request to the carrier, the shipping data is blocked."
 Рахунки до оплати постачальникам,Payments to suppliers
 Рахунки до отримання оплати,Accounts before receipt of payment
@@ -655,7 +655,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Серійний номер вузла,Series number of nodes
 Серійний номер має відповідати товару та компанії сервісного документа.,The serial number must correspond to the goods and the company of the service document.
 Серійні вузли та верстати,Serious nodes and verstats
-Склад,Storage
+Склад,Warehouse
 Склад готової продукції,Storage of finished products
 Склад комплекту,Settings of Set
 Складська од. виміру,Complexity of. measurement
@@ -712,8 +712,8 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Термін,The term
 Технічні характеристики,Technical characteristics
 Тип документа,Type of document
-Тип звернення,Type of Conversion
-Товар,The goods
+Тип звернення,Feedback type
+Товар,Item
 "Товар може бути верстатом або серійним вузлом, але не обома одночасно.","The goods can be a verstat or a serial nod, but not both at the same time."
 Товари,The goods
 Товари в наявності,Goods in Presence
@@ -754,7 +754,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Характеристики DM542,Features of DM542
 Хто створив запит,Who created the request
 Це звернення недоступне.,This is unavailable.
-Час (UTC): {0} · Екран: {1} · З’єднання браузера: {2},The time (UTC ) : {0} The screen: {1} • Connection of the browser: {2}
+Час (UTC): {0} · Екран: {1} · З’єднання браузера: {2},Time (UTC): {0} · Screen: {1} · Browser connection: {2}
 Час запиту,Time of request
 Час операції,Time of Operation
 Часткове надходження,Partly arrival
@@ -774,7 +774,7 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Шукаємо…,We are looking...
 Що перевірити в лазерній головці перед вибором лінзи f-50 або f-75?,What to check in the laser head before choosing the f-50 or f-75 lens?
 Що є в наявності?,What is in presence?
-Щоденний список для комірника,Daily list for the room
+Щоденний список для комірника,Daily Dispatch List
 Я перевірив кабінет: ТТН не створено,I checked the cabin: TTN was not created
 Як вибрати струм і поділ кроку перемикачами DM542?,How to choose the current and step sharing by DM542 switchers?
 Як оформити переміщення товару між складами на прикладі DM542?,How to make the shift of goods between warehouses on the example of DM542?
@@ -790,6 +790,6 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 усі залишки,All remains
 є вільний залишок,There is a free remainder.
 є фізично,It is physically
-"✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.","We send the contact automatically, as soon as the connection is restored."
-✓ Підтримка вже отримала це звернення.,The support has already received this appeal.
-✓ Підтримка отримала ваше звернення.,Support has received your call.
+"✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.",✓ We’ll send your report automatically as soon as the connection is restored.
+✓ Підтримка вже отримала це звернення.,✓ Support has already received this report.
+✓ Підтримка отримала ваше звернення.,✓ Support received your report.

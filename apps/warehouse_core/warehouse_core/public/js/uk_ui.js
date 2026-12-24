@@ -2,7 +2,9 @@
  * Keep routes, document names, step identity and saved configurations intact.
  */
 (() => {
-    if (!["uk", "ru"].includes(frappe.boot.lang)) return;
+    // An explicit _lang can differ from the cached user preference.
+    const language = globalThis.document?.documentElement?.lang || frappe.boot.lang;
+    if (!["uk", "ru"].includes(language)) return;
 
     // Frappe translates Link controls, but not the names/data columns in lists.
     // Translate only configuration labels; never change doc.name, filter values,
@@ -15,7 +17,8 @@
         Role: ["name", "role_name"],
         "Role Profile": ["name", "role_profile"],
         "Letter Head": ["name", "letter_head_name"],
-        "Print Format": ["name"],
+        Report: ["name", "report_name", "is_standard"],
+        "Print Format": ["name", "report"],
         "Print Style": ["name", "print_style_name"],
         "Price List": ["name", "price_list_name"],
         "Email Template": ["name"],
@@ -124,7 +127,7 @@
 
     // The pinned Air Datepicker bundle has no Ukrainian locale and falls back
     // to English independently of Frappe's translation catalog.
-    if (frappe.boot.lang === "uk" && $.fn.datepicker?.language) {
+    if (language === "uk" && $.fn.datepicker?.language) {
         $.fn.datepicker.language.uk = {
             days: ["Неділя", "Понеділок", "Вівторок", "Середа", "Четвер", "П’ятниця", "Субота"],
             daysShort: ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],

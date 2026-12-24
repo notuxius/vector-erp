@@ -66,11 +66,20 @@ async function checkCloseIcon(button, headerSelector) {
             await checkCloseIcon(close, '.settings-dialog-panel-header');
             await close.click();
             await page.locator('.settings-dialog-wrapper:visible').waitFor({ state: 'hidden' });
-            await page.locator('#vector-ai-launcher').click();
-            const chatClose = page.locator('.vector-ai-close');
-            await checkCloseIcon(chatClose, '.vector-ai-header');
-            await chatClose.press('Enter');
-            await page.locator('#vector-ai-panel').waitFor({ state: 'hidden' });
+            await page.locator('#vector-feedback-launcher').click();
+            const feedback = page.locator('.modal.show').filter({ has: page.locator('.vector-support-choose') });
+            const feedbackClose = feedback.locator('.btn-modal-close');
+            await page.waitForFunction(() => window.cur_dialog?.display);
+            await checkCloseIcon(feedbackClose, '.modal-header');
+            await feedbackClose.press('Enter');
+            await page.locator('.modal-backdrop').waitFor({ state: 'detached' });
+            if (await page.evaluate(() => frappe.boot.vector_ai_chat && frappe.boot.vector_assistant !== false)) {
+                await page.locator('#vector-ai-launcher').click();
+                const chatClose = page.locator('.vector-ai-close');
+                await checkCloseIcon(chatClose, '.vector-ai-header');
+                await chatClose.press('Enter');
+                await page.locator('#vector-ai-panel').waitFor({ state: 'hidden' });
+            }
             await open();
         }
         await tab('reports');

@@ -24,7 +24,7 @@ from pathlib import Path as _Path
 _ui_version = _sha256((_Path(__file__).parent / "public/js/uk_ui.js").read_bytes()).hexdigest()[:12]
 app_include_js = [f"/assets/warehouse_core/js/uk_ui.js?v={_ui_version}"]
 # Keep essential navigation separate from onboarding display customization.
-for _ui_asset in ("inner_button_icons", "module_preferences", "order_profitability", "error_feedback", "interface_preferences", "chart_rendering", "styled_tooltips", "filter_presets", "daily_workspace", "stock_workspace", "selling_workspace", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "layout_editor", "page_print", "page_appearance", "menu_pins", "dialog_navigation", "pos_navigation", "list_updates"):
+for _ui_asset in ("inner_button_icons", "module_preferences", "order_profitability", "interface_preferences", "chart_rendering", "table_column_fit", "styled_tooltips", "support_feedback", "error_feedback", "filter_presets", "daily_workspace", "stock_workspace", "selling_workspace", "buying_workspace", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "layout_editor", "page_print", "page_appearance", "menu_pins", "dialog_navigation", "pos_navigation", "list_updates"):
     _asset_version = _sha256((_Path(__file__).parent / f"public/js/{_ui_asset}.js").read_bytes()).hexdigest()[:12]
     app_include_js.append(f"/assets/warehouse_core/js/{_ui_asset}.js?v={_asset_version}")
 _tutorial_version = _sha256((_Path(__file__).parent / "public/js/tutorial_media.js").read_bytes()).hexdigest()[:12]
@@ -59,7 +59,8 @@ _chat_css_version = _sha256((_Path(__file__).parent / "public/css/ai_chat.css").
 app_include_css.append(f"/assets/warehouse_core/css/ai_chat.css?v={_chat_css_version}")
 
 doctype_js = {
-    "Purchase Order": "public/js/purchase_customs.js",
+    "Report": "public/js/report.js",
+    "Purchase Order": ["public/js/purchase_customs.js", "public/js/purchase_progress.js"],
     "Delivery Note": ["public/js/nova_poshta.js", "public/js/return_delivery.js"],
     "Nova Poshta Settings": "public/js/nova_poshta.js",
     "Nova Poshta Shipment": "public/js/nova_poshta.js",
@@ -76,7 +77,7 @@ doctype_js = {
 _loyalty_pos_version = _sha256((_Path(__file__).parent / "public/js/loyalty_pos.js").read_bytes()).hexdigest()[:12]
 app_include_js.append(f"/assets/warehouse_core/js/loyalty_pos.js?v={_loyalty_pos_version}")
 
-after_install = ["warehouse_core.install.apply", "warehouse_core.navigation.install_daily_sidebars"]
+after_install = ["warehouse_core.install.apply", "warehouse_core.purchasing.accounting_access", "warehouse_core.navigation.install_daily_sidebars"]
 after_migrate = "warehouse_core.install.apply"
 auth_hooks = ["warehouse_core.telegram_access.restrict_api", "warehouse_core.agent_access.restrict_api"]
 flow_tools = ["warehouse_core.flow_tools.vector_module_records"]
@@ -135,6 +136,9 @@ _customs = "warehouse_core.warehouse_core.doctype.customs_shipment.customs_shipm
 has_permission["Customs Shipment"] = _customs + ".has_permission"
 permission_query_conditions["Customs Shipment"] = _customs + ".permission_query"
 doc_events["Purchase Order"]["before_cancel"] = _customs + ".before_cancel_order"
-doc_events["File"]["validate"] = [doc_events["File"]["validate"], _customs + ".check_attachment"]
+doc_events["File"]["validate"] = [doc_events["File"]["validate"], _customs + ".check_attachment",
+                               "warehouse_core.purchasing.check_upload"]
+for event in ("validate", "before_update_after_submit"):
+    doc_events["Purchase Order"][event] = "warehouse_core.purchasing.validate_order"
 doc_events["DocShare"] = {"before_insert": "warehouse_core.knowledge.reject_share",
                           "validate": "warehouse_core.knowledge.reject_share"}

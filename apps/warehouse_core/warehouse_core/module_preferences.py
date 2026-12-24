@@ -9,7 +9,7 @@ OVERVIEW = "Operations Overview"
 ASSISTANT = "AI Assistant"
 # The internal Warehouse Core package also contains tools belonging to other modules.
 OWNERS = {
-    "Buying": {"Customs Shipment"},
+    "Buying": {"Customs Shipment", "Stock Minimum"},
     "Manufacturing": {"Machine Assembly Installation", "Machine Service History", "Expected Production"},
     "Selling": {"Commerce Order", "Commerce Channel", "Loyalty Card", "Loyalty Transaction",
                 "Order Direct Cost", "Messaging Channel", "Vector Message"},

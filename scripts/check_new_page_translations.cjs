@@ -17,7 +17,9 @@ const base = `http://localhost:${httpPort}`;
         page.on("pageerror", error => errors.push(error.message));
         const desk = "/desk/operations-overview";
         const visit = async (route, lang) => {
-            const response = await page.goto(`${base}${route}?_lang=${lang}`);
+            const url = new URL(route, base);
+            url.searchParams.set("_lang", lang);
+            const response = await page.goto(url.href);
             assert.equal(response.status(), 200);
             assert.equal(await page.locator("html").getAttribute("lang"), lang, route);
         };
@@ -44,6 +46,40 @@ const base = `http://localhost:${httpPort}`;
             assert.equal(await save.locator('use[href="#icon-check"]').count(), 1);
             await Promise.all([page.waitForNavigation(), save.click()]);
             await page.waitForFunction(lang => frappe.boot?.lang === lang && document.documentElement.lang === lang, language);
+        };
+        const verifyReport = async lang => {
+            const [report, defaults, format, save, summary, description, hint] = {
+                uk: ["Залишки товарів", "Налаштувати друк за замовчуванням", "Друкована форма за замовчуванням",
+                    "Зберегти", "Зведення залишків за складами", "Кількість і вартість товарів",
+                    "Що показує звіт і на які запитання він відповідає"],
+                ru: ["Баланс запасов", "Настроить печать по умолчанию", "Формат печати по умолчанию",
+                    "Сохранить", "Сводка остатков по складам", "Количество и стоимость товаров",
+                    "Что показывает отчёт и на какие вопросы он отвечает"],
+                en: ["Stock Balance", "Set Print Defaults", "Default Print Format", "Save", "Warehouse Stock Summary",
+                    "Quantity and value of each item", "What the report shows and which questions it answers"],
+            }[lang];
+            await visit("/desk/print-format?name=Warehouse%20Stock%20Summary", lang);
+            const row = page.locator('.list-row').filter({has: page.locator('a[data-name="Warehouse Stock Summary"]')});
+            await row.getByText(summary, {exact: true}).waitFor();
+            assert.equal((await row.locator('[data-fieldname="report"]').innerText()).trim(), report);
+            await visit("/desk/report?name=Stock%20Balance", lang);
+            const link = page.locator('.list-row a[data-name="Stock Balance"]');
+            assert.equal(await link.innerText(), report);
+            await link.click();
+            const action = page.getByRole("button", {name: defaults, exact: true});
+            await action.locator('use[href="#icon-file-cog"]').waitFor({state: "attached"});
+            const field = page.locator('.frappe-control[data-fieldname="description"]:visible');
+            assert.ok((await field.locator(".control-value").innerText()).startsWith(description));
+            assert.equal(await field.locator(".help-box").innerText(), hint);
+            assert.ok(await page.evaluate(() => cur_frm.doc.description.startsWith("Quantity and value") && !cur_frm.is_dirty()));
+            await action.click();
+            const dialog = page.locator(".modal.show");
+            await dialog.getByText(defaults, {exact: true}).waitFor();
+            await dialog.getByText(format, {exact: true}).waitFor();
+            await dialog.getByRole("button", {name: save, exact: true}).locator('use[href="#icon-save"]')
+                .waitFor({state: "attached"});
+            await dialog.locator(".btn-modal-close").click();
+            await dialog.waitFor({state: "detached"});
         };
         const verifyFlowPanel = async (name, composer, keyboard = false) => {
             const launcher = page.getByRole("button", { name, exact: true });
@@ -87,6 +123,7 @@ const base = `http://localhost:${httpPort}`;
                     uk: ["Виберіть специфікацію, щоб переглянути всі її рівні", "Виберіть товар і склад"],
                     ru: ["Выберите спецификацию, чтобы увидеть все ее уровни", "Выберите товар и склад"],
                 }[lang];
+                await verifyReport(lang);
                 await visit("/desk/bom-browser", lang);
                 await page.getByText(bomPrompt, { exact: true }).waitFor();
                 await visit("/desk/valuation-rate-breakdown", lang);
@@ -131,7 +168,7 @@ const base = `http://localhost:${httpPort}`;
         }
 
         assert.deepEqual(errors.filter(message => message !== "/api/method/frappe.client.insert ValidationError"), []);
-        console.log("PASS: language picker, BOM Browser, Valuation Rate Breakdown, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
+        console.log("PASS: language picker, report printing, BOM Browser, Valuation Rate Breakdown, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
     } finally {
         await browser.close();
     }

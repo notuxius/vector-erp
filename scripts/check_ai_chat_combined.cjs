@@ -397,7 +397,7 @@ async function main() {
         await closePopup();
         await inlineReport.click();
         const confirmation = popup.getByRole("status").filter({hasText: receipt});
-        const reload = popup.getByRole("button", {name: /^(Оновити|Reload)$/});
+        const reload = popup.getByRole("button", {name: /^(Оновити|Refresh)$/});
         async function checkReceipt() {
             await confirmation.waitFor();
             assert.match(await confirmation.innerText(), /^✓ (Підтримка отримала ваше звернення|Support received your report)\. MTECH-2$/);

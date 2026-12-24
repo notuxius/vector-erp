@@ -524,7 +524,7 @@ Approval mode: {0},Модуль одобрения: {0}
 Approve,одобрение
 Approve {0}?,одобрение {0}?
 Apps shows the hook-driven apps screen. Desktop Icons shows the arrangeable desktop icon grid instead.,"Приложения показывают экран приложений, настроенных на хок. Десктопные иконы показывают вместо этого расположимую сеть иконы на рабочем столе."
-Apr,АПР
+Apr,Апр
 Apr,Апр,Month abbreviation
 Archive of the previous navigation. Nothing reads it at runtime; it is kept as the migration's source so the conversion to module sidebars can be run again.,"Ничто не читает его в рабочее время; он сохраняется как источник миграции, так что конверсия на модульные страничные панели может быть запущена снова."
 Are you sure you want to delete the page? All the sections along with fields in the page will be moved to the next page.,"Вы уверены, что хотите удалить страницу? все разделы вместе с полями на странице будут переведены на следующую страницу."
@@ -590,7 +590,7 @@ Attachment Search Failed,Поиск присоединения провалил�
 Attachments must be a list of File names.,Добавки должны быть списком имен файлов.
 Attempt,Попытки
 Attendee not found in this event.,В этом событии не было найдено присутствия.
-Aug,Aug
+Aug,Авг
 Aug,Авг,Month abbreviation
 Authorization POST requests must use application/x-www-form-urlencoded,Заявки на разрешение POST должны использовать заявку/x-www-form-urlencoded
 Auto Sync,Автомобильный синхрон
@@ -1207,12 +1207,12 @@ Date Direction,Дата направление
 Date Field,Дата поле
 Date Offset (Days),Дата Offset (Дни)
 Date format,Формат даты
-Day Book,День книги
+Day Book,Журнал операций за день
 Day of month,День месяца
 Days Since Last {0},Дни с последнего {0}
 Days a Failed or Skipped queue row is kept before the nightly sweep removes it.,"Дни неудачный или сброшенный ремень держится до того, как ночная супа удаляет его."
 "Debit balance, no bills to apply it to","Дебитный баланс, нет счетов, чтобы его применить"
-Dec,ДК
+Dec,Дек
 Dec,Дек,Month abbreviation
 Declined: {0},Отклоненный : {0}
 Decrease,Снижение
@@ -1312,7 +1312,7 @@ Different Customer,Разные клиенты
 Diffs,Дифф
 Direction,Дирекция
 Disable Automations,Отключенная автоматизация
-Disable Prepared Report Automation,Автоматизация отключенных отчетов
+Disable Prepared Report Automation,Отключить автоматическую подготовку отчёта
 Disable all notification and alert sounds across the application.,Отключить все звуки уведомления и предупреждения по всей приложении.
 Disable word wrap,Слово отключить
 Disabled Agent,инвалидный агент
@@ -1362,7 +1362,7 @@ Dock Item,Док элемент
 Dock Items,Док элементы
 Dock updated,Док обновлен
 Dock updated for everyone,Док обновлен для всех
-Doctype To Sync,Доктрип для синхронизации
+Doctype To Sync,Тип документа для синхронизации
 Document List,Список документов
 Document Name (ID),Имя документа (ID)
 Document Naming,Название документа
@@ -1489,7 +1489,7 @@ Empty Typst block,Пустый блок
 Empty canvas. Drag and drop fields to build from scratch.,"Пустые каноны. вытягивать и спускать поля, чтобы построить из скратча."
 Empty folder,Пустой папку
 Empty text,Пустой текст
-Empty uses the size in Print Settings. A receipt size prints one page as tall as the content.,"Empty использует размер в Настройки печати. размер доступа печатает одну страницу столь же высокой, как и содержимое."
+Empty uses the size in Print Settings. A receipt size prints one page as tall as the content.,"Если поле пустое, используется размер из настроек печати. Для чека высота страницы зависит от объёма содержимого."
 Enable App Export,Умение экспорта приложений
 Enable Automatically Create New Batch when entering Opening Stock for a batched item.,Уметь автоматически создавать новый пакет при входе в Open Stock для заложенного элемента.
 Enable Combobox Fields (Beta),Поле Combobox (бета)
@@ -1607,7 +1607,7 @@ Failure Threshold,Границы неудачи
 Fallback themes,Темы Fallback
 Fast card,Быстрая карта
 Favicon,ФАВИКОН
-Feb,ФЕБ
+Feb,Фев
 Feb,Фев,Month abbreviation
 Feedback Comment,Feedback Комментарий
 Feedback Rating,Рейтинг Feedback
@@ -2184,7 +2184,7 @@ JS renders in the browser. Jinja renders on the server.,JS renders в брауз
 "JSON object of values prefilled in the form, keyed by fieldname. The respondent can edit them. Example: <code>{""first_name"": ""Jane""}</code>","Объект JSON ценностей, перепечатанных в форме, заглавленный по названию поля. Респондент может их редактировать. <code>{""first_name"": ""Jane""}</code>"
 "JSON object of values set on the document on submission, keyed by fieldname. Not prefilled in the form. Returned with the saved document. Example: <code>{""status"": ""Open""}</code>","Объект значений JSON, установленный на документе на подаче, клавиатура по названию поля. Не перепечатанный в форме. Возвращенный с сохранившимся документом. <code>{""status"": ""Open""}</code>"
 JSON value must be an object,JSON должна быть объектом
-Jan,Ян
+Jan,Янв
 Jan,Янв,Month abbreviation
 Jinja Template Error,Ошибка Jinja Template
 "Jinja template rendered into the agent input. Only <code>doc</code> (its fields) and <code>now</code> are in scope, e.g. <code>Summarize {{ doc.doctype }} {{ doc.name }} and suggest next steps: {{ doc.description }}</code>","Jinja шаблон введен в ввод агента. <code>Док</code> (в том числе и в области) и <code>Теперь</code> Они находятся в диапазоне, т. д. <code>Совокупность {{ doc.doctype }} {{ doc.name }} и предлагают следующие шаги: {{ doc.description }}</code>"
@@ -2200,9 +2200,9 @@ Job Not Done Yet,Работа еще не сделана
 Job was not running; status updated.,Работа не работает; статус обновлен.
 Journal,Журнал
 Journal Entries are already created for Supplier {0},Журнальные записи уже созданы для поставщиков {0}
-Jul,Жовтень
+Jul,Июл
 Jul,Июл,Month abbreviation
-Jun,Юн
+Jun,Июн
 Jun,Июн,Month abbreviation
 Just for me,Только для меня
 Kanban Board Field,Канбана Бордо поле
@@ -2387,7 +2387,7 @@ Map each file column to a field. Save to apply changes.,Карта каждой 
 Map the finished good to an item.,Карта завершенного добра к предмету.
 Mapping warnings,Карта предупреждения
 Mappings,Карты
-Mar,МАР
+Mar,Мар
 Mar,Мар,Month abbreviation
 Margins (mm),Маргины (мм)
 Margins leave no room for content on a {0}px wide page. Reduce them or use a larger page size.,Маргины не оставят места для контента на {0}px широкая страница. уменьшайте их или используйте больший размер страницы.
@@ -2421,7 +2421,7 @@ Maximum characters per chunk.,Максимальные знаки по чунк�
 Maximum number of bulk PDF export jobs a single user can have queued or running at once.,Максимальное количество рабочих мест в экспорте PDF на один пользователь может быть заблокировано или запускается одновременно.
 Maximum number of documents that can be combined into a single bulk PDF export.,"Максимальное количество документов, которые могут быть объединены в единый экспорт PDF."
 Maximum number of think → tool → think loops before the run gives up.,"Максимальное количество мышления → инструмента → мышления лопсы до того, как ход уходит."
-May,Мэй
+May,Май
 May,Май,Month abbreviation
 Memories,Память
 Memory Limit,Лимит памяти
@@ -2783,7 +2783,7 @@ Notifications By Type,Объявления по типу
 Notifications are turned off for you,Заявления отключены для вас
 Notifications you have read collect here.,"Объявления, которые вы прочитали, собираются здесь."
 Notified {0},Объявлены {0}
-Nov,Новый
+Nov,Ноя
 Nov,Ноя,Month abbreviation
 Nova Poshta Status,Статус Новой Постны
 Nova Poshta has not confirmed delivery of this parcel.,Nova Poshta не подтвердила доставку этого пакета.
@@ -2795,7 +2795,7 @@ Numbered list,Номерный список
 Numeric Values cannot be changed for Attribute {0} as it is used in variants,Цифровые значения не могут быть изменены для атрибута {0} Как используется в вариациях
 Object,Объект
 Occurrences (last 30 days),Происхождения (последние 30 дней)
-Oct,Oct
+Oct,Окт
 Oct,Окт,Month abbreviation
 Oldest {0},старейший {0}
 Ollama isn't answering on this server any more.,Оллама больше не отвечает на этот сервер.
@@ -3120,10 +3120,10 @@ Please set filters to fetch the Data Source {0},"Пожалуйста, уста�
 Please set the document name to fetch the Data Source {0},"Пожалуйста, введите имя документа, чтобы получить источник данных. {0}"
 Please try again.,Попробуйте пожалуйста еще раз.
 "Please {0}, click on the three dots (⋯) and select Manage to configure it.","пожалуйста {0}, нажмите на три точки ( .....) и выберите Управление, чтобы настроить его."
-PlutoPrint,Плутопринт
-PlutoPrint (light),Плутопринт (Свет)
-PlutoPrint is not installed on this server,PlutoPrint не установлен на этом сервере
-PlutoPrint renderer unavailable,Плютопринт-рендера не доступен
+PlutoPrint,PlutoPrint
+PlutoPrint (light),PlutoPrint (облегчённая версия)
+PlutoPrint is not installed on this server,На этом сервере не установлен PlutoPrint
+PlutoPrint renderer unavailable,Генератор PlutoPrint недоступен
 Point Of Sale,Точка продажи
 Points a customer earned or spent under a loyalty program.,"Показать клиента, заработанного или потраченного в рамках программы лояльности."
 Poor,бедный
@@ -3153,23 +3153,23 @@ Price UOM,Цена УМ
 Prices a supplier offered you.,"Цена поставщика, который предлагает вам."
 Prices you offer a customer or lead.,"Цены, которые вы предлагаете клиенту или лидеру."
 Pricing Rule Removed,Правило цены удалено
-Print Format Conflict,Формат конфликта
-Print Format Creation,Формат печати Creation
-Print Format Editor,формат редактора
+Print Format Conflict,Конфликт форматов печати
+Print Format Creation,Создание формата печати
+Print Format Editor,Редактор форматов печати
 Print Format Snippet,Формат печати Снайпт
-Print Format {0} already exists and could not be identified as generated by this template. Rename the existing Print Format before continuing.,Формат печати {0} уже существует и не может быть идентифицировано как генерировано этим шаблоном. переименовать существующий формат печати до продолжения.
-Print Format {0} does not belong to report {1},Формат печати {0} не принадлежит к отчету {1}
-Print Format {0} has no HTML body,Формат печати {0} Нет HTML тела
-Print Format {0} is not a Jinja format,Формат печати {0} Это не формат джинны
-Print Format {0} is not valid for {1},Формат печати {0} не важны для {1}
-Print Format {0} not available; using default,Формат печати {0} не доступны; используя дефолт
+Print Format {0} already exists and could not be identified as generated by this template. Rename the existing Print Format before continuing.,"Формат печати «{0}» уже существует. Не удалось подтвердить, что он создан по этому шаблону. Прежде чем продолжить, переименуйте существующий формат."
+Print Format {0} does not belong to report {1},Формат печати «{0}» не относится к отчёту «{1}»
+Print Format {0} has no HTML body,В формате печати «{0}» нет HTML-содержимого
+Print Format {0} is not a Jinja format,Формат печати «{0}» не использует Jinja
+Print Format {0} is not valid for {1},Формат печати «{0}» не подходит для «{1}»
+Print Format {0} not available; using default,Формат печати «{0}» недоступен. Использован формат по умолчанию
 Print Formats,Формат печати
-Print Preview,Предыдущая публикация Print Preview
+Print Preview,Предварительный просмотр печати
 Print Settings updated,Настройки печати обновлены
 Print format,Формат печати
 Print if empty,"Отпечатать, если пусто"
 Print report,Отчет печати
-Print the PDF,Напечатать PDF
+Print the PDF,Печатать PDF
 Process,Процесс
 Process Period Closing Voucher must be submitted before processing,Процесс Период Закрытия Ваучер должен быть представлен перед обработкой
 Produce Item per Operation,Производство предмета по операции
@@ -3306,8 +3306,8 @@ Rebuilds the ledger entries of transactions that were posted wrongly.,"Восс�
 Rebuilds the payment ledger so outstanding amounts are right again.,"Восстанавливает лидера платежа, так что необычные суммы снова верны."
 Recalculate Valuation Rate is only allowed for a Purchase Receipt or a Purchase Invoice with Update Stock,Реанализируемая стоимость допускается только для получения покупки или закупки с акций обновления.
 Recalculates stock values after a backdated change.,Пересчет акций после задержанных изменений.
-Receipt 58 mm,Прием 58 мм
-Receipt 80 mm,Прием 80 мм
+Receipt 58 mm,Чек 58 мм
+Receipt 80 mm,Чек 80 мм
 Receipt Document Type {0} is not supported,Полученный тип документа {0} не поддерживается
 Receive a copy of every email you send in your inbox.,"Получите копию каждого электронного письма, который вы отправляете в свой вкладчик."
 Receive an email for notifications of these types. Remove a type to stop its emails (in-app notifications are unaffected).,"Получить электронную почту для уведомлений этих типов. удалить тип, чтобы остановить его электронные письма (уведомления в приложении не затрагиваются)."
@@ -3858,7 +3858,7 @@ Send me a copy of outgoing emails,"Пожалуйста, отправьте мн
 Send notifications for email threads,Посылайте уведомления для электронных трейдов
 Send raw ESC/POS commands to a label or thermal printer.,Посылайте сырые команды ESC/POS на этикетку или термопринтер.
 Send read receipt,Отправьте читательский прием
-Sep,Сеп
+Sep,Сен
 Sep,Сен,Month abbreviation
 Seq,Секс
 Serial No / Batch No are mandatory for Item {0},Серия No/Batch No не обязательны для предмета {0}
@@ -3903,7 +3903,7 @@ Set Item Image,Настройка элемента изображения
 Set an Item Price for item {0} before removing or replacing its Rate pricing rule.,Настройка цены на объект {0} до снятия или замены его правила тарифа.
 Set an embedding model in Flow Knowledge Settings before adding knowledge bases or sources.,Настройка встроенной модели в Настройки знаний потока перед добавлением баз знаний или источников.
 Set an embedding model in Flow Knowledge Settings first.,Сначала установите встроенную модель в Flow Knowledge Settings.
-Set as Default Format,Настройка как стандартный формат
+Set as Default Format,Выбрать как формат по умолчанию
 Set as Primary,Поставьте как первичный
 Set at least one field,Показать хотя бы одно поле
 Set default values for the current session. Values set here will be autofilled in forms and reports.,"Настройка подразумеваемых значений для текущей сессии. Значения, установленные здесь, будут автофильтровываться в формах и отчетах."
@@ -4050,7 +4050,7 @@ Slow,медленно
 Small structured result returned by the action.,"Маленький структурированный результат, возвращенный действием."
 Snake-cased name the LLM sees. Used as the unique identifier.,Снег-кассовое имя LLM видит. используется как уникальный идентификатор.
 Snapshot,Snapshot
-Snapshot Report,Сноуборд отчет
+Snapshot Report,Снимок отчёта
 Snapshot Reports,Snapshot отчеты
 Snippet Type,Снайпер тип
 Snippet name,Снайперское имя
@@ -4320,7 +4320,7 @@ The ERPNext and Frappe HR dashboards will open their Insights version for all us
 The File URL does not belong to this File record,URL-адреса файла не принадлежит этому файловому запису
 The Flow Run that produced this message.,"Проток, который произвел это сообщение."
 The Print Format Editor is visual. HTML is hand-written.,Издатель формат печати визуальный. HTML вручную написан.
-"The Print button prints the generated PDF instead of the page preview, so the printout matches the downloaded PDF.","Принтер печатает генерированный PDF вместо страничного пересмотра, поэтому принтер соответствует загруженному PDF."
+"The Print button prints the generated PDF instead of the page preview, so the printout matches the downloaded PDF.","Кнопка «Печать» отправляет на принтер сформированный PDF. Распечатка будет выглядеть так же, как загруженный файл."
 The STEP file could not be read.,Файл шага не может быть прочитан.
 The STEP file has an assembly that contains itself.,"Файл STEP имеет сборку, которая содержит себя."
 The STEP file has no product structure.,Файл STEP не имеет структуры продукта.
@@ -6478,3 +6478,249 @@ Standard Valuation Rate,Нормативная учётная цена
 Standard Valuation Rate must be greater than zero.,Нормативная учётная цена должна быть больше нуля.
 BOM,Спецификация
 Mandatory Missing,Не заполнены обязательные поля
+Retry Task,Повторить задачу
+Waiting for a worker to pick up this task...,"Ожидаем, пока фоновый процесс возьмёт задачу в работу…"
+Cancel Task,Отменить задачу
+{0} sent an email on {1} {2},{0} отправил(а) письмо по поводу {1} {2}
+New Email on {0},Новое письмо по поводу {0}
+You can only change emails you scheduled,"Вы можете изменять только те письма, отправку которых запланировали сами"
+This email is no longer scheduled,Отправка этого письма больше не запланирована
+This email is already being sent,Это письмо уже отправляется
+"Only Administrator can change this, in developer mode",Только администратор может изменить этот параметр в режиме разработчика
+DocType files can only be written in developer mode.,Записывать файлы типов документов можно только в режиме разработчика.
+Length of {0} must be between {1} and {2},Длина {0} должна быть от {1} до {2}
+Invalid Length,Недопустимая длина
+Child Table {0} cannot have a Table field {1},Дочерняя таблица {0} не может содержать поле таблицы {1}
+Invalid Field Type,Недопустимый тип поля
+Document Naming Rule {0} already has the same priority and conditions,У правила именования документов {0} уже есть такой же приоритет и условия
+Duplicate Naming Rule,Дубликат правила именования
+Set Print Defaults,Настроить печать по умолчанию
+What the report shows and which questions it answers,Что показывает отчёт и на какие вопросы он отвечает
+Selected Print Format is invalid for this Report.,Выбранный формат печати не подходит для этого отчёта.
+SMS could not be sent to {0},Не удалось отправить SMS на номер {0}
+"For more information, see the {0}.",Подробнее см. {0}.
+Additional Allowed MCP Roles,Дополнительные роли с доступом к MCP
+These roles can connect to MCP in addition to Desk User.,"Помимо пользователей рабочего стола, к MCP могут подключаться пользователи с этими ролями."
+{0} is not a valid email address.,{0} — некорректный адрес электронной почты.
+"{0} is a table field. Use one of its fields instead, for example {1}.","{0} — табличное поле. Выберите одно из его полей, например {1}."
+Invalid Field,Недопустимое поле
+Email Activity,Активность электронной почты
+{0} is not a sidebar of {1}.,{0} не является боковой панелью модуля {1}.
+{0} is not a sidebar.,{0} не является боковой панелью.
+Name the sidebar to customize.,"Укажите название боковой панели, которую хотите настроить."
+Someone saved this sidebar after you opened it. Reload it and make your change again.,"Пока вы редактировали боковую панель, кто-то сохранил изменения. Перезагрузите панель и внесите изменения ещё раз."
+Sidebar Changed,Боковая панель изменена
+This sidebar was changed for everyone after you opened it. Reload it and make your change again.,"После того как вы открыли боковую панель, её изменили для всех. Перезагрузите панель и внесите изменения ещё раз."
+The sidebar this layer changes. Blank on layers stored before layers were keyed by sidebar: those apply to every sidebar of their module that has no layer of its own.,"Боковая панель, которую изменяет этот слой. В старых слоях без привязки к панели поле пустое. Они действуют на все панели своего модуля, у которых нет собственного слоя."
+"Which module's sidebar this layer arranges, for a layer stored before layers were keyed by sidebar. Set from the sidebar on a layer that has one.","Модуль, для которого этот слой задаёт расположение элементов боковой панели. Для старых слоёв модуль указан отдельно, для новых он определяется по панели."
+"Rows that name an item and say what this layer changes about it, and items this layer added (`added` set). A layer saved by the editor stores only its changes: each row lists the fields it sets in `overrides` and where it moves in `anchors`, and everything else follows the layer below, so an item an app ships later lands where the app put it. A layer stored before that holds the whole arrangement: base items it does not name follow the ones it does.","Строки описывают изменения элементов и содержат добавленные элементы с отметкой `added`. Редактор сохраняет только изменения. В каждой строке `overrides` содержит изменённые поля, а `anchors` — новое расположение. Остальное наследуется из нижнего слоя, поэтому новые элементы приложения появляются на своих местах. Старые слои хранят весь макет, а не указанные в нём базовые элементы следуют за указанными."
+You need the {0} role to move this sidebar's layer for everyone.,Для перемещения общего слоя этой боковой панели нужна роль «{0}».
+A customization needs the sidebar or the module it changes.,"Укажите боковую панель или модуль, к которым относятся изменения."
+{0} items cannot be added to this sidebar.,На эту боковую панель нельзя добавлять элементы типа «{0}».
+Untyped,Без типа
+Item Type Not Allowed,Недопустимый тип элемента
+You need the {0} role to change this sidebar for everyone.,Для изменения боковой панели для всех нужна роль «{0}».
+{0} is not a layer. A sidebar has a user layer and a site layer.,{0} не является слоем. У боковой панели есть слой пользователя и слой сайта.
+Log in to customize this sidebar.,"Войдите, чтобы настроить боковую панель."
+{0} is on this sidebar more than once. Remove one of them and save again.,Элемент «{0}» повторяется на боковой панели. Удалите дубликат и сохраните изменения ещё раз.
+Item Already on the Sidebar,Элемент уже есть на боковой панели
+An arrangement is a list of items.,Макет должен быть списком элементов.
+Not an Arrangement,Недопустимый макет
+Roles That Customize For Everyone,Роли с правом настройки для всех
+Who may customize this sidebar for everyone. Blank means Workspace Manager. An app sets it for a sidebar it draws itself.,"Кто может настраивать боковую панель для всех. Если поле пустое, это может делать управляющий рабочим пространством. Для собственной панели роль задаёт приложение."
+Not a Desk Shell,Панель вне рабочего стола
+"Drawn by its own app outside desk, such as CRM's. Desk gives it no /desk/<title> page and leaves it out of the sidebars it draws; its layers are still customized through Frappe.","Панель отображает само приложение, например CRM. У неё нет страницы /desk/<title>, и она не отображается на рабочем столе. Её слои можно настраивать через Frappe."
+Allowed Item Types,Разрешённые типы элементов
+The kinds of item a site or a user may add to this sidebar. Blank means every addable kind Frappe or this sidebar's app ships.,"Типы элементов, которые сайт или пользователь может добавлять на эту панель. Если поле пустое, доступны все типы, которые разрешают добавлять Frappe или приложение панели."
+Row {0}: {1} items belong to another app's sidebars.,Строка {0}. Элементы типа «{1}» относятся к боковым панелям другого приложения.
+Row {0}: {1} cannot be a key. Keys are unique within a sidebar and hold no |.,Строка {0}. Значение «{1}» не может быть ключом. Ключ должен быть уникальным в пределах боковой панели и не содержать вертикальной черты.
+Invalid Key,Недопустимый ключ
+"What kind of item this is: DocType, Report, Section, View... The kinds are records apps ship (`Sidebar Item Type`). Rows written before it existed said this with `type` and `link_type`, which import still reads.","Тип элемента, например тип документа, отчёт, раздел или представление. Приложения поставляют типы как записи `Sidebar Item Type`. Для старых строк импорт по-прежнему читает поля `type` и `link_type`."
+The DocType `Link To` names a record of. Filled from the item type when left blank.,"Тип документа, к которому относится запись из поля `Link To`. Если поле пустое, значение берётся из типа элемента."
+Overrides,Переопределения
+"On a customization row: the JSON list of fields this layer sets on the item, so a field not listed follows the layer below. Blank on rows saved before layers stored only their changes, where a non-empty label or icon overrides.","В строке настроек это список полей в формате JSON, значения которых задаёт этот слой. Остальные наследуются из нижнего слоя. В старых строках список пустой, а непустые подпись и значок заменяют прежние значения."
+Anchors,Точки привязки
+"On a customization row: an ordered JSON list of where this layer puts the item, each naming after, before or parent_key (a section). The first that resolves wins. A layer whose rows carry this stores only its changes; one whose rows do not is a whole arrangement, resolved as it always was.","Упорядоченный список позиций элемента в формате JSON. Каждую позицию задаёт after, before или parent_key (раздел). Используется первая доступная позиция. Слой с такими строками хранит только изменения, без них — весь макет по прежним правилам."
+"Which item this row is. On a shipped row, a fixed key the app gives it, such as `leads` or `public_views`: the row is then recognised by it whatever its label or link, so an app may rename a section without detaching what sites and users changed. Blank on a shipped row means it is recognised by its own columns, as before. On a `Custom Sidebar` row, the key of the item a reference names when its columns cannot: a fixed key, or the hash of an unlinked row's type and label.","Ключ элемента строки. Постоянный ключ приложения, например `leads` или `public_views`, позволяет менять название или ссылку без потери настроек. Если ключ пуст, элемент определяется по столбцам. В `Custom Sidebar` для ссылок, которые нельзя определить по столбцам, используется постоянный ключ или хеш типа и подписи строки без ссылки."
+"What this row was before item types: Link, Section Break or Spacer. Kept filled from Item Type on every save and import, for code that reads it from a stored row; can be removed on develop with the retired batch in frappe/desk/RETIRING.md.","Прежний вид строки до появления типов элементов — ссылка, раздел или отступ. Для совместимости значение обновляется по типу элемента при каждом сохранении и импорте. В ветке develop поле можно удалить вместе с устаревшими полями из frappe/desk/RETIRING.md."
+"The kind of link this row was before item types. Blank for an item type with no old equivalent, such as View. Kept filled from Item Type on every save and import, for code that reads it from a stored row; can be removed on develop with the retired batch in frappe/desk/RETIRING.md.","Прежний тип ссылки строки. Поле пустое для новых типов без аналога, например представления. Значение обновляется по типу элемента при каждом сохранении и импорте. В ветке develop поле можно удалить вместе с устаревшими полями из frappe/desk/RETIRING.md."
+{0} is shipped by an app and can only be edited in developer mode. An app adds a kind of sidebar item by shipping this record with the code that draws it.,Запись «{0}» поставляется с приложением. Её можно изменять только в режиме разработчика. Для добавления типа элемента боковой панели приложение поставляет эту запись вместе с кодом отображения.
+You need to be Workspace Manager to move this layer to another user.,Для передачи этого слоя другому пользователю нужна роль управляющего рабочим пространством.
+Send this notification's content from an Email Template instead of Subject/Message.,Брать содержимое уведомления из шаблона письма вместо полей темы и сообщения.
+Session Retention Days,Срок хранения сеансов в днях
+"Delete each chat with this agent once it has been idle this many days, a person's own chats included. 0 keeps them as Log Settings does. Deleting the agent drops this, so disable it instead.","Удалять чаты с этим агентом после указанного числа дней бездействия, включая личные чаты пользователей. При значении 0 действуют настройки журналов. Чтобы сохранить это правило, отключите агента вместо удаления."
+Session Retention Days can be at most {0}.,Срок хранения сеансов не может превышать {0} дн.
+Invalid Session Retention Days,Неверный срок хранения сеансов
+Connection Failed,Не удалось подключиться
+Google Contacts - Could not import a contact,Не удалось импортировать контакт из Google Контактов
+"{0} Google Contacts could not be imported, see the Error Log.",Не удалось импортировать записи из Google Контактов ({0}). Подробнее см. в журнале ошибок.
+The MCP scope must be used by itself.,Область доступа MCP необходимо использовать отдельно.
+Only a Frappe Cloud trial can send feedback to Frappe.,Отправить отзыв в Frappe можно только из пробной версии Frappe Cloud.
+{0} is not installed on this site.,На этом сайте не установлено {0}.
+Migrate Print Designer Formats,Перенести форматы печати из Print Designer
+Convert All,Преобразовать все
+"Converting turns a Print Designer format into a print format editor format with the same name, so everything that prints with it keeps working. Convert shows both side by side first.","После преобразования формат из Print Designer откроется в редакторе форматов печати под тем же именем. Все настройки печати с ним продолжат работать. Нажмите «Преобразовать», чтобы сначала сравнить обе версии."
+Nothing to migrate,Нет форматов для переноса
+This site has no Print Designer formats.,На этом сайте нет форматов печати Print Designer.
+Converted to {0},Преобразовано в {0}
+Still used: {0},Всё ещё используется {0}
+Use Copy,Использовать копию
+Delete Design,Удалить макет
+Convert,Преобразовать
+Convert {0},Преобразовать {0}
+After converting,После преобразования
+Converted {0},Преобразовано {0}
+{0} now prints with {1},Для печати {0} теперь используется {1}
+Delete the Print Designer design of <b>{0}</b>?,Удалить макет <b>{0}</b> из Print Designer?
+Deleted the Print Designer design of {0},Макет {0} удалён из Print Designer
+Converted with changes,Преобразовано с изменениями
+Convert every Print Designer format on this list?,Преобразовать все форматы Print Designer в этом списке?
+Converted 1 format,Преобразован один формат
+Converted {0} formats,Количество преобразованных форматов — {0}
+Some formats were not converted,Некоторые форматы не удалось преобразовать
+{0}. The details are in the Error Log.,{0}. Подробнее см. в журнале ошибок.
+Upgrade to continue.,"Чтобы продолжить, перейдите на платный тариф."
+partners,партнёров
+Please upgrade for uninterrupted services. Take help from our {0} to get started.,"Чтобы пользоваться сервисом без перерывов, перейдите на платный тариф. Обратитесь за помощью к нашим {0}."
+Upgrade,Повысить тариф
+Trial ends today,Пробный период заканчивается сегодня
+Trial ends in 1 day,Пробный период заканчивается завтра
+Trial ends in {0} days,До конца пробного периода осталось {0} дн.
+Your trial ends today,Ваш пробный период заканчивается сегодня
+Your trial ends in 1 day,Ваш пробный период заканчивается завтра
+Your trial ends in {0} days,До конца вашего пробного периода осталось {0} дн.
+{0} has no page to open.,У элемента «{0}» нет страницы для открытия.
+Save as Template,Сохранить как шаблон
+Apply template <strong>{0}</strong>? This will modify the current document.,Применить шаблон <strong>{0}</strong>? Текущий документ изменится.
+Replace template <strong>{0}</strong> with the current form values? This cannot be undone.,Заменить шаблон <strong>{0}</strong> текущими значениями формы? Это действие нельзя отменить.
+No data to save. Change at least one field first.,Нет данных для сохранения. Сначала измените хотя бы одно поле.
+Template <strong>{0}</strong> updated,Шаблон <strong>{0}</strong> обновлён
+Delete template <strong>{0}</strong>?,Удалить шаблон <strong>{0}</strong>?
+Template <strong>{0}</strong> deleted,Шаблон <strong>{0}</strong> удалён
+Please enter a template name,Введите название шаблона
+No data to save. Change at least one field before saving.,Нет данных для сохранения. Перед сохранением измените хотя бы одно поле.
+Template <strong>{0}</strong> saved,Шаблон <strong>{0}</strong> сохранён
+No saved templates. Try saving the current form as a template.,Сохранённых шаблонов нет. Попробуйте сохранить текущую форму как шаблон.
+Replace with current form values,Заменить текущими значениями формы
+Open template,Открыть шаблон
+Delete template,Удалить шаблон
+Template not found,Шаблон не найден
+Template <strong>{0}</strong> applied,Шаблон <strong>{0}</strong> применён
+Template applied,Шаблон применён
+Remove this file from review?,Убрать этот файл из очереди на проверку?
+Column width cannot be saved because Disable Scrolling is enabled in List Settings,"Невозможно сохранить ширину столбца, так как в настройках списка отключена прокрутка"
+MCP guide,Руководство по MCP
+Connect AI,Подключить ИИ
+Let AI agents such as Claude or ChatGPT work on this site for you.,"Разрешите ИИ-агентам, таким как Claude или ChatGPT, работать на этом сайте от вашего имени."
+"Connect AI clients that support MCP. For more information, see the {0}.",Подключите ИИ-клиенты с поддержкой MCP. Подробнее см. {0}.
+Add this URL as a remote MCP server in your AI client:,Добавьте этот адрес в ИИ-клиент как удалённый сервер MCP.
+The client opens the login page of this site and asks you to allow access.,Клиент откроет страницу входа на этот сайт и попросит вас предоставить доступ.
+{0} queued,Задача «{0}» добавлена в очередь
+{0} started,Задача «{0}» запущена
+No background tasks,Нет фоновых задач
+Looks like there are no background tasks running or completed recently.,Сейчас нет активных или недавно завершённых фоновых задач.
+View All Tasks,Посмотреть все задачи
+Shown,Видимые
+Column label,Заголовок столбца
+No shown column matches,Среди видимых столбцов совпадений нет
+No column shown,Нет видимых столбцов
+No hidden field matches,Среди скрытых полей совпадений нет
+Every field is shown,Все поля отображаются
+Confirm reset,Подтвердить сброс
+Saturation and brightness,Насыщенность и яркость
+Pick a color from the screen,Выбрать цвет с экрана
+Hue,Оттенок
+Hex color,Шестнадцатеричный код цвета
+Pick a color,Выбрать цвет
+{0} more icons: type more to narrow,"Ещё {0} значков. Уточните запрос, чтобы сузить поиск"
+No icon matches “{0}”,Значки по запросу «{0}» не найдены
+Search icons,Поиск значков
+New Row,Новая строка
+Row Actions,Действия со строкой
+Set location,Указать местоположение
+Sort field,Поле сортировки
+then by,затем по
+Pick a field,Выбрать поле
+Add another sort,Добавить уровень сортировки
+"Replies to this email do not reach {0}. To reply, open the document.","Ответы на это письмо не дойдут до {0}. Чтобы ответить, откройте документ."
+Login Failed,Не удалось войти
+Login was cancelled or could not be completed. Please try again.,Вход отменён или не удалось его завершить. Попробуйте ещё раз.
+Expressions cannot use {0} of a document,В выражениях нельзя использовать {0} документа
+Webpage Views,Просмотры веб-страницы
+"Row #{0}: Cannot allocate {1} against {2} {3}, only {4} is remaining",Строка №{0}. Невозможно зачесть {1} по документу {2} {3}. Осталось только {4}
+Cannot change Report Type of {0} while the GL Entry Processing Status of Period Closing Voucher {1} is {2}. Try again after it is Completed.,"Невозможно изменить тип отчёта для {0}, пока обработка записей главной книги по документу закрытия периода {1} имеет статус «{2}». Повторите попытку после завершения обработки."
+"Cannot change Report Type of {0} from {1} to {2} because Period Closing Voucher {3} has closed a period with ledger entries of the account or its child accounts. Cancel {3} and the Period Closing Vouchers after it, starting with the latest, and try again.","Нельзя изменить тип отчёта для {0} с «{1}» на «{2}». Документ {3} закрыл период с записями по этому счёту или его субсчетам. Отмените {3} и все последующие документы закрытия периода, начиная с последнего, и повторите попытку."
+Party Type must be Customer or Supplier,Тип контрагента должен быть «Клиент» или «Поставщик»
+Currency must be same as {0} {1} ({2}),Валюта должна совпадать с валютой документа {0} {1} ({2})
+Calendar Event is set by the appointment and cannot be set by hand.,Событие календаря создаётся при записи на встречу. Его нельзя задать вручную.
+"Job Card {0} has no running time log. Start the job, or add a time log with a From Time, then complete it.","В рабочей карточке {0} нет активной записи времени. Начните работу или добавьте запись со временем начала, а затем завершите работу."
+No Running Time Log,Нет активной записи времени
+You do not have permission to create {0}.,У вас нет разрешения на создание {0}.
+Go Back,Вернуться
+Row #{0}: Only {1} {2} of {3} returned in {4} can still be credited. Invoices or credit notes of {5} already cover the rest.,Строка №{0}. Из возвращённых по документу {4} товаров «{3}» можно зачесть только {1} {2}. Остальное уже учтено в счетах или кредит-нотах по документу {5}.
+Row #{0}: {1} {2} must be in the company currency {3}.,Строка №{0}. Значение {1} {2} должно быть в валюте компании ({3}).
+Finished Good Quantity {0} is more than the {1} that the returned components cover. Set it to {1} or less.,"Количество готовой продукции ({0}) превышает количество, которое покрывают возвращённые комплектующие ({1}). Укажите не более {1}."
++ {0} more rows in this document — all print in the real output,В документе ещё {0} строк. Все они будут напечатаны
+Add a short description to tell users what this form is for...,Кратко объясните пользователям назначение этой формы…
+Add more now,Добавить ещё сейчас
+Delete the version {0}? This cannot be undone.,Удалить версию {0}? Это действие нельзя отменить.
+"File ""{0}"" was skipped because only {1} uploads are allowed",Файл «{0}» пропущен. Допустимое число загрузок — {1}
+"File ""{0}"" was skipped because only {1} uploads are allowed for DocType ""{2}""",Файл «{0}» пропущен. Для типа документа «{2}» допустимое число загрузок — {1}
+"File ""{0}"" was skipped because size exceeds {1} MB","Файл «{0}» пропущен, так как его размер превышает {1} МБ"
+Move to {0},Переместить в {0}
+Permissions have been customized.,Права доступа настроены вручную.
+Skip all rows,Пропустить все строки
+"To use Serial / Batch feature, enable {0} in {1}.","Чтобы использовать серийные номера или партии, включите «{0}» в разделе «{1}»."
+Viewing {0} ({1}). Editing is off.,Просмотр {0} ({1}). Редактирование отключено.
+"You cannot read {0} documents, so there is nothing to preview","Нет доступа к чтению документов «{0}», поэтому предварительный просмотр недоступен"
+e.g. doc.status == 'Paid',"Например, doc.status == 'Paid'"
+visit the workspace,перейти в рабочее пространство
+"{0}: a grid of icons you can arrange, which is what you use today.","{0} — привычная вам сетка значков, которые можно упорядочивать."
+"{0}: your modules sit in a dock, and each one has its own sidebar.","{0} — модули расположены на панели запуска, у каждого своя боковая панель."
+Ref DocType,Связанный тип документа
+Add Translate Data,Добавлять переведённые данные
+Script Report,Отчёт на основе скрипта
+Query Report,Отчёт на основе запроса
+Reference Report,Связанный отчёт
+Warehouse Stock Summary,Сводка остатков по складам
+Bank and Cash Payment Voucher,Документ банковской или наличной оплаты
+Cheque Printing Format,Формат печати чека
+Customer Balance Confirmation,Подтверждение сальдо клиента
+Customer Bill-wise Pending,Задолженность клиента по счетам
+Detailed Tax Invoice,Подробная налоговая накладная
+Drop Shipping Format,Формат печати для прямой доставки
+IRS 1099 Form,Форма IRS 1099
+Journal Auditing Voucher,Проверка записей журнала операций
+Payment Receipt Voucher,Документ о получении оплаты
+Purchase Auditing Voucher,Документ проверки закупок
+Purchase Orders Outstanding,Невыполненные заказы поставщикам
+Purchase Receipt Serial and Batch Bundle Print,Печать серийных номеров и партий поступления товаров
+Purchase eInvoice,Электронный счёт поставщика
+Return POS Invoice,Возврат по кассовому счёту
+Sales Auditing Voucher,Документ проверки продаж
+Sales Invoice Return,Возврат по счёту продажи
+Sales Orders Outstanding,Невыполненные заказы клиентов
+Simplified Tax Invoice,Упрощённая налоговая накладная
+Statement of Account,Выписка по счёту
+Supplier Balance Confirmation,Подтверждение сальдо поставщика
+Supplier Bill-wise Pending,Задолженность перед поставщиком по счетам
+Tax Invoice,Налоговая накладная
+As on {0},По состоянию на {0}
+No pending balance to confirm,Нет непогашенной задолженности для подтверждения
+No pending bills,Нет неоплаченных счетов
+No pending orders,Нет невыполненных заказов
+No purchase invoices in this period,За этот период нет счетов поставщиков
+No stock in hand,Нет товаров в наличии
+No transactions in this period,За этот период нет операций
+No vouchers in this period,За этот период нет документов
+Pick one party or one account in the report filters to print a ledger statement with running balance.,"Чтобы напечатать выписку с текущим сальдо, выберите в фильтрах отчёта одного контрагента или один счёт."
+{0} item,{0} товар
+{0} order,{0} заказ
+{0} invoice,{0} счёт
+{0} bill,{0} счёт
+{0} voucher,{0} документ
+{0} vouchers,Документов — {0}
+Letter,Letter (216 × 279 мм),Print Format
+Legal,Legal (216 × 356 мм),Print Format
+Letter,Letter (216 × 279 мм),Print Settings
+Ledger,Ledger (432 × 279 мм),Print Settings

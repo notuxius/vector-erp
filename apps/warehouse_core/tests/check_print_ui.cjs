@@ -89,6 +89,41 @@ const base = "http://localhost:" + httpPort;
                 assert.match(await sheet.locator("tbody").innerText(), /DISPATCH-SO-001/);
                 await close();
                 await page.setViewportSize({width: 1440, height: 900});
+
+                await visit("query-report/Daily%20Dispatch%20List", lang);
+                await page.locator("button[data-packing-order]").first().waitFor();
+                const statuses = await page.evaluate(() => frappe.query_report.get_data_for_print()
+                    .map(({packing}) => packing ? __(packing === "Pack" ? "Not Started" : packing) : ""));
+                await button.click();
+                await page.waitForFunction(() => frappe.get_route()[0] === "report-print");
+                await checkPrinter(page.locator(".page-head .primary-action:visible"));
+                assert.equal(await button.count(), 0);
+
+                const frame = page.frameLocator(".report-print-preview:not(.is-rendering) iframe");
+                for (const orientation of ["Landscape", "Portrait"]) {
+                    if (orientation === "Portrait") {
+                        await page.locator(".print-preview-sidebar [data-fieldname=orientation] select").selectOption(orientation);
+                    }
+                    const selector = orientation === "Portrait" ? ".print-format:not(.landscape)" : ".print-format.landscape";
+                    const grid = frame.locator(selector + " .print-grid");
+                    await grid.waitFor();
+                    assert.equal(await grid.locator("button, svg").count(), 0);
+                    assert(await grid.evaluate(table => [table, ...table.querySelectorAll("th, td")].every(cell =>
+                        getComputedStyle(cell).borderRightColor === "rgb(174, 185, 195)")), "Consistent report borders");
+                    assert(await grid.evaluate(table => [...table.querySelectorAll("th")].every(header => {
+                        const style = getComputedStyle(header);
+                        return style.fontWeight === "600" && style.color === "rgb(51, 65, 85)";
+                    })), "Dark, semibold report headings");
+                    assert(await grid.evaluate(table => [...table.querySelectorAll("th, td, td > span > div")]
+                        .every(cell => getComputedStyle(cell).textAlign === "start")), "Headings and values share one edge");
+                    assert.deepEqual((await grid.locator("tbody tr td:last-child").allTextContents())
+                        .map(text => text.trim()), statuses);
+                    assert(await grid.evaluate(table => {
+                        const margin = table.closest(".print-format").querySelector("hr").getBoundingClientRect();
+                        const bounds = table.getBoundingClientRect();
+                        return bounds.left >= margin.left - 1 && bounds.right <= margin.right + 1;
+                    }), lang + " " + orientation + ": table fits print margins");
+                }
             }
         } finally {
             await language(original);
@@ -131,13 +166,6 @@ const base = "http://localhost:" + httpPort;
         await page.waitForFunction(() => window.cur_frm?.doc?.name === "ITEM-001");
         await button.click();
         await page.waitForFunction(() => frappe.get_route().join("/") === "print/Item/ITEM-001");
-        await checkPrinter(page.locator(".page-head .primary-action:visible"));
-        assert.equal(await button.count(), 0);
-
-        await visit("query-report/Daily%20Dispatch%20List");
-        await page.waitForFunction(() => window.frappe?.query_report?.data?.length);
-        await button.click();
-        await page.waitForFunction(() => frappe.get_route()[0] === "report-print");
         await checkPrinter(page.locator(".page-head .primary-action:visible"));
         assert.equal(await button.count(), 0);
 

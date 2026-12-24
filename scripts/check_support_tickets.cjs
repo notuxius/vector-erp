@@ -14,13 +14,33 @@ async function checkAttachmentPicker(page) {
         const body = await new Response(request.postDataBuffer(), {headers: {"content-type": request.headers()["content-type"]}}).formData();
         uploads.push({
             requestId: body.get("request_id"),
+            message: body.get("message"), category: body.get("category"), context: body.get("context"),
             files: await Promise.all(body.getAll("attachments").map(async file => [file.name, await file.text()])),
         });
         await route.fulfill({json: {message: uploads.length === 1 ? "" : "TEST-UPLOAD"}});
     });
-    await page.locator("#vector-ai-launcher").click();
-    await page.getByRole("button", {name: "Написати в підтримку"}).click();
+    const launcher = page.locator("#vector-feedback-launcher");
+    assert.equal(await launcher.getAttribute("aria-label"), "Написати в підтримку");
+    assert.equal(await launcher.getAttribute("data-vector-tooltip"), "Написати в підтримку");
+    const assistant = page.locator("#vector-flow-launcher, #vector-ai-launcher");
+    for (const width of [1440, 390]) {
+        await page.setViewportSize({width, height: 844});
+        const rect = await launcher.boundingBox();
+        const nav = page.locator("frappe-mobile-nav:visible");
+        const floor = await nav.count() ? (await nav.boundingBox()).y : 844;
+        const gap = floor - rect.y - rect.height;
+        assert.ok(rect.x + rect.width >= width - 24 && gap > 0 && gap <= 24);
+        if (await assistant.count()) {
+            const other = await assistant.boundingBox();
+            assert.ok(other.y + other.height < rect.y);
+        }
+    }
+    await launcher.click();
     const form = page.locator(".modal:visible").filter({has: page.getByRole("radiogroup", {name: "Тип звернення"})});
+    await form.locator('textarea[data-fieldname="message"]').fill("Звіт про помилку");
+    await form.getByRole("radio", {name: "Помилка"}).check();
+    const context = await form.locator('textarea[data-fieldname="context"]').inputValue();
+    assert.match(context, /^Сторінка: \/desk\/[^\n?]+\nЧас \(UTC\): .*390x844/);
     const choose = form.getByRole("button", {name: "Додати файли"});
     assert.equal(await choose.locator("use").getAttribute("href"), "#icon-paperclip");
     const file = (name, content) => ({name, mimeType: "text/plain", buffer: Buffer.from(content)});
@@ -40,10 +60,15 @@ async function checkAttachmentPicker(page) {
     await confirmation.getByRole("status").filter({hasText: "TEST-UPLOAD"}).waitFor();
     assert.equal(uploads.length, 2);
     assert.ok(uploads[0].requestId);
+    assert.equal(uploads[0].message, "Звіт про помилку");
+    assert.equal(uploads[0].category, "Помилка");
+    assert.equal(uploads[0].context.replaceAll("\r\n", "\n"), context);
+    assert.equal(await page.locator("#vector-ai-panel, flow-launcher [role=dialog]:not([inert])").count(), 0);
     assert.deepEqual(uploads[0].files, [["звіт.txt", "first"], ["details.log", "second"]]);
     assert.deepEqual(uploads[0], uploads[1]);
     await confirmation.locator(".btn-modal-close").click();
     await confirmation.waitFor({state: "hidden"});
+    await page.setViewportSize({width: 1280, height: 720});
 }
 
 async function checkPagination(page) {

@@ -93,7 +93,7 @@ Dispatched,Переданный
 Dock,Док
 Domains,Доменные
 Draft Created,Проект создан
-ERP відхилила звернення.,ERP отклоняет зверство.
+ERP відхилила звернення.,ERP отклонила обращение.
 ERPNext Integrations,Интеграции Вектор ERP
 Enable Agent Access,Доступ агента
 Enable COD Reconciliation,Умение согласования COD
@@ -683,7 +683,7 @@ Your account cannot read this module.,Ваш аккаунт не может пр
 На перевірці,На проверке
 На сайті є інша компанія; навчальні операції не створено.,На сайте есть другая компания; учебные операции не созданы.
 На сьогодні,На сегодня
-Надсилання…,Название...
+Надсилання…,Отправка…
 Надходження,Выход
 Надходження та виплати,Прибытие и выплаты
 "Надходження, що потребують уваги","Изобретение, которое требует внимания"
@@ -797,7 +797,7 @@ Your account cannot read this module.,Ваш аккаунт не может пр
 Перевірте оплату та інші умови завершення,Проверьте оплату и другие условия завершения
 "Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).","Проверьте тип обращения, сообщение (до 4000 символов) и контекст (до 8000)."
 Перевіряємо доступність…,Проверяем доступность...
-Перевіряємо стан звернення…,Проверяем состояние обращения...
+Перевіряємо стан звернення…,Проверяем статус обращения…
 Перед перевіркою або публікацією додайте текст статті чи завантажте PDF/DOCX/XLSX/TXT.,Перед проверкой или публикацией добавьте текст статьи или завантажте PDF/DOCX/XLSX/TXT.
 Перед публікацією вкажіть користувачів або робочі ролі з доступом.,Перед публикацией укажите пользователей или рабочие роли с доступом.
 Перейти до моїх звернень,Перейти к моим обращениям
@@ -814,9 +814,9 @@ Your account cannot read this module.,Ваш аккаунт не может пр
 Платіжні реквізити для друку,Платежные реквизиты для печати
 По батькові,По отцу
 Повернення,Возвращение
-Повторюємо надсилання автоматично…,Повторяем сообщение автоматически.
+Повторюємо надсилання автоматично…,Повторяем отправку автоматически…
 Повідом клієнту довжину й діаметр RECI W4 за карткою трубки.,Показать клиенту длину и диаметр RECI W4 по карте трубы.
-Повідомити підтримку,Познакомьтесь с поддержкой
+Повідомити підтримку,Сообщить в поддержку
 Повідомлення,Сообщение
 Повідомлення (необов’язково),Объявление (необязательно)
 Повідомлення чату,Сообщение чата
@@ -1067,7 +1067,7 @@ Your account cannot read this module.,Ваш аккаунт не может пр
 усі залишки,Все остатки
 є вільний залишок,Есть свободный остаток.
 є фізично,Это физически
-"✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.","✓ Мы отправляем обратную связь автоматически, как только восстанавливается связь."
+"✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.","✓ Отправим обращение автоматически, как только восстановится связь."
 ✓ Підтримка вже отримала це звернення.,✓ Поддержка уже получила это обращение.
 ✓ Підтримка отримала ваше звернення.,✓ Поддержка получила ваше обращение.
 Loyalty Card,Карта лояльности
@@ -1119,11 +1119,17 @@ Keep at least one ERP module enabled.,Оставьте включённым хо
 Choose only available ERP modules.,Выберите только доступные модули ERP.
 Звернення за статусом,Обращения по статусу
 Edit page layout,Изменить макет страницы
+Editing page layout,Редактирование макета страницы
 Save layout,Сохранить макет
 Hide {0},Скрыть {0}
 Drag to reorder or use Alt + arrow keys,Измените порядок перетаскиванием или клавишами Alt и стрелками
 Keep at least one tab visible,Оставьте видимой хотя бы одну вкладку
 Required fields must stay visible,Обязательные поля должны оставаться видимыми
+Pin and show {0},Закрепить и показать «{0}»
+Unpin and hide {0},Открепить и скрыть «{0}»
+Make {0} required,Сделать «{0}» обязательным
+Make {0} optional,Сделать «{0}» необязательным
+Make {0} optional before hiding it,"Чтобы скрыть «{0}», сначала сделайте этот элемент необязательным"
 Could not save the layout in this browser.,Не удалось сохранить макет в этом браузере.
 Layout saved in this browser.,Макет сохранён в этом браузере.
 Stock on hand,Остатки
@@ -1276,3 +1282,73 @@ Recalculate costs,Пересчитать расходы
 No matching customs shipments.,По этим условиям импортных поставок не найдено.
 No customs shipments yet.,Импортных поставок пока нет.
 Start with a submitted purchase order to load its parts.,"Выберите проведённый заказ поставщику, чтобы загрузить список деталей."
+Accounting can review this draft. Submit the order before payment.,Бухгалтер может просмотреть черновик. Проведите заказ до оплаты.
+All Suppliers,Все поставщики
+Any availability,Любая доступность
+Any stock,Любой остаток
+Attach a private supplier invoice to this order.,Прикрепите к заказу счёт поставщика как приватный файл.
+Awaiting delivery,Ожидается
+Awaiting payment,Ожидает оплаты
+Below minimum,Ниже минимума
+Below minimum: {0} · To purchase: {1},Ниже минимума: {0} · К закупке: {1}
+Check settlement,Проверить расчёты
+Check your purchasing filters.,Проверьте фильтры закупок.
+Choose an active receiving warehouse.,Выберите активный склад для приёмки.
+Choose an active stock item available for purchase.,"Выберите активный складской товар, доступный для закупки."
+Choose an active supplier and a delivery date from today onwards.,Выберите активного поставщика и дату поставки не ранее сегодняшнего дня.
+Could not load purchasing data. Check the filters and refresh.,Не удалось загрузить закупки. Проверьте фильтры и обновите список.
+Deferred payment,Отсрочка платежа
+Discrepancy reported,Есть расхождения
+Discrepancy resolved,Расхождение устранено
+Enter a description of up to 500 characters.,Введите описание до 500 символов.
+Enter a minimum quantity greater than zero.,Укажите минимальное количество больше нуля.
+Expected delivery date,Ожидаемая дата поставки
+Expected receipts,Ожидаемые поступления
+In progress,В работе
+In progress: {0} · Late deliveries: {1},В работе: {0} · Просроченные поставки: {1}
+Incoming quantity,Ожидается
+Late deliveries,Просроченные поставки
+Late: {0} · Discrepancies: {1},Просрочено: {0} · С расхождениями: {1}
+Minimum available quantity,Минимальный доступный остаток
+Needs changed or span multiple companies. Refresh and select the items again.,Потребность изменилась или выбрано несколько компаний. Обновите список и выберите товары снова.
+No free stock,Нет свободного остатка
+No matching items. Check the filters or set stock minimums.,Товары не найдены. Проверьте фильтры или задайте минимальные остатки.
+No matching purchase orders.,Заказов поставщикам по этим условиям нет.
+Order number or supplier,Номер заказа или поставщик
+Overdue payments,Просроченные платежи
+Overdue: {0} · Partially paid: {1},Просрочено: {0} · Частично оплачено: {1}
+Partially paid,Частично оплачено
+Partially received,Частично получено
+Pay supplier invoice,Оплатить счёт поставщика
+Payment due date,Срок оплаты
+Payment queue,Очередь на оплату
+Prepare draft,Подготовить черновик
+Purchase orders,Заказы поставщикам
+Purchase progress,Выполнение заказа
+Receipt status,Поступление
+Receiving discrepancy,Расхождение при приёмке
+Record advance,Оформить предоплату
+Refresh the order and check the current discrepancy.,Обновите заказ и проверьте текущее расхождение.
+Remaining items,Осталось получить
+Replenishment,Потребность в закупке
+Report discrepancy,Зафиксировать расхождение
+Reset filters,Сбросить фильтры
+Resolve discrepancy,Устранить расхождение
+Save the order to attach an invoice and check progress.,"Сохраните заказ, чтобы прикрепить счёт и проверить состояние выполнения."
+Select a purchase order.,Выберите заказ поставщику.
+Select an active purchase order.,Выберите активный заказ поставщику.
+Select items for one supplier and company.,Выберите товары для одного поставщика и одной компании.
+Send for payment,Передать на оплату
+Sent to accounting,Передано в бухгалтерию
+Set a payment due date for deferred payment.,Укажите срок отсроченного платежа.
+Stock Minimum,Минимальный остаток
+Stock minimums,Минимальные остатки
+Supplier country,Страна поставщика
+Supplier invoice file,Файл счёта поставщика
+Supplier invoice sent to accounting.,Счёт поставщика передан в бухгалтерию.
+This item already has a minimum for this warehouse.,Для этого товара уже задан минимум на этом складе.
+To purchase,К закупке
+Use the purchasing actions to update this order.,"Воспользуйтесь действиями в заказе, чтобы обновить его состояние."
+Zero stock,Нулевой остаток
+Ukraine,Украина
+China,Китай

@@ -49,7 +49,7 @@ const { httpPort, adminLogin } = require("./local_demo.cjs");
         await status.filter({hasText: /^✓ (Надішлемо звернення автоматично, щойно відновиться зв’язок|We’ll send your report automatically as soon as the connection is restored)\.$/}).waitFor();
         assert.equal(await button.isDisabled(), true);
         await status.filter({hasText: /^✓ .*MTECH-1$/}).waitFor();
-        const reload = area.getByRole("button", {name: /^(Оновити|Reload)$/});
+        const reload = area.getByRole("button", {name: /^(Оновити|Refresh)$/});
         const tickets = area.getByRole("link", {name: /Перейти до моїх звернень|Go to my support tickets/});
         assert.equal(await reload.isEnabled(), true);
         assert.equal(await tickets.getAttribute("href"), "/desk/support-tickets");

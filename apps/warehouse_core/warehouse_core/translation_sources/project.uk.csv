@@ -744,11 +744,17 @@ Keep at least one ERP module enabled.,Залиште ввімкненим хоч
 Choose only available ERP modules.,Виберіть лише доступні модулі ERP.
 Звернення за статусом,Звернення за статусом
 Edit page layout,Редагувати макет сторінки
+Editing page layout,редагування макету сторінки
 Save layout,Зберегти макет
 Hide {0},Сховати {0}
 Drag to reorder or use Alt + arrow keys,Змініть порядок перетягуванням або клавішами Alt і стрілками
 Keep at least one tab visible,Залиште видимою хоча б одну вкладку
 Required fields must stay visible,Обов’язкові поля мають залишатися видимими
+Pin and show {0},Закріпити й показати «{0}»
+Unpin and hide {0},Відкріпити й сховати «{0}»
+Make {0} required,Зробити «{0}» обов’язковим
+Make {0} optional,Зробити «{0}» необов’язковим
+Make {0} optional before hiding it,"Щоб приховати «{0}», спочатку зробіть цей елемент необов’язковим"
 Could not save the layout in this browser.,Не вдалося зберегти макет у цьому браузері.
 Layout saved in this browser.,Макет збережено в цьому браузері.
 Stock on hand,Залишки
@@ -900,3 +906,73 @@ Recalculate costs,Перерахувати витрати
 No matching customs shipments.,За цими умовами імпортних поставок не знайдено.
 No customs shipments yet.,Імпортних поставок ще немає.
 Start with a submitted purchase order to load its parts.,"Виберіть проведене замовлення постачальнику, щоб завантажити перелік деталей."
+Accounting can review this draft. Submit the order before payment.,Бухгалтер може переглянути чернетку. Проведіть замовлення до оплати.
+All Suppliers,Усі постачальники
+Any availability,Будь-яка доступність
+Any stock,Будь-який залишок
+Attach a private supplier invoice to this order.,Прикріпіть до замовлення рахунок постачальника як приватний файл.
+Awaiting delivery,Очікується
+Awaiting payment,Чекає на оплату
+Below minimum,Нижче мінімуму
+Below minimum: {0} · To purchase: {1},Нижче мінімуму: {0} · До закупівлі: {1}
+Check settlement,Перевірити розрахунки
+Check your purchasing filters.,Перевірте фільтри закупівель.
+Choose an active receiving warehouse.,Виберіть активний склад для приймання.
+Choose an active stock item available for purchase.,"Виберіть активний складський товар, доступний для закупівлі."
+Choose an active supplier and a delivery date from today onwards.,Виберіть активного постачальника та дату поставки не раніше ніж сьогодні.
+Could not load purchasing data. Check the filters and refresh.,Не вдалося завантажити закупівлі. Перевірте фільтри й оновіть список.
+Deferred payment,Відтерміновано
+Discrepancy reported,Є розбіжності
+Discrepancy resolved,Розбіжність усунено
+Enter a description of up to 500 characters.,Введіть опис до 500 символів.
+Enter a minimum quantity greater than zero.,"Укажіть мінімальну кількість, більшу за нуль."
+Expected delivery date,Очікувана дата поставки
+Expected receipts,Очікувані надходження
+In progress,В роботі
+In progress: {0} · Late deliveries: {1},В роботі: {0} · Прострочені поставки: {1}
+Incoming quantity,Очікується
+Late deliveries,Прострочені поставки
+Late: {0} · Discrepancies: {1},Прострочено: {0} · З розбіжностями: {1}
+Minimum available quantity,Мінімальний доступний залишок
+Needs changed or span multiple companies. Refresh and select the items again.,Потреба змінилася або вибрано кілька компаній. Оновіть список і виберіть товари знову.
+No free stock,Немає вільного залишку
+No matching items. Check the filters or set stock minimums.,Товарів не знайдено. Перевірте фільтри або задайте мінімальні залишки.
+No matching purchase orders.,Замовлень постачальникам за цими умовами немає.
+Order number or supplier,Номер замовлення або постачальник
+Overdue payments,Прострочені оплати
+Overdue: {0} · Partially paid: {1},Прострочено: {0} · Частково оплачено: {1}
+Partially paid,Частково оплачено
+Partially received,Частково отримано
+Pay supplier invoice,Оплатити рахунок постачальника
+Payment due date,Строк оплати
+Payment queue,Черга на оплату
+Prepare draft,Підготувати чернетку
+Purchase orders,Замовлення постачальникам
+Purchase progress,Виконання замовлення
+Receipt status,Надходження
+Receiving discrepancy,Розбіжність під час приймання
+Record advance,Оформити передоплату
+Refresh the order and check the current discrepancy.,Оновіть замовлення та перевірте поточну розбіжність.
+Remaining items,Залишилося отримати
+Replenishment,Потреба в закупівлі
+Report discrepancy,Зафіксувати розбіжність
+Reset filters,Скинути фільтри
+Resolve discrepancy,Усунути розбіжність
+Save the order to attach an invoice and check progress.,"Збережіть замовлення, щоб прикріпити рахунок і перевірити стан виконання."
+Select a purchase order.,Виберіть замовлення постачальнику.
+Select an active purchase order.,Виберіть активне замовлення постачальнику.
+Select items for one supplier and company.,Виберіть товари для одного постачальника й однієї компанії.
+Send for payment,Передати на оплату
+Sent to accounting,Передано в бухгалтерію
+Set a payment due date for deferred payment.,Укажіть строк відтермінованої оплати.
+Stock Minimum,Мінімальний залишок
+Stock minimums,Мінімальні залишки
+Supplier country,Країна постачальника
+Supplier invoice file,Файл рахунку постачальника
+Supplier invoice sent to accounting.,Рахунок постачальника передано в бухгалтерію.
+This item already has a minimum for this warehouse.,Для цього товару вже задано мінімум на цьому складі.
+To purchase,До закупівлі
+Use the purchasing actions to update this order.,"Скористайтеся діями в замовленні, щоб оновити його стан."
+Zero stock,Нульовий залишок
+Ukraine,Україна
+China,Китай

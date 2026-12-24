@@ -1,10 +1,27 @@
 // Frappe appends each msgprint to the same dialog until it is dismissed.
 (() => {
     const original = frappe.msgprint;
-    const feedback = "/api/method/warehouse_core.warehouse_core.doctype.vectoria_feedback.vectoria_feedback.";
+    const feedback = "/api/method/" + frappe.vector_feedback.api;
     const icon = name => frappe.utils.icon(name, "sm", "", "", "mr-1", true);
-    const section = () => location.pathname.split("/").slice(0, 3).join("/");
+    const {section} = frappe.vector_feedback;
+    const notices = new WeakMap();
     let failedRequest;
+
+    // Desk sets Refresh after msgprint returns, including on repeated update events.
+    $(() => frappe.realtime.on("version-update", () => {
+        frappe.ui.button.dress(frappe.msg_dialog.get_primary_btn(), {
+            label: __("Refresh"), icon: "refresh-cw", variant: "solid",
+        });
+    }));
+
+    // Frappe clears the shared dialog's text but keeps the previous notice's controls.
+    function resetActions(clear = false) {
+        const dialog = frappe.msg_dialog;
+        if (!dialog || (!clear && dialog.msg_area[0].hasChildNodes())) return;
+        dialog.get_close_btn().show();
+        dialog.get_secondary_btn().addClass("hide").off("click");
+        dialog.footer.addClass("hide");
+    }
 
     function feedbackRow(dialog) {
         const row = $('<div class="vector-error-feedback mt-3">').appendTo(dialog.msg_area)[0];
@@ -31,6 +48,7 @@
     }
 
     frappe.vector_feedback_received = (receipt, message = "") => {
+        resetActions();
         const dialog = original({message: frappe.utils.escape_html(message), indicator: "green"});
         feedbackRow(dialog).showReceived(receipt);
     };
@@ -46,15 +64,30 @@
         });
     });
 
-    window.msgprint = frappe.msgprint = function (msg, title) {
+    window.msgprint = frappe.msgprint = function (msg, title, minimizable, reRoute) {
         const data = typeof msg === "string"
             ? (msg.startsWith("{") ? JSON.parse(msg) : {message: msg, title})
             : msg;
-        if (typeof data?.message !== "string" || data.alert || data.toast ||
-            data.primary_action || data.secondary_action ||
-            !(failedRequest || data.raise_exception || data.indicator === "red" ||
-              data.message === __("Internal Server Error") || data.message === __("Request Timed Out"))) {
+        if (data?.alert || data?.toast) return original.apply(this, arguments);
+        resetActions(data?.clear);
+        if (!data?.message || typeof data.message !== "string" || data.primary_action || data.secondary_action) {
             return original.apply(this, arguments);
+        }
+
+        const isError = failedRequest || data.raise_exception || data.indicator === "red" ||
+            data.message === __("Internal Server Error") || data.message === __("Request Timed Out");
+        if (!isError) {
+            if (data.re_route || reRoute) return original.apply(this, arguments);
+            // Track rendered nodes so clearing, replacing or closing a message removes its key.
+            const key = JSON.stringify([data.title || "", data.indicator || "blue", data.message.trim()]);
+            const area = frappe.msg_dialog?.msg_area[0];
+            if (!data.clear && area && Array.from(area.childNodes).some(node => notices.get(node) === key)) {
+                return frappe.msg_dialog;
+            }
+            const dialog = original.apply(this, arguments);
+            const node = dialog.msg_area[0].lastChild;
+            if (node) notices.set(node, key);
+            return dialog;
         }
 
         const request = failedRequest;
@@ -75,7 +108,7 @@
         template.innerHTML = data.message;
         const message = template.content.textContent.trim().slice(0, 4000) || __("Error");
         const context = [new Date().toISOString(), page, operation, request?.trace].filter(Boolean);
-        const requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+        const requestId = frappe.vector_feedback.requestId();
         button.hidden = button.disabled = true;
         status.textContent = __("Перевіряємо стан звернення…");
         fetch(feedback + "error_received", {method: "POST", signal: AbortSignal.timeout(3000),

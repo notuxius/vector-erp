@@ -158,28 +158,28 @@ const base = `http://localhost:${httpPort}`;
         assert.equal(new URL(page.url()).pathname, "/desk/operations-overview");
         // A native workspace can finish loading after Stock has taken over the shared page.
         const desktop = "**/api/method/frappe.desk.desktop.get_desktop_page*";
-        let resumeBuying;
-        const pausedBuying = new Promise(resolve => { resumeBuying = resolve; });
+        let resumeAccounting;
+        const pausedAccounting = new Promise(resolve => { resumeAccounting = resolve; });
         await page.route(desktop, async route => {
-            await pausedBuying;
+            await pausedAccounting;
             await route.continue();
         }, {times: 1});
         try {
             await Promise.all([
                 page.waitForRequest(desktop),
-                page.locator('.vo-domain a[href="/desk/buying"]').click(),
+                page.locator('.vo-domain a[href="/desk/accounting"]').click(),
             ]);
             await page.evaluate(() => { frappe.set_route("Workspaces", "Stock"); });
             await page.locator(".vector-stock:visible").waitFor();
         } finally {
-            resumeBuying();
+            resumeAccounting();
         }
-        await page.waitForFunction(() => frappe.workspace.pages.Buying);
+        await page.waitForFunction(() => frappe.workspace.pages.Accounting);
         await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
         assert.equal(await page.evaluate(() => frappe.workspace.page.title), "Склад");
         assert.deepEqual(errors, []);
-        await page.evaluate(() => { frappe.set_route("Workspaces", "Buying"); });
-        await page.waitForFunction(() => frappe.workspace.page.title === "Закупівлі" && frappe.workspace.$page.is(":visible"));
+        await page.evaluate(() => { frappe.set_route("Workspaces", "Accounting"); });
+        await page.waitForFunction(() => frappe.workspace.page.title === "Бухгалтерія" && frappe.workspace.$page.is(":visible"));
         await page.locator("#desk-dock .vector-dashboard-link").click();
         await page.locator(".vo-domains .vo-metric").first().waitFor();
         for (const workspace of ["selling", "accounting", "buying", "stock"]) {

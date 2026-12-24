@@ -60,8 +60,10 @@ with a `Pricing Rule` context override. Dates, codes, Python examples, document
 identifiers and user-entered values must not be translated as prose.
 
 `coverage.json` and `coverage.ru.json` measure the Ukrainian and Russian
-catalogs against the installed `main.pot` files, the app's source tree, and
-the additional messages in `supplemental_sources.json` and `navigation_sources.json`.
+catalogs against the installed `main.pot` files, the Frappe, ERPNext and Vector
+ERP source trees, and the additional messages in `supplemental_sources.json` and `navigation_sources.json`.
+The same extractors run on installed sources to catch controls and validations
+added after the upstream catalogs were generated, including Set Print Defaults.
 It also scans installed Dashboard Chart JSON files for `empty_state_message`
 and standard Report JSON files for `description`. Upstream gettext omits both.
 All 44 chart descriptions in the installed version have Ukrainian translations

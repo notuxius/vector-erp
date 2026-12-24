@@ -5,7 +5,7 @@
     if (frappe.boot.vector_flow_chat && !document.getElementById("vector-flow-launcher")) {
         const button = document.createElement("button");
         button.id = "vector-flow-launcher";
-        button.className = "vector-flow-launcher";
+        button.className = "vector-desk-launcher vector-flow-launcher";
         button.type = "button";
         button.setAttribute("data-flow-toggle", "");
         button.setAttribute("aria-haspopup", "dialog");
@@ -16,7 +16,7 @@
         frappe.vector_tooltip(button, label);
     }
     if (!asset || document.getElementById("vector-ai-launcher")) return;
-    const feedbackApi = "warehouse_core.warehouse_core.doctype.vectoria_feedback.vectoria_feedback.";
+    const feedbackApi = frappe.vector_feedback.api;
     const queueKey = "vectoria-errors:" + encodeURIComponent(frappe.boot.user.name) + "/";
     const scriptUrl = new URL(asset, location.origin).href;
     const build = scriptUrl && new URL(scriptUrl).searchParams.get("v");
@@ -83,7 +83,8 @@
     window.addEventListener("online", flushErrors);
     const assistantName = __("Vectoria ✦ AI-assistant");
     const launcher = document.createElement("button");
-    launcher.className = launcher.id = "vector-ai-launcher";
+    launcher.id = "vector-ai-launcher";
+    launcher.className = "vector-desk-launcher vector-ai-launcher";
     launcher.textContent = "✦";
     launcher.type = "button";
     launcher.setAttribute("aria-label", assistantName);

@@ -25,6 +25,10 @@
         const button = owner.add_custom_button
             ? owner.add_custom_button(label, action, group)
             : page.add_inner_button(label, action, group);
+        return frappe.vector_dress_inner_button(page, button, label, icon, group);
+    };
+
+    frappe.vector_dress_inner_button = (page, button, label, icon, group) => {
         registerIcon(page.menu_dropdown, group ? `${group} > ${label}` : label, icon);
         if (group) {
             registerIcon(page.get_inner_group_button(group).data("es_dropdown"), label, icon);

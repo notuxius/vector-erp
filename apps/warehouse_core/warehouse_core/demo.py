@@ -103,6 +103,7 @@ def seed():
     ensure("Purchase Order", "PO-001", company=COMPANY, supplier=SUPPLIER,
            schedule_date=nowdate(), buying_price_list="Standard Buying",
            items=[{"item_code": ITEM, "qty": 10, "rate": 100, "warehouse": MAIN}])
+    seed_purchasing()
     seed_client_examples()
     frappe.db.set_single_value("System Settings", "language", "uk")
     frappe.db.set_single_value("System Settings", "enable_telemetry", 0)
@@ -111,6 +112,20 @@ def seed():
     frappe.db.commit()
     return {"company": COMPANY, "workspace": "/desk/warehouse-core", "sample_sales_order": "SO-001",
             "sample_purchase_order": "PO-001"}
+
+
+def seed_purchasing():
+    """Optional laptop examples only. Do not rewrite existing items, prices or stock."""
+    if not frappe.conf.get("warehouse_demo") or not frappe.db.exists("Company", COMPANY):
+        frappe.throw("Purchasing examples require the demo company")
+    code = "TRAIN-BUY-BEARING"
+    ensure("Item", code, item_code=code, item_name="Підшипник 6204 · навчальний приклад",
+           item_group="Products", stock_uom="Nos", is_stock_item=1, is_purchase_item=1,
+           supplier_items=[{"supplier": SUPPLIER}])
+    for item, minimum in [(code, 20), (ITEM, 115), ("ITEM-002", 60)]:
+        pair = {"item_code": item, "warehouse": MAIN}
+        if not frappe.db.exists("Stock Minimum", pair):
+            frappe.get_doc({"doctype": "Stock Minimum", **pair, "minimum_qty": minimum}).insert()
 
 
 def seed_client_examples():

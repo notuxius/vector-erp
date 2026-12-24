@@ -14,6 +14,17 @@ frappe.query_reports["Daily Dispatch List"] = {
                 .then(({message}) => frappe.set_route("Form", "Packing Session", message));
         });
     },
+    after_refresh(report) {
+        // Frappe's print grid uses column.formatter before the interactive grid's column.format.
+        for (const column of report.columns || []) {
+            if (!["Data", "Link"].includes(column.fieldtype)) continue;
+            column.formatter = (_row, _col, value) => {
+                if (!value) return "";
+                if (column.fieldname === "packing") value = value === "Pack" ? __("Not Started") : __(value);
+                return `<span style="overflow-wrap: anywhere">${frappe.utils.escape_html(value)}</span>`;
+            };
+        }
+    },
     formatter(value, row, column, data, default_formatter) {
         if (column.fieldname !== "packing" || !data?.packing) return default_formatter(value, row, column, data);
         const escape = frappe.utils.escape_html;

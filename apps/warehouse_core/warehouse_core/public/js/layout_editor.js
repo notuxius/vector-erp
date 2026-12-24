@@ -1,11 +1,11 @@
-// Personal presentation only. Never change DocFields, document values or permissions.
+// Personal layout and save checks. Never change DocFields, document values or permissions.
 (() => {
     const storageKey = "vector-layout:" + (frappe.session.user || frappe.boot.user.name);
     const hiddenAttr = "data-vector-layout-hidden";
     const dock = () => frappe.app?.sidebar?.dock;
     const dockKey = owner => "dock:" + (owner.app?.app_name || "desk");
     const sectionKey = row => "section:" + row.dataset.fieldname;
-    let draft, page, scope, toolbar, frame, columnMenu;
+    let draft, page, scope, toolbar, statusBadge, frame, columnMenu;
     const sortables = new Map();
 
     function read() {
@@ -14,13 +14,17 @@
         catch (error) { if (!(error instanceof SyntaxError)) throw error; }
         return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
     }
-    function preferences(key) {
-        let value;
-        try { value = read()[key]; } catch (_) { /* No saved layout. */ }
+    function layoutOptions(value) {
+        const required = new Set(Array.isArray(value?.required) ? value.required : []);
+        const hidden = new Set(Array.isArray(value?.hidden) ? value.hidden : []);
+        for (const key of required) hidden.delete(key);
         return {
-            hidden: new Set(Array.isArray(value?.hidden) ? value.hidden : []),
+            hidden, required,
             order: Array.isArray(value?.order) ? value.order : [],
         };
+    }
+    function preferences(key) {
+        try { return layoutOptions(read()[key]); } catch (_) { return layoutOptions(); }
     }
     const currentLayout = () => draft?.[scope] || preferences(scope);
     function ordered(items, prefs, key) {
@@ -31,7 +35,20 @@
         return [...items].sort((a, b) => rank(a) - rank(b));
     }
 
-    function decorate(element, key, label, prefs, locked = "", title = null) {
+    function updateButton(button, action, icon, disabled = false) {
+        if (button.dataset.layoutIcon === icon && button.getAttribute("aria-label") === action &&
+            button.getAttribute("aria-disabled") === String(disabled)) return;
+        button.dataset.layoutIcon = icon;
+        button.setAttribute("aria-disabled", String(disabled));
+        button.setAttribute("aria-label", action);
+        button.querySelector("use").setAttribute("href", "#icon-" + icon);
+        frappe.vector_tooltip(button, action);
+    }
+
+    function decorate(element, key, label, prefs, locked = "", title = null, fixed = false) {
+        const required = prefs.required.has(key);
+        if (required && draft && !fixed) locked = __("Make {0} optional before hiding it", [label]);
+        element.toggleAttribute("data-vector-layout-required", required);
         const hidden = !locked && prefs.hidden.has(key);
         element.toggleAttribute(hiddenAttr, hidden && !draft);
         if (!draft) return;
@@ -39,51 +56,62 @@
         // Keep the button outside the native label so clicking it never toggles the input.
         const beside = title?.matches("label");
         const host = beside ? title.parentElement : title || element;
-        let button = host.querySelector(":scope > .vector-layout-toggle");
-        const action = locked || (hidden ? __("Show {0}", [label]) : __("Hide {0}", [label]));
-        const icon = locked ? "lock-keyhole" : hidden ? "eye" : "eye-off";
-        if (!button) {
-            button = frappe.ui.button({ icon, variant: "ghost", css_class: "vector-layout-toggle",
-                attrs: { "aria-label": action } })[0];
-            button.addEventListener("click", event => {
+        let tools = host.querySelector(":scope > .vector-layout-tools");
+        if (!tools) {
+            tools = document.createElement("span");
+            tools.className = "vector-layout-tools";
+            for (const [name, icon] of [["toggle", "pin"], ["require", "asterisk"]]) {
+                frappe.ui.button({ icon, variant: "ghost", css_class: "vector-layout-" + name }).appendTo(tools);
+            }
+            tools.addEventListener("click", event => {
                 event.preventDefault();
                 event.stopPropagation();
-                if (button.getAttribute("aria-disabled") === "true") return;
-                if (!prefs.hidden.delete(key)) prefs.hidden.add(key);
-                if (button.closest(".dock-items")) {
+                const button = event.target.closest("button");
+                if (!button || button.getAttribute("aria-disabled") === "true") return;
+                const setting = button === tools.firstElementChild ? "hidden" : "required";
+                if (!prefs[setting].delete(key)) prefs[setting].add(key);
+                if (prefs.required.has(key)) prefs.hidden.delete(key);
+                if (!prefs.hidden.has(key)) {
+                    const section = element.closest(".form-section");
+                    if (section) prefs.hidden.delete(sectionKey(section));
+                    const tab = page.frm?.layout?.tabs.find(tab => tab.wrapper[0].contains(element));
+                    if (tab) prefs.hidden.delete("tab:" + tab.df.fieldname);
+                }
+                if (tools.closest(".dock-items")) {
                     const owner = dock();
                     owner.render_entries();
                     [...owner.$items[0].children].find(row => row.dataset.layoutTab === key)
-                        ?.querySelector(".vector-layout-toggle")?.focus();
+                        ?.querySelector(setting === "hidden" ? ".vector-layout-toggle" : ".vector-layout-require")?.focus();
                 } else render();
             });
-            if (title) button.classList.add("vector-layout-inline");
-            if (title?.matches(".collapsible")) {
-                // Frappe binds enterKey to keypress on the whole section heading.
-                button.addEventListener("keypress", event => event.stopPropagation());
-            }
-            if (beside) title.after(button);
-            else host.append(button);
+            if (title) tools.classList.add("vector-layout-inline");
+            // Frappe binds enterKey to keypress on the whole section heading.
+            tools.addEventListener("keypress", event => event.stopPropagation());
+            if (beside) title.after(tools);
+            else host.append(tools);
         }
-        if (button.dataset.layoutIcon === icon && button.getAttribute("aria-label") === action) return;
-        button.dataset.layoutIcon = icon;
-        button.setAttribute("aria-disabled", String(!!locked));
-        button.setAttribute("aria-label", action);
-        button.querySelector("use").setAttribute("href", "#icon-" + icon);
-        frappe.vector_tooltip(button, action);
+        const [pin, requirement] = tools.children;
+        updateButton(pin, locked || (hidden ? __("Pin and show {0}", [label]) : __("Unpin and hide {0}", [label])),
+            locked ? "lock-keyhole" : hidden ? "pin" : "pin-off", !!locked);
+        requirement.hidden = fixed;
+        updateButton(requirement, required ? __("Make {0} optional", [label]) : __("Make {0} required", [label]),
+            required ? "circle-minus" : "asterisk", fixed);
     }
 
     // Use Desk's Sortable and the same keyboard gesture as Overview shortcuts.
-    function arrange(list, prefs, sections = false) {
+    function arrange(list, prefs, kind = "tab", native = null) {
         if (sortables.has(list)) return;
-        const attr = sections ? "data-layout-section" : "data-layout-tab";
-        const handle = sections ? ".vector-layout-grip" : null;
+        const sections = kind === "section";
+        const columns = kind === "column";
+        const attr = "data-layout-" + kind;
+        const handle = kind === "tab" ? null : ".vector-layout-grip";
         const remember = () => {
             // Include empty and conditional sections so a redraw doesn't move the focused grip again.
             const keys = sections ? [...list.querySelectorAll(":scope > .form-section")].map(sectionKey)
-                : [...list.children].map(row => row.dataset.layoutTab).filter(Boolean);
+                : [...list.children].map(row => row.getAttribute(attr)).filter(Boolean);
             // A form shares one preference across its tab strip and each tab's sections.
             prefs.order = prefs.order.filter(key => !keys.includes(key)).concat(keys);
+            if (columns) render();
         };
         const move = event => {
             if (!event.altKey || (handle && !event.target.matches(handle))) return;
@@ -101,34 +129,46 @@
             if (previous) other.before(row);
             else other.after(row);
             remember();
-            event.target.focus();
-            (sections ? event.target : row).scrollIntoView({ block: "nearest", inline: "nearest" });
+            // A report redraw replaces the header nodes.
+            const target = row.isConnected ? event.target : page.querySelector(
+                `[data-layout-column="${CSS.escape(row.getAttribute(attr))}"] .vector-layout-grip`);
+            target?.focus({preventScroll: true});
+            (handle ? target : row)?.scrollIntoView({ block: "nearest", inline: "nearest" });
         };
         list.addEventListener("keydown", move);
-        const sortable = new Sortable(list, {
-            draggable: `>[${attr}]`, handle, filter: ".vector-layout-toggle", preventOnFilter: false,
-            delay: sections ? 0 : 150, delayOnTouchOnly: true, touchStartThreshold: 5,
+        const options = {
+            draggable: `>[${attr}]`, handle, filter: columns ? null : ".vector-layout-tools", preventOnFilter: false,
+            delay: handle ? 0 : 150, delayOnTouchOnly: true, touchStartThreshold: 5,
             ghostClass: "vector-layout-ghost", onEnd: remember,
-        });
+        };
+        // Use the grid's own Sortable while editing so its normal swap handler doesn't also fire.
+        const sortable = native || new Sortable(list, options);
+        const previous = {};
+        if (native) for (const [name, value] of Object.entries(options)) {
+            previous[name] = native.option(name);
+            native.option(name, value);
+        }
         sortables.set(list, () => {
-            sortable.destroy();
+            if (native) {
+                for (const [name, value] of Object.entries(previous)) native.option(name, value);
+            } else sortable.destroy();
             list.removeEventListener("keydown", move);
             sortables.delete(list);
         });
     }
 
-    function addGrip(row, sectionLabel) {
+    function addGrip(row, label, column = false) {
         const grip = document.createElement("span");
         grip.className = "vector-layout-grip";
         grip.innerHTML = frappe.utils.icon("grip-vertical", "sm");
         const hint = __("Drag to reorder or use Alt + arrow keys");
         frappe.vector_tooltip(grip, hint);
-        if (sectionLabel) {
+        if (label) {
             grip.tabIndex = 0;
             grip.setAttribute("role", "group");
-            grip.setAttribute("aria-label", __("Move {0}", [sectionLabel]));
+            grip.setAttribute("aria-label", __("Move {0}", [label]));
             grip.setAttribute("aria-description", hint);
-            grip.setAttribute("aria-keyshortcuts", "Alt+ArrowUp Alt+ArrowDown");
+            grip.setAttribute("aria-keyshortcuts", column ? "Alt+ArrowLeft Alt+ArrowRight" : "Alt+ArrowUp Alt+ArrowDown");
         }
         row.prepend(grip);
     }
@@ -185,6 +225,60 @@
         return isVisible.call(this, field) && !field.wrapper?.closest?.("[" + hiddenAttr + "]");
     };
 
+    function canRequireValue(field) {
+        const { fieldtype, reqd, mandatory_depends_on } = field.df;
+        if (reqd || mandatory_depends_on || field.disp_status !== "Write" ||
+            field.wrapper.closest(".hide-control, .empty-section, .tab-pane.hide")) return false;
+        if (field.grid) return field.grid.is_editable() && !field.grid.cannot_add_rows && !field.df.cannot_add_rows;
+        return !frappe.model.no_value_type.includes(fieldtype);
+    }
+
+    function empty(field) {
+        const { frm, df } = field;
+        if (df.fieldtype === "Check") return !cint(frm.doc[df.fieldname]);
+        return !frappe.model.has_value(frm.doctype, frm.doc.name, df.fieldname);
+    }
+
+    // Mirror Desk's label and validation styles without making the shared DocField mandatory.
+    function markField(field, label, active) {
+        const el = field.wrapper;
+        if (!active && !el.hasAttribute("data-vector-layout-mandatory")) return;
+        el.toggleAttribute("data-vector-layout-mandatory", active);
+        label?.classList.toggle("reqd", active || !!field.df.reqd);
+        field.$input?.toggleClass("bold", active || !!field.df.bold || !!field.df.reqd);
+        if (active) field.$input?.attr("aria-required", "true");
+        else field.$input?.removeAttr("aria-required");
+        const missing = (active || field.df.reqd) && empty(field);
+        el.classList.toggle("has-error-mandatory", !!missing);
+        el.classList.toggle("has-error", !!missing || el.classList.contains("has-error-invalid"));
+        field.grid?.form_grid?.toggleClass("error", !!missing);
+    }
+
+    // Both the toolbar and keyboard save use this check. A draft must never change validation.
+    const checkMandatory = frappe.ui.form.check_mandatory;
+    frappe.ui.form.check_mandatory = function (frm) {
+        if (!checkMandatory.call(this, frm)) return false;
+        if (frm.doc.docstatus == 2 || !frm.layout) return true;
+        const { required } = preferences(JSON.stringify(["Form", frm.doctype]));
+        if (!required.size) return true;
+        const missing = frm.layout.fields_list.filter(field => {
+            const name = field.df.fieldname;
+            return (required.has("field:" + name) || required.has("picker:" + name)) &&
+                field.wrapper?.matches?.(".frappe-control") && canRequireValue(field) && empty(field);
+        });
+        if (!missing.length) return true;
+        frm.scroll_to_field(missing[0].df.fieldname, false);
+        const errors = missing.map(({ df }) => __("{0} is required.", [
+            "<b>" + frappe.utils.escape_html(__(df.label, null, frm.doctype)) + "</b>",
+        ]));
+        frappe.msgprint({
+            title: __("Missing Fields"), indicator: "red",
+            message: __("Please fill the following mandatory fields before saving:") +
+                "<br><br><ul><li>" + errors.join("</li><li>") + "</li></ul>",
+        });
+        return false;
+    };
+
     function orderSections(layout, prefs, editing = false) {
         // Frappe keeps the original order even when a form is cached between visits.
         const groups = new Map();
@@ -215,7 +309,7 @@
                     addGrip(row, label || __("Section") + " " + (index + 1));
                 }
             }
-            if (visible.length > 1) arrange(list, prefs, true);
+            if (visible.length > 1) arrange(list, prefs, "section");
         }
     }
 
@@ -226,28 +320,35 @@
             const el = field.wrapper;
             const df = field.df;
             if (!el?.matches?.(".frappe-control") || !df.fieldname) continue;
-            const locked = df.reqd || df.mandatory_depends_on;
-            if (locked && !el.closest(".hide-control")) {
-                required.add(field.tab);
+            const locked = !!(df.reqd || df.mandatory_depends_on);
+            const key = "field:" + df.fieldname;
+            const pickerKey = "picker:" + df.fieldname;
+            if ((locked || prefs.required.has(key) || prefs.required.has(pickerKey)) && !el.closest(".hide-control")) {
+                required.add(el.closest(".tab-pane"));
                 required.add(el.closest(".form-section"));
             }
             if (!df.label) continue;
             const picker = el.querySelector(":scope > .vector-item-suppliers");
             if (picker) {
                 const title = picker.querySelector(".control-label");
-                decorate(picker, "picker:" + df.fieldname, title.textContent, prefs, "", title);
+                title.classList.toggle("reqd", prefs.required.has(pickerKey) && canRequireValue(field));
+                decorate(picker, pickerKey, title.textContent, prefs, "", title);
             }
             const grid = el.querySelector(":scope > .grid-field");
             const title = field.label_area?.closest?.("label") || grid?.querySelector(".control-label") ||
                 el.querySelector(":scope > label.control-label");
-            decorate(picker && grid ? grid : el, "field:" + df.fieldname, draft && __(df.label, null, frm.doctype),
-                prefs, locked ? reason : "", title);
+            markField(field, field.label_area || title, prefs.required.has(key) && canRequireValue(field));
+            decorate(picker && grid ? grid : el, key, draft && __(df.label, null, frm.doctype),
+                prefs, locked ? reason : "", title, locked);
         }
         orderSections(frm.layout, prefs, !!draft);
         for (const section of frm.layout.sections) {
             const el = section.wrapper[0];
             if (!section.df.label || !section.df.fieldname) continue;
-            decorate(el, "section:" + section.df.fieldname, __(section.df.label, null, frm.doctype),
+            if (prefs.required.has(sectionKey(el)) && !el.matches(".hide-control, .empty-section")) {
+                required.add(el.closest(".tab-pane"));
+            }
+            decorate(el, sectionKey(el), __(section.df.label, null, frm.doctype),
                 prefs, required.has(el) ? reason : "", el.querySelector(":scope > .section-head"));
         }
         for (const [selector, title] of [["comment-box", ".comment-title"], ["new-timeline", ".activity-title h4"]]) {
@@ -258,13 +359,13 @@
         const key = tab => "tab:" + tab.df.fieldname;
         const tabs = ordered(frm.layout.tabs, prefs, key);
         const available = tabs.filter(tab => !tab.is_hidden());
-        const visible = available.filter(tab => required.has(tab) || !prefs.hidden.has(key(tab)));
+        const visible = available.filter(tab => required.has(tab.wrapper[0]) || !prefs.hidden.has(key(tab)));
         if (!visible.length && available.length) visible.push(available[0]);
         for (const [index, tab] of tabs.entries()) {
             const row = tab.tab_link[0];
             const list = row.parentElement;
             if (list.children[index] !== row) list.insertBefore(row, list.children[index]);
-            const locked = required.has(tab) ? reason :
+            const locked = required.has(tab.wrapper[0]) ? reason :
                 visible.length === 1 && visible.includes(tab) ? __("Keep at least one tab visible") : "";
             if (draft) {
                 tabTools(row, key(tab), row.querySelector(".nav-link").textContent.trim(), prefs, locked);
@@ -276,6 +377,89 @@
             visible[0].set_active();
         }
     }
+
+    function columnGrips(items, prefs, native) {
+        if (!draft || items.length < 2) return;
+        for (const [header, key, label] of items) {
+            if (header.dataset.layoutColumn) continue;
+            header.dataset.layoutColumn = key;
+            addGrip(header.querySelector(".vs-column-title") || header, label || header.textContent.trim(), true);
+        }
+        arrange(items[0][0].parentElement, prefs, "column", native);
+    }
+
+    // DataTable recycles rows and can reorder columns. Scope the visibility rules to
+    // this grid so scrolling, sorting and inline filtering keep their existing state.
+    function reportColumns(table) {
+        return table.datamanager.getColumns(true).filter(col => col.id && col.name && !col.hidden);
+    }
+
+    function reportHeaders(table) {
+        return reportColumns(table).map(col => [
+            table.header.querySelector(".dt-cell--header-" + col.colIndex), "column:" + col.id, col.name,
+        ]);
+    }
+
+    // Like DataTable's column swap, move the prepared cells with their columns.
+    // Reinitializing the table would discard sorting, frozen columns, filters and collapsed tree rows.
+    const originalOrder = new WeakMap();
+    function orderReport(table, prefs) {
+        const current = table.getColumns();
+        if (!prefs.order.length && !originalOrder.has(current)) return;
+        const fixed = table.datamanager.getStandardColumnCount() + (table.options.treeView ? 1 : 0);
+        if (!originalOrder.has(current)) originalOrder.set(current, current.slice(fixed));
+        const next = ordered(originalOrder.get(current), prefs, col => "column:" + col.id);
+        const indices = next.map(col => col.colIndex);
+        if (indices.every((index, i) => index === fixed + i)) return;
+        const filters = table.columnmanager.getAppliedFilters();
+        const move = row => {
+            const cells = indices.map(index => row[index]);
+            cells.forEach((cell, i) => {
+                cell.colIndex = fixed + i;
+                row[cell.colIndex] = cell;
+            });
+        };
+        move(current);
+        table.getRows().forEach(move);
+        table.renderHeader();
+        for (const input of table.header.querySelectorAll(".dt-filter")) {
+            const index = Number(input.dataset.colIndex);
+            input.value = filters[index < fixed ? index : indices[index - fixed]] || "";
+        }
+        table.rowmanager.showRows(table.bodyRenderer.visibleRowIndices);
+        table.setDimensions();
+    }
+
+    function reportLayout(table, prefs) {
+        if (!table.options.disableReorderColumn) {
+            orderReport(table, prefs);
+            if (draft) columnGrips(reportHeaders(table).slice(table.options.treeView ? 1 : 0), prefs,
+                table.columnmanager.sortable);
+        }
+        if (!prefs.hidden.size && !table.vectorHiddenSelector) return;
+        const fields = reportColumns(table);
+        const hidden = fields.filter(col => prefs.hidden.has("column:" + col.id) &&
+            !(table.options.treeView && col === fields[0]));
+        // A filter or permission change can leave only previously hidden fields.
+        if (hidden.length === fields.length) hidden.shift();
+        table.vectorHiddenColumns = new Set(hidden.map(col => col.id));
+        const selector = hidden.map(col => `.dt-cell.dt-cell--col-${col.colIndex}`).join(",");
+        if (selector === (table.vectorHiddenSelector || "")) return;
+        if (table.vectorHiddenSelector) table.style.removeStyle(table.vectorHiddenSelector);
+        if (selector) table.style.setStyle(selector, { display: "none" });
+        table.vectorHiddenSelector = selector;
+        table.style.refreshStickyColumns();
+        table.style.setBodyStyle();
+    }
+
+    // The standard print grid and Save As ask the report for its visible fields.
+    const reports = frappe.views.QueryReport.prototype;
+    const visibleColumns = reports.get_visible_columns;
+    reports.get_visible_columns = function () {
+        const fields = visibleColumns.call(this);
+        const hidden = this.datatable.vectorHiddenColumns;
+        return hidden?.size ? fields.filter(col => !hidden.has(col.id)) : fields;
+    };
 
     // Both the editor and the quick menu keep the subject or item link available.
     function columns(head) {
@@ -289,9 +473,13 @@
 
     document.addEventListener("contextmenu", event => {
         if (event.defaultPrevented || !page?.contains(event.target)) return;
-        const cell = event.target.closest(".list-row-head .list-row-col, .vs-active .vs-results th");
+        const cell = event.target.closest(
+            ".list-row-head .list-row-col, .vs-active .vs-results th, .report-wrapper .dt-row-header .dt-cell");
         if (!cell) return;
-        const items = columns(cell.closest(".list-row-head, thead"));
+        const head = cell.closest(".list-row-head, thead");
+        const table = !head && frappe.query_report?.datatable;
+        if (!head && !table?.header.contains(cell)) return;
+        const items = head ? columns(head) : reportHeaders(table);
         if (!items.length) return;
         event.preventDefault();
         columnMenu?.close();
@@ -299,14 +487,25 @@
         const title = __("Columns");
         const content = $('<div class="es-menu__group">');
         $('<div class="es-menu__group-label">').text(title).appendTo(content);
-        const { hidden } = currentLayout();
+        const { hidden, required } = currentLayout();
         let focus;
-        for (const [header, key] of items) {
+        function syncReportOptions() {
+            if (!table) return;
+            const visible = items.map(([header]) => !!header.offsetWidth);
+            const single = visible.filter(Boolean).length === 1;
+            content.find("input").each((i, box) => {
+                box.checked = visible[i];
+                box.disabled = required.has(items[i][1]) || (box.checked && (single || (table.options.treeView && i === 0)));
+            });
+        }
+        for (const [header, key, label = header.textContent.trim()] of items) {
             const box = document.createElement("input");
             box.type = "checkbox";
             box.checked = !hidden.has(key);
-            if (header === cell) focus = box;
-            $('<label class="es-menu__item">').text(header.textContent.trim()).prepend(box).appendTo(content);
+            box.disabled = required.has(key);
+            if (header === cell && !box.disabled) focus = box;
+            const option = $('<label class="es-menu__item">').text(label).prepend(box).appendTo(content);
+            if (box.disabled) frappe.vector_tooltip(option[0], __("Make {0} optional before hiding it", [label]));
             box.addEventListener("change", () => {
                 const prefs = currentLayout();
                 if (box.checked) prefs.hidden.delete(key);
@@ -316,8 +515,10 @@
                     return;
                 }
                 render(true);
+                syncReportOptions();
             });
         }
+        syncReportOptions();
 
         // Anchor at the pointer so hiding the clicked column doesn't move the open checklist.
         const anchor = $("<span>").css({ position: "fixed", left: event.clientX, top: event.clientY })
@@ -326,7 +527,7 @@
             trigger: anchor, content, align: "start", css_class: "vector-column-menu",
             on_open({ panel }) {
                 panel.setAttribute("aria-label", title);
-                (focus || panel.querySelector("input")).focus();
+                (focus && !focus.disabled ? focus : panel.querySelector("input:enabled") || panel).focus();
             },
             on_close() {
                 anchor.remove();
@@ -336,19 +537,38 @@
         columnMenu.open();
     });
 
+    // Native lists and lookup tables can append new rows in their original order.
+    function orderCells(items, prefs) {
+        if (items.length < 2 || (!draft && !prefs.order.length && !items[0][0].hasAttribute("data-vector-column-index"))) return;
+        const list = items[0][0].parentElement;
+        const children = [...list.children];
+        for (const [cell] of items) cell.dataset.vectorColumnIndex ??= children.indexOf(cell);
+        const initial = [...items].sort(([a], [b]) => a.dataset.vectorColumnIndex - b.dataset.vectorColumnIndex);
+        const positions = initial.map(([cell]) => Number(cell.dataset.vectorColumnIndex));
+        ordered(initial, prefs, item => item[1]).forEach(([cell], i) => {
+            const before = list.children[positions[i]];
+            if (before !== cell) list.insertBefore(cell, before);
+        });
+    }
+
     function lookupLayout(panel, prefs) {
         const prefix = panel.classList.contains("vector-stock") ? "stock:" : "sales:";
         const actions = panel.querySelector(".vs-actions");
-        if (actions.querySelector("button:not(.vector-layout-toggle)")) {
+        if (actions.querySelector(":scope > button")) {
             decorate(actions, prefix + "actions", __("Actions"), prefs);
         }
         decorate(panel.querySelector(".vs-filters"), prefix + "filters", __("Filters"), prefs);
         const table = panel.querySelector("table");
-        for (const [header, key] of columns(table.tHead)) {
+        const items = columns(table.tHead);
+        orderCells(items, prefs);
+        for (const [header, key] of items) {
             decorate(header, key, header.textContent.trim(), prefs);
-            for (const row of table.tBodies[0].rows) {
-                row.cells[header.cellIndex].toggleAttribute(hiddenAttr, !draft && prefs.hidden.has(key));
-            }
+        }
+        columnGrips(items, prefs);
+        for (const row of table.tBodies[0].rows) {
+            const cells = [...row.cells].filter(cell => cell.dataset.column).map(cell => [cell, cell.dataset.column]);
+            orderCells(cells, prefs);
+            for (const [cell, key] of cells) cell.toggleAttribute(hiddenAttr, !draft && prefs.hidden.has(key));
         }
     }
 
@@ -363,23 +583,29 @@
             const id = field.dataset.fieldname;
             const label = field.getAttribute("data-original-title") || field.querySelector("[placeholder]")?.placeholder;
             if (!id || !label) continue;
-            const required = view === "query-report" && frappe.query_report?.filters?.some(f => f.wrapper === field && f.df.reqd);
-            decorate(field, "filter:" + id, label, prefs, required ? __("Required fields must stay visible") : "");
+            const required = view === "query-report" && frappe.query_report?.filters?.some(f =>
+                f.wrapper === field && (f.df.reqd || f.df.mandatory));
+            decorate(field, "filter:" + id, label, prefs, required ? __("Required fields must stay visible") : "", null, required);
         }
         for (const head of page.querySelectorAll(".list-row-head")) {
-            for (const [col, key] of columns(head)) decorate(col, key, col.textContent.trim(), prefs);
+            const items = columns(head);
+            orderCells(items, prefs);
+            for (const [col, key] of items) decorate(col, key, col.textContent.trim(), prefs);
+            columnGrips(items, prefs);
         }
-        for (const cell of page.querySelectorAll(".list-row .list-row-col[data-fieldname]:not(.list-subject)")) {
-            cell.toggleAttribute(hiddenAttr, !draft && prefs.hidden.has("column:" + cell.dataset.fieldname));
+        for (const row of page.querySelectorAll(".list-row .level-left")) {
+            const items = columns(row);
+            orderCells(items.filter(([cell]) => cell.parentElement === row), prefs);
+            for (const [cell, key] of items) cell.toggleAttribute(hiddenAttr, !draft && prefs.hidden.has(key));
         }
         for (const block of page.querySelectorAll(".ce-block[data-id]")) {
             const title = block.querySelector(".widget-title")?.textContent.trim();
-            if (title) decorate(block, "widget:" + block.dataset.id, title, prefs);
+            if (title) decorate(block, "widget:" + block.dataset.id, title, prefs, "", block.querySelector(".widget-head"));
         }
         for (const panel of page.querySelectorAll(".vo-tables .vo-panel, .vo-chart[data-chart]")) {
             const id = panel.dataset.chart || panel.id || panel.querySelector(".vo-panel-heading a")?.pathname;
-            const label = panel.querySelector("h3, figcaption strong")?.textContent.trim();
-            if (id && label) decorate(panel, "overview:" + id, label, prefs);
+            const title = panel.querySelector("h3, figcaption strong");
+            if (id && title) decorate(panel, "overview:" + id, title.textContent.trim(), prefs, "", title);
         }
     }
 
@@ -392,21 +618,27 @@
         observer.disconnect();
         if (!page?.isConnected || page !== frappe.container.page) return;
         const prefs = currentLayout();
-        if (!draft && !prefs.order.length && !prefs.hidden.size) {
-            if (restore || page.querySelector("[" + hiddenAttr + "]")) pageElements(prefs);
+        const report = frappe.query_report;
+        const [view, name] = frappe.get_route();
+        if (view === "query-report" && report?.report_name === name && report.datatable) {
+            reportLayout(report.datatable, prefs);
+        }
+        if (!draft && !prefs.order.length && !prefs.hidden.size && !prefs.required.size) {
+            if (restore || page.querySelector("[" + hiddenAttr + "], [data-vector-layout-required], [data-vector-column-index]")) pageElements(prefs);
             return;
         }
         pageElements(prefs);
         // Only forms need attribute changes for dynamic requirements and active tabs.
         observer.observe(page, { childList: true, subtree: true,
-            ...(frappe.get_route()[0] === "Form" ? { attributeFilter: ["class"] } : {}) });
+            ...(view === "Form" ? { attributeFilter: ["class"] } : {}) });
     }
 
     function clean() {
         observer.disconnect();
         for (const destroy of sortables.values()) destroy();
-        page.querySelectorAll(".vector-layout-toggle, .vector-layout-grip").forEach(node => node.remove());
+        page.querySelectorAll(".vector-layout-tools, .vector-layout-grip").forEach(node => node.remove());
         page.querySelectorAll("[data-layout-section]").forEach(row => delete row.dataset.layoutSection);
+        page.querySelectorAll("[data-layout-column]").forEach(cell => delete cell.dataset.layoutColumn);
         page.querySelectorAll(".vector-layout-muted").forEach(node => node.classList.remove("vector-layout-muted"));
         // Cached forms can be revisited without another layout render.
         if (page !== frappe.container.page && page.frm?.layout) {
@@ -422,6 +654,7 @@
     function finish() {
         clean();
         toolbar.remove();
+        statusBadge.remove();
         draft = null;
         dock()?.render_entries();
         // Restore native order even when cancelling the very first edit.
@@ -431,8 +664,8 @@
     function persist(changes) {
         try {
             const next = read();
-            for (const [key, {hidden, order}] of Object.entries(changes)) {
-                if (hidden.size || order.length) next[key] = { hidden: [...hidden], order };
+            for (const [key, {hidden, required, order}] of Object.entries(changes)) {
+                if (hidden.size || required.size || order.length) next[key] = { hidden: [...hidden], required: [...required], order };
                 else delete next[key];
             }
             localStorage.setItem(storageKey, JSON.stringify(next));
@@ -449,7 +682,7 @@
     }
     function reset() {
         clean();
-        for (const key of Object.keys(draft)) draft[key] = { hidden: new Set(), order: [] };
+        for (const key of Object.keys(draft)) draft[key] = layoutOptions();
         dock()?.render_entries();
         render();
     }
@@ -484,10 +717,10 @@
             toolbar.className = "vector-layout-toolbar";
             toolbar.setAttribute("role", "group");
             toolbar.setAttribute("aria-label", __("Edit page layout"));
-            const heading = document.createElement("strong");
-            heading.innerHTML = frappe.utils.icon("square-pen", "sm");
-            heading.append(__("Edit page layout"));
-            toolbar.append(heading);
+            statusBadge = frappe.ui.badge({
+                label: __("Editing page layout"), theme: "blue",
+                css_class: "vector-layout-status", attrs: { role: "status" },
+            }).appendTo(page.querySelector(".page-head .title-area"));
             for (const [label, icon, action, variant] of [
                 [__("Reset"), "rotate-ccw", reset, "ghost"],
                 [__("Cancel"), "x", finish, "subtle"],

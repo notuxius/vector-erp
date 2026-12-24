@@ -16,6 +16,14 @@ Open the module menu at the bottom of the left panel and choose **Edit Sidebar**
 
 The sidebar keeps Orders, Customers, Quotations, Delivery Notes and Invoices visible where permitted by your modules and access rights. **More → Reports and charts** opens the original editable workspace. If Selling is hidden, enable it in **My Settings → Modules**.
 
+## Buying opens on replenishment
+
+[Закупівлі / Buying](http://localhost:8080/desk/buying) brings together replenishment, purchase orders, expected receipts and the accounting payment queue. Enable Buying in **My Settings → Modules**. The first tab depends on your permissions. The chart icon opens the standard workspace.
+
+**Stock minimums** stores a minimum per item and warehouse. Suggestions use free physical stock and incoming orders. Creating a draft, sending a private supplier invoice to accounting and reporting a discrepancy leave both stock and the ledger unchanged. The order shows payment, receipt and fulfilment separately. Accounts User gains read access to purchase orders through a one-time permission rule. Existing role assignments are preserved.
+
+See the [Ukrainian purchasing guide](docs/basic-workflows.uk.md#закупівля). Run `bench --site frontend execute warehouse_core.verify_purchasing.run` on the demo and `node apps/warehouse_core/tests/check_purchasing_ui.cjs` with Buying enabled. The release workflow discovers both checks.
+
 ## Pinning menu actions
 
 Open **⋯** on a document, list or report and select the pin beside an action. The action gets its own button next to **⋯**. Select the blue pin again to remove the button. With the keyboard, use **→** on an action to focus its pin, **Enter** to toggle it and **←** to return to the action. Pins are saved in this browser for your account, separately for each document type, list view and report. Only available actions appear.
@@ -36,7 +44,9 @@ Saved sales orders, sales invoices and delivery notes open their Vector print fo
 
 ## Optional modules and services
 
-Support tickets: `/desk/support-tickets` is available in Administration directly below Knowledge Base and from report confirmation dialogs. Administrator alone receives ticket alerts and sees the support panel in the dashboard’s Needs attention section. It shows the six newest unresolved tickets, links to their details, and separate Open and In Progress counts that open filtered lists. Administrator sees all reports, sender details and internal analysis, and can set Open / In Progress / Resolved. Other Desk users can track their own reports and statuses on the support tickets page. Existing reports start Open; duplicate errors are scoped to each sender. Verify locally with `bench --site frontend execute warehouse_core.verify_feedback.run` and `node scripts/check_support_tickets.cjs`.
+The headset button **Contact support** at the bottom right of Desk opens a feedback form even when AI is paused or hidden. It includes the current section, time, screen size and connection status. Only feedback opened from inside Vectoria includes chat context. Choose **Suggestion** or **Error**, attach up to five files (4 MB each), then select **Send to support** to get a ticket number.
+
+`/desk/support-tickets` is available in Administration directly below Knowledge Base and from report confirmation dialogs. Administrator alone receives ticket alerts and sees the support panel in the dashboard’s Needs attention section. It shows the six newest unresolved tickets, links to their details, and separate Open and In Progress counts that open filtered lists. Administrator sees all reports, sender details and internal analysis, and can set Open / In Progress / Resolved. Other Desk users can track their own reports and statuses on the support tickets page. Existing reports start Open; duplicate errors are scoped to each sender. Verify locally with `bench --site frontend execute warehouse_core.verify_feedback.run` and `node scripts/check_support_tickets.cjs`.
 
 Cloudflare quota protection is active at a 95% usage threshold for the MTech bot and both Pages sites. Private Telegram alerts notify the owner at 90%, at the 95% cutoff, and on recovery. Email alerts are intentionally disabled pending sender setup; the planned recipient is notuxius@gmail.com. See [quota thresholds and operations](docs/cloudflare-quotas.uk.md).
 
@@ -101,9 +111,15 @@ All Desk dialogs open horizontally and vertically centered in the viewport, incl
 
 Every Desk page header includes **Вигляд**, with **Тема оформлення** (light, dark, automatic) and **Макет** (compact, full width). Full width fills the available area beside any page sidebar. Changes apply immediately through the same native controls as User Settings: theme is saved for the signed-in user and layout uses the existing browser preference. The menu reads current preferences each time it opens, supports keyboard navigation, and closes when switching pages. `public/js/page_appearance.js` keeps the button outside page-specific actions so form/list refreshes retain it, and places it in the separate All apps navbar too. Run `node scripts/check_page_appearance.cjs` with Playwright available to verify header coverage, Settings synchronization, persistence and keyboard/mobile behavior against the running site.
 
-**Appearance → Edit page layout** lets each user drag module and form tabs or move them with Alt + arrow keys. To reorder sections within a form tab, drag the dotted grip at the left of a section or focus the grip and press **Alt + ↑** or **Alt + ↓**. Grips appear when at least two sections are available. Use the eye beside a title to hide or restore an optional field, section, tab, comments or activity. You can also hide filters, list columns, workspace cards, overview charts and attention panels. On **Stock on hand**, choose which columns to show and whether to keep the action buttons and filter bar visible. Required fields and the last available tab stay accessible.
+**Appearance → Edit page layout** lets each user drag module and form tabs or move them with Alt + arrow keys. To reorder sections within a form tab, drag the dotted grip at the left of a section or focus the grip and press **Alt + ↑** or **Alt + ↓**. Grips appear when at least two sections are available.
 
-In record lists and **Stock on hand**, right-click any column heading to open **Columns**. Check a column to show it or uncheck it to hide it. The main record link stays visible. Changes save immediately in this browser unless you are editing the page layout, where **Save layout** and **Cancel** still apply.
+- **Unpin** hides an optional item. **Pin** shows it in its original position. A dashed outline marks hidden items in the editor. These controls apply to fields, sections, tabs, comments, activity, filters, list columns, workspace cards, charts and panels. On **Stock on hand**, they also control the actions and filter bar.
+- **Make required** (asterisk) keeps the item and its containing section and tab visible. Editable form fields get the usual red asterisk and need a value before saving. A required checkbox must be checked. A required editable table needs at least one row. Read-only and conditionally hidden fields never block a save on account of a personal setting. Requiring a section keeps it visible without making every field in it mandatory.
+- **Make optional** (circled minus) removes your own requirement. A lock protects fields required by Vector ERP, their containers and the last visible tab.
+
+In record lists, **Stock on hand**, **Orders** and query reports such as **Daily Dispatch List**, right-click any column heading to open **Columns**. Check a column to show it or uncheck it to hide it. Lists keep the main record link and required columns visible. Each report remembers its own selection and keeps at least one column visible. Changes save immediately for your account in this browser unless you are editing the page layout.
+
+In **Edit page layout**, drag the six-dot grip on a column heading or focus it and press **Alt + ←** or **Alt + →**. **Save layout** keeps the new order and visibility. **Cancel** discards the draft. **Reset** previews the default layout.
 
 **Save layout** stores the changes for this account in this browser. Form layouts apply to every record of that type. Hiding a filter keeps its value. **Reset** previews the original page and module bar until saved. **Cancel** or leaving the page discards the draft. Run `node apps/warehouse_core/tests/check_layout_ui.cjs` against the laptop demo with all ERP modules enabled to check these controls.
 

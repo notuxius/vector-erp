@@ -1,5 +1,20 @@
 // Use Desk's print views for records and reports. Other pages print their current contents.
 (() => {
+    // Report previews and their printouts use a separate document from Desk.
+    frappe.boot.print_css += `
+        .print-format .print-grid { border-collapse: collapse; }
+        .print-format .print-grid, .print-format .print-grid th, .print-format .print-grid td {
+            border-color: #aeb9c3;
+        }
+        .print-format .print-grid th {
+            color: #334155;
+            font-weight: 600;
+        }
+        /* Numeric headers have a utility class and numeric values have inline alignment. */
+        .print-format .print-grid th, .print-format .print-grid td, .print-format .print-grid td > span > div {
+            text-align: start !important;
+        }`;
+
     const formats = {
         "Sales Order": "Vector Payment Request",
         "Sales Invoice": "Vector Sales Invoice",
@@ -28,7 +43,7 @@
         const columns = [];
         list.$result.find(".list-header-subject .list-row-col[data-fieldname]").each((i, header) => {
             if (header.matches(".hide, [data-vector-layout-hidden]")) return;
-            columns.push(list.columns[i]);
+            columns.push(list.columns[header.dataset.vectorColumnIndex ?? i]);
             $("<th>").text(header.textContent.trim()).appendTo(table.find("thead tr"));
         });
         const cell = document.createElement("template");
@@ -58,7 +73,7 @@
             if (query) details.push(query);
             lookup.find("select option:selected").each((_, option) => details.push(option.text));
             table = lookup.find(".vs-results table").clone();
-            table.find("[data-vector-layout-hidden], button").remove();
+            table.find("[data-vector-layout-hidden], button, input[type=checkbox]").remove();
             table.find("a").removeAttr("href");
         } else if (list) {
             table = listTable(list);
@@ -96,7 +111,8 @@
             return report.menu_items?.find(item => item.label === __("Print"))?.action;
         }
         const lookup = page.main.find(".vector-lookup:not([hidden])");
-        if (lookup.length && (!frappe.model.can_print(lookup.hasClass("vector-stock") ? "Stock Ledger Entry" : "Sales Order")
+        if (lookup.length && (!frappe.model.can_print(lookup.hasClass("vector-stock") ? "Stock Ledger Entry" :
+            lookup.hasClass("vector-buying") ? lookup.attr("data-print-doctype") : "Sales Order")
             || !lookup.find('.vs-results[aria-busy="false"] tbody tr').length)) return;
         if (view === "List" && mode === "List") {
             const list = window.cur_list;

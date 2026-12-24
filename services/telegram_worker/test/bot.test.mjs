@@ -469,7 +469,8 @@ test('help explains the current menus and shows AI guidance only to the enabled 
   const ownerHelp = (await bot.sql(
     "SELECT payload FROM outbox WHERE method='sendMessage' AND chat_id=123 AND id>? ORDER BY id", beforeHelp
   ).all()).results.map(row => JSON.parse(row.payload).text);
-  assert.equal(ownerHelp.join(''), content.texts.help + '\n\n' + content.texts.help_ai);
+  assert.equal(ownerHelp.join(''), [content.texts.help, content.texts.help_ai, content.texts.help_layout].join('\n\n'));
+  assert.match(ownerHelp.join(''), /Редагувати макет сторінки/);
   assert.ok(ownerHelp.join('').includes('\n\nВекторія ✦ ШІ-помічниця · лише для власника\n\n'));
   assert.match(ownerHelp.join(''), /Шлюз автоматично поновлює перевірку тарифів/);
   assert.ok(ownerHelp.every(text => text.length <= 3500));
@@ -503,7 +504,8 @@ test('paused assistant drops stale buttons and queued work while the bot menu an
   const notice = content.texts.help_ai_paused;
   assert.ok(sent.some(([method, payload]) => method === 'answerCallbackQuery' && payload.text === notice));
   assert.ok(sent.some(([method, payload]) => method === 'sendMessage' && payload.text === notice));
-  assert.ok(sent.some(([method, payload]) => method === 'sendMessage' && payload.text === content.texts.help + '\n\n' + notice));
+  assert.ok(sent.some(([method, payload]) => method === 'sendMessage' &&
+    payload.text === [content.texts.help, notice, content.texts.help_layout].join('\n\n')));
   assert.ok(sent.every(([, payload]) => !payload.text?.startsWith('Old')));
   const menus = sent.filter(([method]) => method === 'setMyCommands');
   assert.equal(menus.length, 2);
