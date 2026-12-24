@@ -99,7 +99,7 @@
     }
 
     // Use Desk's Sortable and the same keyboard gesture as Overview shortcuts.
-    function arrange(list, prefs, kind = "tab", native = null) {
+    function arrange(list, prefs, kind = "tab") {
         if (sortables.has(list)) return;
         const sections = kind === "section";
         const columns = kind === "column";
@@ -136,22 +136,13 @@
             (handle ? target : row)?.scrollIntoView({ block: "nearest", inline: "nearest" });
         };
         list.addEventListener("keydown", move);
-        const options = {
+        const sortable = new Sortable(list, {
             draggable: `>[${attr}]`, handle, filter: columns ? null : ".vector-layout-tools", preventOnFilter: false,
             delay: handle ? 0 : 150, delayOnTouchOnly: true, touchStartThreshold: 5,
             ghostClass: "vector-layout-ghost", onEnd: remember,
-        };
-        // Use the grid's own Sortable while editing so its normal swap handler doesn't also fire.
-        const sortable = native || new Sortable(list, options);
-        const previous = {};
-        if (native) for (const [name, value] of Object.entries(options)) {
-            previous[name] = native.option(name);
-            native.option(name, value);
-        }
+        });
         sortables.set(list, () => {
-            if (native) {
-                for (const [name, value] of Object.entries(previous)) native.option(name, value);
-            } else sortable.destroy();
+            sortable.destroy();
             list.removeEventListener("keydown", move);
             sortables.delete(list);
         });
@@ -378,14 +369,14 @@
         }
     }
 
-    function columnGrips(items, prefs, native) {
+    function columnGrips(items, prefs) {
         if (!draft || items.length < 2) return;
         for (const [header, key, label] of items) {
             if (header.dataset.layoutColumn) continue;
             header.dataset.layoutColumn = key;
             addGrip(header.querySelector(".vs-column-title") || header, label || header.textContent.trim(), true);
         }
-        arrange(items[0][0].parentElement, prefs, "column", native);
+        arrange(items[0][0].parentElement, prefs, "column");
     }
 
     // DataTable recycles rows and can reorder columns. Scope the visibility rules to
@@ -403,11 +394,19 @@
     // Like DataTable's column swap, move the prepared cells with their columns.
     // Reinitializing the table would discard sorting, frozen columns, filters and collapsed tree rows.
     const originalOrder = new WeakMap();
-    function orderReport(table, prefs) {
+    function orderReport(table, prefs, list) {
         const current = table.getColumns();
         if (!prefs.order.length && !originalOrder.has(current)) return;
         const fixed = table.datamanager.getStandardColumnCount() + (table.options.treeView ? 1 : 0);
-        if (!originalOrder.has(current)) originalOrder.set(current, current.slice(fixed));
+        if (!originalOrder.has(current)) {
+            const columns = current.slice(fixed);
+            // A totals refresh can rebuild Report View from the draft order.
+            if (list) {
+                const ids = Object.keys(list.columns_map);
+                columns.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+            }
+            originalOrder.set(current, columns);
+        }
         const next = ordered(originalOrder.get(current), prefs, col => "column:" + col.id);
         const indices = next.map(col => col.colIndex);
         if (indices.every((index, i) => index === fixed + i)) return;
@@ -421,6 +420,8 @@
         };
         move(current);
         table.getRows().forEach(move);
+        // Report View builds live row updates and totals from its own column list.
+        if (list) list.columns = table.options.columns = next.map(col => list.columns_map[col.id]);
         table.renderHeader();
         for (const input of table.header.querySelectorAll(".dt-filter")) {
             const index = Number(input.dataset.colIndex);
@@ -430,11 +431,10 @@
         table.setDimensions();
     }
 
-    function reportLayout(table, prefs) {
-        if (!table.options.disableReorderColumn) {
-            orderReport(table, prefs);
-            if (draft) columnGrips(reportHeaders(table).slice(table.options.treeView ? 1 : 0), prefs,
-                table.columnmanager.sortable);
+    function reportLayout(table, prefs, list) {
+        if (table.vectorReorderable) {
+            orderReport(table, prefs, list);
+            if (draft) columnGrips(reportHeaders(table).slice(table.options.treeView ? 1 : 0), prefs);
         }
         if (!prefs.hidden.size && !table.vectorHiddenSelector) return;
         const fields = reportColumns(table);
@@ -619,9 +619,11 @@
         if (!page?.isConnected || page !== frappe.container.page) return;
         const prefs = currentLayout();
         const report = frappe.query_report;
-        const [view, name] = frappe.get_route();
+        const [view, name, mode] = frappe.get_route();
         if (view === "query-report" && report?.report_name === name && report.datatable) {
             reportLayout(report.datatable, prefs);
+        } else if (view === "List" && mode === "Report" && page.contains(window.cur_list?.datatable?.wrapper)) {
+            reportLayout(cur_list.datatable, prefs, cur_list);
         }
         if (!draft && !prefs.order.length && !prefs.hidden.size && !prefs.required.size) {
             if (restore || page.querySelector("[" + hiddenAttr + "], [data-vector-layout-required], [data-vector-column-index]")) pageElements(prefs);
@@ -693,6 +695,7 @@
         if (!page) return;
         const route = frappe.get_route();
         const key = route.slice(0, route[0] === "List" ? 3 : 2);
+        if (key[2] === "Report" && route[3]) key.push(route[3]);
         if (key[0] === "Workspaces" && new URLSearchParams(location.search).get("reports") !== "1") {
             if (key[1] === "Stock") key.push("on-hand");
             if (key[1] === "Selling") key.push("orders");
@@ -705,7 +708,7 @@
             const owner = dock();
             const current = frappe.container?.page;
             return frappe.get_route()?.[0] !== "desktop" && current?.querySelector(".page-head .standard-items-section") &&
-                (current.querySelector(".std-form-layout, .ce-block .widget, .page-form > .frappe-control, .list-row-head, .vo-panel, .vs-active .vector-lookup:not([hidden])") ||
+                (current.querySelector(".std-form-layout, .ce-block .widget, .page-form > .frappe-control, .list-row-head, .dt-row-header, .vo-panel, .vs-active .vector-lookup:not([hidden])") ||
                     (owner?.enabled && owner.sidebar.collect_dock_entries(owner.app).length > 1));
         },
         edit() {

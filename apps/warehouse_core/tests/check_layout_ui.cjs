@@ -45,6 +45,12 @@ const base = "http://localhost:" + httpPort;
         const column = name => menu.getByRole("checkbox", { name, exact: true });
         const rightClick = node => node.click({ button: "right" });
         const columnGrip = key => page.locator(`[data-layout-column="${key}"] .vector-layout-grip`);
+        const checkLocked = async first => {
+            const headings = page.locator(".dt-row-header:visible .dt-cell__content");
+            const before = await headings.allTextContents();
+            await headings.nth(first + 1).dragTo(headings.nth(first));
+            assert.deepEqual(await headings.allTextContents(), before, "Dragging a heading outside the editor changed column order");
+        };
         const checkInlineColumns = async (allowWrappedTools = false) => {
             const offsets = await page.locator(".list-row-head .vector-layout-tools:visible, .vs-results th .vector-layout-tools:visible")
                 .evaluateAll(groups => groups.map(group => {
@@ -78,6 +84,7 @@ const base = "http://localhost:" + httpPort;
             const order = grid.locator(".dt-row-header .dt-cell--col-1");
             const cells = grid.locator(".dt-scrollable .dt-cell--col-2");
             await visit("stock/query-report/Daily%20Dispatch%20List?company=MTech&include_overdue=1", ".dt-row-0");
+            await checkLocked(1);
             await rightClick(header.locator(".dt-cell__content"));
             assert.equal(await menu.getAttribute("aria-label"), title);
             assert.equal(await menu.getByRole("checkbox").count(),
@@ -137,17 +144,32 @@ const base = "http://localhost:" + httpPort;
             await verifyMoved();
             await action(2);
             assert.equal(await grip.count(), 0);
+            await checkLocked(1);
             await page.reload();
             await verifyMoved();
+            await checkLocked(1);
             await edit();
             await grip.press("Alt+ArrowRight");
             assert(await header.locator(".vector-layout-grip").evaluate(el => el === document.activeElement));
             await action(1);
             await verifyMoved();
+            await checkLocked(1);
             await edit();
             await action(0);
             await action(2);
             assert((await header.innerText()).includes(customer));
+
+            await visit("stock/item/view/report", ".dt-row-0");
+            await checkLocked(2); // Report View also has a checkbox column.
+            const ids = () => page.evaluate(() => cur_list.datatable.datamanager.getColumns(true).map(col => col.id));
+            const [first, second, ...rest] = await ids();
+            await edit();
+            await columnGrip("column:" + second).press("Alt+ArrowLeft");
+            assert.deepEqual(await ids(), [second, first, ...rest]);
+            assert.deepEqual(await page.evaluate(() => cur_list.columns.map(col => col.id)), await ids());
+            await action(1);
+            assert.deepEqual(await ids(), [first, second, ...rest]);
+            await checkLocked(2);
             await page.setViewportSize(viewport);
         };
         const country = page.locator(".std-form-layout .frappe-control[data-fieldname=country]");

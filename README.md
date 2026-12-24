@@ -119,7 +119,7 @@ Every Desk page header includes **Вигляд**, with **Тема оформле
 
 In record lists, **Stock on hand**, **Orders** and query reports such as **Daily Dispatch List**, right-click any column heading to open **Columns**. Check a column to show it or uncheck it to hide it. Lists keep the main record link and required columns visible. Each report remembers its own selection and keeps at least one column visible. Changes save immediately for your account in this browser unless you are editing the page layout.
 
-In **Edit page layout**, drag the six-dot grip on a column heading or focus it and press **Alt + ←** or **Alt + →**. **Save layout** keeps the new order and visibility. **Cancel** discards the draft. **Reset** previews the default layout.
+Column order is locked until you open **Appearance → Edit page layout**. In lists, workspace tables and reports, drag the six-dot grip on a column heading or focus it and press **Alt + ←** or **Alt + →**. **Save layout** keeps the new order and visibility. **Cancel** discards the draft. **Reset** previews the default layout.
 
 **Save layout** stores the changes for this account in this browser. Form layouts apply to every record of that type. Hiding a filter keeps its value. **Reset** previews the original page and module bar until saved. **Cancel** or leaving the page discards the draft. Run `node apps/warehouse_core/tests/check_layout_ui.cjs` against the laptop demo with all ERP modules enabled to check these controls.
 

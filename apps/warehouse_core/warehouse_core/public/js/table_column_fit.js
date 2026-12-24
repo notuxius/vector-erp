@@ -77,6 +77,9 @@
         if (!Table) continue;
         const initialize = Table.prototype.initializeComponents;
         Table.prototype.initializeComponents = function (...args) {
+            // Only the layout editor owns column dragging, even after a header redraw.
+            this.vectorReorderable = !this.options.disableReorderColumn;
+            this.options.disableReorderColumn = true;
             initialize.apply(this, args);
             if (this.options.layout === "fixed") fillTable(this);
             this.header.addEventListener("dblclick", event => {
