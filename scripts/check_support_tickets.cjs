@@ -25,9 +25,10 @@ async function checkAttachmentPicker(page) {
     const assistant = page.locator("#vector-flow-launcher, #vector-ai-launcher");
     for (const width of [1440, 390]) {
         await page.setViewportSize({width, height: 844});
+        const nav = page.locator("body.has-mobile-nav frappe-mobile-nav");
+        await nav.waitFor({state: width === 390 ? "visible" : "hidden"});
         const rect = await launcher.boundingBox();
-        const nav = page.locator("frappe-mobile-nav:visible");
-        const floor = await nav.count() ? (await nav.boundingBox()).y : 844;
+        const floor = width === 390 ? (await nav.boundingBox()).y : 844;
         const gap = floor - rect.y - rect.height;
         assert.ok(rect.x + rect.width >= width - 24 && gap > 0 && gap <= 24);
         if (await assistant.count()) {
