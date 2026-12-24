@@ -37,9 +37,16 @@ const base = `http://localhost:${httpPort}`;
         const menu = () => page.locator('.es-menu[data-state="open"]');
         const checkContent = async (full) => {
             await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-            const size = await page.locator('.page-container:visible').evaluate(container => {
+            const size = await page.locator('.page-container:visible').evaluate(async container => {
                 const el = container.querySelector(container.dataset.pageRoute === 'desktop'
                     ? '.desktop-container' : '.layout-main-section-wrapper');
+                // Workspace charts can keep their previous SVG width until the resize handler runs.
+                if (container.dataset.pageRoute === 'Workspaces') {
+                    const deadline = performance.now() + 3000;
+                    while (el.scrollWidth > el.clientWidth + 1 && performance.now() < deadline) {
+                        await new Promise(requestAnimationFrame);
+                    }
+                }
                 const bounds = el.getBoundingClientRect();
                 const parent = el.parentElement.getBoundingClientRect();
                 const parentStyle = getComputedStyle(el.parentElement);
@@ -58,6 +65,7 @@ const base = `http://localhost:${httpPort}`;
                 const end = result ? result.getBoundingClientRect().right : bounds.right;
                 const scrollEdge = Math.max(bounds.right, end);
                 return { route: container.dataset.pageRoute, left: bounds.left, width: bounds.width, list,
+                    overflow: el.scrollWidth - el.clientWidth,
                     listOverflow: result ? result.scrollWidth - result.clientWidth : 0,
                     available: right - left,
                     centerOffset: Math.abs(bounds.left + bounds.right - left - right),
