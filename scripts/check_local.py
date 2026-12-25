@@ -211,7 +211,8 @@ def main():
             assert messages["Get to know ERPNext"] == (
                 "Get to know Vector ERP" if language == "en" else "Знайомство з Вектор ERP"
             ), "Onboarding branding is stale"
-        assert next(app for app in boot["app_data"] if app["app_name"] == "erpnext")["app_title"] == ("Вектор ERP" if language == "uk" else "Vector ERP")
+        expected_title = "Вектор ERP" if language in ("uk", "ru") else "Vector ERP"
+        assert next(app for app in boot["app_data"] if app["app_name"] == "erpnext")["app_title"] == expected_title
         app_icons = {app["app_name"]: app["app_logo_url"] for app in boot["app_data"]}
         for path, app_name in [
             ("/desk/stock", "erpnext"),

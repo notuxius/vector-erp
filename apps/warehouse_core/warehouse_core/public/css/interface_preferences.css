@@ -1,6 +1,17 @@
 /* A shared reading width for all compact pages. */
 :root { --page-max-width: 1024px; }
 
+/* Match Desk's neutral buttons before the POS cart applies its primary action style. */
+#page-point-of-sale .numpad-section > .checkout-btn,
+#body .btn.btn-info {
+    background-color: var(--control-bg);
+    color: var(--text-color);
+    border-color: transparent;
+}
+#body .btn.btn-info:is(:hover, :focus-visible, :active, .active) {
+    background-color: var(--btn-default-hover-bg);
+}
+
 /* Constrain the shared content column, including lists, reports and custom pages. */
 body .page-container .layout-main-section-wrapper {
     flex: 1 1 0%;
@@ -31,6 +42,52 @@ body.has-mobile-nav.desktop-page .desktop-navbar .vector-desktop-actions .es-but
 /* Workspace limits must not include a second, narrower content boundary. */
 body:not(.full-width) [data-page-route="Workspaces"] .layout-main { max-width: none; }
 
+/* Desk sizes these views against the whole screen, including the dock and header. */
+@media screen {
+    .page-container {
+        --vector-body-height: calc(100dvh - var(--vector-top-height, 0px)
+            - var(--vector-head-height, var(--page-head-height)) - var(--vector-bottom-height, 0px));
+    }
+    [data-page-route="Workspaces"] .layout-main { height: auto; }
+    [data-page-route="Workspaces"] .codex-editor { min-height: 0; }
+    [data-page-route="dashboard-view"] .dashboard,
+    [data-page-route="dashboard-view"] .dashboard-graph > .widget-group:last-child {
+        /* The dashboard sets its outer margin inline. */
+        margin-bottom: 0 !important;
+    }
+
+    @media (max-width: 767.98px) {
+        body.has-mobile-nav .page-container { --vector-bottom-height: var(--desk-mobile-nav-height); }
+        body[data-route^="Form/"] .layout-side-section { height: auto; top: auto; }
+    }
+    @media (min-width: 768px) {
+        body[data-route^="Form/"] .page-container .layout-main > :is(.layout-side-section, .attachment-preview:not(.hidden)),
+        .page-container .print-preview-sidebar {
+            position: sticky;
+            top: var(--vector-head-height, var(--page-head-height));
+            height: var(--vector-body-height);
+        }
+    }
+
+    .report-view .layout-main-section {
+        height: var(--vector-body-height);
+        min-height: min-content;
+    }
+    [data-page-route="query-report"] .layout-main-section {
+        display: flex;
+        flex-direction: column;
+        min-height: var(--vector-body-height);
+    }
+    /* Loading and empty states get the remaining space after wrapping filters. */
+    [data-page-route="query-report"] .layout-main-section > .flex.justify-center.text-muted,
+    .list-view .frappe-list > .no-result {
+        height: auto !important;
+        flex: 1;
+    }
+    /* Virtual report rows inherit their cells' actual height (often 33px instead of 35px). */
+    .datatable .dt-scrollable > .dt-row { height: auto; }
+}
+
 /* Give the header and every row the same available width. */
 .layout-main-section-wrapper.list-view:not(.disable-scrolling) .frappe-list .result-container .result {
     display: block;
@@ -42,11 +99,100 @@ body:not(.full-width) [data-page-route="Workspaces"] .layout-main { max-width: n
     min-width: 0;
 }
 
-/* Keep header and value padding equal. Show the menu chevron above the label. */
+/* Desk uses HTML tables, record lists, form grids and virtual report rows. */
+@media screen {
+    :root { --vector-table-heading-height: 40px; }
+
+    :is(.vs-results table, table[data-layout-table], .table-responsive > table.table) > thead > tr > th,
+    .list-row-head :is(.list-row-col, .list-count),
+    .grid-heading-row .data-row:not(.filter-row),
+    .datatable .dt-header .dt-cell--header .dt-cell__content {
+        color: var(--ink-gray-6);
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 18px;
+    }
+
+    /* Table cells can grow to fit translated labels and layout controls. */
+    :is(.vs-results table, table[data-layout-table], .table-responsive > table.table) > thead > tr > th {
+        height: var(--vector-table-heading-height);
+        padding-block: 6px;
+        vertical-align: middle;
+        background: var(--subtle-fg);
+    }
+    .list-row-head { min-height: var(--vector-table-heading-height); }
+
+    /* Keep the native filter row and the report's virtual body rows at their own heights. */
+    .form-grid .grid-heading-row.with-filter { height: auto; }
+    .form-grid .grid-heading-row:not(.with-filter),
+    .grid-heading-row .data-row:not(.filter-row) > :is(.grid-static-col, .row-check),
+    .datatable .dt-header .dt-row-header,
+    .datatable .dt-header .dt-row-header .dt-cell--header {
+        height: var(--vector-table-heading-height);
+        align-content: center;
+    }
+    .datatable .dt-header .dt-row-header .dt-cell__content {
+        height: 100%;
+        padding-block: 0;
+        align-content: center;
+    }
+}
+
+/* Keep measured column widths unchanged until the button appears. */
 .datatable .dt-cell--header .dt-cell__content { padding-right: var(--dt-spacer-2); }
-.datatable .dt-cell--header .dt-dropdown { top: 0; right: 3px; bottom: 0; }
-.datatable .dt-cell--header .dt-dropdown__toggle { display: flex; background: transparent; }
-.datatable .dt-cell--header .dt-dropdown__toggle svg { margin-top: -3px; }
+.datatable .dt-cell--header .dt-dropdown,
+:is(.list-row-head .list-row-col, .vs-results th) > .vector-column-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 6px;
+}
+.list-row-head .list-row-col:has(> .vector-column-button) {
+    min-height: 28px;
+    align-content: center;
+}
+.vs-results th:has(> .vector-column-button) { position: relative; }
+.es-button.vector-column-button {
+    width: 28px;
+    height: 28px;
+    color: var(--ink-gray-7);
+}
+.es-button.vector-column-button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: var(--ink-gray-8);
+    background: var(--surface-gray-3);
+}
+@media (hover: hover) {
+    :is(.dt-cell--header, .list-row-head .list-row-col, .vs-results th):not(:hover, :focus-within, :has([aria-expanded="true"])) {
+        --column-button-space: 0px;
+        & .vector-column-button { opacity: 0; pointer-events: none; }
+    }
+}
+.dt-cell--header:has(.vector-column-button):not(:has(.vector-layout-tools)) .dt-cell__content {
+    padding-right: calc(var(--dt-spacer-2) + var(--column-button-space, 32px));
+}
+.list-row-head .list-row-col:has(> .vector-column-button):not(:has(.vector-layout-tools))
+    > span:not(.select-like) {
+    display: block;
+    min-width: 0;
+    margin-right: var(--column-button-space, 38px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.vs-results th:has(> .vector-column-button):not(:has(.vector-layout-tools)) .vs-column-title {
+    display: block;
+    margin-right: var(--column-button-space, 28px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+:is(.dt-cell--header, .list-row-head .list-row-col, .vs-results th):has(.vector-layout-tools)
+    .vector-column-button { display: none; }
+@container (max-width: 670px) {
+    .vs-results th > .vector-column-button { display: none; }
+}
+@media print {
+    .vector-column-button { display: none; }
+}
 
 /* The virtual rows and their viewport must follow the page, even after a sidebar or layout change. */
 .vector-table > .dt-scrollable { width: 100% !important; }

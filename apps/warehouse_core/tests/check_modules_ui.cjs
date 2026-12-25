@@ -23,9 +23,11 @@ const base = "http://localhost:" + httpPort;
         await visit("/desk/stock");
         const original = await page.evaluate(async () => ({
             language: (await frappe.db.get_value("User", "Administrator", "language")).message.language,
-            modules: frappe.boot.vector_modules.filter(item => item.enabled).map(item => item.key),
+            modules: [...frappe.boot.vector_modules.filter(item => item.enabled).map(item => item.key),
+                ...(frappe.boot.vector_overview ? ["Operations Overview"] : [])],
         }));
         const panel = page.locator(".settings-dialog-panel:visible");
+        const home = page.locator("#desk-dock .dock-logo .shell-header");
         const moduleField = async key => {
             const index = await page.evaluate(name => frappe.boot.vector_modules.findIndex(m => m.key === name), key);
             assert(index >= 0, key);
@@ -272,7 +274,8 @@ const base = "http://localhost:" + httpPort;
                 assert.deepEqual(await dock(), ["Stock"]);
                 assert.equal(await page.locator("html").getAttribute("lang"), lang);
                 assert.equal(await page.locator(".vector-overview-pin").count(), 0);
-                assert.equal(await page.locator("#desk-dock .dock-logo .shell-header").getAttribute("href"), "/desk/stock");
+                assert.equal(await home.getAttribute("href"), "/desk/stock");
+                assert(await home.isHidden(), "Home would duplicate the Stock tab");
                 const search = () => page.evaluate(() => new frappe.search.AwesomeBar().get_options(
                     __("Sales Order")).some(o => o.route?.[1] === "Sales Order"));
                 assert.equal(await search(), false);
@@ -282,12 +285,13 @@ const base = "http://localhost:" + httpPort;
                 await panel.getByText(uk ? "Модулі ERP" : "ERP Modules", {exact: true}).waitFor();
                 await panel.getByRole("button", {name: uk ? "Зберегти" : "Save", exact: true}).waitFor();
                 assert.equal(await panel.locator('use[href="#icon-check"]').count(), 1);
+                assert.equal(await panel.locator(".switch-control .label-area").first().innerText(), uk ? "Склад" : "Stock");
                 const stock = await moduleField("Stock");
                 await stock.getByText(uk ? "Склад" : "Stock", {exact: true}).waitFor();
                 assert.equal(await stock.locator("input").isChecked(), true);
                 await stock.locator(".switch-visual").click();
-                await panel.locator(".settings-dialog-panel-actions button").first().click();
-                await page.getByText(uk ? "Залиште ввімкненим хоча б один модуль ERP."
+                assert(await panel.locator(".settings-dialog-panel-actions button").first().isDisabled());
+                await panel.getByText(uk ? "Залиште ввімкненим хоча б один модуль ERP."
                     : "Keep at least one ERP module enabled.", {exact: true}).first().waitFor();
                 await stock.locator(".switch-visual").click();
                 await (await moduleField("Selling")).locator(".switch-visual").click();
@@ -306,6 +310,10 @@ const base = "http://localhost:" + httpPort;
                 assert.deepEqual(await dock(), ["Stock"]);
                 await visit("/desk/selling");
                 await page.waitForFunction(() => frappe.get_route().join("/") === "Workspaces/Stock");
+                await page.locator(".vector-workspace-chip:visible").click();
+                await page.locator("#desk-dock .dock-items > .dock-item").first().waitFor();
+                assert(await home.isHidden(), "Home stays hidden in the mobile drawer");
+                await page.locator(".vector-mobile-menu-close").click();
                 await page.setViewportSize({width: 1440, height: 900});
                 const modules = await page.evaluate(() => frappe.boot.vector_modules.filter(m => m.workspace).map(m => m.key));
                 await configure(modules, lang);
@@ -315,10 +323,44 @@ const base = "http://localhost:" + httpPort;
                 for (const shell of shells) await checkEditor(shell);
                 console.log("PASS: sidebar previews match all " + shells.length + " module panels in " + lang);
             }
+            for (const [lang, label, heading, hint, chart] of [
+                ["en", "Show Overview", "Available modules", "To show the overview, enable", "Stock value by warehouse"],
+                ["ru", "Показывать обзор", "Доступные модули", "Чтобы видеть обзор, включите", "Стоимость запасов по складам"],
+                ["uk", "Показувати огляд", "Доступні модулі", "Щоб бачити огляд, увімкніть", "Вартість запасів за складами"],
+            ]) {
+                await configure(["Stock"], lang);
+                await visit("/desk/stock");
+                await open();
+                const overview = panel.getByRole("checkbox", {name: label, exact: true});
+                await panel.getByText(heading, {exact: true}).waitFor();
+                assert.equal(await overview.isChecked(), false);
+                await overview.check();
+                const stock = (await moduleField("Stock")).locator(".switch-visual");
+                const crm = (await moduleField("CRM")).locator(".switch-visual");
+                await crm.click();
+                await stock.click();
+                assert(await overview.isDisabled());
+                assert.equal(await overview.isChecked(), false);
+                await panel.getByText(hint).waitFor();
+                await stock.click();
+                await crm.click();
+                assert(await overview.isChecked());
+                await save();
+                await page.waitForURL("**/desk/operations-overview");
+                await page.locator("#vo-stock").getByText(chart, {exact: true}).waitFor();
+                assert.equal(await page.locator("#vo-attention, #vo-sales, #vo-accounting, #vo-purchasing").count(), 0);
+                await visit("/desk/stock");
+                await home.click();
+                await page.locator("#vo-stock").getByText(chart, {exact: true}).waitFor();
+                await open();
+                assert(await overview.isChecked());
+                await overview.uncheck();
+                await save();
+                await page.locator(".vector-stock tbody tr").first().waitFor();
+                assert(await home.isHidden());
+                console.log("PASS: separate Overview checkbox, source modules and navigation in " + lang);
+            }
             await configure(["Stock", "Operations Overview"], "uk");
-            await visit("/desk/operations-overview");
-            await page.locator("#vo-stock").waitFor();
-            assert.equal(await page.locator("#vo-attention, #vo-sales, #vo-accounting, #vo-purchasing").count(), 0);
             await visit("/desk/stock");
             const row = page.locator(".body-sidebar .vector-pinnable-row:visible").first();
             await row.locator(".vector-overview-pin").waitFor();

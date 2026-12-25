@@ -3178,6 +3178,7 @@ Available Stock,В наявності
 Available Stock for Packing Items,Доступні залишки складових комплектів
 Available for Use Date,Дата готовності до використання
 Available for use date is required,Потрібно вказати дату готовності до використання
+Available modules,Доступні модулі
 "Available quantity is {0}, you need {1}","Доступна кількість — {0}, а потрібно {1}"
 Available to All Agents,Доступно всім агентам
 Available to Return,Доступно для повернення
@@ -4777,6 +4778,7 @@ Column Name cannot be empty,Назва колонки не може бути п�
 Column Width,Ширина колонки
 Column in Bank File,Стовпець у файлі банку
 Column label,Заголовок стовпця
+Column menu for {0},Меню колонки «{0}»
 Column name is required,Потрібна назва стовпця
 Column settings,Налаштування стовпця
 Column warnings,Попередження щодо стовпців
@@ -8392,6 +8394,7 @@ Filter Values,Значення фільтрів
 Filter by Reference Date,Фільтрувати за датою документа-підстави
 Filter by amount,Фільтрувати за сумою
 Filter by invoice status,Фільтрувати за статусом рахунку-фактури
+Filter by {0},Фільтр за полем «{0}»
 Filter condition missing after operator: {0},Після оператора бракує умови фільтра: {0}
 Filter fields have invalid backtick notation: {0},У полях фільтра некоректні зворотні лапки: {0}
 Filter import log,Фільтр журналу імпорту
@@ -8853,6 +8856,7 @@ Free item code is not selected,Код безкоштовної номенкла�
 Free item not set in the pricing rule {0},Безкоштовну номенклатуру не вказано в правилі ціноутворення {0}
 Free stock,Вільно
 Free,Довільно,Image Cropper
+Freeze column,Закріпити колонку
 Freeze stocks older than (days),"Блокувати складські операції, старші за (днів)"
 Freight (UAH),Доставка (грн)
 Freight and Forwarding Charges,Витрати на фрахт і експедирування
@@ -12537,6 +12541,7 @@ Moves an asset to another location or person.,Передає актив до і�
 Moving Average,Ковзне середнє
 Moving up in tree ...,Піднімаємося деревом…
 Moving {0},Переміщення {0}
+MoySklad Data,Дані MoySklad
 MoySklad ID,Ідентифікатор MoySklad
 Mozilla doesn't support :has() so you can pass parent selector here as workaround,"Mozilla не підтримує :has(), тому тут можна вказати селектор батьківського елемента як обхід"
 Mr,Пан
@@ -15010,6 +15015,7 @@ Pin a preset to apply it each time you open this page.,"Закріпіть на�
 Pin and show {0},Закріпити й показати «{0}»
 Pin app dock,Закріпити панель застосунків
 Pin to Overview,Закріпити в огляді
+Pin {0} in the sidebar,Закріпити «{0}» на бічній панелі
 Pin {0} to toolbar,Закріпити «{0}» на панелі інструментів
 Pincode,Поштовий індекс
 Pink,Рожевий
@@ -18427,6 +18433,7 @@ Save Filters,Зберегти фільтри
 Save Layout,Зберегти макет
 Save Report,Зберегти звіт
 Save Section as Snippet,Зберегти розділ як фрагмент
+Save Sorting,Зберегти сортування
 Save a named version,Зберегти іменовану версію
 Save and Submit,Зберегти і подати
 Save as Draft,Зберегти як проект
@@ -19587,6 +19594,7 @@ Show Open,Показати відкриті
 Show Opening Entries,Показати записи введення залишків
 Show Opening and Closing Balance,Показувати вхідне і кінцеве сальдо
 Show Operations,Показати операції
+Show Overview,Показувати огляд
 Show Payment Details,Показати деталі платежу
 Show Payment Schedule in print,Показувати графік платежів у друкованій формі
 Show Percentage Stats,Показати статистику у відсотках
@@ -22073,6 +22081,7 @@ To purchase,До закупівлі
 "To select more than one transaction at a time, press and hold the shift key.","Щоб вибрати кілька операцій одразу, утримуйте клавішу Shift."
 "To set the role {0} in the user {1}, kindly set the {2} field as {3} in one of the {4} record.","Щоб призначити роль {0} користувачу {1}, задайте полю {2} значення {3} в одному із записів {4}."
 "To share a chat with everyone, use General access in its Share dialog.","Щоб поділитися чатом з усіма, використовуйте загальний доступ у діалозі «Поділитися»."
+"To show the overview, enable {0}.","Щоб бачити огляд, увімкніть {0}."
 "To still proceed with editing this Attribute Value, enable {0} in Item Variant Settings.","Щоб усе ж редагувати це значення атрибута, увімкніть {0} у налаштуваннях варіантів номенклатури."
 To submit the invoice without purchase order please set {0} as {1} in {2},"Щоб провести рахунок без замовлення на купівлю, задайте {0} як {1} у {2}"
 To submit the invoice without purchase receipt please set {0} as {1} in {2},"Щоб провести рахунок без надходження товарів, задайте для {0} значення {1} у {2}."
@@ -22698,6 +22707,7 @@ Unexpected Code,Неочікуваний код
 Unexpected Import Path,Несподівана дорога імпорту
 Unexpected Naming Series Pattern,Неочікуваний шаблон серії нумерації
 Unfollow,Не стежити
+Unfreeze column,Відкріпити колонку
 Unfulfilled,Не виконано
 Ungrouped,Без групи
 Unhandled Email,Необроблений лист
@@ -22768,6 +22778,7 @@ Unpaid,Неоплачено,Subscription
 Unpin,Відкріпити
 Unpin and hide {0},Відкріпити й сховати «{0}»
 Unpin from Overview,Відкріпити з огляду
+Unpin {0} and move it to More,Відкріпити «{0}» і перемістити в «Ще»
 Unpin {0} from toolbar,Відкріпити «{0}» від панелі інструментів
 Unplanned machine maintenance,Незаплановане обслуговування машини
 Unpublish,Зняти з публікації
@@ -25562,6 +25573,7 @@ yyyy-mm-dd,рррр-мм-дд
 "{0}, {1} or {2} are the only allowed options.","Дозволені лише варіанти {0}, {1} або {2}."
 {0}. The details are in the Error Log.,{0}. Докладніше див. у журналі помилок.
 {0}. The value per unit did not change.,{0}. Вартість одиниці не змінилася.
+{0}. {1}. Точні значення — у таблиці нижче.,{0}. {1}. Точні значення — у таблиці нижче.
 {0}.,{0}.,Money in words
 {0}.js will no longer run. A Frappe UI page is drawn by its island.,{0}.js більше не буде працювати. сторінка Frappe UI витягується її островом.
 {0}.{1}: empty value in a NOT NULL date/time column (row {2}),{0}.{1} — порожнє значення у стовпці дати або часу з обмеженням NOT NULL (рядок {2})

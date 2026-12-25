@@ -30,7 +30,9 @@
 
     async function open(button, {key, read, apply}) {
         const settings = await frappe.model.user_settings.get("List Filter");
-        if (!button.getClientRects().length) return;
+        // A hidden filter bar can still open this dialog from the page menu.
+        const owner = button.closest(".vs-filters[data-vector-layout-hidden]")?.parentElement || button;
+        if (!owner.getClientRects().length) return;
         const presets = settings[key] || [];
         if (!Array.isArray(presets) || presets.some(row => typeof row?.name !== "string")) return unavailable();
         const dialog = new frappe.ui.Dialog({

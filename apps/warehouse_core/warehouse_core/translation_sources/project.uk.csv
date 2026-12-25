@@ -738,6 +738,9 @@ Look Up Card,Знайти картку
 Remove Loyalty Card,Від’єднати картку лояльності
 Preview Loyalty Card,Переглянути картку лояльності
 ERP Modules,Модулі ERP
+Show Overview,Показувати огляд
+Available modules,Доступні модулі
+"To show the overview, enable {0}.","Щоб бачити огляд, увімкніть {0}."
 AI Assistant,ШІ-помічниця
 Choose which modules appear in your workspace. Saving reloads the page. Your access rights stay the same.,Виберіть модулі для свого робочого простору. Після збереження сторінка перезавантажиться. Ваші права доступу не зміняться.
 Keep at least one ERP module enabled.,Залиште ввімкненим хоча б один модуль ERP.
@@ -803,6 +806,8 @@ No orders found.,Замовлень не знайдено.
 Could not load orders. Refresh to try again.,Не вдалося завантажити замовлення. Натисніть «Оновити».
 Pin {0} to toolbar,Закріпити «{0}» на панелі інструментів
 Unpin {0} from toolbar,Відкріпити «{0}» від панелі інструментів
+Pin {0} in the sidebar,Закріпити «{0}» на бічній панелі
+Unpin {0} and move it to More,Відкріпити «{0}» і перемістити в «Ще»
 Could not save toolbar buttons in this browser.,Не вдалося зберегти кнопки панелі інструментів у цьому браузері.
 Set a warehouse for each outstanding item before estimating completion.,"Перш ніж оцінити строк виконання, укажіть склад для кожної позиції, яку ще потрібно виконати."
 You need access to all items and warehouses in this estimate.,Для розрахунку потрібен доступ до всіх зазначених товарів і складів.
@@ -976,3 +981,9 @@ Use the purchasing actions to update this order.,"Скористайтеся д�
 Zero stock,Нульовий залишок
 Ukraine,Україна
 China,Китай
+{0}. {1}. Точні значення — у таблиці нижче.,{0}. {1}. Точні значення — у таблиці нижче.
+Column menu for {0},Меню колонки «{0}»
+Freeze column,Закріпити колонку
+Unfreeze column,Відкріпити колонку
+Filter by {0},Фільтр за полем «{0}»
+Save Sorting,Зберегти сортування

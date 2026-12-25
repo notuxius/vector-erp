@@ -39,6 +39,9 @@ def run():
         assert set(modules.erp_sidebars(data.module_sidebars)) == {"Stock"}
         assert [row["link_to"] for row in data.dock["erpnext"]] == ["Stock"]
         assert data.vector_home == "/desk/stock" and data.home_page == "stock"
+        assert modules.OVERVIEW not in {item["key"] for item in data.vector_modules}
+        assert {item["key"] for item in data.vector_modules if item["overview_source"]} == {
+            "Stock", "Selling", "Buying", "Accounts", "Setup"}
         links = {row.get("link_to") for row in data.module_sidebars["Stock"]["items"]}
         assert {"Item", "Warehouse", "Purchase Receipt", "Delivery Note", "Stock Entry",
                 "Stock Balance", "Stock Reconciliation", "Daily Dispatch List", "Packing Session",
@@ -50,7 +53,7 @@ def run():
         assert {card["section"] for card in overview["cards"]} == {"stock"}
         assert not overview["tables"] and "support_counts" not in overview
         assert all(chart["key"] == "stock" for chart in overview["chart_data"]["charts"])
-        for invalid in ([], ["Stock", "System"], [modules.OVERVIEW], ["Stock", {}]):
+        for invalid in ([], ["Stock", "System"], [modules.OVERVIEW], [modules.ASSISTANT], ["Stock", {}]):
             try:
                 modules.save(invalid)
             except frappe.ValidationError:
@@ -62,6 +65,11 @@ def run():
         assert staff
         users.append(staff)
         staff_modules = modules.preferences(staff)
+        assert "Setup" not in modules.overview_sources(staff)
+        assert modules.save(["Manufacturing", modules.OVERVIEW]) != "/desk/operations-overview"
+        assert modules.preferences() == {"Manufacturing"} and not boot().vector_overview
+        assert modules.save(["Setup", modules.OVERVIEW]) == "/desk/operations-overview"
+        assert "support_counts" in get_overview()
         buying_home = modules.save(["Buying"])
         assert buying_home == "/desk/buying", buying_home
         buying = boot()

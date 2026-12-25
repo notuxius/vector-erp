@@ -2,9 +2,8 @@
 import frappe
 from frappe.utils import nowdate, now_datetime
 from warehouse_core.dashboard_charts import get_charts
-from warehouse_core.module_preferences import preferences
+from warehouse_core.module_preferences import OVERVIEW_SECTIONS, preferences
 
-SECTIONS = {"sales": "Selling", "purchasing": "Buying", "accounting": "Accounts", "stock": "Stock"}
 LINKS = {"Sales Order": "Selling", "Purchase Order": "Buying",
          "Sales Invoice": "Accounts", "Purchase Invoice": "Accounts"}
 
@@ -74,7 +73,7 @@ def get_overview(company=None, months=6, include_charts: int = 1):
     ]
     cards = []
     for section, key, label, doctype, filters, description, color in definitions:
-        if SECTIONS[section] not in modules or not frappe.has_permission(doctype, "read"):
+        if OVERVIEW_SECTIONS[section] not in modules or not frappe.has_permission(doctype, "read"):
             continue
         count = frappe.get_list(doctype, filters=filters, fields=[{"COUNT": "name", "as": "total"}])[0].total
         cards.append(dict(section=section, key=key, label=label, doctype=doctype, filters=filters,
@@ -119,6 +118,6 @@ def get_overview(company=None, months=6, include_charts: int = 1):
     chart_sections = {"sales": "sales", "payments": "accounting", "purchases": "purchasing", "stock": "stock"}
     return dict(companies=companies, company=company, date=today, chart_data=charts,
                 updated_at=str(now_datetime()), cards=cards, tables=tables, links=links,
-                sections=[section for section in sections if SECTIONS[section["key"]] in modules and (charts is None
+                sections=[section for section in sections if OVERVIEW_SECTIONS[section["key"]] in modules and (charts is None
                           or any(card["section"] == section["key"] for card in cards)
                           or any(chart_sections[chart["key"]] == section["key"] for chart in charts["charts"]))], **support)

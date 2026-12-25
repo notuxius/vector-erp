@@ -147,6 +147,7 @@
         const $home = $("#desk-dock .dock-logo .shell-header");
         const active = isERP && frappe.boot.vector_overview && sidebar.current_module === "Operations Overview";
         $home.attr({ href: route, "aria-label": label })
+            .toggleClass("hidden", isERP && !frappe.boot.vector_overview)
             .toggleClass("dock-item vector-dashboard-link", isERP || !!returnRoute)
             .toggleClass("vector-return-link", !!returnRoute)
             .toggleClass("active", active);

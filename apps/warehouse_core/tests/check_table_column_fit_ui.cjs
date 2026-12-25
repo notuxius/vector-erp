@@ -91,8 +91,40 @@ const base = "http://localhost:" + httpPort;
         await page.locator("#test-table .dt-cell__resize-handle").dblclick();
         await page.locator("#test-table .dt-scrollable").evaluate(body => body.scrollTop = body.scrollHeight);
         assert(await last.evaluate(el => el.scrollWidth <= el.clientWidth));
+        // Enter through Stock so the page and report are checked in the same language.
+        const menu = page.locator('.es-menu[data-state="open"]');
+        const customer = page.locator(".dt-row-header .dt-cell--header-2");
+        const more = customer.locator(".vector-column-button");
+        for (const [lang, name, freeze, unfreeze] of [
+            ["uk", "Меню колонки «Клієнт»", "Закріпити колонку", "Відкріпити колонку"],
+            ["ru", "Меню столбца «Клиент»", "Закрепить столбец", "Открепить столбец"],
+            ["en", "Column menu for Customer", "Freeze column", "Unfreeze column"],
+        ]) {
+            await page.goto(base + "/desk/stock?_lang=" + lang);
+            await page.locator('.vector-stock .vs-actions button:has([href="#icon-truck"])').click();
+            await page.locator(".dt-row-0").first().waitFor();
+            assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
+            await customer.hover();
+            assert.equal(await more.getAttribute("aria-label"), name);
+            assert.equal(await more.locator('use[href="#icon-ellipsis"]').count(), 1);
+            assert(await more.evaluate(button => {
+                const rect = button.getBoundingClientRect();
+                const cell = button.closest(".dt-cell--header").getBoundingClientRect();
+                return rect.height === 28 && Math.abs(rect.top + rect.height / 2 - cell.top - cell.height / 2) <= 1
+                    && rect.right <= cell.right - 5;
+            }));
+            await more.press("Enter");
+            await menu.getByText(freeze, {exact: true}).click();
+            await customer.hover();
+            await more.click();
+            await menu.getByText(unfreeze, {exact: true}).click();
+            await more.press("ArrowDown");
+            await menu.waitFor();
+            await page.keyboard.press("Escape");
+            assert(await more.evaluate(button => button === document.activeElement));
+        }
         assert.deepEqual(errors, []);
-        console.log("PASS: Wide and narrow reports, aligned column edges, fitted dates, packing buttons and offscreen values.");
+        console.log("PASS: Wide and narrow reports, aligned column edges, fitted dates, packing buttons, offscreen values and column menus in UK/RU/EN.");
     } finally {
         await browser.close();
     }

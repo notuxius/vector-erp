@@ -45,14 +45,58 @@ const base = "http://localhost:" + httpPort;
         const column = name => menu.getByRole("checkbox", { name, exact: true });
         const rightClick = node => node.click({ button: "right" });
         const columnGrip = key => page.locator(`[data-layout-column="${key}"] .vector-layout-grip`);
+        let headingColors;
+        const checkHeading = async (row, label) => {
+            // Form grids can replace their initial heading while the document loads.
+            const result = await page.waitForFunction(([row, selector]) => {
+                const current = [...document.querySelectorAll(row)].find(node =>
+                    node.offsetWidth && node.offsetHeight && node.querySelector(selector)?.offsetHeight);
+                if (!current) return false;
+                const cell = current.querySelector(selector);
+                const style = getComputedStyle(cell);
+                const background = getComputedStyle(cell.closest(".list-row-head, .grid-static-col, .dt-cell__content, th"));
+                return {
+                    font: [style.fontSize, style.fontWeight, style.lineHeight],
+                    colors: [style.color, background.backgroundColor],
+                    height: current.offsetHeight,
+                    wraps: [...(current.cells || [])].some(th => {
+                        const range = document.createRange();
+                        range.selectNodeContents(th.querySelector(".vs-column-title") || th);
+                        return range.getBoundingClientRect().height > 20;
+                    }),
+                };
+            }, [row, label]);
+            const heading = await result.jsonValue();
+            await result.dispose();
+            assert.deepEqual(heading.font, ["13px", "500", "18px"], row);
+            headingColors ??= heading.colors;
+            assert.deepEqual(heading.colors, headingColors, row);
+            assert(heading.wraps ? heading.height > 40 : heading.height === 40, row + " height " + heading.height);
+        };
+        const checkWorkspaceHeading = () => checkHeading(".vs-results thead tr", ".vs-column-title");
+        const checkColumnTools = async row => {
+            const controls = await row.locator("[data-layout-column]").evaluateAll(cells => cells.map(cell => {
+                const middle = node => {
+                    const rect = node.getBoundingClientRect();
+                    return rect.top + rect.height / 2;
+                };
+                const grip = cell.querySelector(".vector-layout-grip");
+                const buttons = cell.querySelectorAll(".vector-layout-tools button:not([hidden])");
+                return [grip, ...buttons].map(node => middle(node) - middle(cell));
+            }));
+            assert(controls.length >= 2);
+            for (const offsets of controls) {
+                assert(offsets.length >= 2 && offsets.every(delta => Math.abs(delta) <= 2), JSON.stringify(offsets));
+            }
+        };
         const checkLocked = async first => {
             const headings = page.locator(".dt-row-header:visible .dt-cell__content");
             const before = await headings.allTextContents();
             await headings.nth(first + 1).dragTo(headings.nth(first));
             assert.deepEqual(await headings.allTextContents(), before, "Dragging a heading outside the editor changed column order");
         };
-        const checkInlineColumns = async (allowWrappedTools = false) => {
-            const offsets = await page.locator(".list-row-head .vector-layout-tools:visible, .vs-results th .vector-layout-tools:visible")
+        const checkInlineColumns = async () => {
+            const offsets = await page.locator("[data-layout-column]:is(.list-row-col, th) .vector-layout-tools:visible")
                 .evaluateAll(groups => groups.map(group => {
                     const cell = group.parentElement;
                     const handle = cell.querySelector(".vector-layout-grip");
@@ -63,7 +107,7 @@ const base = "http://localhost:" + httpPort;
                     const tools = group.getBoundingClientRect();
                     return { label: range.toString().trim(), gripGap: label.left - grip.right,
                         gripShift: (grip.top + grip.bottom - label.top - label.bottom) / 2,
-                        wrapped: tools.top >= label.bottom, gap: tools.left - label.right,
+                        multiline: range.getClientRects().length > 1, gap: tools.left - label.right,
                         shift: (tools.top + tools.bottom - label.top - label.bottom) / 2,
                         clearance: cell.getBoundingClientRect().right - tools.right };
                 }));
@@ -71,22 +115,15 @@ const base = "http://localhost:" + httpPort;
             for (const offset of offsets) {
                 assert(offset.label && offset.gripGap >= 0 && offset.gripGap <= 8 && Math.abs(offset.gripShift) <= 3,
                     JSON.stringify(offset));
-                assert(offset.clearance >= 0 && ((allowWrappedTools && offset.wrapped) ||
-                    (offset.gap >= 0 && offset.gap <= 8 && Math.abs(offset.shift) <= 3)),
+                // A balanced multiline title can leave space after its longest line.
+                assert(offset.clearance >= 0 && offset.gap >= 0 && (offset.multiline || offset.gap <= 8) &&
+                    Math.abs(offset.shift) <= 3,
                     JSON.stringify(offset));
             }
         };
-        // The layout observer applies saved preferences to newly inserted rows on the next frame.
-        const checkHiddenCells = async selector => {
-            await page.waitForFunction(selector => {
-                const cells = [...document.querySelectorAll(selector)];
-                return cells.length && cells.every(cell => cell.hasAttribute("data-vector-layout-hidden"));
-            }, selector);
-            assert.equal(await page.locator(selector).filter({ visible: true }).count(), 0);
-        };
         const checkGridLayout = async () => {
-            await visit("buying/purchase-order/PO-001",
-                ".frappe-control[data-fieldname=items] .grid-body .grid-static-col[data-fieldname]:visible");
+            await visit("buying/purchase-order/PO-001", ".grid-heading-row .grid-static-col:visible");
+            await checkHeading(".grid-heading-row .data-row:not(.filter-row)", ".grid-static-col[data-fieldname] .static-area");
             const grid = page.locator(".frappe-control[data-fieldname=items] .grid-field").first();
             const rows = () => grid.locator(".data-row").evaluateAll(lines => lines.map(row =>
                 [...row.querySelectorAll(":scope > .grid-static-col[data-fieldname]")].map(c => c.dataset.fieldname)
@@ -97,22 +134,48 @@ const base = "http://localhost:" + httpPort;
             const moved = [second, first, ...rest];
             const a = columnGrip("grid:items:" + first), b = columnGrip("grid:items:" + second);
             await edit();
+            await checkColumnTools(grid.locator(".grid-heading-row"));
+            const mandatory = grid.locator(".grid-heading-row [data-fieldname=item_code]");
+            assert.equal(await toggle(mandatory).getAttribute("aria-disabled"), "true");
+            const warehouse = grid.locator(".grid-static-col[data-fieldname=warehouse]");
+            await toggle(warehouse.first()).click();
+            // The last column scrolls both drag handles out of view on phones.
+            await a.evaluate(el => el.scrollIntoView({inline: "center", block: "center", behavior: "instant"}));
             await b.dragTo(a);
             for (const row of await rows()) assert.deepEqual(row, moved);
             await action(1);
             assert.deepEqual(await rows(), before);
+            assert(await warehouse.first().isVisible());
             await edit();
+            await toggle(warehouse.first()).click();
             await b.press("Alt+ArrowLeft");
             await action(2);
             assert.equal(await b.count(), 0);
             assert.equal(await page.evaluate(() => cur_frm.is_dirty()), false);
             await page.reload();
-            await grid.locator(`.data-row > .grid-static-col[data-fieldname="${second}"][data-vector-column-index]`)
-                .nth(before.length - 1).waitFor({ state: "attached" });
-            assert.deepEqual(await rows(), before.map(() => moved));
+            await grid.locator(".grid-heading-row .grid-static-col[data-fieldname]").first().waitFor();
+            await page.waitForFunction(field => {
+                const grid = cur_frm.fields_dict.items.grid;
+                return grid.grid_rows.length && [grid.header_row, ...grid.grid_rows].every(row =>
+                    row.row[0].querySelector("[data-fieldname]")?.dataset.fieldname === field);
+            }, second);
+            for (const row of await rows()) assert.deepEqual(row, moved);
+            assert(await warehouse.evaluateAll(cells => cells.length > 1 && cells.every(cell => !cell.offsetWidth)));
+            // Frappe can replace the rows again after the initial form load.
+            const redrawn = await grid.evaluate(async el => {
+                cur_frm.fields_dict.items.grid.reset_grid();
+                await new Promise(resolve => requestAnimationFrame(resolve));
+                return [...el.querySelectorAll(".data-row:not(.filter-row)")].map(row =>
+                    [...row.querySelectorAll(":scope > .grid-static-col[data-fieldname]")]
+                        .filter(cell => cell.offsetWidth).map(cell => cell.dataset.fieldname));
+            });
+            assert.equal(redrawn.length, before.length);
+            for (const row of redrawn) assert.deepEqual(row, moved.filter(field => field !== "warehouse"));
             await edit();
+            assert.equal(await toggle(warehouse.first()).getAttribute("data-layout-icon"), "pin");
             await action(0);
             await action(2);
+            assert(await warehouse.first().isVisible());
             assert.deepEqual(await rows(), before);
             assert.equal(await page.evaluate(() => cur_frm.is_dirty()), false);
         };
@@ -123,13 +186,11 @@ const base = "http://localhost:" + httpPort;
             const header = grid.locator(".dt-row-header .dt-cell--col-2");
             const order = grid.locator(".dt-row-header .dt-cell--col-1");
             const cells = grid.locator(".dt-scrollable .dt-cell--col-2");
-            const checkCustomerHidden = async () => {
-                await header.waitFor({ state: "hidden" });
-                await cells.first().waitFor({ state: "attached" });
-                assert.equal(await cells.filter({ visible: true }).count(), 0);
-                assert(!await page.evaluate(() => frappe.query_report.get_visible_columns().some(col => col.id === "customer_name")));
-            };
             await visit("stock/query-report/Daily%20Dispatch%20List?company=MTech&include_overdue=1", ".dt-row-0");
+            assert(await grid.locator(".dt-row-0").evaluate(row =>
+                row.offsetHeight === frappe.query_report.datatable.options.cellHeight),
+                "report rows must fit their virtual scroll height");
+            await checkHeading(".dt-row-header", ".dt-cell--col-2 .dt-cell__content");
             await checkLocked(1);
             await rightClick(header.locator(".dt-cell__content"));
             assert.equal(await menu.getAttribute("aria-label"), title);
@@ -137,21 +198,35 @@ const base = "http://localhost:" + httpPort;
                 await page.evaluate(() => frappe.query_report.get_visible_columns().length));
             assert(await column(customer).evaluate(el => el.checked && el === document.activeElement));
             await page.keyboard.press("Space");
-            await checkCustomerHidden();
+            assert(await header.isHidden() && await cells.first().isHidden());
+            assert(!await page.evaluate(() => frappe.query_report.get_visible_columns().some(col => col.id === "customer_name")));
             await page.keyboard.press("Escape");
             await page.reload();
             await order.waitFor();
-            await checkCustomerHidden();
+            await header.waitFor({ state: "hidden" });
+            assert(await cells.count() > 0 && !await cells.filter({ visible: true }).count());
             await rightClick(order);
             assert(!await column(customer).isChecked());
             await column(customer).check();
             assert(await header.isVisible() && await cells.first().isVisible());
             await page.keyboard.press("Escape");
             await edit();
+            await checkColumnTools(grid.locator(".dt-row-header"));
+            const edges = await grid.locator(".dt-row-header, .dt-row-filter, .dt-row-0").evaluateAll(rows =>
+                rows.map(row => [...row.children].map(cell => Math.round(cell.getBoundingClientRect().right))));
+            assert.equal(edges.length, 3);
+            assert.deepEqual(edges[0], edges[1]);
+            assert.deepEqual(edges[0], edges[2]);
             await rightClick(order);
             await column(customer).uncheck();
             await page.keyboard.press("Escape");
-            await checkCustomerHidden();
+            assert(await header.isVisible() && await header.evaluate(el => el.classList.contains("vector-layout-muted")));
+            assert.equal(await toggle(header).getAttribute("data-layout-icon"), "pin");
+            await toggle(header).click();
+            await requirement(header).click();
+            assert.equal(await toggle(header).getAttribute("aria-disabled"), "true");
+            await requirement(header).click();
+            await toggle(header).click();
             const filters = page.locator(".page-form:visible");
             await requirement(filters.locator(".frappe-control[data-fieldname=warehouse]")).click();
             for (const width of [1440, 900, 320]) {
@@ -204,6 +279,9 @@ const base = "http://localhost:" + httpPort;
             assert((await header.innerText()).includes(customer));
 
             await visit("stock/item/view/report", ".dt-row-0");
+            assert(await page.locator(".main-section").evaluate(el => el.scrollHeight === el.clientHeight),
+                "Report View must fit below the header");
+            await checkHeading(".dt-row-header", ".dt-cell--col-2 .dt-cell__content");
             await checkLocked(2); // Report View also has a checkbox column.
             const ids = () => page.evaluate(() => cur_list.datatable.datamanager.getColumns(true).map(col => col.id));
             const [first, second, ...rest] = await ids();
@@ -232,20 +310,43 @@ const base = "http://localhost:" + httpPort;
             await checkGridLayout();
             await page.setViewportSize({ width: 2560, height: 900 });
             await visit("selling/sales-order", ".list-row-head [data-fieldname=grand_total]");
+            await checkHeading(".list-row-head", "[data-sort-by]");
             await edit();
             await checkInlineColumns();
             await page.setViewportSize({ width: 1440, height: 900 });
             await checkInlineColumns();
             await action(1);
-            await visit("selling", ".vs-results tbody tr");
+            await visit("buying", ".vs-results tbody tr");
+            await checkWorkspaceHeading();
             await edit();
+            await page.locator(".vb-tabs [data-view=receipts]").click();
+            await columnGrip("buy:receipts:pending").waitFor();
+            assert.equal(await toggle(page.locator(".vs-results th").first()).getAttribute("data-layout-icon"), "lock-keyhole");
+            await checkInlineColumns();
+            await checkColumnTools(page.locator(".vs-results thead"));
+            await action(1);
+            await visit("selling", ".vs-results tbody tr");
+            await checkWorkspaceHeading();
+            await edit();
+            const orderPin = toggle(page.locator(".vector-selling .vs-actions"));
+            await page.locator(".vs-heading h2").hover();
+            for (const icon of ["pin", "pin-off"]) {
+                await orderPin.press("Enter");
+                assert.equal(await orderPin.getAttribute("data-layout-icon"), icon);
+                assert.equal(await orderPin.evaluate(async el => {
+                    await Promise.all(el.getAnimations().map(animation => animation.finished));
+                    return getComputedStyle(el).backgroundColor;
+                }), "rgba(0, 0, 0, 0)");
+            }
             await page.setViewportSize({ width: 1024, height: 900 });
-            await checkInlineColumns(true);
+            await checkInlineColumns();
             await action(1);
             await page.setViewportSize({ width: 1440, height: 900 });
             await visit("stock", ".vs-results tbody tr");
+            await checkWorkspaceHeading();
             const held = page.locator(".vs-results th:nth-child(4)");
-            await rightClick(held);
+            await held.hover();
+            await held.locator('.vector-column-button:has([href="#icon-ellipsis"])').click();
             await menu.waitFor();
             assert.equal(await menu.getAttribute("aria-label"), "Колонки");
             assert.equal(await menu.getByRole("checkbox").count(), 4);
@@ -256,7 +357,8 @@ const base = "http://localhost:" + httpPort;
             await page.keyboard.press("Escape");
             await menu.waitFor({ state: "hidden" });
             await page.reload();
-            await checkHiddenCells(".vs-results td:is(:nth-child(4), :nth-child(5))");
+            await page.locator(".vs-results tbody tr").first().waitFor();
+            assert.equal(await page.locator(".vs-results td:is(:nth-child(4), :nth-child(5)):visible").count(), 0);
             await rightClick(page.locator(".vs-results th").first());
             assert(!await column("У резерві").isChecked());
             await column("У резерві").check();
@@ -272,6 +374,9 @@ const base = "http://localhost:" + httpPort;
             await action(1);
             assert.equal(await held.getAttribute("data-column"), "stock:reserved_stock");
             await visit("item/ITEM-001", "#item-purchasing_tab-tab");
+            assert(await page.locator(".layout-side-section.right:visible").evaluate(side =>
+                side.offsetHeight + side.closest(".page-container").querySelector(".page-head").offsetHeight
+                    === side.closest(".main-section").clientHeight), "the form sidebar must fit under the header");
             await page.locator("#item-purchasing_tab-tab").click();
             const purchase = page.locator("#item-purchasing_tab");
             const picker = purchase.locator(".vector-item-suppliers");
@@ -521,12 +626,17 @@ const base = "http://localhost:" + httpPort;
                 if (width === 390) {
                     // A scrolled phone page used to leave an extra scrollbar on desktop.
                     assert(await main.evaluate(el => {
-                        el.scrollTop = el.scrollHeight;
+                        // Scroll without triggering infinite loading, which changes the header count.
+                        el.scrollTop = 100;
                         return el.scrollTop > 0;
                     }), "the phone layout scrolls the page");
                 }
                 if (width < 768) continue;
                 await checkListEdge();
+                // Space for the menu must not change the flex widths relative to the data row.
+                if (width === 900 || width === 1440) {
+                    await list.locator(".list-row-head [data-fieldname=item_group]").hover();
+                }
                 const [header, cells] = await list.evaluate(el => {
                     const columns = selector => [...el.querySelector(selector)
                         .querySelectorAll(":scope > .level-left > .list-row-col")]
@@ -549,12 +659,13 @@ const base = "http://localhost:" + httpPort;
             await toggle(page.locator(".list-row-head [data-fieldname=item_group]")).click();
             await action(2);
             await page.reload();
-            await checkHiddenCells(".list-row [data-fieldname=item_group]");
+            await page.locator(".list-row").first().waitFor();
             await page.locator(".list-row-head [data-fieldname=item_group]").waitFor({ state: "hidden" });
+            assert.equal(await page.locator(".list-row [data-fieldname=item_group]:visible").count(), 0);
             // The menu and pins use the same settings. Changes in a draft respect Cancel.
             const subject = list.locator(".list-row-head .list-row-col.list-subject");
             const group = list.locator(".list-row-head [data-fieldname=item_group]");
-            await rightClick(subject);
+            await subject.locator(".vector-column-button").press("Enter");
             assert.equal(await menu.getAttribute("aria-label"), "Columns");
             assert(!await column("Item Group").isChecked());
             await column("Item Group").check();
@@ -569,8 +680,9 @@ const base = "http://localhost:" + httpPort;
             await rightClick(group.locator("[data-sort-by]"));
             await column("Item Group").uncheck();
             await page.reload();
-            await checkHiddenCells(".list-row [data-fieldname=item_group]");
+            await page.locator(".list-row").first().waitFor();
             await group.waitFor({ state: "hidden" });
+            assert.equal(await page.locator(".list-row [data-fieldname=item_group]:visible").count(), 0);
             await page.setViewportSize({ width: 390, height: 844 });
             const mobileId = page.locator(".mobile-id-filter > .frappe-control[data-fieldname=name]");
             await mobileId.waitFor();
@@ -592,14 +704,22 @@ const base = "http://localhost:" + httpPort;
             await visit("operations-overview", '.vo-chart[data-chart="payments"] summary');
             const chart = page.locator('.vo-chart[data-chart="payments"]');
             await chart.locator("summary").click();
+            await checkHeading(".vo-chart-table thead tr", "th");
             const values = () => chart.locator("tr").evaluateAll(rows =>
                 rows.map(row => [...row.cells].map(cell => cell.textContent.trim())));
             const initial = await values();
             assert(initial.length > 1 && initial[0].length === 3);
             await edit();
+            await checkColumnTools(chart.locator("thead"));
+            await toggle(chart.locator("th").nth(1)).click();
             await chart.locator("th .vector-layout-grip").last().press("Alt+ArrowLeft");
             assert.deepEqual(await values(), initial.map(([month, received, paid]) => [month, paid, received]));
-            await action(1);
+            await action(2);
+            assert(await chart.locator("tr > :nth-child(3):visible").count() === 0);
+            await edit();
+            assert.equal(await toggle(chart.locator("th").nth(2)).getAttribute("data-layout-icon"), "pin");
+            await action(0);
+            await action(2);
             assert.deepEqual(await values(), initial);
             // The stock landing page stacks the same data in cards on phones.
             await visit("stock", ".vs-results tbody tr");
@@ -621,7 +741,7 @@ const base = "http://localhost:" + httpPort;
             await toggle(stockActions).click();
             await action(2);
             await page.reload();
-            await checkHiddenCells(".vs-results td:nth-child(4)");
+            await page.locator(".vs-results tbody tr").first().waitFor();
             assert(await stockActions.isHidden());
             const quantities = page.locator(".vs-results td:nth-child(4)");
             assert(await quantities.count() > 0);

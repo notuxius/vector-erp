@@ -1,6 +1,14 @@
 // Navigation editors load on demand and render raw labels in their list/preview.
 // Translate only the rendered text so saving preserves labels and route identities.
 (() => {
+    // The account language can change while a Desk tab is open. Keep server
+    // captions and validation in this tab's language without changing form data.
+    $.ajaxPrefilter((options, _, xhr) => {
+        if (!options.crossDomain && /^\/api\/(?:v[12]\/)?method\//.test(options.url)) {
+            xhr.setRequestHeader("X-Vector-Desk-Language", frappe.boot.lang);
+        }
+    });
+
     // Reference overrides arrive verbatim, added entries already translated.
     frappe.vector_sidebar_label = (shell, row) => {
         if (shell === "Stock" || shell === "Selling") {

@@ -5,6 +5,7 @@ Warehouse Purchasing,Закупівлі складу
 Warehouse Staff,Працівники складу
 Warehouse Accounting,Бухгалтерія складу
 Warehouse Operations Manager,Керівник складських операцій
+MoySklad Data,Дані MoySklad
 MoySklad ID,Ідентифікатор MoySklad
 Original immutable MoySklad entity ID. Leave empty for new ERPNext records.,Початковий незмінний ідентифікатор запису MoySklad. Для нових записів ERPNext залиште порожнім.
 Home,Головна

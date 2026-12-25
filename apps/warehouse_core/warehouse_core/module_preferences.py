@@ -6,6 +6,7 @@ from frappe.desk.doctype.sidebar.sidebar import get_module_landing_route
 
 PREFERENCE = "vector_erp_modules"
 OVERVIEW = "Operations Overview"
+OVERVIEW_SECTIONS = {"sales": "Selling", "purchasing": "Buying", "accounting": "Accounts", "stock": "Stock"}
 ASSISTANT = "AI Assistant"
 # The internal Warehouse Core package also contains tools belonging to other modules.
 OWNERS = {
@@ -38,8 +39,18 @@ def erp_sidebars(sidebars):
     return {key: row for key, row in sidebars.items() if row.get("app") == "erpnext" and row.get("items")}
 
 
-def selection(sidebars, user=None):
-    enabled = preferences(user).intersection({*sidebars, OVERVIEW, ASSISTANT})
+def overview_sources(user=None):
+    sources = set(OVERVIEW_SECTIONS.values())
+    if (user or frappe.session.user) == "Administrator":
+        sources.add("Setup")  # Support tickets
+    return sources
+
+
+def selection(sidebars, user=None, *, requested=None):
+    saved = preferences(user) if requested is None else requested
+    enabled = saved.intersection({*sidebars, ASSISTANT})
+    if OVERVIEW in saved and not enabled.isdisjoint(overview_sources(user)):
+        enabled.add(OVERVIEW)
     if sidebars and enabled.isdisjoint(sidebars):
         enabled.add("Stock" if "Stock" in sidebars else next(iter(sidebars)))
     return enabled
@@ -76,9 +87,10 @@ def save(modules):
     if (not isinstance(modules, list) or not all(isinstance(key, str) for key in modules)
             or set(modules) - sidebars.keys() - {OVERVIEW, ASSISTANT}):
         frappe.throw(frappe._("Choose only available ERP modules."))
-    enabled = set(modules)
-    if enabled.isdisjoint(sidebars):
+    requested = set(modules)
+    if requested.isdisjoint(sidebars):
         frappe.throw(frappe._("Keep at least one ERP module enabled."))
+    enabled = selection(sidebars, requested=requested)
     # Use the signed-in account only. Frappe invalidates its boot and home caches.
     frappe.defaults.set_user_default(PREFERENCE, json.dumps(sorted(enabled)))
     return home(sidebars, enabled)
@@ -92,14 +104,17 @@ def boot_session(bootinfo):
         return
     enabled = selection(sidebars)
     options = {key: row["label"] for key, row in sidebars.items()}
-    if "operations-overview" in bootinfo.page_info:
-        options[OVERVIEW] = frappe._("Dashboard")
+    sources = overview_sources() if "operations-overview" in bootinfo.page_info else set()
+    if not sources:
+        enabled.discard(OVERVIEW)
     if bootinfo.get("vector_ai_chat") or bootinfo.get("vector_flow_chat"):
         options[ASSISTANT] = frappe._("AI Assistant")
-    enabled.intersection_update(options)
+    else:
+        enabled.discard(ASSISTANT)
     disabled = sidebars.keys() - enabled
     bootinfo.vector_modules = [
-        dict(key=key, caption=options[key], enabled=key in enabled, workspace=key in sidebars)
+        dict(key=key, caption=options[key], enabled=key in enabled, workspace=key in sidebars,
+             overview_source=key in sources)
         for key in sorted(options, key=lambda key: (key not in sidebars, key != "Stock", options[key]))
     ]
     route = home(sidebars, enabled)

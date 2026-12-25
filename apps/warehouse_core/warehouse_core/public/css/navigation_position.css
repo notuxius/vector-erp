@@ -1,7 +1,8 @@
 .body-sidebar .vector-pinnable-row { position: relative; }
 .body-sidebar-container.expanded .vector-pinnable-row .item-anchor { padding-right: 32px; }
-.body-sidebar-container:not(.expanded) .vector-overview-pin { display: none; }
-.body-sidebar .vector-overview-pin {
+.body-sidebar-container:not(.expanded) :is(.vector-overview-pin, .vector-sidebar-pin),
+.body-sidebar .vector-pinnable-row:has(.vector-sidebar-pin) > .vector-overview-pin { display: none; }
+.body-sidebar :is(.vector-overview-pin, .vector-sidebar-pin) {
     position: absolute;
     right: 4px;
     top: 50%;
@@ -12,13 +13,14 @@
     height: 26px;
     border-radius: 5px;
     color: var(--ink-gray-5);
-    opacity: 0;
 }
+.body-sidebar .vector-overview-pin { opacity: 0; }
+.body-sidebar .vector-sidebar-pin { color: var(--ink-gray-7); }
+.body-sidebar .vector-sidebar-pin[aria-pressed="false"] { color: var(--ink-gray-5); }
 .body-sidebar .vector-overview-pin[aria-pressed="true"] { color: var(--ink-gray-9); opacity: .45; }
 .body-sidebar .vector-pinnable-row:hover > .vector-overview-pin,
 .body-sidebar .vector-pinnable-row:has(:focus-visible) > .vector-overview-pin { opacity: 1; }
-.body-sidebar .vector-overview-pin:hover,
-.body-sidebar .vector-overview-pin:focus-visible { background: var(--control-bg); }
+.body-sidebar :is(.vector-overview-pin, .vector-sidebar-pin):is(:hover, :focus-visible) { background: var(--control-bg); }
 .body-sidebar [data-overview-key] .item-anchor { cursor: grab; }
 .body-sidebar .vector-overview-dragging { opacity: .35; }
 @media (hover: none) {
@@ -162,7 +164,7 @@ body:not(.dock-pinned) #desk-dock .dock-logo .vector-dashboard-link {
 }
 
 @media (max-width: 767.98px) {
-    body:not(.dock-pinned) #desk-dock .dock-logo { padding: 0 4px; }
+    body:not(.dock-pinned) #desk-dock .dock-logo { padding: 0 4px; justify-content: flex-end; }
     body:not(.dock-pinned) #desk-dock .dock-logo .shell-header.vector-dashboard-link {
         height: auto;
         min-height: 48px;
@@ -319,6 +321,7 @@ body:not(.dock-pinned) #desk-dock .dock-logo .vector-dashboard-link {
         padding-inline-start: 3px;
         border-bottom: 0;
     }
+    body.vector-navigation-top #desk-dock .dock-logo:has(> .shell-header.hidden) { display: none; }
     body.vector-navigation-top #desk-dock .vector-dock-viewport {
         flex-direction: row;
         align-items: center;

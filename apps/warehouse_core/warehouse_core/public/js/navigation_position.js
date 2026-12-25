@@ -68,7 +68,7 @@
                         + (parseFloat(row.paddingLeft) || 0) + (parseFloat(row.paddingRight) || 0);
                     const viewport = el.querySelector(".vector-dock-viewport");
                     const logo = viewport?.querySelector(".dock-logo");
-                    if (logo) {
+                    if (logo?.getClientRects().length) {
                         const css = getComputedStyle(logo);
                         width += Math.max(logo.getBoundingClientRect().width, logo.scrollWidth)
                             + (parseFloat(css.marginLeft) || 0) + (parseFloat(css.marginRight) || 0)
@@ -180,9 +180,18 @@
             return result;
         };
     }
+    // The action row can wrap after navigation, resizing or a language change.
+    const headObserver = new ResizeObserver(entries => {
+        for (const {target, borderBoxSize} of entries) {
+            const height = borderBoxSize[0].blockSize;
+            if (height) target.parentElement.style.setProperty("--vector-head-height", height + "px");
+        }
+    });
     function watchPage(page) {
         if (page.vector_top_actions_ready) return;
         page.vector_top_actions_ready = true;
+        const head = page.wrapper[0].querySelector(".page-head");
+        if (head) headObserver.observe(head);
         page.wrapper.on("show.vectorTopActions", placeActions);
         if (page.wrapper.attr("data-page-route") === "desktop") {
             // All apps rebuilds its own top panel when revisited.

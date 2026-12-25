@@ -63,6 +63,9 @@
     sidebar.make_sidebar = function (...args) {
         if (this.current_module === shell) this.items = this.items.filter(item => item.item.standard);
         const result = make.apply(this, args);
+        // A personal layout can move sections into More and leave the shortcuts group empty.
+        const rows = this.current_module === shell ? (this.vectorSidebarRows || definition.items).filter(row =>
+            row.type !== "Section Break" || row.nested_items.length) : [];
         if (this.current_module === shell) {
             this.$items_container.attr("aria-label", __("Розділи огляду"));
             if (!definition.items.length) {
@@ -72,8 +75,8 @@
                 }
             }
             this.$items_container.find("a.item-anchor").each((index, anchor) => {
-                const item = definition.items[index];
-                if (item.overview_group) return;
+                const item = rows[index];
+                if (item.type === "Section Break") return;
                 if (item.overview_pin) {
                     if (!item.overview_external) anchor.removeAttribute("target");
                     return;
@@ -104,7 +107,7 @@
                     callback: result => setItems(result.message) });
             }
         } else this.$items_container.removeAttr("aria-label");
-        frappe.vector_overview_pins.decorate(this, definition.items);
+        frappe.vector_overview_pins.decorate(this, rows);
         return result;
     };
     function paint() {

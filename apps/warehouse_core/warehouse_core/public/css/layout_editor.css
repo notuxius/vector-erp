@@ -110,28 +110,26 @@ html body .page-container [data-vector-layout-hidden] {
     color: var(--ink-gray-6);
     user-select: none;
 }
-.dt-row-header [data-layout-column] > .vector-layout-grip {
+.dt-row-header .dt-cell > :is(.vector-layout-grip, .vector-layout-tools) {
     position: absolute;
-    inset-inline-start: 4px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 1;
 }
+.dt-row-header .dt-cell > .vector-layout-grip { inset-inline-start: 4px; }
+.dt-row-header .dt-cell > .vector-layout-tools { inset-inline-end: 8px; }
+.dt-row-header .dt-cell:has(> .vector-layout-tools) > .dt-cell__content { padding-inline-end: 58px; }
 .dt-row-header .dt-cell[data-layout-column] > .dt-cell__content { padding-inline-start: 28px; }
-.form-grid:has(.grid-heading-row [data-layout-column]) .grid-static-col[data-fieldname]:not(.sticky-grid-col) {
-    min-width: 110px;
+.form-grid:has(.grid-heading-row .vector-layout-tools) .grid-static-col[data-fieldname]:not(.sticky-grid-col) {
+    min-width: 168px;
 }
-.grid-heading-row .grid-static-col[data-layout-column] {
+.grid-heading-row .grid-static-col:has(> .vector-layout-tools) {
     display: flex;
     align-items: center;
     gap: 3px;
     padding-inline-start: 2px !important;
 }
-table[data-layout-table] th > .vector-layout-grip {
-    display: inline-grid;
-    vertical-align: middle;
-    margin-inline-end: 3px;
-}
+.grid-heading-row .grid-static-col > .vector-layout-tools { margin-inline-start: auto; }
 .vector-layout-ghost { opacity: .4; }
 .vector-lookup :is(.vs-actions, .vs-filters):has(> .vector-layout-tools) {
     position: relative;
@@ -186,7 +184,6 @@ table[data-layout-table] th > .vector-layout-grip {
     display: flex;
     align-items: center;
     column-gap: 4px;
-    font-size: 13px;
 
     &.text-right { justify-content: flex-end; }
     & > span { padding-inline-end: 0; }
@@ -195,28 +192,27 @@ table[data-layout-table] th > .vector-layout-grip {
         max-width: max-content;
         white-space: normal;
         text-wrap: balance;
-        line-height: 1.25;
         overflow: hidden;
         text-overflow: ellipsis;
     }
-    & > .vector-layout-tools {
-        flex-shrink: 1;
-        flex-wrap: wrap;
-    }
     & > .list-col-resize-handle + .vector-layout-tools { margin-inline-end: 8px; }
 }
-.vector-lookup th[data-layout-column] > .vs-column-title {
+th > .vs-column-title:has(.vector-layout-tools) {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 3px;
     vertical-align: middle;
     text-align: left;
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
-.vector-lookup th > .vector-layout-tools { margin-inline-start: 4px; }
+.vs-column-title > .vector-layout-tools { margin-inline-start: 0; }
 @container (width > 670px) {
-    /* Share the remaining width between editable columns, including numeric ones. */
-    .vector-lookup .vs-results thead:has(.vector-layout-tools) th:first-child { width: 24%; }
-    .vector-lookup .vs-results th:has(> .vector-layout-tools) {
+    /* Let dense tables scroll inside the results instead of splitting controls onto another line. */
+    .vector-lookup .vs-results:has(th .vector-layout-tools) { overflow-x: auto; }
+    .vector-lookup .vs-results table:has(th .vector-layout-tools) { table-layout: auto; }
+    .vector-lookup .vs-results thead:has(.vector-layout-tools) th:first-child { width: 20%; min-width: 130px; }
+    .vector-lookup .vs-results th:has(.vector-layout-tools) {
         width: auto;
         padding-inline: 8px;
     }
@@ -236,8 +232,10 @@ table[data-layout-table] th > .vector-layout-grip {
         padding: 8px;
     }
     .vector-lookup thead:has(.vector-layout-tools) th:first-child { display: none; }
-    .vector-lookup thead tr th:has(.vector-layout-tools) {
+    .vector-lookup .vs-results thead tr th:has(.vector-layout-tools) {
         width: auto;
+        height: auto;
+        min-height: var(--vector-table-heading-height);
         padding-block: 4px;
         text-align: left;
         align-content: center;
@@ -281,8 +279,10 @@ table[data-layout-table] th > .vector-layout-grip {
 .vector-layout-inline { margin-inline-start: 4px; }
 /* Desk provides the asterisk on .control-label.reqd. Use the same treatment on other titles. */
 .frappe-control .label-area.reqd::after,
-th[data-vector-layout-required]:not(:has(> .vector-layout-tools))::after,
-th[data-vector-layout-required] > .vector-layout-tools::before,
+th[data-vector-layout-required]:not(:has(.vector-layout-tools))::after,
+th[data-vector-layout-required] .vector-layout-tools::before,
+.grid-static-col[data-vector-layout-required] .static-area:not(.reqd)::after,
+.dt-cell[data-vector-layout-required] .dt-cell__content::after,
 [data-vector-layout-required] > [data-sort-by]::after,
 [data-vector-layout-required] > :is(.section-head, .nav-link, .comment-title)::after,
 [data-vector-layout-required] :is(.activity-title h4, .widget-title, .vo-panel-heading h3, figcaption strong)::after {
@@ -360,10 +360,6 @@ th[data-vector-layout-required] > .vector-layout-tools::before,
 }
 .vector-layout-muted > :not(.vector-layout-tools):not(:has(.vector-layout-inline)) { opacity: .62; }
 .vector-layout-muted :is(.control-input-wrapper, .section-body, .form-grid-container, .widget-label, .widget-control, .widget-body) { opacity: .62; }
-.vector-layout-toggle.es-button[data-layout-icon="pin"] {
-    color: var(--text-on-blue);
-    background: var(--surface-blue-2);
-}
 @media (max-width: 767.98px) {
     #desk-dock .vector-layout-module { width: 100%; }
     #desk-dock .vector-layout-module .dock-item { flex: 1; min-width: 0; }

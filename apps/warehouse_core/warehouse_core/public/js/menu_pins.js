@@ -67,6 +67,21 @@
         return buttons;
     }
 
+    // Only the current workspace's own commands and individually hidden Button fields.
+    // Never copy row actions, layout controls or buttons hidden by the document itself.
+    function layoutButtons(owner) {
+        const root = owner.wrapper[0];
+        const buttons = root.frm ? (root.frm.layout?.fields_list || [])
+            .filter(field => field.df.fieldtype === "Button" && field.disp_status === "Write" &&
+                field.wrapper?.hasAttribute("data-vector-layout-hidden") &&
+                !field.wrapper.closest(".hide-control, .empty-section, .tab-pane.hide"))
+            .map(field => field.input)
+            : [...root.querySelectorAll(".vs-active .vector-lookup:not([hidden]) " +
+                ":is(.vs-actions, .vs-filters)[data-vector-layout-hidden] > button")];
+        return buttons.filter(button => button?.isConnected && !button.matches("[hidden], .hide") &&
+            button.style.display !== "none");
+    }
+
     function menuOptions(owner, items) {
         const printer = owner.vector_print?.[0];
         const groups = items.flatMap(item => item.options || item);
@@ -83,6 +98,19 @@
         const refresh = refreshButton(owner);
         if (refresh && !groups.some(item => item.label === __("Refresh"))) {
             append({label: __("Refresh"), onclick: () => refresh.click(), disabled: refresh.disabled});
+        }
+        for (const button of layoutButtons(owner)) {
+            const label = button.getAttribute("aria-label") || button.textContent.trim();
+            if (!label || groups.some(item => item.label === label)) continue;
+            const icon = button.querySelector("use")?.getAttribute("href")?.replace(/^#icon-/, "");
+            // Workspace commands have distinct Lucide icons within each page, across languages.
+            append({
+                label, icon: icon || "mouse-pointer-click", disabled: button.matches(":disabled"),
+                layoutKey: "layout:" + (button.dataset.fieldname || icon),
+                onclick: () => {
+                    if (owner === frappe.container.page?.page && layoutButtons(owner).includes(button)) button.click();
+                },
+            });
         }
         return items;
     }
@@ -102,7 +130,7 @@
                 if (item.options) collect(item.options);
                 else if (Array.isArray(item.submenu)) collect(item.submenu, item.label);
                 else if (item.onclick && !/(^|\s)(hide|hidden|d-none)(\s|$)/.test(item.css_class || "")) {
-                    available.set(id(item.label, parent), item);
+                    available.set(item.layoutKey || id(item.label, parent), item);
                 }
             }
         }
@@ -121,6 +149,14 @@
         const pins = read();
         const bar = page.vectorPinBar;
         const printer = page.vector_print?.[0];
+        // Daily workspaces normally have no page menu. Leave Desk's own menus intact.
+        if (page.menu_btn_group.hasClass("hide") && layoutButtons(page).length) {
+            page.vectorLayoutMenu = true;
+            page.show_menu();
+        } else if (page.vectorLayoutMenu && !layoutButtons(page).length) {
+            page.vectorLayoutMenu = false;
+            if (!page.menu.children().length) page.hide_menu();
+        }
         const hasMenu = !page.menu_btn_group.hasClass("hide");
         const available = hasMenu ? actions() : new Map();
         if (printer) {
@@ -162,7 +198,7 @@
         const buttons = toolbar(page);
         for (const {el, item} of entry.rows) {
             if (!item.onclick || item.submenu || item.disabled) continue;
-            const pin = id(item.label, parent);
+            const pin = item.layoutKey || id(item.label, parent);
             // Siblings keep the action and its pin independently operable, including by keyboard.
             const row = document.createElement("div");
             row.className = "vector-menu-row";
@@ -209,8 +245,15 @@
         }
     }
 
+    const layoutObserver = new MutationObserver(records => {
+        if (records.some(({target}) => target.matches(
+            ".vector-lookup, .vs-actions, .vs-filters, :is(.vs-actions, .vs-filters) > button, .frappe-control[data-fieldtype=Button]"
+        ))) render();
+    });
+
     function activate() {
         observer.disconnect();
+        layoutObserver.disconnect();
         page = frappe.container?.page?.page;
         if (!page?.menu_dropdown?.trigger_el || !page.icon_group.length) {
             page = null;
@@ -243,6 +286,12 @@
         }
         observer.observe(page.menu_btn_group[0], {childList: true, subtree: true, characterData: true,
             attributes: true, attributeFilter: ["class", "style"]});
+        const view = frappe.get_route()[0];
+        if (view === "Workspaces" || view === "Form") {
+            layoutObserver.observe(page.wrapper[0], {subtree: true, attributeFilter: view === "Workspaces"
+                ? ["data-vector-layout-hidden", "hidden", "data-view", "disabled", "style"]
+                : ["data-vector-layout-hidden", "class"]});
+        }
         render();
     }
 

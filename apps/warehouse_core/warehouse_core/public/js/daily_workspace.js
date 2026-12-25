@@ -24,6 +24,7 @@
             $('<th scope="col">').attr("data-column", key)
                 .append($('<span class="vs-column-title">').text(label)).appendTo(header);
         }
+        frappe.vector_layout.addColumnMenus(header[0].closest("thead"));
         return line => columns.map(([key, label]) =>
             $("<td>").attr({"data-column": key, "data-label": label}).appendTo(line));
     }

@@ -36,13 +36,19 @@
         }
 
         let section = null;
-        for (const row of definition.items || []) {
+        const rows = shell === navigation.current_module ? navigation.vectorSidebarRows : null;
+        // Transfers and Stock Entry can be in different groups despite sharing a DocType.
+        const active = rows && navigation.active_item?.[0];
+        const selected = active && navigation.items.flatMap(row => row.items || row)
+            .find(link => link.wrapper?.[0].contains(active))?.item;
+        for (const row of rows || definition.items || []) {
             if (row.type === "Section Break") {
                 section = row.label;
                 continue;
             }
             if (!row.child) section = null;
             if (row.link_to === entity && row.link_type === kind) {
+                if (selected && selected.link_to === entity && selected.link_type === kind && row !== selected) continue;
                 // A sidebar group is a location cue, not a destination page.
                 if (section) parents.push({ label: __(section) });
                 break;

@@ -132,6 +132,7 @@
             const container = navigation.$items_container[0];
             const rows = [...container.querySelectorAll(".sidebar-item-container")];
             rows.forEach((row, index) => {
+                if (!items[index].overview_key) return;
                 row.dataset.overviewKey = items[index].overview_key;
                 if (items[index].overview_group) {
                     row.dataset.overviewGroup = "pinned";
@@ -167,7 +168,7 @@
             sortables = [container, ...container.querySelectorAll("[data-overview-group] > .nested-container")]
                 .map(list => new Sortable(list, {
                 draggable: ">[data-overview-key]", animation: 150,
-                filter: ".vector-overview-pin", preventOnFilter: false,
+                filter: ".vector-overview-pin, .vector-sidebar-pin", preventOnFilter: false,
                 delay: 200, delayOnTouchOnly: true, touchStartThreshold: 5,
                 ghostClass: "vector-overview-dragging", onEnd: persistOrder,
             }));

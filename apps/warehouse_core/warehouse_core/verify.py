@@ -54,6 +54,14 @@ def run():
     try:
         with patch.object(frappe.cache, "sismember", return_value=True):
             assert has_app_update_notifications(), "Administrator lost access to update notices"
+        for doctype in ("Item", "Customer", "Supplier"):
+            fields = frappe.get_meta(doctype).fields
+            assert fields[0].fieldtype == "Tab Break", f"{doctype} has an implicit Details tab"
+            tab, source_id = fields[-2:]
+            assert tab.fieldtype == "Tab Break" and tab.label == "MoySklad Data", doctype
+            assert source_id.fieldname == "custom_moysklad_id", doctype
+        checks.append("Item, Customer and Supplier open on their standard tabs with MoySklad data last")
+
         item = frappe.get_doc({"doctype": "Item", "item_code": code, "item_name": code,
             "item_group": "Products", "stock_uom": "Nos", "is_stock_item": 1,
             "custom_moysklad_id": f"verify-{suffix}",

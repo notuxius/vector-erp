@@ -1,7 +1,7 @@
  УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки., NOTE: there are orders with a postoperative number of semi-fabricates; they are not included and require separate checking.
-. Запаси — поточний стан.,The stock is the current state.
+. Запаси — поточний стан.,. Stock figures are current.
 3 місяці,3 months
-API-ключ,API-ключ
+API-ключ,API key
 Ctrl+Enter — новий рядок,Ctrl+Enter – a new line
 ERP відхилила звернення.,ERP declined the report.
 Enter — надіслати,Enter – send
@@ -9,9 +9,9 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 {0} ({1} КБ),{0} ({1} by KB)
 {0} · {1} · Редакція {2} · {3},{0} · {1} · Editorial {2} · {3}
 {0} · редакція {1},{0} · revision {1}
-{0} місяців,{0} Months
+{0} місяців,{0} months
 {0}: вкажіть додатне {1}число.,{0}indicate the additional {1}The number.
-· Дані в межах вашого доступу,Data within your access
+· Дані в межах вашого доступу,· Only records you can access are shown
 · Результатів на сторінці:,Results on the page:
 Є аванс; рахунок не виставлено,There is an advance; the account is not presented
 Є виробнича потреба,There is a production need.
@@ -33,7 +33,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Аналіз Codex,Codex analysis
 Аналіз має містити від 1 до 8000 символів.,"The analysis should contain from 1 to 8,000 characters."
 База знань,Knowledge base
-Без дати,Without dates
+Без дати,No date
 Без післяплати. Оголошена вартість у гривнях; вага в кілограмах.,No postpayment. The cost is declared in pounds; weight in kilograms.
 Бракує,missed
 Бракує товару,Lack of goods
@@ -41,8 +41,8 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 В архіві,in the archive
 "Вага, кг",Weight and kg
 "Вартість доставки, грн","Cost of delivery, UAH"
-Вартість запасів,Cost of reserves
-Вартість запасів за складами,Cost of stock
+Вартість запасів,Stock value
+Вартість запасів за складами,Stock value by warehouse
 Ваше повідомлення,Your message
 Ваші надіслані звернення та їхні поточні статуси.,Your addresses and their current status.
 Верстат,Verstappen
@@ -72,7 +72,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Виконавець,The Executive
 "Виконано — усі необхідні умови виконані, переважно товар відвантажено й повністю оплачено. За наявності повернення перевірте повернення товару та коштів. Погашення рахунків може включати залік або списання; відсутність документа повернення не підтверджує відсутність звернення клієнта. Ця перевірка не завершує замовлення автоматично.","Fulfilled - all the necessary conditions fulfilled, mostly the goods are retrieved and fully paid. In the presence of return, check the return of the goods and funds. The termination of the bills may include accounting or recording; the absence of the return document does not confirm the absence of the customer's return. This check does not complete the order automatically."
 Виконані роботи,Work done
-Виплати,Payment
+Виплати,Payments
 Випущено,Released
 Виробниче замовлення,Manufacturer Order
 Виробничих замовлень,Manufacturing orders
@@ -105,9 +105,9 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Входи DM542,Entrance of DM542
 Відбиток запиту,Requirements
 Відвантаження,Loaded
-Відвантаження до проведення,Departure to the event
+Відвантаження до проведення,Draft delivery notes
 Відвантаження скасовано лише в ERP. Скасуйте ТТН окремо в кабінеті Нової пошти.,The download is cancelled only in ERP. Download the TDN separately in the New Mail office.
-"Відвантаження, що потребують уваги",The disadvantages that require attention
+"Відвантаження, що потребують уваги",Shipments needing attention
 Відвантажено повністю,fully downloaded
 Відвантажено та виставлено рахунки,Loans and accounts.
 Відвантажено частково,Partly downloaded
@@ -115,7 +115,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Відділення відправника,Separation of the sender
 Відділення отримувача,Separation of recipient
 Відкрити відвантаження,Opening the Load
-Відкрити розділ →,Open the section
+Відкрити розділ →,Open section →
 Відповідальний,Responsible
 Відправлення,Delivery
 Відправлення до,Delivery to
@@ -126,16 +126,16 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Габарити трубки,Toughened Laminates
 Гарантійне звернення,Guarantee of return
 Готова допомогти,Ready to Help
-Готовність до відправлення,Preparation for Delivery
+Готовність до відправлення,Order readiness
 Готові запитання,Ready Questions
 Готові звернення,Ready to turn
 Готую відповідь…,Ready to answer...
-Графіки не об’єднують компанії з різними валютами.,Graphics do not combine companies with different currencies.
-Графіки:,The Graphics:
+Графіки не об’єднують компанії з різними валютами.,Charts cannot combine companies that use different currencies.
+Графіки:,Charts:
 Група,The group
 Група товарів,Group of goods
 Далі,further
-Дані графіка,Data Graphics
+Дані графіка,Chart data
 Дані для гарантії,Data for Guarantee
 Дата,date
 Дата встановлення,Date of installation
@@ -150,7 +150,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Джерела,The source
 Джерела та редакції,Sources and Editions
 Для бази знань використовуйте кнопку «Додати захищений файл» у статті.,"For the knowledge base, use the ""Add a protected file"" button in the article."
-Для вашої ролі немає доступних операційних показників.,There are no operating indicators available for your role.
+Для вашої ролі немає доступних операційних показників.,No operational metrics are available for your role.
 Для верстата виберіть товар із позначкою «Верстат із серійним обліком».,"For the verstat, select the product with the label ""Verstat with a serial account""."
 Для вузла виберіть товар із позначкою «Вузол із серійним обліком».,"For the nodes, select the item with the label ""Series with serial account""."
 Для навчальної бази знань спочатку налаштуйте роль {0}.,"For the knowledge base, set the role first. {0}."
@@ -158,7 +158,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Для сервісного обслуговування верстата вкажіть серійний номер.,"For the service of the verstat, enter the serial number."
 Для іншої компанії створіть окремі налаштування.,Create separate settings for another company.
 "До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.","Up to 5 files, 4 MB each. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."
-До 6 найновіших невирішених звернень усіх користувачів,Up to 6 latest unresolved reviews of all users
+До 6 найновіших невирішених звернень усіх користувачів,Up to 6 most recent unresolved tickets from all users
 До відправлення,Qty to Dispatch
 До звернення можна додати до 5 файлів.,You can add up to 5 files.
 До однієї статті можна додати не більше 10 файлів.,You can add no more than 10 files to one article.
@@ -182,15 +182,15 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Журнал ведеться автоматично.,The magazine is automatically published.
 З ERP · {0} · {1},with ERP {0} · {1}
 З чим допомогти?,With what to help?
-За цей період немає проведених документів.,There are no documents for this period.
-Завантаження графіків…,Download of graphics...
-Завантаження огляду…,Download the review...
+За цей період немає проведених документів.,No documents were submitted during this period.
+Завантаження графіків…,Loading charts…
+Завантаження огляду…,Loading dashboard…
 Завершення потребує перевірки повернень,The completion requires return checking.
 Завершену історію встановлення не можна скасувати.,The completed history of installation cannot be cancelled.
 Закрити чат,Close the chat
 Закупівлі,Purchases
-Закупівлі за місяцями,Purchases in Months
-Закупівлі та очікувані надходження,Purchases and expected arrivals
+Закупівлі за місяцями,Monthly purchases
+Закупівлі та очікувані надходження,Purchases and expected receipts
 Залишки та база знань,Bases and Knowledge
 "Залишки, інструкції з ERP і робочі процеси","Residues, ERP instructions and work processes"
 Залишок,The remains
@@ -198,11 +198,11 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Залишок SBR16UU,The SBR16UU
 Залишок SERVO-1,The SERVO-1
 Замовлення,Order
-Замовлення до відвантаження,Order to remove
+Замовлення до відвантаження,Orders awaiting shipment
 Замовлення закрито — перевірте розрахунки та причину закриття,Order closed – check the calculations and the cause of closure
-Замовлення клієнтів,Order of Customers
+Замовлення клієнтів,Sales orders
 Замовлення покупців,Order of Buyers
-Замовлення постачальникам,Order to Suppliers
+Замовлення постачальникам,Purchase orders
 Замовлення скасовано,Order cancelled
 Замовлено,ordered
 Заміна шпинделя,Replacement of Spindle
@@ -213,7 +213,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Записи журналу операцій не можна видаляти.,The records of the journal of operations cannot be deleted.
 Записи журналу операцій не можна змінювати.,The records of the journal of operations cannot be changed.
 Записи журналу створюються лише під час проведення або скасування операцій.,Journal records are created only during the operation or cancellation.
-"Записів, що потребують уваги: {0}",Records that require attention: {0}
+"Записів, що потребують уваги: {0}",Records needing attention: {0}
 Запит має містити не більше 4000 символів.,"The request must contain no more than 4,000 characters."
 Запит на чернетку або /usage для лімітів,Request for black or /usage for limits
 Запитай клієнта про модель лазерної головки й діаметр посадкового місця для лінзи.,Ask the customer about the model of the laser head and the diameter of the landing site for the lens.
@@ -277,8 +277,8 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Користувачі з доступом,Users with access
 "Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками.","For more complex questions, OpenAI receives a query, pre-filters or context knowledge base with permissible fractions."
 Кількість місць,Number of places
-Кількість проведених рахунків клієнтам із залишком до сплати,The number of accounts made to customers with the remainder to pay
-Кількість проведених рахунків постачальників із залишком до сплати,The number of accounts made by suppliers with the remainder to pay
+Кількість проведених рахунків клієнтам із залишком до сплати,Number of submitted sales invoices with an outstanding balance
+Кількість проведених рахунків постачальників із залишком до сплати,Number of submitted purchase invoices with an outstanding balance
 "Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.","Only available warehouses, without transit and marriage. Data is from ERP, not from temporary catalogue."
 Лінзи f-50 і f-75,Lines F-50 and F-75
 Максимальний розмір файлу — 5 МБ.,Maximum file size is 5 MB.
@@ -290,14 +290,14 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Місто отримувача,City of recipient
 Місце,place
 Місце встановлення,Place of Installation
-Місяць,The Month
+Місяць,Month
 На перевірці,At the check
 На сайті є інша компанія; навчальні операції не створено.,There is another company on the site; educational operations are not created.
 На сьогодні,for today
 Надсилання…,Sending…
-Надходження,Arrival
-Надходження та виплати,Arrival and Payment
-"Надходження, що потребують уваги",A source that requires attention
+Надходження,Receipts
+Надходження та виплати,Receipts and payments
+"Надходження, що потребують уваги",Receipts needing attention
 Надісланий контекст,Envoyed context
 Надіслано,sent by
 Надіслано в підтримку,Send to support
@@ -315,11 +315,11 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Налаштуйте Нову пошту для цієї компанії.,Set a new mail for this company.
 Написати в підтримку,Contact support
 Наявність,Presence
-"Наявність, оплати та залишок до відправлення","Availability, payment and residues before shipping"
+"Наявність, оплати та залишок до відправлення","Stock availability, payments and quantities left to ship"
 Не вдалося відкрити помічницю. Спробуйте ще раз.,I didn’t get the help. try again.
-Не вдалося завантажити графіки. Спробуйте оновити дані.,I did not download the graphs. try to update the data.
+Не вдалося завантажити графіки. Спробуйте оновити дані.,Could not load charts. Refresh to try again.
 Не вдалося завантажити звернення. Натисніть «Оновити».,I did not download the address. click “Renew”.
-Не вдалося завантажити огляд. Спробуйте оновити дані.,I did not download the review. try to update the data.
+Не вдалося завантажити огляд. Спробуйте оновити дані.,Could not load the dashboard. Refresh to try again.
 Не вдалося завантажити статті. Спробуйте ще раз.,I did not download the article. try again.
 Не вдалося завантажити фільтри. Відкрийте панель знову.,Not able to download the filters. Open the panel again.
 Не вдалося отримати відповідь.,I couldn’t get an answer.
@@ -340,7 +340,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Не налаштовано зв’язок із лімітом власника.,There is no connection with the owner’s limit.
 Не призначено,Not designated
 Не призначено відповідального,Not responsible
-Невирішених звернень немає,There are no unresolved movements.
+Невирішених звернень немає,No unresolved tickets
 Некоректна назва файлу.,Wrong name of the file.
 Некоректна операція Векторії.,The wrong operation of Vector.
 Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію.,Wrong DOCX/XLSX or encrypted file. Enable the unencrypted copy.
@@ -348,16 +348,16 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Некоректний код помилки Векторії.,Wrong error code of Vector.
 Некоректний стан статті.,The incorrect state of the article.
 Некоректний статус звернення.,Inappropriate status of appeal.
-Немає доступних компаній для побудови графіків.,There are no companies available to build graphs.
+Немає доступних компаній для побудови графіків.,No companies are available for these charts.
 Немає доступних розділів.,No available sections.
 Немає доступу для перевірки повернень,No access to checking returns
 Немає доступу до залишку,There is no access to the remains.
 Немає доступу до залишків.,There is no access to the remains.
-Немає доступу до компанії.,There is no access to the company.
+Немає доступу до компанії.,You do not have access to this company.
 Немає доступу до оплат,No access to payments
 Немає доступу до потрібних даних залишків.,There is no access to the required data.
-Немає доступу.,There is no access.
-Немає запасів із ненульовою вартістю.,There are no reserves with non-zero value.
+Немає доступу.,Access denied.
+Немає запасів із ненульовою вартістю.,No stock with a nonzero value.
 Немає звернень для показу.,There is no appeal to show.
 Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.,Stock items still to ship from submitted orders by dispatch date. This list does not reserve or deduct stock.
 Непідтримуваний довідник.,Untold the witness.
@@ -372,7 +372,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Номер на виробі,Number of Products
 Номер навчального працівника,Number of educational staff
 Нічого не знайдено. Уточніть пошук.,Nothing is found.Contact the search.
-"Оберіть період: 3, 6 або 12 місяців.","Period: 3, 6 or 12 months."
+"Оберіть період: 3, 6 або 12 місяців.","Choose a period of 3, 6 or 12 months."
 Обліковий запис бота має лише обмежений доступ для читання.,The bot record has only limited access to reading.
 Огляд,Overview
 Огляд напрямів,Operations overview
@@ -383,9 +383,9 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Оновити перевірку,Repeat the check
 Оновити статус ТТН,Renew the status of TTN
 Оновити ці залишки,Repeat the remains.
-Оновлення даних…,Updated data...
+Оновлення даних…,Refreshing data…
 Оновлено,Updated
-Оновлено:,Updated by:
+Оновлено:,Updated:
 Операція доступна працівникам складу.,The operation is available to the staff.
 Опис вантажу,Description of cargo
 Оплата,Payment
@@ -395,7 +395,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Останнє відвантаження,The Last Load
 Останній збій: {0},Last error: {0}
 Отримувач — фізична особа,The holder is a physical person
-Очікувані надходження,Expected arrivals
+Очікувані надходження,Expected receipts
 Очікується з виробництва,Expected from production
 Очікується за закупівлями,Expect for purchases
 Очікується оплата,Payment is expected
@@ -413,13 +413,13 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Перед публікацією вкажіть користувачів або робочі ролі з доступом.,"Before publication, indicate users or work roles with access."
 Перейти до моїх звернень,Go to my support tickets
 Переміщення між складами,Moving between the warehouses
-"Переміщення, надходження та списання","Movement, arrival and recording"
-Період графіків,Period of Graphics
-Період графіків:,Period of graphics:
-Період графіків: {0},Period of graphics: {0}
-План відвантажень на день,Planning of the day
-Планова дата замовлення вже минула,Planning date of order has passed.
-Планова дата отримання замовлення вже минула,The date of receipt of the order has passed.
+"Переміщення, надходження та списання","Transfers, receipts and write-offs"
+Період графіків,Chart period
+Період графіків:,Chart period:
+Період графіків: {0},Chart period: {0}
+План відвантажень на день,Daily dispatch plan
+Планова дата замовлення вже минула,The scheduled delivery date has passed
+Планова дата отримання замовлення вже минула,The expected receipt date has passed
 Планове завершення,Plans of completion
 Платник доставки,Payment of Delivery
 Платіжні реквізити для друку,Payments for printing
@@ -447,7 +447,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Посадка лінзи,Landing of lens
 "Посилка по Україні, відділення → відділення, отримувач — фізична особа. Без післяплати, поштоматів і адресної доставки. Перевірте вагу та оголошену вартість у гривнях.","Shipping in Ukraine, department → department, recipient is a natural person. No postpayment, mailing and address delivery. Check the weight and announced cost in pounds."
 Посилка — відділення / відділення,Department / Division / Division
-"Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом.","Current accounting cost of available goods and warehouses; does not depend on the selected period. Up to 7 warehouses, the rest - together."
+"Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом.","Current stock value for items and warehouses you can access, regardless of the selected period. Up to 7 warehouses are shown separately. The rest are grouped together."
 "Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. Чернетки, зупинені, закриті й скасовані замовлення не враховуються. Очікування не збільшує фізичний залишок і не резервує товар. Залишки та закупівлі показані для всього товару на складі; порожні значення означають відсутній або недоступний складський запис. Для джерел очікування виберіть «Виробничі замовлення».","Current picture of available production orders: ordered minus was issued and the process loss. Cards, stopped, closed and cancelled orders are not considered. Expectations do not increase the physical remains and do not reserve the goods. Receivers and purchases are shown for the whole goods on the warehouse; empty values mean the missing or unavailable warehouse record. For expectation sources, select ""Made orders""."
 "Поточний стан, не історичний зріз. Кількості — у складських одиницях. Вільний залишок розподілено розрахунково між доступними вам позиціями до вибраної дати за датою відправлення, номером замовлення та рядком; чинні резерви враховано окремо. Фільтри не змінюють цей розрахунок. Це не резервування й не гарантія готовності. Оплата стосується пов’язаних рахунків у межах ваших прав і не блокує відвантаження. Відповідальні — користувачі, призначені в замовленні. Картки рахують унікальні замовлення у вибірці.","Current state, not historical cutting. Quantities are in stock units. Free remains are distributed in calculation between the positions available to you to the selected date by the date of shipping, order number and line; current reservations are calculated separately. Filters do not change this calculation. This is not a reservation and not a guarantee of readiness. Payment applies to the related accounts within your rights and does not block the download. Responsible are the users assigned in order. Cards count unique orders in the selection."
 Потреби та очікувані закупівлі,Requirements and expected purchases
@@ -476,20 +476,20 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Примітка про встановлення,Note of Installation
 Причина зняття,Cause of removal
 Проведене встановлення змінюється лише дією «Зняти вузол».,"The setup is changed only by the action ""Take the nodes""."
-Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.,Payment documents are conducted in the currency of the company. Internal translations and journals are not included.
-Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.,Payments reduce the amount; the current month is until today.
+Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.,Submitted payments in the company currency. Excludes internal transfers and journal entries.
+Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.,"Submitted invoices before tax, less returns. The current month includes transactions through today."
 Продажі,Sales
-Продажі за місяцями,Sales in Months
-Продажі та строки відвантаження,Sales and Delivery Deadlines
+Продажі за місяцями,Monthly sales
+Продажі та строки відвантаження,Sales and shipping deadlines
 Пропозиція,Suggestion
-Прострочених відвантажень немає,There are no extended downloads.
-Прострочених надходжень немає,There are no extended arrivals.
+Прострочених відвантажень немає,No overdue shipments
+Прострочених надходжень немає,No overdue receipts
 Прострочено,extended
 Прострочені,extended
-Прострочені відвантаження,Extended Loading
-Прострочені замовлення та невирішені звернення в підтримку. У списках замовлень — до 6 найдавніших записів.,Delayed orders and unresolved support addresses. In orders lists - up to 6 oldest records.
-Прострочені замовлення. У списках замовлень — до 6 найдавніших записів.,In order lists - up to 6 oldest records.
-Прострочені надходження,Extended arrivals
+Прострочені відвантаження,Overdue shipments
+Прострочені замовлення та невирішені звернення в підтримку. У списках замовлень — до 6 найдавніших записів.,Overdue orders and unresolved support tickets. Each list shows up to 6 of the oldest orders.
+Прострочені замовлення. У списках замовлень — до 6 найдавніших записів.,Overdue orders. Each list shows up to 6 of the oldest orders.
+Прострочені надходження,Overdue receipts
 Прізвище,Name
 "Публікацію, доступ і передачу до ШІ налаштовує видавець.","Publication, access and transmission to the SI is set by the publisher."
 Публікація доступна лише видавцю.,The publication is only available to the publisher.
@@ -499,17 +499,17 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Підготуй чернетку відповіді клієнту про подання гарантійного звернення.,Prepare the customer's response to the submission of the guarantee request.
 "Підготуй чернетку відповіді клієнту про різницю між фізичним і вільним залишком, без обіцянки відвантаження.","Prepare the customer's response on the difference between physical and free residues, without promise of recharge."
 Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.,I will prepare the customer's response according to approved articles. Check it before sending.
-Підтверджені замовлення з невідвантаженим залишком,Confirmed orders with untold remains
-Підтверджені замовлення з неотриманим залишком,Confirmed orders with unrecoverable remains
+Підтверджені замовлення з невідвантаженим залишком,Confirmed orders with items still to ship
+Підтверджені замовлення з неотриманим залишком,Confirmed orders with items still to receive
 Підтримка отримає повідомлення та доданий контекст.,Support will receive your message and the details above.
 Після запиту до перевізника дані відправлення заблоковані.,"After the request to the carrier, the shipping data is blocked."
-Рахунки до оплати постачальникам,Payments to suppliers
-Рахунки до отримання оплати,Accounts before receipt of payment
-Рахунки клієнтам,Accounts for Customers
+Рахунки до оплати постачальникам,Unpaid supplier invoices
+Рахунки до отримання оплати,Unpaid customer invoices
+Рахунки клієнтам,Sales invoices
 Рахунки погашено,Accounts disrupted
-Рахунки постачальників,Fact of Suppliers
-Рахунки та залишки до отримання оплати,Accounts and residues before receiving payment
-Рахунки та залишки до сплати,Accounts and remains to pay
+Рахунки постачальників,Purchase invoices
+Рахунки та залишки до отримання оплати,Invoices and outstanding receivables
+Рахунки та залишки до сплати,Invoices and outstanding payables
 Рахунок не виставлено,The account is not presented
 Редагування статті недоступне.,The article is unavailable.
 Редакція,The editorial
@@ -541,8 +541,8 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Склад готової продукції,Storage of finished products
 Склад комплекту,Settings of Set
 Складська од. виміру,Complexity of. measurement
-Складські операції,Component Operations
-Складські операції до проведення,Operations before the operation
+Складські операції,Stock entries
+Складські операції до проведення,Draft stock entries
 Скільки сервоприводів потрібно для двох шаф TRAIN-CONTROL?,How many servers do you need for two TRAIN-CONTROL closets?
 Службові дані відправлення змінює лише інтеграція.,Service data shift only integration changes.
 Спочатку виберіть місто та збережіть документ.,"First, select the city and save the document."
@@ -576,7 +576,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Строк дії статті минув.,The period of entry has passed.
 Струм DM542,Stretch of DM542
 Субпідряд,Subsection
-Сума без податків,Sums without taxes
+Сума без податків,Amount before tax
 Сумісність лінз,Compatibility of lenses
 Сценарій дозволено лише на налаштованому навчальному сайті MTech.,Scenario is permitted only on the MTech educational website.
 ТТН,Ttn
@@ -597,12 +597,12 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Тип звернення,Feedback type
 Товар,Item
 "Товар може бути верстатом або серійним вузлом, але не обома одночасно.","The goods can be a verstat or a serial nod, but not both at the same time."
-Товари,The goods
+Товари,Items
 Товари в наявності,Goods in Presence
 Товари та залишки,Goods and remains
 Товари та склади,Goods and warehouses
 Трубка RECI W4,The Reci W4
-У роботі,in work
+У роботі,In progress
 У цьому кабінеті не знайдено ТТН з номером саме цього відправлення в полі клієнтського номера.,In this office there is no TNT with the number of this shipping in the field of customer number.
 Увімкнено,Arrested
 Увімкніть інтеграцію та збережіть API-ключ у налаштуваннях Нової пошти.,Unlock the integration and save the API key in the New Mail settings.
@@ -615,7 +615,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Усі залишки,All remains
 "Усі залишки, включно з нульовими","All remains, including zero"
 Усі записи →,All records →
-Усі звернення,All of the appeals
+Усі звернення,All tickets
 "Усі надіслані звернення. Відкрийте звернення, щоб змінити статус.",All addresses are sent. Open the address to change status.
 Уточнення наявності,Exactitude of Presence
 Файл додано раніше; текст не витягувався автоматично.,The file was added earlier; the text was not automatically drawn out.
@@ -644,15 +644,15 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Чернетка,The Black
 Чернетка відповіді клієнту,Black Reply to Customer
 Чернетка — замовлення не проведено,The order is not made.
-"Чернетки видаткових накладних, без повернень","The cost of the charges, without returns"
-"Чернетки переміщень, надходжень і списань","Chronicles of shifts, arrivals and lists"
+"Чернетки видаткових накладних, без повернень","Draft delivery notes, excluding returns"
+"Чернетки переміщень, надходжень і списань","Draft transfers, receipts and write-offs"
 Чи є RECIW4 на складі та яка номінальна потужність цієї лазерної трубки?,Is there RECIW4 in stock and what is the nominal power of this laser tube?
 Чим відрізняються фокусувальні лінзи f-50 і f-75?,What are the differences between f-50 and f-75?
 Чинна до,Acts to
 Чинних встановлень немає.,There are no operational installations.
 ШІ недоступний. Артикул і фільтри можна перевірити без ШІ.,It is not available. Items and filters can be checked without it.
 ШІ тимчасово недоступний.,It is temporarily unavailable.
-Швидкий доступ,Fast access
+Швидкий доступ,Quick access
 Шукаємо…,We are looking...
 Що перевірити в лазерній головці перед вибором лінзи f-50 або f-75?,What to check in the laser head before choosing the f-50 or f-75 lens?
 Що є в наявності?,What is in presence?
@@ -668,7 +668,7 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Яка довжина й діаметр лазерної трубки RECI W4?,What is the length and diameter of the RECI W4 laser tube?
 Який струм і які входи керування в драйвера DM542?,What is the current and what is the control input in the DM542 driver?
 виробнича потреба,Production needs
-міс.,The Miss.
+міс.,mo.
 усі залишки,All remains
 є вільний залишок,There is a free remainder.
 є фізично,It is physically
@@ -686,3 +686,4 @@ PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та �
 Налаштування Нової пошти,Nova Poshta Settings
 Налаштування автоматизації,Automation Settings
 Очікуваний випуск виробництва,Expected Production
+{0}. {1}. Точні значення — у таблиці нижче.,{0}. {1}. Exact values are in the table below.

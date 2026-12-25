@@ -87,6 +87,14 @@ def framework_messages():
 
 def project_messages():
     messages = source_messages(ROOT)
+    # Babel can skip calls inside nested JS templates, including aria-labels.
+    # Keep the contexts it found for ordinary calls.
+    extracted = {source for source, _ in messages}
+    for path in ROOT.rglob("*.js"):
+        for match in UI_MESSAGE.finditer(path.read_text(encoding="utf-8")):
+            source = normalize(unquote_string(match[1]))
+            if source and source not in extracted:
+                messages.add((source, None))
     # Custom fields and navigation can be registered by Python rather than DocType JSON.
     for path in ROOT.glob("*.py"):
         if path.name.startswith(("test_", "verify")):
@@ -207,6 +215,10 @@ def audit(language="uk"):
         with english_project.open(encoding="utf-8", newline="") as stream:
             for source, translated in csv.reader(stream):
                 english[key(source)] = (source, translated, "")
+    if language == "uk":
+        report["missing_english_messages"] = sorted({source for source, _ in project
+            if re.search(r"[А-Яа-яІіЇїЄєҐґ]", source)
+            and (key(source) not in english or english[key(source)][1] == source)})
     return translations, english, report
 
 
@@ -255,6 +267,7 @@ def check_gaps(report, baseline):
     assert not new_missing, f"New untranslated messages: {new_missing[:30]}"
     assert not report["missing_flow_messages"], f"Untranslated Flow labels: {report['missing_flow_messages'][:30]}"
     assert not report["missing_project_messages"], f"Untranslated ERP labels: {report['missing_project_messages'][:30]}"
+    assert not report.get("missing_english_messages"), f"Missing English labels: {report['missing_english_messages'][:30]}"
     assert not report["rejected_source_entries"], "Source entries require review"
 
 
@@ -264,15 +277,19 @@ def verify_upgrade():
 
 
 def verify_catalog(language):
-    translations, _, report = audit(language)
+    translations, english, report = audit(language)
     baseline = coverage(language)
     check_gaps(report, baseline)
     for app in ("frappe", "erpnext"):
         version = f"{app}_version"
         assert report[version] == baseline.get(version), f"Review new {app} pages, then regenerate {language} catalogs"
-    with (ROOT / "translations" / f"{language}.csv").open(encoding="utf-8", newline="") as stream:
-        packaged = {key(row[0], row[2] if len(row) == 3 else None): row[1] for row in csv.reader(stream) if row}
-    assert packaged == {identifier: row[1] for identifier, row in translations.items()}, f"Regenerate the packaged {language} catalog"
+    catalogs = {language: translations}
+    if language == "uk":
+        catalogs["en"] = english
+    for code, expected in catalogs.items():
+        with (ROOT / "translations" / f"{code}.csv").open(encoding="utf-8", newline="") as stream:
+            packaged = {key(row[0], row[2] if len(row) == 3 else None): row[1] for row in csv.reader(stream) if row}
+        assert packaged == {identifier: row[1] for identifier, row in expected.items()}, f"Regenerate the packaged {code} catalog"
     return {"audited_messages": report["current_messages"], "missing_audited_messages": len(report["missing"])}
 
 

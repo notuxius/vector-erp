@@ -12,6 +12,20 @@ def replace(name, original, replacement):
     path.write_text(source.replace(original, replacement))
 
 
+# Boot contains already translated sidebars. A page language override must
+# neither read nor replace the user's cached navigation in another language.
+replace("../sessions.py", '\tif not getattr(frappe.conf, "disable_session_cache", None):',
+        '''\toverride = frappe.form_dict.get("_lang") and frappe.local.lang != frappe.translate.get_user_lang()
+\tif not override and not getattr(frappe.conf, "disable_session_cache", None):''')
+replace("../sessions.py", '\t\tfrappe.cache.hset("bootinfo", frappe.session.user, bootinfo)',
+        '''\t\tif not override:
+\t\t\tfrappe.cache.hset("bootinfo", frappe.session.user, bootinfo)''')
+replace("../boot.py", "\tfrappe.set_user_lang(frappe.session.user)",
+        '''\tif not frappe.form_dict.get("_lang"):
+\t\tfrappe.set_user_lang(frappe.session.user)''')
+replace("../sessions.py", 'bootinfo["lang"] = frappe.translate.get_user_lang()',
+        'bootinfo["lang"] = frappe.local.lang')
+
 replace("desk.py", "\treturn context", """\tfrom warehouse_core.desk_translations import prepare
 
 \tprepare(context)

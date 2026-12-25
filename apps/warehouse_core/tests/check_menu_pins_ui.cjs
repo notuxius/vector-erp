@@ -71,6 +71,36 @@ const base = "http://localhost:" + httpPort;
         const language = lang => page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), lang);
         try {
             await language("uk");
+            await visit("selling");
+            const orders = page.locator(".vector-selling");
+            const editOrders = async () => {
+                await header.locator(".vector-appearance-button").click();
+                await page.locator(".vector-edit-layout:visible").click();
+                await orders.locator(".vs-actions .vector-layout-toggle").click();
+                await orders.locator(".vs-filters .vector-layout-toggle").click();
+                await header.getByRole("button", {name: "Зберегти макет", exact: true}).click();
+            };
+            await orders.locator("tbody tr").first().waitFor();
+            await editOrders();
+            await page.reload();
+            await orders.locator("tbody tr").first().waitFor();
+            assert(await orders.locator(".vs-actions").isHidden() && await orders.locator(".vs-filters").isHidden());
+            await menu.click();
+            assert.equal(await row("Нове замовлення").count(), 1);
+            await pin("Нове замовлення").click();
+            await row("Збережені фільтри").getByRole("menuitem").click();
+            await page.locator(".vector-presets-dialog:visible .btn-modal-close").click();
+            await shortcut("Нове замовлення").waitFor();
+            await menu.click();
+            await row("Повний список").getByRole("menuitem").press("Enter");
+            await page.waitForFunction(() => window.cur_list?.doctype === "Sales Order");
+            await page.goBack();
+            await orders.locator("tbody tr").first().waitFor();
+            await editOrders();
+            await orders.locator(".vs-actions").waitFor();
+            await menu.waitFor({state: "hidden"});
+            assert.equal(await shortcut("Нове замовлення").count(), 0);
+
             await visit(report);
             await page.waitForFunction(() => window.frappe?.query_report?.data?.length);
             await printer.waitFor();
@@ -169,7 +199,7 @@ const base = "http://localhost:" + httpPort;
         } finally {
             await language(original);
         }
-        console.log("PASS: document, list and report menu pins, persistence, keyboard, print, export, mobile and UK/EN.");
+        console.log("PASS: unpinned workspace actions and filters, document, list and report menu pins, persistence, keyboard, print, export, mobile and UK/EN.");
     } finally {
         await browser.close();
     }

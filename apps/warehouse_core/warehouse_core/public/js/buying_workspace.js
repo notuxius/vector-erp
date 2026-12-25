@@ -43,7 +43,7 @@
         });
         const summary = dialog.fields_dict.summary.$wrapper;
         for (const row of rows) {
-            $("<div>").text(row.item_name + " · " + row.warehouse + " · " + number.format(row.need) + " " + __(row.uom))
+            $("<div>").text(row.item_name + " · " + __(row.warehouse, null, "Warehouse") + " · " + number.format(row.need) + " " + __(row.uom))
                 .appendTo(summary);
         }
         frappe.ui.button.dress(dialog.get_primary_btn(), {label: __("Prepare draft"), icon: "file-plus"});
@@ -182,8 +182,9 @@
                 const link = (type, name, label) => $("<a>").attr("href", frappe.utils.get_form_link(type, name))
                     .text(label).appendTo(first);
                 if (view === "needs") {
+                    const warehouseLabel = __(row.warehouse, null, "Warehouse");
                     if (create && row.need > 0) {
-                        $('<input type="checkbox">').attr("aria-label", row.item_code + " · " + row.warehouse)
+                        $('<input type="checkbox">').attr("aria-label", row.item_code + " · " + warehouseLabel)
                             .on("change", function () {
                                 if (this.checked) selected.set(row.name, row);
                                 else selected.delete(row.name);
@@ -191,7 +192,7 @@
                             }).appendTo(first);
                     }
                     link("Item", row.item_code, row.item_name);
-                    $("<small>").text([row.item_code, __(row.warehouse, null, "Warehouse"), ...row.suppliers].join(" · ")).appendTo(first);
+                    $("<small>").text([row.item_code, warehouseLabel, ...row.suppliers].join(" · ")).appendTo(first);
                     ["actual", "reserved", "free", "minimum", "incoming", "need"].forEach((key, i) =>
                         cells[i].text(number.format(row[key])));
                     cells[3].empty().append($("<a>").attr("href", frappe.utils.get_form_link("Stock Minimum", row.name))
@@ -209,7 +210,7 @@
                     }
                     if (view === "receipts") {
                         for (const part of row.pending) $("<small>").text(part.item + " · " + number.format(part.qty) +
-                            " " + __(part.uom) + " · " + (part.warehouse || "") + " · " + date(part.due)).appendTo(cells[4]);
+                            " " + __(part.uom) + " · " + __(part.warehouse || "", null, "Warehouse") + " · " + date(part.due)).appendTo(cells[4]);
                         if (row.can_receive) frappe.ui.button({label: __("Receive goods"), icon: "package-plus",
                             variant: "subtle", onclick: () => receive(row.name)}).appendTo(cells[4]);
                     }

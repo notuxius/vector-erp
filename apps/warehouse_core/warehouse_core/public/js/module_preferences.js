@@ -7,26 +7,55 @@
     const allowed = item => !hidden[item.link_type || item.type]?.has(item.link_to);
     frappe.vector_module_link_allowed = allowed;
     const modules = boot.vector_modules.map((item, index) => ({ ...item, fieldname: "vector_module_" + index }));
+    const sources = modules.filter(item => item.overview_source);
+    const selected = panel => modules.filter(item => panel.get_value(item.fieldname));
+    const saveButton = panel => panel.$header.find(".settings-dialog-panel-actions button").first();
     frappe.vector_module_tab = () => ({
         id: "vector_modules", label: __("Modules"), title: __("ERP Modules"), icon: "blocks",
         description: __("Choose which modules appear in your workspace. Saving reloads the page. Your access rights stay the same."),
-        fields: modules.map(({fieldname, caption, enabled}) => ({
-            fieldtype: "Switch", fieldname, label: caption, default: Number(enabled),
-        })),
+        fields: [
+            ...(sources.length ? [
+                {fieldtype: "Check", fieldname: "vector_show_overview", label: __("Show Overview"),
+                    default: Number(boot.vector_overview)},
+                {fieldtype: "Section Break", label: __("Available modules")},
+            ] : []),
+            ...modules.map(({fieldname, caption, enabled}) => ({
+                fieldtype: "Switch", fieldname, label: caption, default: Number(enabled),
+            })),
+        ],
+        render(panel) {
+            const overview = panel.get_field("vector_show_overview");
+            const warning = $("<div>", { role: "status", class: "text-danger small",
+                text: __("Keep at least one ERP module enabled.") }).prependTo(panel.body);
+            let showOverview = boot.vector_overview;
+            function sync(active) {
+                const valid = active.some(item => item.workspace);
+                saveButton(panel).prop("disabled", !valid);
+                warning.toggle(!valid);
+                if (!overview) return;
+                const available = active.some(item => item.overview_source);
+                overview.input.disabled = !available;
+                overview.set_input(available && showOverview ? 1 : 0);
+                overview.$wrapper.find(".help-box").toggleClass("hide", available || !valid);
+            }
+            if (overview) {
+                overview.$input.on("change", () => { showOverview = overview.input.checked; });
+                const list = new Intl.ListFormat(boot.lang.replaceAll("_", "-"), {type: "disjunction"});
+                overview.$wrapper.find(".help-box").text(__("To show the overview, enable {0}.",
+                    [list.format(sources.map(item => item.caption))]));
+            }
+            panel.body.on("change", "input[role=switch]", () => sync(selected(panel)));
+            sync(modules.filter(item => item.enabled));
+        },
         actions: [{
             label: __("Save"), icon: "check", variant: "solid",
             async click(panel) {
-                const selected = modules.filter(item => panel.get_value(item.fieldname));
-                if (!selected.some(item => item.workspace)) {
-                    frappe.ui.toast({message: __("Keep at least one ERP module enabled."), type: "error"});
-                    return;
-                }
-                const button = panel.$header.find(".settings-dialog-panel-actions button").first();
+                const keys = selected(panel).map(item => item.key);
+                if (panel.get_value("vector_show_overview")) keys.push("Operations Overview");
+                const button = saveButton(panel);
                 button.prop("disabled", true);
                 try {
-                    const route = await frappe.xcall("warehouse_core.module_preferences.save", {
-                        modules: selected.map(item => item.key),
-                    });
+                    const route = await frappe.xcall("warehouse_core.module_preferences.save", {modules: keys});
                     window.location.assign(route);
                 } finally {
                     button.prop("disabled", false);

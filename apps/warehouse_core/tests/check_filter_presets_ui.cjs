@@ -29,14 +29,13 @@ const base = "http://localhost:" + httpPort;
         const visit = async route => {
             await page.goto(base + "/desk/" + route);
             await button.waitFor();
-            await page.waitForFunction(() => !frappe.request.ajax_count);
+            await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
         };
-        // Bootstrap ignores hide() during the opening fade. Frappe sets display on shown.bs.modal.
-        const waitForDialog = selector => page.waitForFunction(selector =>
-            window.cur_dialog?.display && cur_dialog.$wrapper[0].matches(selector), selector);
         const open = async () => {
             await button.click();
-            await waitForDialog(".vector-presets-dialog");
+            await dialog.waitFor();
+            // Bootstrap ignores hide() while the opening transition is still running.
+            await page.waitForFunction(() => window.cur_dialog?.display && cur_dialog.$wrapper.hasClass("vector-presets-dialog"));
             assert.equal(await dialog.locator("[title]:not([title=''])").count(), 0);
         };
         const save = async (label = name) => {
@@ -68,7 +67,6 @@ const base = "http://localhost:" + httpPort;
         const change = async (action, target = row) => {
             await open();
             await target.locator(".vector-preset-" + action).click();
-            await waitForDialog(".modal:has(.frappe-confirm-message)");
             await page.locator(".modal:visible:has(.frappe-confirm-message) .btn-modal-primary").click();
             await dialog.waitFor({state: "hidden"});
         };

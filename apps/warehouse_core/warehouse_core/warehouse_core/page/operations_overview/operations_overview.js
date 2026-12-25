@@ -40,13 +40,14 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
     updatePeriodButton();
     const chartKeys = { sales: "sales", accounting: "payments", purchasing: "purchases", stock: "stock" };
     const destroyCharts = () => { chartInstances.forEach(chart => chart.destroy()); chartInstances = []; };
-    const money = (value, currency) => new Intl.NumberFormat("uk-UA", {
+    const locale = frappe.boot.lang.replaceAll("_", "-");
+    const money = (value, currency) => new Intl.NumberFormat(locale, {
         style: "currency", currency, maximumFractionDigits: 2,
     }).format(value);
     const chartLabels = chart => chart.labels.map(value => {
         if (chart.key === "stock") return __(value, null, "Warehouse");
         const [year, month] = value.split("-").map(Number);
-        return new Intl.DateTimeFormat("uk-UA", { month: "short", year: "2-digit" }).format(new Date(year, month - 1, 1));
+        return new Intl.DateTimeFormat(locale, { month: "short", year: "2-digit" }).format(new Date(year, month - 1, 1));
     });
     function chartMarkup(chart, currency) {
         if (!chart) return "";
@@ -126,7 +127,7 @@ frappe.pages["operations-overview"].on_page_load = function (wrapper) {
                     <div class="vo-metrics" aria-label="${escape(section.label)}">
                 ${data.cards.filter(card => card.section === section.key).map(card => `<a class="vo-metric" href="${escape(listUrl(card.doctype, card.filters))}">
                     <span class="vo-metric-label">${escape(card.label)} <span aria-hidden="true">↗</span></span>
-                    <strong>${escape(Number(card.value).toLocaleString("uk-UA"))}</strong>
+                    <strong>${escape(Number(card.value).toLocaleString(locale))}</strong>
                     <span class="vo-description">${escape(card.description)}</span>
                 </a>`).join("")}</div>${chartMarkup(charts.find(chart => chart.key === chartKeys[section.key]), chartData?.currency)}</article>`).join("")}
             </section>

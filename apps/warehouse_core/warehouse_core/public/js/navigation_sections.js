@@ -36,8 +36,14 @@
     };
     section.save_section_break_state.vectorSections = true;
 
+    // Rebuilding the sidebar in layout edit mode replaces all of its section instances.
+    const empty = sidebar.empty;
+    sidebar.empty = function () {
+        $(document).off("sidebar-expand.vectorSections");
+        return empty.call(this);
+    };
     section.toggle_on_collapse = function () {
-        $(document).on("sidebar-expand", (_event, expand) => {
+        $(document).on("sidebar-expand.vectorSections", (_event, expand) => {
             if (expand.sidebar_expand) {
                 // false is an explicit expanded choice too. Clear the temporary
                 // value so a later redraw cannot restore an older choice.

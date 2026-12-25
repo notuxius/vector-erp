@@ -47,6 +47,44 @@ const base = `http://localhost:${httpPort}`;
             await Promise.all([page.waitForNavigation(), save.click()]);
             await page.waitForFunction(lang => frappe.boot?.lang === lang && document.documentElement.lang === lang, language);
         };
+        const verifyDashboard = async lang => {
+            const [sections, metric, chart, period, headings, empty] = {
+                uk: [["Потребує уваги", "Продажі", "Бухгалтерія", "Закупівлі", "Склад", "Швидкий доступ"],
+                    "Замовлення до відвантаження", "Продажі за місяцями", "Період графіків: 6 місяців",
+                    ["Замовлення", "Потреба в закупівлі", "Залишки товарів"],
+                    ["Замовлень не знайдено.", "Товарів не знайдено. Перевірте фільтри або задайте мінімальні залишки.",
+                        "За цим запитом залишків не знайдено."]],
+                en: [["Needs attention", "Sales", "Accounting", "Purchases", "Warehouse", "Quick access"],
+                    "Orders awaiting shipment", "Monthly sales", "Chart period: 6 months",
+                    ["Orders", "Replenishment", "Stock Balance"],
+                    ["No orders found.", "No matching items. Check the filters or set stock minimums.",
+                        "No stock records match these filters."]],
+                ru: [["Требует внимания", "Продажи", "Бухгалтерия", "Закупки", "Склад", "Быстрый доступ"],
+                    "Заказы к отгрузке", "Продажи по месяцам", "Период графиков: 6 месяцев",
+                    ["Заказы", "Потребность в закупке", "Баланс запасов"],
+                    ["Заказов не найдено.", "Товары не найдены. Проверьте фильтры или задайте минимальные остатки.",
+                        "По этому запросу остатков не найдено."]],
+            }[lang];
+            await page.locator("#vo-sales .vo-chart").waitFor();
+            assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
+            assert.deepEqual(await page.locator(".body-sidebar [data-overview-section] .sidebar-item-label").allTextContents(), sections);
+            assert.deepEqual(await page.locator(".vo-domain h3").allTextContents(), sections.slice(1, -1));
+            assert.equal(await page.locator("#vo-sales .vo-chart figcaption strong").innerText(), chart);
+            assert.equal(await page.locator(".vo-period-button").getAttribute("aria-label"), period);
+            assert.ok((await page.locator("#vo-sales .vo-metric-label").first().innerText()).startsWith(metric));
+            for (const [i, key] of ["sales", "purchasing", "stock"].entries()) {
+                if (i) await visit(desk, lang);
+                await page.locator(`[data-overview-section="${key}"]`).click();
+                await page.locator(`#vo-${key} .vo-panel-heading a`).click();
+                const panel = page.locator(".vector-lookup:visible");
+                await panel.getByRole("heading", {name: headings[i], exact: true}).waitFor();
+                await panel.locator('.vs-results[aria-busy="false"]').waitFor();
+                await panel.locator('input[type="search"]').fill("vector-release-no-match-8017");
+                await panel.getByText(empty[i], {exact: true}).waitFor();
+                assert(await page.locator(".main-section").evaluate(el => el.scrollHeight === el.clientHeight),
+                    `${lang} ${key}: an empty workspace should fit without scrolling`);
+            }
+        };
         const verifyReport = async lang => {
             const [report, defaults, format, save, summary, description, hint] = {
                 uk: ["Залишки товарів", "Налаштувати друк за замовчуванням", "Друкована форма за замовчуванням",
@@ -115,9 +153,14 @@ const base = `http://localhost:${httpPort}`;
             ]) {
                 await openDesk();
                 await setDeskLanguage(lang);
-                await page.getByRole("heading", {level: 3, name: {
-                    en: "Needs attention", uk: "Потребує уваги", ru: "Требует внимания",
-                }[lang], exact: true}).waitFor();
+                await verifyDashboard(lang);
+                if (lang === "en") {
+                    // Ukrainian tab with an English account and a warm English boot cache.
+                    await visit(desk, "uk");
+                    await verifyDashboard("uk");
+                    await openDesk();
+                    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+                }
                 const [bomPrompt, valuationPrompt] = {
                     en: ["Select a BOM to see every level of it", "Choose an item and a warehouse"],
                     uk: ["Виберіть специфікацію, щоб переглянути всі її рівні", "Виберіть товар і склад"],
@@ -168,7 +211,7 @@ const base = `http://localhost:${httpPort}`;
         }
 
         assert.deepEqual(errors.filter(message => message !== "/api/method/frappe.client.insert ValidationError"), []);
-        console.log("PASS: language picker, report printing, BOM Browser, Valuation Rate Breakdown, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
+        console.log("PASS: language picker, dashboard and linked workspaces, report printing, BOM Browser, Valuation Rate Breakdown, Studio, Desk, Flow and paused Vectoria in English, Ukrainian and Russian.");
     } finally {
         await browser.close();
     }

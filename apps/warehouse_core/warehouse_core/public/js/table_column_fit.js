@@ -69,6 +69,59 @@
                 previous = selector;
             }
             setBodyStyle();
+            // Keep the measured height for short tables over Desk's fixed mobile height.
+            if (bodyScrollable.style.height) {
+                bodyScrollable.style.setProperty("height", bodyScrollable.style.height, "important");
+            }
+        };
+    }
+
+    // Use the same icon button in report, list and workspace headers.
+    frappe.vector_column_button = label => {
+        const name = __("Column menu for {0}", [label]);
+        return frappe.ui.button({icon: "ellipsis", variant: "ghost", css_class: "vector-column-button",
+            attrs: {"aria-label": name, "data-vector-tooltip": name}})[0];
+    };
+
+    function columnMenus(table) {
+        const manager = table.columnmanager;
+        const icons = {
+            [__("Sort Ascending")]: "arrow-up", [__("Sort Descending")]: "arrow-down",
+            [__("Reset sorting")]: "rotate-ccw", [__("Remove column")]: "minus",
+            [__("Add Column")]: "plus", [__("Save Sorting")]: "save",
+            [__("Freeze column")]: "pin", [__("Unfreeze column")]: "pin-off",
+        };
+
+        // Keep DataTable's actions and per-column visibility, including Report View's extra actions.
+        function options(column) {
+            manager.updateStickyDropdownItems(column);
+            return table.options.headerDropdown.flatMap((item, i) => {
+                if (manager.$dropdownList.children[i]?.classList.contains("dt-hidden")) return [];
+                const label = item.stickyAction === "stick" ? __("Freeze column")
+                    : item.stickyAction === "unstick" ? __("Unfreeze column") : __(item.label);
+                return [{label, icon: item.icon || icons[label], onclick: () => item.action?.call(table, column)}];
+            });
+        }
+
+        // Sort, freeze and refresh all replace the header nodes. Leave cells without a menu alone.
+        const refresh = manager.refreshHeader;
+        manager.getDropdownHTML = () => '<div class="dt-dropdown"></div>';
+        manager.refreshHeader = function () {
+            refresh.call(this);
+            for (const slot of table.header.querySelectorAll(".dt-dropdown")) {
+                const cell = slot.closest(".dt-cell--header");
+                const column = table.getColumn(Number(cell.dataset.colIndex));
+                const button = frappe.vector_column_button(column.name || cell.textContent.trim());
+                slot.append(button);
+                // DataTable binds Enter and the arrow keys to editing and navigating body cells.
+                button.addEventListener("keydown", event => event.stopPropagation());
+                new frappe.ui.Dropdown({trigger: button, align: "end", options: () => options(column)});
+            }
+            for (const input of table.header.querySelectorAll(".dt-filter[data-name]:enabled")) {
+                const label = __("Filter by {0}", [input.dataset.name]);
+                input.setAttribute("aria-label", label);
+                frappe.vector_tooltip(input, label);
+            }
         };
     }
 
@@ -81,6 +134,7 @@
             this.vectorReorderable = !this.options.disableReorderColumn;
             this.options.disableReorderColumn = true;
             initialize.apply(this, args);
+            columnMenus(this);
             if (this.vectorReorderable) this.datatableWrapper.vectorTable = this;
             if (this.options.layout === "fixed") fillTable(this);
             this.header.addEventListener("dblclick", event => {

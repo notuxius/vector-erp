@@ -55,6 +55,33 @@ CARDS = [
 ]
 
 
+def moysklad_fields(doctype):
+    fields = []
+    # A field before the first tab makes Frappe add a second, implicit Details tab.
+    if doctype in ("Item", "Customer", "Supplier"):
+        fields.append({
+            "fieldname": "custom_moysklad_tab",
+            "fieldtype": "Tab Break",
+            "label": "MoySklad Data",
+            "insert_after": "connections_tab" if doctype == "Customer" else "dashboard_tab",
+            "print_hide": 1,
+        })
+        insert_after = "custom_moysklad_tab"
+    else:
+        insert_after = "amended_from" if frappe.get_meta(doctype).has_field("amended_from") else None
+    fields.append({
+        "fieldname": "custom_moysklad_id",
+        "label": "MoySklad ID",
+        "fieldtype": "Data",
+        "description": "Original immutable MoySklad entity ID. Leave empty for new ERPNext records.",
+        "unique": 1,
+        "no_copy": 1,
+        "print_hide": 1,
+        "insert_after": insert_after,
+    })
+    return fields
+
+
 def apply():
     from warehouse_core.report_fixes import apply as apply_report_fixes
     from warehouse_core.knowledge_setup import apply as apply_knowledge
@@ -68,16 +95,7 @@ def apply():
     install_loyalty_fields()
     if not frappe.db.exists("Role", "Vector Agent"):
         frappe.get_doc({"doctype": "Role", "role_name": "Vector Agent"}).insert(ignore_permissions=True)
-    create_custom_fields({doctype: [{
-        "fieldname": "custom_moysklad_id",
-        "label": "MoySklad ID",
-        "fieldtype": "Data",
-        "description": "Original immutable MoySklad entity ID. Leave empty for new ERPNext records.",
-        "unique": 1,
-        "no_copy": 1,
-        "print_hide": 1,
-        "insert_after": "amended_from" if frappe.get_meta(doctype).has_field("amended_from") else None,
-    }] for doctype in SOURCE_DOCTYPES})
+    create_custom_fields({doctype: moysklad_fields(doctype) for doctype in SOURCE_DOCTYPES})
     create_custom_fields({"Material Request": [{
         "fieldname": "custom_automation_work_order", "label": "Source Work Order",
         "fieldtype": "Link", "options": "Work Order", "unique": 0, "search_index": 1, "no_copy": 1,

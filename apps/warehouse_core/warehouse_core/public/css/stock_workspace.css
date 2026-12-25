@@ -80,12 +80,6 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 }
 .vs-results :is(th,td):first-child { width: 35%; text-align: left; }
 .vs-results :is([data-column="stock:warehouse"], [data-column="sales:customer"]) { width: 23%; text-align: left; }
-.vs-results th {
-    background: var(--subtle-fg);
-    color: var(--ink-gray-6);
-    font-size: 13px;
-    font-weight: 500;
-}
 .vs-results td { border-top: 1px solid var(--border-color); }
 .vs-results td:is([data-column="stock:free_qty"], [data-column="sales:total"]) { font-weight: 600; }
 .vector-stock .vs-results td[data-column="stock:free_qty"]:not([data-empty]) { color: var(--ink-green-8); }
