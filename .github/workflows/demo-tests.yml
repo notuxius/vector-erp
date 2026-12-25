@@ -134,6 +134,10 @@ jobs:
           frappe.init(site="frontend")
           frappe.connect()
           assert frappe.conf.get("warehouse_demo")
+          # An empty Purchase Receipt list hides the header used by the sidebar language checks.
+          from warehouse_core.demo import COMPANY, ITEM, MAIN, SUPPLIER, ensure
+          ensure("Purchase Receipt", "CI-RECEIPT-001", company=COMPANY, supplier=SUPPLIER,
+                 items=[{"item_code": ITEM, "qty": 1, "rate": 100, "warehouse": MAIN}])
           from frappe.flow.api.setup import _save_provider, _save_model
           _save_provider("ollama", None, "http://127.0.0.1:1")
           _save_model("ollama", "demo-model")
