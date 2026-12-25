@@ -54,7 +54,7 @@ function show_packing_progress(frm, rows) {
     const headings = ["Item", "Stock UOM", "Planned Quantity", "Packed Quantity", "Quantity Left to Pack"];
     frm.fields_dict.packing_progress.$wrapper.html(`
         <div class="table-responsive">
-            <table class="table table-bordered" aria-label="${escape(__("Packing Progress"))}">
+            <table class="table table-bordered" data-layout-table="packing" aria-label="${escape(__("Packing Progress"))}">
                 <thead><tr>${headings.map(label => `<th scope="col">${escape(__(label))}</th>`).join("")}</tr></thead>
                 <tbody>${rows.map(row => `<tr>
                     <th scope="row">${escape(row.item_code)}${row.serialized ? ` <span class="text-muted">· ${escape(__("Scan Serial Number"))}</span>` : ""}</th>

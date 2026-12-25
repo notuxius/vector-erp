@@ -76,7 +76,7 @@ frappe.pages["support-tickets"].on_page_load = function (wrapper) {
                 ${[["", __("Усі"), Object.values(data.counts).reduce((a, b) => a + b, 0)],
                     ...Object.entries(labels).map(([key, value]) => [key, value, data.counts[key]])].map(([key, value, count]) =>
                     `<button type="button" class="btn ${status === key ? "btn-primary" : "btn-default"}" data-status="${key}" aria-pressed="${status === key}">${icon(statusIcons[key])}${value} · ${count}</button>`).join("")}</div>
-                ${data.tickets.length ? `<div class="table-responsive" tabindex="0" role="region" aria-label="${__("Звернення в підтримку")}"><table class="table"><thead><tr>
+                ${data.tickets.length ? `<div class="table-responsive" tabindex="0" role="region" aria-label="${__("Звернення в підтримку")}"><table class="table" data-layout-table="tickets"><thead><tr>
                     <th>${__("Звернення")}</th>${data.admin ? `<th>${__("Відправник")}</th>` : ""}
                     <th>${__("Статус")}</th><th>${__("Надіслано")}</th><th>${__("Оновлено")}</th>
                     </tr></thead><tbody>${data.tickets.map(ticket => `<tr data-ticket="${escape(ticket.name)}">

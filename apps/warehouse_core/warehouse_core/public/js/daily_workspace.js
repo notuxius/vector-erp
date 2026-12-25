@@ -17,6 +17,17 @@
         pages.set(name, {title, url, ...page});
     };
 
+    // Build rows from the original definitions even after the user moves the headings.
+    function setupColumns(results, columns) {
+        const header = results.find("thead tr").empty();
+        for (const [key, label] of columns) {
+            $('<th scope="col">').attr("data-column", key)
+                .append($('<span class="vs-column-title">').text(label)).appendTo(header);
+        }
+        return line => columns.map(([key, label]) =>
+            $("<td>").attr({"data-column": key, "data-label": label}).appendTo(line));
+    }
+
     function makeLookup(body, page) {
         const icon = name => frappe.utils.icon(name, "sm");
         const panel = $('<section class="vector-lookup"></section>').addClass(page.key).appendTo(body);
@@ -65,10 +76,7 @@
         frappe.vector_tooltip(refresh[0], __("Refresh"));
         const results = panel.find(".vs-results");
         const status = panel.find(".vs-status");
-        for (const [key, label] of page.columns) {
-            $('<th scope="col">').attr("data-column", key)
-                .append($('<span class="vs-column-title">').text(label)).appendTo(panel.find("thead tr"));
-        }
+        const makeCells = setupColumns(results, page.columns);
         const tbody = panel.find("tbody");
         const more = frappe.ui.button({label: __("Load More"), icon: "chevron-down", variant: "subtle",
             onclick: () => load(next)}).appendTo(panel.find(".vs-footer")).hide();
@@ -98,9 +106,7 @@
                 const {rows, nextAfter} = page.results(data, {values, fields, status, tbody, after});
                 for (const row of rows) {
                     const line = $("<tr>");
-                    const cells = page.columns.map(([key, label]) =>
-                        $("<td>").attr({"data-column": key, "data-label": label}).appendTo(line));
-                    page.render(row, cells);
+                    page.render(row, makeCells(line));
                     tbody.append(line);
                 }
                 if (!tbody.children().length && !status.text()) status.text(page.empty);
@@ -155,7 +161,7 @@
         }
         this.page.set_title(page.title);
         this.page.set_breadcrumbs([{label: page.title}]);
-        page.lookup ||= page.mount ? page.mount(this.body) : makeLookup(this.body, page);
+        page.lookup ||= page.mount ? page.mount(this.body, setupColumns) : makeLookup(this.body, page);
         this.dailyLookup = page.lookup;
         this.dailyLookup.panel.prop("hidden", false);
         this.dailyLookup.refresh();

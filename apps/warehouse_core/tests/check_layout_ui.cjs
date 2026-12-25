@@ -76,6 +76,39 @@ const base = "http://localhost:" + httpPort;
                     JSON.stringify(offset));
             }
         };
+        const checkGridLayout = async () => {
+            await visit("buying/purchase-order/PO-001", ".grid-heading-row .grid-static-col:visible");
+            const grid = page.locator(".frappe-control[data-fieldname=items] .grid-field").first();
+            const rows = () => grid.locator(".data-row").evaluateAll(lines => lines.map(row =>
+                [...row.querySelectorAll(":scope > .grid-static-col[data-fieldname]")].map(c => c.dataset.fieldname)
+            ).filter(cells => cells.length));
+            const before = await rows();
+            assert(before.length > 1);
+            const [first, second, ...rest] = before[0];
+            const moved = [second, first, ...rest];
+            const a = columnGrip("grid:items:" + first), b = columnGrip("grid:items:" + second);
+            await edit();
+            await b.dragTo(a);
+            for (const row of await rows()) assert.deepEqual(row, moved);
+            await action(1);
+            assert.deepEqual(await rows(), before);
+            await edit();
+            await b.press("Alt+ArrowLeft");
+            await action(2);
+            assert.equal(await b.count(), 0);
+            assert.equal(await page.evaluate(() => cur_frm.is_dirty()), false);
+            await page.reload();
+            await grid.locator(".grid-heading-row .grid-static-col[data-fieldname]").first().waitFor();
+            await page.waitForFunction(field =>
+                cur_frm.fields_dict.items.grid.header_row.row[0].querySelector("[data-fieldname]")?.dataset.fieldname === field,
+                second);
+            for (const row of await rows()) assert.deepEqual(row, moved);
+            await edit();
+            await action(0);
+            await action(2);
+            assert.deepEqual(await rows(), before);
+            assert.equal(await page.evaluate(() => cur_frm.is_dirty()), false);
+        };
         const checkReportLayout = async (title, customer) => {
             const viewport = page.viewportSize();
             await page.setViewportSize({ width: 1440, height: 900 });
@@ -185,6 +218,7 @@ const base = "http://localhost:" + httpPort;
         try {
             await language("uk");
             await checkReportLayout("Колонки", "Клієнт");
+            await checkGridLayout();
             await page.setViewportSize({ width: 2560, height: 900 });
             await visit("selling/sales-order", ".list-row-head [data-fieldname=grand_total]");
             await edit();
@@ -534,6 +568,9 @@ const base = "http://localhost:" + httpPort;
             await mobileId.waitFor();
             await edit();
             await page.setViewportSize({ width: 320, height: 844 });
+            await columnGrip("column:stock_uom").press("Alt+ArrowLeft");
+            assert(await list.locator(".list-row-head [data-fieldname=stock_uom] + [data-fieldname=item_group]").isVisible());
+            await columnGrip("column:stock_uom").press("Alt+ArrowRight");
             assert(await mobileId.evaluate(el => el.offsetHeight === el.querySelector("input").offsetHeight),
                 "the ID input, operator and layout controls stay on one line");
             await page.setViewportSize({ width: 390, height: 844 });
@@ -543,6 +580,19 @@ const base = "http://localhost:" + httpPort;
             await mobileId.waitFor({ state: "attached" });
             await mobileId.waitFor({ state: "hidden" });
             await checkReportLayout("Columns", "Customer");
+            await checkGridLayout();
+            await visit("operations-overview", '.vo-chart[data-chart="payments"] summary');
+            const chart = page.locator('.vo-chart[data-chart="payments"]');
+            await chart.locator("summary").click();
+            const values = () => chart.locator("tr").evaluateAll(rows =>
+                rows.map(row => [...row.cells].map(cell => cell.textContent.trim())));
+            const initial = await values();
+            assert(initial.length > 1 && initial[0].length === 3);
+            await edit();
+            await chart.locator("th .vector-layout-grip").last().press("Alt+ArrowLeft");
+            assert.deepEqual(await values(), initial.map(([month, received, paid]) => [month, paid, received]));
+            await action(1);
+            assert.deepEqual(await values(), initial);
             // The stock landing page stacks the same data in cards on phones.
             await visit("stock", ".vs-results tbody tr");
             await edit();

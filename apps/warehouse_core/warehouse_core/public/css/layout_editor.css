@@ -118,6 +118,20 @@ html body .page-container [data-vector-layout-hidden] {
     z-index: 1;
 }
 .dt-row-header .dt-cell[data-layout-column] > .dt-cell__content { padding-inline-start: 28px; }
+.form-grid:has(.grid-heading-row [data-layout-column]) .grid-static-col[data-fieldname]:not(.sticky-grid-col) {
+    min-width: 110px;
+}
+.grid-heading-row .grid-static-col[data-layout-column] {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding-inline-start: 2px !important;
+}
+table[data-layout-table] th > .vector-layout-grip {
+    display: inline-grid;
+    vertical-align: middle;
+    margin-inline-end: 3px;
+}
 .vector-layout-ghost { opacity: .4; }
 .vector-lookup :is(.vs-actions, .vs-filters):has(> .vector-layout-tools) {
     position: relative;
@@ -144,6 +158,27 @@ html body .page-container [data-vector-layout-hidden] {
 @container list-results (max-width: 960px) {
     .list-view .frappe-list .result:has(.list-row-head .vector-layout-tools) .list-row-container .level-left {
         grid-template-columns: repeat(auto-fit, minmax(min(50%, 190px), 1fr));
+    }
+}
+/* Keep the column controls accessible when Desk switches to phone cards. */
+@media (max-width: 767.98px) {
+    .list-view .frappe-list .list-row-head:has([data-layout-column]) {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding-block: 6px;
+    }
+    .list-view .list-row-head .list-header-subject:has([data-layout-column]) {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+        gap: 5px;
+        width: 100%;
+        flex: auto;
+    }
+    .list-view .list-header-subject .list-row-col[data-layout-column] {
+        display: flex !important;
+        width: auto !important;
+        margin: 0;
     }
 }
 /* Keep the grip beside the title even when the text wraps. */

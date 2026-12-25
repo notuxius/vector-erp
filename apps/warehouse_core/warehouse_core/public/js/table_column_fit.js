@@ -81,6 +81,7 @@
             this.vectorReorderable = !this.options.disableReorderColumn;
             this.options.disableReorderColumn = true;
             initialize.apply(this, args);
+            if (this.vectorReorderable) this.datatableWrapper.vectorTable = this;
             if (this.options.layout === "fixed") fillTable(this);
             this.header.addEventListener("dblclick", event => {
                 if (!event.target.matches(".dt-cell__resize-handle")) return;

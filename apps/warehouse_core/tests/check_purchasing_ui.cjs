@@ -27,6 +27,74 @@ const base = "http://localhost:" + httpPort;
             await panel.locator('.vb-tabs button[data-view="' + view + '"]').click();
             await ready();
         };
+        const columnLayouts = async () => {
+            const layout = page.locator(".vector-layout-toolbar");
+            const edit = async () => {
+                await page.locator(".vector-appearance-button:visible").click();
+                await page.locator(".vector-edit-layout:visible").click();
+                await layout.waitFor();
+            };
+            const action = index => layout.locator("button").nth(index).click();
+            const grip = key => panel.locator(`[data-layout-column="buy:${key}"] .vector-layout-grip`);
+            const headers = panel.locator("th[data-column]");
+            const order = () => headers.evaluateAll(cells => cells.map(c => c.dataset.column));
+            const aligned = async () => {
+                const keys = await order();
+                const rows = await panel.locator("tbody tr").evaluateAll(rows => rows.map(row =>
+                    [...row.querySelectorAll("td[data-column]")].map(cell => cell.dataset.column)));
+                for (const row of rows) assert.deepEqual(row, keys);
+            };
+            const values = () => panel.locator("tbody tr").first().evaluate(row => Object.fromEntries(
+                [...row.querySelectorAll("td[data-column]")].map(cell => [cell.dataset.column, [cell.dataset.label, cell.innerText]])));
+            const before = await order();
+            await headers.nth(1).dragTo(headers.first());
+            assert.deepEqual(await order(), before);
+            await edit();
+            for (const [name, count] of [["orders", 4], ["receipts", 5], ["payments", 4], ["needs", 6]]) {
+                await tab(name);
+                const grips = headers.locator(".vector-layout-grip:visible");
+                await grips.nth(count - 1).waitFor();
+                assert.equal(await grips.count(), count);
+                assert.equal(await panel.locator("th:first-child .vector-layout-grip").count(), 0);
+                const [a, b, ...rest] = await order();
+                await grips.nth(1).press("Alt+ArrowLeft");
+                assert.deepEqual(await order(), [b, a, ...rest]);
+                await aligned();
+            }
+            await action(1);
+            assert.deepEqual(await order(), before);
+            await tab("orders");
+            const initial = await order();
+            assert.equal(initial[0], "buy:orders:delivery");
+            const original = await values();
+            await edit();
+            await grip("orders:payment").dragTo(grip("orders:delivery"));
+            const moved = [initial[1], initial[0], ...initial.slice(2)];
+            assert.deepEqual(await order(), moved);
+            await action(2);
+            assert.equal(await panel.locator("th .vector-layout-grip").count(), 0);
+            await tab("receipts");
+            assert.equal((await order())[0], "buy:receipts:delivery");
+            await tab("orders");
+            assert.deepEqual(await order(), moved);
+            assert.deepEqual(await values(), original);
+            await aligned();
+            await page.reload();
+            await ready();
+            await tab("orders");
+            await panel.locator('th:nth-child(2)[data-column="buy:orders:payment"]').waitFor();
+            await headers.nth(1).dragTo(headers.first());
+            assert.deepEqual(await order(), moved);
+            await page.setViewportSize({width: 390, height: 845});
+            await edit();
+            await grip("orders:payment").waitFor();
+            assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+            await action(0);
+            await action(2);
+            await page.setViewportSize({width: 1440, height: 920});
+            assert.deepEqual(await order(), initial);
+            await tab("needs");
+        };
         try {
             for (const lang of ["uk", "en"]) {
                 const uk = lang === "uk";
@@ -36,6 +104,7 @@ const base = "http://localhost:" + httpPort;
                 assert.equal(await panel.locator("h2").innerText(), uk ? "Потреба в закупівлі" : "Replenishment");
                 assert.equal(await panel.locator(".vb-tabs button svg").count(), 4);
                 assert.equal(await panel.locator(".vector-filter-presets").count(), 1);
+                await columnLayouts();
                 const country = panel.locator('[data-filter="country"]');
                 await country.selectOption("Ukraine");
                 await ready();

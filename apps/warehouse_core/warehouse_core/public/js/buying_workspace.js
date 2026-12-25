@@ -63,7 +63,7 @@
         };
         const initial = buyer ? "needs" : accounts ? "payments" : warehouse ? "receipts" : "orders";
         const fullList = find("DocType", orderType);
-        return {mount(body) {
+        return {mount(body, setupColumns) {
             const panel = $('<section class="vector-lookup vector-buying">').appendTo(body);
             const nav = $('<div class="vb-tabs" role="group">').attr("aria-label", __("Buying")).appendTo(panel);
             const heading = $('<div class="vs-heading"><div><h2></h2><div class="vb-summary"></div></div></div>').appendTo(panel);
@@ -75,7 +75,7 @@
             const summary = heading.find(".vb-summary");
             const tbody = results.find("tbody");
             const selected = new Map();
-            let view, timer, request = 0, fields, next, create;
+            let view, timer, request = 0, fields, next, create, makeCells;
             const more = frappe.ui.button({label: __("Load More"), icon: "chevron-down", variant: "subtle",
                 onclick: () => load(next)}).appendTo($('<div class="vs-footer">').appendTo(panel)).hide();
             for (const [key, tab] of Object.entries(tabs)) {
@@ -163,19 +163,22 @@
                 iconButton("x", __("Reset filters"), () => apply(defaults()));
                 iconButton("refresh-cw", __("Refresh"), () => load());
                 iconButton("chart-no-axes-column", __("Reports and charts"), () => location.assign("/desk/buying?reports=1"));
-                const titles = needs ? [__("Item"), __("On Hand"), __("Reserved", null, "Warehouse"), __("Free stock"),
-                    __("Minimum"), __("Incoming quantity"), __("To purchase")] :
-                    [__("Order No"), key === "payments" ? __("Payment due date") : __("Expected delivery date"),
-                     __("Payment"), __("Receipt status"), __("Order Status"),
-                     ...(key === "receipts" ? [__("Remaining items")] : [])];
-                const header = results.find("thead tr").empty();
-                for (const title of titles) $("<th scope='col'>").text(title).appendTo(header);
+                const columns = needs ? [
+                    [null, __("Item")], ["actual", __("On Hand")], ["reserved", __("Reserved", null, "Warehouse")],
+                    ["free", __("Free stock")], ["minimum", __("Minimum")], ["incoming", __("Incoming quantity")],
+                    ["need", __("To purchase")],
+                ] : [
+                    [null, __("Order No")], key === "payments" ? ["due", __("Payment due date")] :
+                        ["delivery", __("Expected delivery date")],
+                    ["payment", __("Payment")], ["receipt", __("Receipt status")], ["state", __("Order Status")],
+                ];
+                if (key === "receipts") columns.push(["pending", __("Remaining items")]);
+                makeCells = setupColumns(results, columns.map(([id, label]) => [id && `buy:${key}:${id}`, label]));
                 load(0, presetKey);
             }
             function render(row) {
                 const line = $("<tr>").appendTo(tbody);
-                const [first, ...cells] = results.find("th").toArray().map((th, i) =>
-                    $("<td>").attr({"data-label": th.textContent, "data-column": "buy:" + i}).appendTo(line));
+                const [first, ...cells] = makeCells(line);
                 const link = (type, name, label) => $("<a>").attr("href", frappe.utils.get_form_link(type, name))
                     .text(label).appendTo(first);
                 if (view === "needs") {

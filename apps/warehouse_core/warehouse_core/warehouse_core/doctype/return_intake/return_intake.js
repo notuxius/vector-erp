@@ -11,7 +11,7 @@ frappe.ui.form.on("Return Intake", {
         const count = state.lines.some(row => row.received);
         frm.fields_dict.return_progress.$wrapper.html(`
             <div class="table-responsive">
-                <table class="table table-bordered" aria-label="${escape(__("Return Progress"))}">
+                <table class="table table-bordered" data-layout-table="returns" aria-label="${escape(__("Return Progress"))}">
                     <thead><tr><th>${escape(__("Item"))}</th><th>${escape(__("Available to Return"))}</th>
                     <th>${escape(__("Received Quantity"))}</th></tr></thead>
                     <tbody>${state.lines.map(row => `<tr><th scope="row">${escape(row.item)}</th>

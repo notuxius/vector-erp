@@ -104,7 +104,7 @@
         const sections = kind === "section";
         const columns = kind === "column";
         const attr = "data-layout-" + kind;
-        const handle = kind === "tab" ? null : ".vector-layout-grip";
+        const handle = kind === "tab" ? null : sections ? ".form-section > .vector-layout-grip" : ".vector-layout-grip";
         const remember = () => {
             // Include empty and conditional sections so a redraw doesn't move the focused grip again.
             const keys = sections ? [...list.querySelectorAll(":scope > .form-section")].map(sectionKey)
@@ -318,6 +318,7 @@
                 required.add(el.closest(".tab-pane"));
                 required.add(el.closest(".form-section"));
             }
+            if (field.grid?.header_row) gridLayout(field.grid, prefs);
             if (!df.label) continue;
             const picker = el.querySelector(":scope > .vector-item-suppliers");
             if (picker) {
@@ -382,19 +383,19 @@
     // DataTable recycles rows and can reorder columns. Scope the visibility rules to
     // this grid so scrolling, sorting and inline filtering keep their existing state.
     function reportColumns(table) {
-        return table.datamanager.getColumns(true).filter(col => col.id && col.name && !col.hidden);
+        return table.datamanager.getColumns(true).filter(col => col.id && (col.name || col.content) && !col.hidden);
     }
 
-    function reportHeaders(table) {
+    function reportHeaders(table, prefix = "column:") {
         return reportColumns(table).map(col => [
-            table.header.querySelector(".dt-cell--header-" + col.colIndex), "column:" + col.id, col.name,
+            table.header.querySelector(".dt-cell--header-" + col.colIndex), prefix + col.id, col.name || col.content,
         ]);
     }
 
     // Like DataTable's column swap, move the prepared cells with their columns.
     // Reinitializing the table would discard sorting, frozen columns, filters and collapsed tree rows.
     const originalOrder = new WeakMap();
-    function orderReport(table, prefs, list) {
+    function orderReport(table, prefs, list, prefix) {
         const current = table.getColumns();
         if (!prefs.order.length && !originalOrder.has(current)) return;
         const fixed = table.datamanager.getStandardColumnCount() + (table.options.treeView ? 1 : 0);
@@ -407,7 +408,7 @@
             }
             originalOrder.set(current, columns);
         }
-        const next = ordered(originalOrder.get(current), prefs, col => "column:" + col.id);
+        const next = ordered(originalOrder.get(current), prefs, col => prefix + col.id);
         const indices = next.map(col => col.colIndex);
         if (indices.every((index, i) => index === fixed + i)) return;
         const filters = table.columnmanager.getAppliedFilters();
@@ -431,11 +432,14 @@
         table.setDimensions();
     }
 
+    function dataTableLayout(table, prefs, prefix, list) {
+        if (!table.vectorReorderable) return;
+        orderReport(table, prefs, list, prefix);
+        if (draft) columnGrips(reportHeaders(table, prefix).slice(table.options.treeView ? 1 : 0), prefs);
+    }
+
     function reportLayout(table, prefs, list) {
-        if (table.vectorReorderable) {
-            orderReport(table, prefs, list);
-            if (draft) columnGrips(reportHeaders(table).slice(table.options.treeView ? 1 : 0), prefs);
-        }
+        dataTableLayout(table, prefs, "column:", list);
         if (!prefs.hidden.size && !table.vectorHiddenSelector) return;
         const fields = reportColumns(table);
         const hidden = fields.filter(col => prefs.hidden.has("column:" + col.id) &&
@@ -545,9 +549,9 @@
         for (const [cell] of items) cell.dataset.vectorColumnIndex ??= children.indexOf(cell);
         const initial = [...items].sort(([a], [b]) => a.dataset.vectorColumnIndex - b.dataset.vectorColumnIndex);
         const positions = initial.map(([cell]) => Number(cell.dataset.vectorColumnIndex));
-        ordered(initial, prefs, item => item[1]).forEach(([cell], i) => {
-            const before = list.children[positions[i]];
-            if (before !== cell) list.insertBefore(cell, before);
+        ordered(initial, prefs, item => item[1]).forEach(([cell], i) => { children[positions[i]] = cell; });
+        children.forEach((cell, i) => {
+            if (list.children[i] !== cell) list.insertBefore(cell, list.children[i]);
         });
     }
 
@@ -572,12 +576,65 @@
         }
     }
 
+    // Keep native controls, selection, sticky columns and row actions in place.
+    function gridLayout(grid, prefs) {
+        const prefix = "grid:" + grid.df.fieldname + ":";
+        const head = grid.header_row.row[0];
+        if (!draft && !prefs.order.some(key => typeof key === "string" && key.startsWith(prefix)) &&
+            !head.querySelector("[data-vector-column-index]")) return;
+        for (const row of [grid.header_row, grid.header_search, ...(grid.grid_rows || [])]) {
+            const line = row?.row?.[0];
+            if (!line) continue;
+            const cells = [...line.children].filter(cell => cell.matches(".grid-static-col[data-fieldname]"));
+            const items = cells.filter(cell => !cell.classList.contains("sticky-grid-col"))
+                .map(cell => [cell, prefix + cell.dataset.fieldname]);
+            if (items.length < 2) continue;
+            orderCells(items, prefs);
+            if (line === head) columnGrips(items, prefs);
+            // Tab and Shift+Tab use the grid's first/last field, including already mounted inputs.
+            const sorted = [...line.children].filter(cell => cell.dataset.fieldname);
+            for (const cell of sorted) cell.classList.toggle("grid-data-last", cell === sorted.at(-1));
+            if (!row.columns_list.length || sorted.every((cell, i) => row.columns_list[i]?.[0] === cell)) continue;
+            row.columns_list = sorted.map(cell => row.columns[cell.dataset.fieldname]);
+            row.columns_list.forEach((column, index) => {
+                column.column_index = index;
+                column.field?.$input?.attr({"data-col-idx": index, "data-first-input": index === 0 ? 1 : null,
+                    "data-last-input": index === sorted.length - 1 ? 1 : null});
+            });
+        }
+    }
+
+    // The first column identifies each record. Keep its link or row heading fixed.
+    function detailTableLayout(table, prefs) {
+        const header = table.tHead?.rows[0];
+        if (!header || header.cells.length < 3 || table.tHead.rows.length !== 1) return;
+        const width = header.cells.length;
+        const rows = [...table.rows];
+        if (rows.some(row => row.cells.length !== width || [...row.cells].some(c => c.rowSpan !== 1 || c.colSpan !== 1))) return;
+        const prefix = "table:" + table.dataset.layoutTable + ":" + width + ":";
+        for (const row of rows) {
+            const items = [...row.cells].slice(1).map(cell =>
+                [cell, prefix + (cell.dataset.vectorColumnIndex ?? cell.cellIndex)]);
+            orderCells(items, prefs);
+            if (row === header) columnGrips(items, prefs);
+        }
+    }
+
     function pageElements(prefs) {
-        const [view, name] = frappe.get_route();
+        const [view, name, mode] = frappe.get_route();
         const lookup = page.querySelector(".vs-active .vector-lookup:not([hidden])");
         if (lookup) return lookupLayout(lookup, prefs);
         if (view === "Form" && page.frm?.doctype === name && page.contains(page.frm?.layout?.wrapper?.[0])) {
             formLayout(page.frm, prefs);
+        }
+        for (const table of page.querySelectorAll("table[data-layout-table]")) detailTableLayout(table, prefs);
+        if (view !== "query-report" && !(view === "List" && mode === "Report")) {
+            for (const [index, wrapper] of page.querySelectorAll(".datatable").entries()) {
+                const table = wrapper.vectorTable;
+                if (!table?.header.querySelector(".dt-row-header")) continue;
+                const id = wrapper.closest("[data-fieldname]")?.dataset.fieldname || table.wrapper.id || index;
+                dataTableLayout(table, prefs, "datatable:" + id + ":");
+            }
         }
         for (const field of page.querySelectorAll(":is(.standard-filter-section, .mobile-id-filter, .page-form) > .frappe-control")) {
             const id = field.dataset.fieldname;
@@ -597,6 +654,12 @@
             const items = columns(row);
             orderCells(items.filter(([cell]) => cell.parentElement === row), prefs);
             for (const [cell, key] of items) cell.toggleAttribute(hiddenAttr, !draft && prefs.hidden.has(key));
+            const mobile = items.filter(([cell]) => cell.parentElement.matches(".mobile-layout"))
+                .map(([cell, key]) => [cell.parentElement, key]);
+            orderCells(mobile, prefs);
+            for (const [wrapper] of mobile) {
+                wrapper.classList.toggle("mobile-layout-seperator", !wrapper.previousElementSibling);
+            }
         }
         for (const block of page.querySelectorAll(".ce-block[data-id]")) {
             const title = block.querySelector(".widget-title")?.textContent.trim();
@@ -708,7 +771,7 @@
             const owner = dock();
             const current = frappe.container?.page;
             return frappe.get_route()?.[0] !== "desktop" && current?.querySelector(".page-head .standard-items-section") &&
-                (current.querySelector(".std-form-layout, .ce-block .widget, .page-form > .frappe-control, .list-row-head, .dt-row-header, .vo-panel, .vs-active .vector-lookup:not([hidden])") ||
+                (current.querySelector(".std-form-layout, .ce-block .widget, .page-form > .frappe-control, .list-row-head, .dt-row-header, table[data-layout-table], .vo-panel, .vs-active .vector-lookup:not([hidden])") ||
                     (owner?.enabled && owner.sidebar.collect_dock_entries(owner.app).length > 1));
         },
         edit() {
