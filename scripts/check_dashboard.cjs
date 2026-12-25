@@ -26,7 +26,8 @@ const base = `http://localhost:${httpPort}`;
             await pausedCharts;
             await route.continue();
         }, {times: 1});
-        await page.goto(`${base}/desk/operations-overview`);
+        const overviewUrl = `${base}/desk/operations-overview?_lang=uk`;
+        await page.goto(overviewUrl);
         await page.locator(".vo-domains .vo-metric").first().waitFor();
         assert.equal(await page.locator(".vo-chart").count(), 0, "Cards load before the charts");
         releaseCharts();
@@ -52,7 +53,7 @@ const base = `http://localhost:${httpPort}`;
         await page.waitForFunction(() => !document.body.classList.contains("vector-navigation-top")
             || document.querySelector(".page-head").getBoundingClientRect().top
                 >= document.querySelector("#desk-dock").getBoundingClientRect().bottom - 1);
-        const overview = await context.request.get(`${base}/api/method/warehouse_core.dashboard.get_overview`);
+        const overview = await context.request.get(`${base}/api/method/warehouse_core.dashboard.get_overview?_lang=uk`);
         assert.equal(overview.status(), 200);
         const data = (await overview.json()).message;
         const overviewItems = page.locator(".body-sidebar [data-overview-section]");
@@ -153,7 +154,7 @@ const base = `http://localhost:${httpPort}`;
         await page.goto(`${base}/desk`);
         await page.locator(".vo-domains .vo-metric").first().waitFor();
         // Old warehouse bookmarks must become the shared homepage too.
-        await page.goto(`${base}/desk/stock/operations-overview`);
+        await page.goto(`${base}/desk/stock/operations-overview?_lang=uk`);
         await page.locator(".vo-domains .vo-metric").first().waitFor();
         assert.equal(new URL(page.url()).pathname, "/desk/operations-overview");
         // A native workspace can finish loading after Stock has taken over the shared page.
@@ -174,8 +175,8 @@ const base = `http://localhost:${httpPort}`;
         } finally {
             resumeAccounting();
         }
-        await page.waitForFunction(() => frappe.workspace.pages.Accounting);
-        await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
+        // show_page records the workspace after rendering, later than the response cache fill.
+        await page.waitForFunction(() => frappe.workspace.pages.Accounting && localStorage.current_page === "Accounting");
         assert.equal(await page.evaluate(() => frappe.workspace.page.title), "Склад");
         assert.deepEqual(errors, []);
         await page.evaluate(() => { frappe.set_route("Workspaces", "Accounting"); });
@@ -266,7 +267,7 @@ const base = `http://localhost:${httpPort}`;
             route.fulfill({ json: { message: {...limited, chart_data: null} } }));
         await context.route(chartsApi, route => route.fulfill({json: {message: limited.chart_data}}));
         await page.setViewportSize({ width: 1440, height: 1000 });
-        await page.goto(`${base}/desk/operations-overview`);
+        await page.goto(overviewUrl);
         await page.waitForFunction(() => document.querySelector("#vo-attention-count")?.textContent.trim() === "17");
         assert.equal(await page.locator("#vo-support").count(), 0);
         assert.doesNotMatch(await page.locator("#vo-attention .vo-status").innerText(), /підтримку/);
