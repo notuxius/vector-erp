@@ -52,7 +52,8 @@ async function checkCloseIcon(button, headerSelector) {
             await nestedClose.click();
             await nested.waitFor({ state: 'hidden' });
             assert.equal(await middleName.inputValue(), 'Unsaved dialog test');
-            for (const id of ['profile', 'email', 'appearance', 'preferences', 'lists', 'forms', 'reports', 'session-defaults']) {
+            assert.equal(await page.locator('[data-tab-id="appearance"] + [data-tab-id="email"]').count(), 1);
+            for (const id of ['profile', 'appearance', 'email', 'preferences', 'lists', 'forms', 'reports', 'session-defaults']) {
                 await tab(id);
                 await close.click({ trial: true });
                 await checkCloseIcon(close, '.settings-dialog-panel-header');

@@ -1350,7 +1350,7 @@ AB+,AB+
 AB-,AB-
 ACC-PINV-.YYYY.-,ACC-PINV-.YYYY.-
 AI API Key,Ключ API ШІ
-AI Agents,Агенти
+AI Agents,ШІ-агенти
 AI Assistant,ШІ-помічниця
 AI Settings,Налаштування ШІ
 AI session does not belong to this page,Цей розділ не належить до цієї сторінки
@@ -8751,7 +8751,7 @@ For individual supplier,Для окремого постачальника
 "For leads that became paying customers, days from first contact to first sales invoice, with the number of interactions and support tickets.","Дні від першого контакту до першого рахунку для клієнтів, які здійснили покупку, з кількістю взаємодій і звернень до підтримки."
 "For legacy serial nos, do not fetch incoming rate from serial no and calculate it based on the inward transaction",Для застарілих серійних номерів не вибирати вхідну ціну з серійного номера та розраховувати її на основі вхідної транзакції
 "For more information, see the {0}.",Докладніше див. {0}.
-"For more information, see {0}.","Для отримання додаткової інформації, дивіться {0}."
+"For more information, see {0}.",Докладніше див. {0}.
 "For more information, {0}.",Для отримання додаткової інформації {0}.
 "For multiple addresses, enter the address on different line. e.g. test@test.com ⏎ test1@test.com","Для кількох адрес вводьте кожну з нового рядка, напр. test@test.com ⏎ test1@test.com"
 "For operation {0} at row {1}, please add raw materials or set a BOM against it.",Для операції {0} в рядку {1} додайте сировину або вкажіть специфікацію.
@@ -10202,7 +10202,7 @@ Inspection Required before Purchase,Потрібна перевірка пере
 Inspection Submission,Проведення перевірки
 Inspection Type,Тип перевірки
 Install Insights,Інсталяція вглядів
-Install it:,Завантажити його:
+Install it:,Встановіть клієнт:
 Install {0} from Marketplace,Установити {0} з Marketplace
 Installation Date,Дата встановлення
 Installation Note,Акт монтажу
@@ -19760,7 +19760,7 @@ Sign Up is disabled,Реєстрацію вимкнено
 Sign in,Увійти
 Sign in again to keep email flowing.,"Увійдіть знову, щоб відновити роботу пошти."
 Sign in as a Google Workspace admin.,Увійдіть як адміністратор Google Workspace.
-Sign in to this site:,Зареєструйтесь на цьому сайті:
+Sign in to this site:,Увійдіть на цей сайт:
 Sign up,Реєстрація
 Sign ups,Реєстрації
 Sign-in took too long. Please try again.,"Зареєструватися займе занадто довго, будь ласка, спробуйте знову."
@@ -21518,7 +21518,7 @@ Theme and layout preferences.,Налаштування теми та розта�
 Theme name cannot contain '/' or path separators,Назва теми не може містити '/' або роздільники шляху
 Themes,Теми
 "Then Pricing Rules are filtered out based on Customer, Customer Group, Territory, Supplier, Supplier Type, Campaign, Sales Partner etc.","Потім правила ціноутворення фільтруються на основі клієнта, групи клієнтів, території, постачальника, типу постачальника, кампанії, торгового партнера тощо."
-Then use it:,Тоді використовуйте його:
+Then use it:,Приклади команд:
 There are active maintenance or repairs against the asset. You must complete all of them before cancelling the asset.,"За активом є незавершені роботи з обслуговування або ремонту. Перш ніж скасувати актив, завершіть їх усі."
 There are documents which have workflow states that do not exist in this Workflow. It is recommended that you add these states to the Workflow and change their states before removing these states.,"Є документи, стани яких відсутні в цьому робочому процесі. Рекомендується додати ці стани до робочого процесу та змінити їх, перш ніж видаляти."
 "There are inconsistencies between the rate, no of shares and the amount calculated","Існують невідповідності між ціною, кількістю часток та розрахованою сумою"
@@ -24593,8 +24593,7 @@ frankfurter.dev,frankfurter.dev
 frankfurter.dev - v2,frankfurter.dev - версія 2
 "frappe.enqueue takes only the function and its arguments here, not {0}.","frappe.enqueue бере тільки функцію і її аргументи тут, не {0}."
 frappe.sendmail takes no sender here: mail goes out from the site's own account.,frappe.sendmail не приймає відправника тут: пошта виходить з власного облікового запису сайту.
-frappectl,Фраппектл
-"frappectl is a command-line client for Frappe sites, built for people and AI agents.","Frappectl - це командний клієнт для сайтів Frappe, побудований для людей і агентів ІТ."
+"frappectl is a command-line client for Frappe sites, built for people and AI agents.",frappectl дає змогу користувачам і ШІ-агентам працювати із сайтами Frappe через командний рядок.
 from {0},від {0}
 full output: {0},повний вивід: {0}
 gray,сірий

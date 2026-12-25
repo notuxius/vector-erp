@@ -93,7 +93,7 @@ A sub-assembly BOM is made for one unit.,Підроздільна об'єкт с
 A user preview on a link (rest the pointer on it),Попередній перегляд користувача на посиланнях (покладіть на нього показник)
 A user-invocable skill needs a letter or digit in its title.,Користувач-інвокативний навичок потребує листа або цифру в його заголовку.
 A {0} cannot be made from a {1} Blanket Order,А {0} не може бути зроблено з {1} Бланк ордену
-AI Agents,Агенти
+AI Agents,ШІ-агенти
 AI session does not belong to this page,Цей розділ не належить до цієї сторінки
 AI session not found,Сеанс не знайдено
 API discovery cache is being generated. Please try again in 10 seconds.,Завантажити API Discovery Cache можна за 10 секунд.
@@ -636,7 +636,7 @@ Folder {0} already exists.,Фолдер {0} І вже існує.
 Folder {0} exists and is not a Studio app.,Фолдер {0} Він існує і не є студійним додатком.
 Follows a promise,Слідує обіцянка
 "For help see <a href=""https://docs.frappe.io/framework/user/en/web-form/customization#custom-css"" target=""_blank"" rel=""noopener noreferrer"">Web Form Custom CSS</a>","Допоможіть побачити <a href=""https://docs.frappe.io/framework/user/en/web-form/customization#custom-css"" target=""_blank"" rel=""noopener noreferrer"">Завантажити сайт CSS</a>"
-"For more information, see {0}.","Для отримання додаткової інформації, дивіться {0}."
+"For more information, see {0}.",Докладніше див. {0}.
 "Forecast: cost to date ÷ % complete, drawn to the expected end date","Прогноз: вартість до дати ÷ % повна, витягнута до очікуваної дати закінчення"
 "Form Builder could not apply the layout: {0}. The save was cancelled, so your changes are not lost. See the browser console for details.","Форма будівельника не могла застосовувати розклад: {0}Збереження було скасовано, так що ваші зміни не втрачаються. переглянути браузерну консоль для деталей."
 Form pages,Форма сторінки
@@ -710,7 +710,7 @@ Input → Output,Вхід і вихід
 Inside a used assembly,В межах використовуваної групи
 Insights,Інспекція
 Install Insights,Інсталяція вглядів
-Install it:,Завантажити його:
+Install it:,Встановіть клієнт:
 Interactive content (a filters panel),Інтерактивний контент (фільтр панелі)
 Intervals,Міжмісяць
 Invalid 3D Model,Недостатній 3D-модель
@@ -1605,7 +1605,7 @@ Shown to the agent in its skill index: what this skill covers and when to load i
 Shown to the agent: what this knowledge base contains and when to search it. Helps the agent decide whether to use it.,"Показано агенту: що ця база знань містить і коли її шукати. допомагає агенту вирішити, чи використовувати її."
 Shows respondent permissions and list settings.,Показати дозволи респондента та налаштування списку.
 Sides,Сторінки
-Sign in to this site:,Зареєструйтесь на цьому сайті:
+Sign in to this site:,Увійдіть на цей сайт:
 Sign-in took too long. Please try again.,"Зареєструватися займе занадто довго, будь ласка, спробуйте знову."
 Sign-in was cancelled.,Підпис був скасований.
 "Since the stock reconciliation exists for future dates, cancel it first. For Serial/Batch, if you want to make a backdated transaction, avoid using stock reconciliation. For more details about the transaction, please refer to the list below.","Оскільки погодження на акції існує на майбутні дати, скасуйте його спочатку. для Serial/Batch, якщо ви хочете здійснити операцію з датою, уникайте використання погодження на акціях. для отримання додаткової інформації про операцію, будь ласка, зверніться до списку нижче."
@@ -1778,7 +1778,7 @@ The {0} # {1} does not exist,І те {0} # {1} не існує
 The {0} # {1} should be submitted first.,І те {0} # {1} Перш за все вони повинні бути подані.
 The {0} agent is missing. Create a Flow Model first to auto-provision it.,"І те {0} Створюйте модель потоку спочатку, щоб автоматично забезпечити її."
 Themes,Теми
-Then use it:,Тоді використовуйте його:
+Then use it:,Приклади команд:
 There are no item variants for the selected filters,Немає варіантів для вибраних фільтрів.
 There are no overdue payments to include in this Dunning.,Не існує надмірних платежів для включення в цей Dunning.
 There are no rows to import in this file.,У цьому файлі немає рядків для імпорту.
@@ -2014,8 +2014,7 @@ every {0} weeks,Кожна {0} тижні
 expense claims,Витрати претензій
 "frappe.enqueue takes only the function and its arguments here, not {0}.","frappe.enqueue бере тільки функцію і її аргументи тут, не {0}."
 frappe.sendmail takes no sender here: mail goes out from the site's own account.,frappe.sendmail не приймає відправника тут: пошта виходить з власного облікового запису сайту.
-frappectl,Фраппектл
-"frappectl is a command-line client for Frappe sites, built for people and AI agents.","Frappectl - це командний клієнт для сайтів Frappe, побудований для людей і агентів ІТ."
+"frappectl is a command-line client for Frappe sites, built for people and AI agents.",frappectl дає змогу користувачам і ШІ-агентам працювати із сайтами Frappe через командний рядок.
 in {0} days,в {0} День
 labour cost by person and activity,Вартість праці за особою та діяльністю
 min,мінус

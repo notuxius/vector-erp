@@ -98,8 +98,13 @@
         const appearance = items?.find(item => item.id === "appearance");
         if (items?.some(item => item.id === "profile") && appearance && !appearance.vectorPreferences) {
             appearance.vectorPreferences = true;
+            const tabs = this.tabs.find(group => group.items?.includes(appearance)).items;
+            const emailIndex = tabs.findIndex(tab => tab.id === "email");
+            if (emailIndex !== -1) {
+                const [email] = tabs.splice(emailIndex, 1);
+                tabs.splice(tabs.indexOf(appearance) + 1, 0, email);
+            }
             if (frappe.vector_module_tab) {
-                const tabs = this.tabs.find(group => group.items?.includes(appearance)).items;
                 tabs.splice(tabs.findIndex(tab => tab.id === "profile") + 1, 0, frappe.vector_module_tab());
             }
             for (const tab of items.filter(item => ["appearance", "preferences", "lists", "forms", "reports"].includes(item.id))) {

@@ -1287,7 +1287,7 @@ AB+,AB+
 AB-,AB-
 ACC-PINV-.YYYY.-,ACC-PINV-.YYYY.-
 AI API Key,Ключ огня
-AI Agents,И агенты
+AI Agents,ИИ-агенты
 AI Assistant,ИИ-помощница
 AI Settings,Что такое Settings
 AI session does not belong to this page,Сеанс не принадлежит к этой странице
@@ -4909,7 +4909,7 @@ Configure settings for the banking module,Настройте параметры 
 Configure the action to stop the transaction or just warn if the same rate is not maintained.,"Настройте действие для остановки транзакции или просто для предупреждения, если та же ставка не соблюдается."
 Configure the default Price List when creating a new Purchase transaction. Item prices will be fetched from this Price List.,Настройте прайс-лист по умолчанию при создании новой транзакции покупки. Цены на товары будут взяты из этого прейскуранта.
 "Configure various aspects of how document naming works like naming series, current counter.","Настройте различные аспекты именования документов, такие как именование серий и текущего счетчика."
-Configure your email settings.,Настройка настройки электронной почты.
+Configure your email settings.,Настройте электронную почту.
 Confirm,Подтвердить
 Confirm Access,Подтвердите доступ
 Confirm COD Reconciliation,Подтверждение согласия
@@ -7185,7 +7185,7 @@ Electronics,Электроника
 Element Selector,Выбор элемента
 Ells (UK),Эллы (Великобритания)
 Else,И другие
-Email,Email
+Email,Электронная почта
 Email Account,Учетная запись электронной почты
 Email Account Disabled.,Учетная запись электронной почты отключена.
 Email Account Name,Имя учетной записи электронной почты
@@ -7232,7 +7232,7 @@ Email Sent,Отправлено электронное письмо
 Email Sent At,Электронное письмо отправлено на
 Email Sent to Supplier {0},Электронное письмо отправлено поставщику {0}
 Email Settings,Настройки электронной почты
-Email Signature,Подпись по электронной почте
+Email Signature,Подпись в письмах
 Email Status,Статус электронной почты
 Email Sync Option,Опция синхронизации электронной почты
 Email Template,Шаблон Email
@@ -8524,7 +8524,7 @@ For individual supplier,Для индивидуального поставщик
 "For leads that became paying customers, days from first contact to first sales invoice, with the number of interactions and support tickets.","Дни от первого контакта до первого счета для клиентов, совершивших покупку, с количеством взаимодействий и обращений к поддержке."
 "For legacy serial nos, do not fetch incoming rate from serial no and calculate it based on the inward transaction","Для старых серийных номеров не получайте входящую цену из серийного номера, а рассчитывайте её на основе входящей транзакции."
 "For more information, see the {0}.",Подробнее см. {0}.
-"For more information, see {0}.","Для получения дополнительной информации, см. {0}."
+"For more information, see {0}.",Подробнее см. {0}.
 "For more information, {0}.","Для получения дополнительной информации, {0}."
 "For multiple addresses, enter the address on different line. e.g. test@test.com ⏎ test1@test.com","Для нескольких адресов укажите их в разных строках. например, test@test.com ⏎ test1@test.com"
 For operation {0}: Quantity ({1}) can not be greater than pending quantity({2}),Для операции {0}: Количество ({1}) не может быть больше количества в ожидании ({2})
@@ -8881,9 +8881,9 @@ Get a key,Получите ключ
 Get a preview of generated names with a series.,Получите предварительный просмотр сгенерированных имен с помощью серии.
 Get around the system quickly with keyboard shortcuts,Быстро перемещайтесь по системе с помощью клавиатурных ярлыков
 Get around the system quickly with keyboard shortcuts.,Погрузитесь вокруг системы быстро с помощью клавиатуры.
-Get notified when a recipient opens an email you send.,"Получите уведомление, когда получатель открывает электронную почту, которую вы отправляете."
+Get notified when a recipient opens an email you send.,"Получать уведомление, когда получатель открывает ваше письмо."
 Get notified when an email is received on any of the documents assigned to you.,Получайте уведомления о получении электронного письма по любому из назначенных вам документов.
-Get notified when there's a new reply in an email thread you're part of.,"Получите уведомление, когда в электронной почте есть новый ответ, в котором вы являетесь частью."
+Get notified when there's a new reply in an email thread you're part of.,"Получать уведомления о новых ответах в переписке, в которой вы участвуете."
 Get paid,Получите оплату
 Get stops from,Получить данные о местах остановок
 Get to know ERPNext,Знакомство с Вектор ERP
@@ -9926,7 +9926,7 @@ Inspection Required before Purchase,Необходима проверка пер
 Inspection Submission,Подача отчёта о проверке
 Inspection Type,Тип контроля
 Install Insights,Инсталляция инсайдов
-Install it:,Настроить его:
+Install it:,Установите клиент:
 Installation Date,Дата установки
 Installation Note,Замечания по установке
 Installation Note Item,Установка примечаний к продукту
@@ -16202,7 +16202,7 @@ Receivables & Payables,Дебиторская и кредиторская зад
 Receivables Ageing,Возрастной анализ дебиторской задолженности
 Receive,Получить
 Receive Return,Получить возвращение
-Receive a copy of every email you send in your inbox.,"Получите копию каждого электронного письма, который вы отправляете в свой вкладчик."
+Receive a copy of every email you send in your inbox.,Копия каждого отправленного письма будет приходить в папку «Входящие».
 Receive an email for notifications of these types. Remove a type to stop its emails (in-app notifications are unaffected).,"Получить электронную почту для уведомлений этих типов. удалить тип, чтобы остановить его электронные письма (уведомления в приложении не затрагиваются)."
 Receive email,Получать письма
 Receive from Customer,Получить от заказчика
@@ -16747,7 +16747,7 @@ Request for Quotation Standard,Заявка на стандартную цита
 Request for Quotation Supplier,Запрос на предложение поставщика
 Request for Quotation with Item Image,Заявка на цитаты с изображением предмета
 Request for Raw Materials,Запрос на сырье
-Request read receipts for outgoing emails,Просьба прочитать полученные отчеты для выходящих электронных почт
+Request read receipts for outgoing emails,Запрашивать уведомления о прочтении исходящих писем
 Request to your server failed.,Запрос к вашему серверу не выполнен.
 Request via Web Form,Заявка через веб-форму
 Requested,Запрошено
@@ -18533,8 +18533,8 @@ Send it now,Посылайте сейчас
 Send login link,Отправить ссылку для входа
 Send materials for Job Card {0} to the supplier from its Subcontracting Order.,Посылайте материалы для рабочей карты {0} Поставщику от его подконтрактного заказа.
 Send me a copy,Пришлите мне копию
-Send me a copy of outgoing emails,"Пожалуйста, отправьте мне копию выходящих электронных сообщений"
-Send notifications for email threads,Посылайте уведомления для электронных трейдов
+Send me a copy of outgoing emails,Отправлять мне копию исходящих писем
+Send notifications for email threads,Уведомлять о новых письмах в переписке
 Send only if there is any data,Отправляйте только при наличии данных
 Send outgoing email through this mailbox.,Отправлять выходные письма через этот ящик.
 Send raw ESC/POS commands to a label or thermal printer.,Посылайте сырые команды ESC/POS на этикетку или термопринтер.
@@ -19269,7 +19269,7 @@ Sign Up is disabled,Регистрация отключена
 Sign in,Подпишите в
 Sign in again to keep email flowing.,"Войдите в систему, чтобы возобновить работу почты."
 Sign in as a Google Workspace admin.,Войдите как администратор Google Workspace.
-Sign in to this site:,Зарегистрируйтесь на этом сайте:
+Sign in to this site:,Войдите на этот сайт:
 Sign up,Зарегистрироваться
 Sign ups,Регистрация
 Sign-in took too long. Please try again.,"Запись длилась слишком долго, попробуйте снова."
@@ -20991,7 +20991,7 @@ Theme and layout preferences.,Тема и предпочтения распре�
 Theme name cannot contain '/' or path separators,Тематическое название не может содержать «/» или отделы маршрута
 Themes,Темы
 "Then Pricing Rules are filtered out based on Customer, Customer Group, Territory, Supplier, Supplier Type, Campaign, Sales Partner etc.","Затем правила ценообразования фильтруются по Клиенту, Группе клиентов, Территории, Поставщику, Типу поставщика, Кампании, Партнеру по продажам и т. д."
-Then use it:,Используйте его:
+Then use it:,Примеры команд:
 There are active maintenance or repairs against the asset. You must complete all of them before cancelling the asset.,"Активно проводится техническое обслуживание или ремонт актива. Вы должны выполнить их все, прежде чем аннулировать актив."
 There are documents which have workflow states that do not exist in this Workflow. It is recommended that you add these states to the Workflow and change their states before removing these states.,"Есть документы, у которых есть состояния рабочего процесса, не существующие в этом рабочем процессе. Рекомендуется добавить эти состояния в рабочий процесс и изменить их, прежде чем удалять эти состояния."
 "There are inconsistencies between the rate, no of shares and the amount calculated","Существуют несоответствия между ставкой, количеством акций и рассчитанной суммой"
@@ -23977,8 +23977,7 @@ frankfurter.dev,frankfurter.dev
 frankfurter.dev - v2,frankfurter.dev - v2
 "frappe.enqueue takes only the function and its arguments here, not {0}.","frappe.enqueue принимает здесь только функцию и ее аргументы, а не {0}."
 frappe.sendmail takes no sender here: mail goes out from the site's own account.,frappe.sendmail не принимает отправщика здесь: почта выходит из собственного аккаунта сайта.
-frappectl,Фраппектл
-"frappectl is a command-line client for Frappe sites, built for people and AI agents.","Frappectl является командным клиентом для сайтов Frappe, построенным для людей и агентов ИИ."
+"frappectl is a command-line client for Frappe sites, built for people and AI agents.",frappectl позволяет пользователям и ИИ-агентам работать с сайтами Frappe через командную строку.
 from {0},от {0}
 full output: {0},Полный выпуск : {0}
 gray,серый

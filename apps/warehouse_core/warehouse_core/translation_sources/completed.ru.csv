@@ -270,7 +270,7 @@ A visit to service or repair what a customer bought.,"Посещение для 
 "A way you pay or get paid, like cash, bank transfer or card.","Как вы платите или получаете оплату, например, наличные, банковские трансферы или карты."
 A {0} cannot be made from a {1} Blanket Order,А {0} не может быть изготовлена из {1} Бланк ордена
 AI API Key,Ключ огня
-AI Agents,И агенты
+AI Agents,ИИ-агенты
 AI Settings,Что такое Settings
 AI session does not belong to this page,Сеанс не принадлежит к этой странице
 AI session not found,Сеанс не найден
@@ -982,7 +982,7 @@ Configure print formats for {0}. You can choose a format when printing or emaili
 Configure report view behaviour.,Настройка отчетности поведения.
 Configure search fields,Конфигурировать поисковые поля
 Configure search settings,Конфигурировать поисковые настройки
-Configure your email settings.,Настройка настройки электронной почты.
+Configure your email settings.,Настройте электронную почту.
 "Confirmation (your own buttons in the footer, side by side)","Подтверждение (свои собственные кнопки в ноге, бок за бок)"
 Conflicting Page Titles,Конфликтные заголовки страниц
 Connect,Свяжитесь
@@ -1747,7 +1747,7 @@ For Warehouse {0} must be a non-group warehouse under {1}.,Для складов
 "For anything else, like Ollama, LM Studio or a gateway, pick OpenAI-compatible endpoint or LiteLLM proxy and set its Base URL.","Для чего-то другого, например, Ollama, LM Studio или портала, выберите OpenAI-совместимую кондиционную точку или прокси LiteLLM и установите свой Базовый URL."
 For everyone,Для всех
 "For help see <a href=""https://docs.frappe.io/framework/user/en/web-form/customization#custom-css"" target=""_blank"" rel=""noopener noreferrer"">Web Form Custom CSS</a>","Помогите видеть <a href=""https://docs.frappe.io/framework/user/en/web-form/customization#custom-css"" target=""_blank"" rel=""noopener noreferrer"">WEB Формат CSS</a>"
-"For more information, see {0}.","Для получения дополнительной информации, см. {0}."
+"For more information, see {0}.",Подробнее см. {0}.
 Force a new page,Закрепить новую страницу
 Forced the {0} branch,Принуждены к {0} Границы
 "Forecast: cost to date ÷ % complete, drawn to the expected end date","Прогноз: стоимость до момента ÷ % полная, вытянутая до ожидаемой даты окончания"
@@ -1795,8 +1795,8 @@ Geo,Гео
 Get Fields from {0},Получите поля от {0}
 Get a key,Получите ключ
 Get around the system quickly with keyboard shortcuts.,Погрузитесь вокруг системы быстро с помощью клавиатуры.
-Get notified when a recipient opens an email you send.,"Получите уведомление, когда получатель открывает электронную почту, которую вы отправляете."
-Get notified when there's a new reply in an email thread you're part of.,"Получите уведомление, когда в электронной почте есть новый ответ, в котором вы являетесь частью."
+Get notified when a recipient opens an email you send.,"Получать уведомление, когда получатель открывает ваше письмо."
+Get notified when there's a new reply in an email thread you're part of.,"Получать уведомления о новых ответах в переписке, в которой вы участвуете."
 Getting started,Начинать
 Give the version a name,Дайте версии имя
 Global Layouts,Глобальные расположения
@@ -1990,7 +1990,7 @@ Inserted,Встроены
 Inside a used assembly,Внутри используемого собрания
 Insights,Инспективы
 Install Insights,Инсталляция инсайдов
-Install it:,Настроить его:
+Install it:,Установите клиент:
 Instructions agents can use for specific tasks.,Инструкционные агенты могут использовать их для выполнения конкретных задач.
 Interactive content (a filters panel),Интерактивный контент (панель фильтров)
 Interface,Интерфейс
@@ -3309,7 +3309,7 @@ Recalculates stock values after a backdated change.,Пересчет акций 
 Receipt 58 mm,Чек 58 мм
 Receipt 80 mm,Чек 80 мм
 Receipt Document Type {0} is not supported,Полученный тип документа {0} не поддерживается
-Receive a copy of every email you send in your inbox.,"Получите копию каждого электронного письма, который вы отправляете в свой вкладчик."
+Receive a copy of every email you send in your inbox.,Копия каждого отправленного письма будет приходить в папку «Входящие».
 Receive an email for notifications of these types. Remove a type to stop its emails (in-app notifications are unaffected).,"Получить электронную почту для уведомлений этих типов. удалить тип, чтобы остановить его электронные письма (уведомления в приложении не затрагиваются)."
 Received late,Поздний прием
 Received {0} × {1} {2}.,Полученный {0} × {1} {2}.
@@ -3410,7 +3410,7 @@ Request for Quotation Modern,Заявка на цитату Современны
 Request for Quotation Modern with Images,Заявка на цитаты Современные с изображениями
 Request for Quotation Standard,Заявка на стандартную цитату
 Request for Quotation with Item Image,Заявка на цитаты с изображением предмета
-Request read receipts for outgoing emails,Просьба прочитать полученные отчеты для выходящих электронных почт
+Request read receipts for outgoing emails,Запрашивать уведомления о прочтении исходящих писем
 Request via Web Form,Заявка через веб-форму
 Requested Quantity,требоваемый объем
 Requests to internal network addresses are not permitted,Заявки на внутренние сетевые адресы не допускаются
@@ -3854,8 +3854,8 @@ Send Link,Послать линк
 Send automatic notifications for events on any {0}.,Отправлять автоматические уведомления о событиях на любой {0}.
 Send it now,Посылайте сейчас
 Send materials for Job Card {0} to the supplier from its Subcontracting Order.,Посылайте материалы для рабочей карты {0} Поставщику от его подконтрактного заказа.
-Send me a copy of outgoing emails,"Пожалуйста, отправьте мне копию выходящих электронных сообщений"
-Send notifications for email threads,Посылайте уведомления для электронных трейдов
+Send me a copy of outgoing emails,Отправлять мне копию исходящих писем
+Send notifications for email threads,Уведомлять о новых письмах в переписке
 Send raw ESC/POS commands to a label or thermal printer.,Посылайте сырые команды ESC/POS на этикетку или термопринтер.
 Send read receipt,Отправьте читательский прием
 Sep,Сен
@@ -4018,7 +4018,7 @@ Sides,Страны
 Sign In,Подписывайтесь
 Sign Up,Подписаться
 Sign in,Подпишите в
-Sign in to this site:,Зарегистрируйтесь на этом сайте:
+Sign in to this site:,Войдите на этот сайт:
 Sign-in took too long. Please try again.,"Запись длилась слишком долго, попробуйте снова."
 Sign-in was cancelled.,Подпись была отменена.
 "Signed file {0} is not supported, import the XML file instead","Подписанный файл {0} не поддерживается, вместо этого импортируйте файл XML"
@@ -4476,7 +4476,7 @@ The {0} agent is missing. Create a Flow Model first to auto-provision it.,И в 
 Theme and layout preferences.,Тема и предпочтения распределения.
 Theme name cannot contain '/' or path separators,Тематическое название не может содержать «/» или отделы маршрута
 Themes,Темы
-Then use it:,Используйте его:
+Then use it:,Примеры команд:
 There are no differences to fix.,"Разнообразия нет, чтобы исправить."
 There are no item variants for the selected filters,Нет вариантов элементов для выбранных фильтров
 There are no overdue payments to include in this Dunning.,"Нет переплаты, которые можно включить в этот Dunning."
@@ -5188,8 +5188,7 @@ file,Файлы
 found,Найдены
 "frappe.enqueue takes only the function and its arguments here, not {0}.","frappe.enqueue принимает здесь только функцию и ее аргументы, а не {0}."
 frappe.sendmail takes no sender here: mail goes out from the site's own account.,frappe.sendmail не принимает отправщика здесь: почта выходит из собственного аккаунта сайта.
-frappectl,Фраппектл
-"frappectl is a command-line client for Frappe sites, built for people and AI agents.","Frappectl является командным клиентом для сайтов Frappe, построенным для людей и агентов ИИ."
+"frappectl is a command-line client for Frappe sites, built for people and AI agents.",frappectl позволяет пользователям и ИИ-агентам работать с сайтами Frappe через командную строку.
 from {0},от {0}
 full output: {0},Полный выпуск : {0}
 inverted,Обратный
