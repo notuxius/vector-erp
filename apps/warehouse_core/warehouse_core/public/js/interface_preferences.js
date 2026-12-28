@@ -162,6 +162,11 @@
                         options: sidebar.options,
                     },
                     {
+                        fieldtype: "Switch", fieldname: "vector_sidebar_auto_collapse",
+                        label: __("Collapse after selection"), default: sidebar.autoCollapse ? 1 : 0,
+                        hidden: frappe.is_mobile(),
+                    },
+                    {
                         fieldtype: "Switch", fieldname: "vector_animations",
                         label: __("Interface animations"),
                         description: __("Animations are on by default unless your system requests reduced motion. Your choice applies immediately in this browser. Button hover effects stay active."),
@@ -171,6 +176,8 @@
                 fields.fields_dict.vector_sidebar_collapse.$input
                     .attr("aria-label", __("Collapsed sidebar"))
                     .on("change", () => sidebar.set(fields.get_value("vector_sidebar_collapse")));
+                fields.fields_dict.vector_sidebar_auto_collapse.$input?.on("change", () =>
+                    sidebar.setAutoCollapse(Boolean(fields.get_value("vector_sidebar_auto_collapse"))));
                 fields.fields_dict.vector_animations.$input.on("change", () =>
                     frappe.vector_animations.set(Boolean(fields.get_value("vector_animations"))));
             };

@@ -90,7 +90,8 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 }
 .vs-results small { display: block; margin-top: 3px; }
 .vs-results a { font-weight: 500; color: var(--text-color); }
-.vs-results tr:hover { background: var(--subtle-fg); }
+.vs-results tbody tr, [data-layout-table="assemblies"] tbody tr { cursor: pointer; }
+.vs-results tr:hover, [data-layout-table="assemblies"] tbody tr:hover { background: var(--subtle-fg); }
 .vs-status:not(:empty) { padding: 40px 16px; color: var(--text-muted); text-align: center; }
 .vs-status a { display: block; margin-top: 8px; text-decoration: underline; }
 .vs-footer { text-align: center; margin: 16px auto; }
@@ -173,14 +174,28 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
     background: var(--subtle-fg);
     color: var(--text-color);
     box-shadow: inset 0 0 0 1px var(--border-color);
-    font-weight: 600;
+    /* Emphasize the label without changing its width. */
+    -webkit-text-stroke: .025em currentColor;
 }
 .vector-buying .vb-summary, .vb-progress dt {
     color: var(--text-muted);
     font-size: 13px;
     margin-top: 4px;
 }
-.vector-buying .vs-filters { flex-wrap: wrap; }
+.vector-buying .vs-filters, .vector-buying .vs-actions { flex-wrap: wrap; }
+@container (max-width: 840px) {
+    .vector-buying[data-view="needs"] .vs-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: row;
+        width: 100%;
+    }
+    .vector-buying[data-view="needs"] .vs-actions button {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        height: auto;
+    }
+}
 .vector-buying .vs-filters label:nth-child(n) { flex: 1 1 180px; }
 .vector-buying .vs-filters label:first-child { flex-basis: 260px; }
 .vector-buying .vs-results input[type="checkbox"] {
@@ -192,6 +207,7 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 }
 .vector-buying .vs-results tr:has(input:checked) { background: var(--subtle-fg); }
 .vector-buying .vs-results td.vb-need { font-weight: 600; }
+.vector-buying .vs-results td.vb-deficit { color: var(--ink-red-7); font-weight: 600; }
 .vector-buying .vs-results [data-column="buy:needs:minimum"] a { text-decoration: underline; text-underline-offset: 3px; }
 .vector-buying .vs-results .vb-late,
 :is(.vector-buying,.vb-progress) [data-state="issue"],
@@ -207,6 +223,16 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
     margin-block: 4px;
     overflow-wrap: anywhere;
 }
+.vb-parcel {
+    border-block-start: 1px solid var(--border-color);
+    margin-block: 8px;
+    padding-block-start: 8px;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+.vb-parcel > small, .vb-parcel > a { display: block; margin-top: 3px; }
+.vb-parcel > a { text-decoration: underline; text-underline-offset: 2px; }
+.vb-parcel .vb-actions:not(:empty) { margin-top: 6px; }
 .vb-progress dl { margin: 0 0 10px; }
 .vb-progress dl div { flex: 1 1 115px; }
 .vb-progress dt { font-weight: 400; }

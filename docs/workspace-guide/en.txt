@@ -1,0 +1,58 @@
+Contents
+Choose a section. Use the Contents link on any page to return here.
+# Sidebar
+The sidebar in Vector ERP | Click the button just left of the page title to collapse the sidebar. Click it again to restore the list of icons and names.
+Choose a collapse mode | Open Appearance in the upper right. Under Collapsed sidebar, choose Icons only to keep shortcuts visible or Hide completely to give the page more room.
+Keep only the icons | Choose Appearance → Icons only. Click an icon to open that page. To see names again, use the button beside the page title.
+Hide the sidebar completely | Choose Appearance → Hide completely. The sidebar disappears, but the toggle remains beside the page title. Click it to bring the sidebar back.
+Collapse after opening a page | Turn on Appearance → Collapse after selection. Open a link in the sidebar. The sidebar now collapses to icons or disappears, depending on the mode you chose.
+Open additional links | In Icons only mode, click the three dots. The sidebar expands to show More. Choose a page from the list. You can also expand More with the arrow next to its name.
+Set the sidebar width | Expand the sidebar, click the module name at the bottom and choose Edit Sidebar. Drag the slider or enter 100–400 pixels. Disable automatic text fitting to keep a fixed width.
+# Page layout
+Start editing a page | Open the page you want to change. Choose Appearance → Edit page layout. A blue label next to the title tells you the editor is active.
+Use the editing controls | Drag the six dots to move an item. A crossed-out pin hides it and a pin brings it back. The star makes it required. A lock marks an item that must stay visible.
+Move a link to More | While editing, expand the sidebar. Click the crossed-out pin next to Receipts. To bring the link back, open More and click its pin. Save the layout to apply it throughout the module.
+Reorder columns | Drag the six dots beside the reserved quantity to move it before the available quantity. With the handle focused, you can also press Alt + Left or Alt + Right.
+Hide or restore a column | Click the crossed-out pin next to a column and save the layout. To restore it, reopen the editor and click the pin in the dashed outline. Required columns stay visible.
+Find unpinned actions | Hide the action group on the Stock page and save. Open the three-dot menu at the upper right to use an action. Click its pin to put it on the toolbar.
+Finish editing | Save layout keeps the changes for this account in this browser. Cancel returns to the last saved layout. Reset previews the original arrangement until you save or cancel.
+# Form layout
+Open the form editor | Open an item and choose Appearance → Edit page layout. The saved arrangement applies to other forms of this type in the same browser.
+Hide or restore a field | On Details, click the crossed-out pin by Item Name and save the layout. To restore the field, reopen the editor and click its pin. Hiding a field keeps its value.
+Make a field required | Click the star beside Item Name and save the layout. A red asterisk marks a required field. Use the circled minus to remove your own rule. System requirements stay in place.
+Require a checkbox | Click the star beside a checkbox and save the layout. You must now select that box to save the document. Use the circled minus in the editor to remove this requirement.
+Move a tab | Drag Tax by its six-dot handle to the left of UOM. You can also focus the tab and use Alt + Left or Alt + Right. The fields move with their tab.
+Move a section | In Details, drag Item Attributes above the main fields or focus its handle and press Alt + Up. All fields in the section move together. The tab needs at least two sections.
+Hide a tab or section | Click the crossed-out pin by the heading. A dashed outline shows what will disappear when you save. Click the pin again to restore it. Required elements cannot be hidden.
+Check the saved form | Choose Save layout and reopen the item. Check the order of the tabs and sections and look for any required fields. Saving the layout leaves the item data unchanged.
+# Sidebar editor
+Manage the sidebar | Expand the sidebar, click the module name at the bottom and choose Edit Sidebar. Keep the scope personal. Edit Entries on the left, check Preview on the right and save.
+Reorder links | Drag Transfers by the six dots above Receipts. Check the new order in Preview and click Save. To undo an unsaved move, drag the row back.
+Hide a menu entry | Click the eye next to Dispatch. The entry disappears from Preview. Click the eye again to show it. Save when the preview matches the menu you want.
+Rename a link | Click the pencil beside Stock on hand. Change Label, click Done and check Preview. Save the sidebar to keep the new caption. The link still opens the same page.
+Add a section or link | Click Add above Entries. Choose the kind of entry. For a link, select its destination and enter a label. For a section, enter a heading. Confirm, check Preview and save.
+# Saved filters
+Save a search | On Stock, type TRAIN and select the free stock condition. Open Saved Filters, name the preset and click Save Filters. Click its name later to reapply those conditions.
+Set a default filter | Open Saved Filters and click the pin beside the preset. The next time you open this page, it uses that preset. Unpin it to stop applying it automatically.
+Update or delete a preset | Change the filters on the page. Open Saved Filters and click the save icon beside the preset to replace its conditions. The bin removes only the preset. Confirm your choice.
+# Modules
+Choose modules and a start page | Open your avatar → My Settings → Modules. Keep at least one module enabled. Select Show Overview to start on the dashboard when data is available, then save. Permissions stay the same.
+# Personal dashboard
+Pin a link or an entire section | Hover over a sidebar entry and click its pin. A single link appears under Pinned on the dashboard. Pin More to add its links as a group. Use the arrow to expand it.
+Organize the dashboard | Open Dashboard and select a pinned link. Drag links within the list or use Alt + Up or Down. The crossed-out pin removes a shortcut. Choose a chart period of 3, 6 or 12 months.
+# Quick actions
+Pin an action to the toolbar | Open the three-dot menu on a sales order. Click the pin next to Print or Print Format. Reopen the menu to unpin it. Each document type, list and report has its own toolbar.
+# Tables
+Choose visible columns | Right-click a column heading or hover over it and click the three dots. Clear a checkbox to hide a column. Use another heading to turn it back on. Required columns stay visible.
+# Appearance
+Choose a theme | Open Appearance → Theme. Choose Light or Dark for a fixed theme. Automatic follows your system settings and changes when your device switches themes.
+Compact or full width | Open Appearance → Layout. Compact keeps the content centered. Full Width gives wide tables more room. Switch back from the same menu.
+# Printing
+Select a document template | On a saved sales order, open the three-dot menu and choose Print Format. Select a template on the left. Check the language, letterhead, paper size and orientation in the preview.
+Print an invoice or get a PDF | Choose Print from the sales order menu. Check the invoice number, customer, quantities and total in the new tab. Click Get PDF to download a copy or Print to choose a printer.
+# Mobile navigation
+Use both menus on a phone | Tap the first button on the left to see pages in this module. Tap outside to close the panel. The button with the module name opens the list of available modules.
+Switch modules with a swipe | Swipe right from the very left edge. Tap a module such as Buying. To stay on the current page, swipe left or tap the shaded area outside the menu.
+# Restore settings
+Restore the original layout | Choose Appearance → Edit page layout → Reset. Check the columns and toolbar. Choose Save layout to keep the defaults or Cancel to return to your previous layout.
+What follows your account | Modules, start page, theme and saved filters follow your account. Layouts, column order, quick actions, sidebar width, collapse mode and dashboard pins stay in this browser. To restore links, open Edit Sidebar and use Reset to Standard for your personal sidebar.

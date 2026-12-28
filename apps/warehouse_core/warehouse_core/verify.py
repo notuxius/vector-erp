@@ -1,10 +1,11 @@
 """Real ERPNext integration checks, rolled back and restricted to the demo site."""
+import os
 import uuid
 from unittest.mock import patch
 
 import frappe
 from frappe.utils import flt, nowdate
-from frappe.utils.change_log import has_app_update_notifications, show_update_popup
+from frappe.utils.change_log import add_message_to_redis, has_app_update_notifications, show_update_popup
 
 from warehouse_core.demo import COMPANY, MAIN, SECONDARY, CUSTOMER, SUPPLIER
 from warehouse_core.install import ROLE_PROFILES
@@ -52,8 +53,35 @@ def run():
         assert flt(invoice.outstanding_amount) == 0, "Invoice was not settled"
 
     try:
-        with patch.object(frappe.cache, "sismember", return_value=True):
-            assert has_app_update_notifications(), "Administrator lost access to update notices"
+        owner = "notuxius@gmail.com"
+        with (
+            patch.dict(os.environ, ADMIN_LOGIN_EMAIL=owner),
+            patch.object(frappe.db, "exists", return_value=None) as account,
+            patch.object(frappe, "cache") as cache,
+            patch.object(frappe, "get_system_settings", return_value=False),
+        ):
+            cache.sismember.return_value = True  # Simulate a notice queued before the restriction.
+            add_message_to_redis({})
+            cache.sadd.assert_called_once_with("changelog-update-user-set", "Administrator")
+            assert has_app_update_notifications(), "Owner login alias lost update notices"
+            with patch.dict(os.environ, ADMIN_LOGIN_EMAIL="other@example.test"):
+                assert not has_app_update_notifications(), "Unrelated administrator can see updates"
+                show_update_popup()
+            account.return_value = owner
+            cache.sadd.reset_mock()
+            add_message_to_redis({})
+            cache.sadd.assert_called_once_with("changelog-update-user-set", owner)
+            assert not has_app_update_notifications(), "A real owner account must override the alias"
+            with patch.object(frappe, "session", frappe._dict(user=owner)):
+                assert has_app_update_notifications(), "Owner account lost update notices"
+            with (
+                patch.object(frappe, "session", frappe._dict(user="manager@example.test")),
+                patch.object(frappe, "get_roles", return_value=["System Manager"]),
+            ):
+                assert not has_app_update_notifications(), "Another System Manager can see updates"
+                show_update_popup()
+            cache.get_value.assert_not_called()
+        checks.append("Only the owner's login receives Desk update notices, including previously queued updates")
         for doctype in ("Item", "Customer", "Supplier"):
             fields = frappe.get_meta(doctype).fields
             assert fields[0].fieldtype == "Tab Break", f"{doctype} has an implicit Details tab"
@@ -61,6 +89,13 @@ def run():
             assert tab.fieldtype == "Tab Break" and tab.label == "MoySklad Data", doctype
             assert source_id.fieldname == "custom_moysklad_id", doctype
         checks.append("Item, Customer and Supplier open on their standard tabs with MoySklad data last")
+
+        from frappe.locale import get_number_format
+        separator = get_number_format().decimal_separator
+        for value, expected in [(10, "10"), (2.5, f"2{separator}5"), (0.125, f"0{separator}125")]:
+            row = frappe.get_doc({"doctype": "Sales Order Item", "qty": value})
+            assert row.get_formatted("qty") == expected and row.qty == value
+        checks.append("Printed quantities hide padding and preserve fractional units")
 
         item = frappe.get_doc({"doctype": "Item", "item_code": code, "item_name": code,
             "item_group": "Products", "stock_uom": "Nos", "is_stock_item": 1,
@@ -134,6 +169,15 @@ def run():
         checks.append("Stock reconciliation sets the counted quantity")
 
         from erpnext.stock.stock_ledger import NegativeStockError
+        for document in (frappe.get_doc("Stock Settings"), frappe.get_doc("Item", code)):
+            assert not document.allow_negative_stock
+            document.allow_negative_stock = 1
+            try:
+                document.save()
+            except frappe.ValidationError:
+                frappe.clear_messages()
+            else:
+                raise AssertionError(f"{document.doctype} allowed negative stock")
         frappe.db.savepoint("negative_stock")
         try:
             submit(frappe.get_doc({"doctype": "Stock Entry", "stock_entry_type": "Material Issue",
@@ -167,7 +211,6 @@ def run():
                 assert all(call.args != ("changelog-update-info",) for call in read_cache.call_args_list), profile
             frappe.set_user("Administrator")
         checks.append("Sales, purchasing and warehouse roles work without user administration or payment submission")
-        checks.append("Queued update notices are visible only to administrators")
     finally:
         frappe.set_user(original_user)
         frappe.db.rollback()

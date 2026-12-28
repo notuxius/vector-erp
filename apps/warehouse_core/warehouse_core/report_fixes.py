@@ -16,6 +16,7 @@ def run(
 ) -> dict:
     """Use the report's inline empty state instead of a redundant modal."""
     from frappe.desk.query_report import run as run_report
+    from warehouse_core.quantity_display import mark_report_quantities
 
     message_count = len(frappe.local.message_log)
     result = run_report(
@@ -24,6 +25,7 @@ def run(
         is_tree=is_tree, parent_field=parent_field,
         are_default_filters=are_default_filters, js_filters=js_filters,
     )
+    mark_report_quantities(report_name, result.get("columns") or [])
     # Only completed, empty reports qualify. Exceptions, pending prepared
     # reports, populated reports and unrelated messages keep their normal UI.
     if result.get("result") == []:

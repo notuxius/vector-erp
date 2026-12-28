@@ -7,11 +7,20 @@
     const notices = new WeakMap();
     let failedRequest;
 
-    // Desk sets Refresh after msgprint returns, including on repeated update events.
+    // Remove the one-time language override before Desk interprets it as a list filter.
+    const refresh = history.state?.vectorRefresh;
+    if (refresh) history.replaceState(refresh.state, "", refresh.url);
+
+    // A different session can change the account language while this tab is open.
     $(() => frappe.realtime.on("version-update", () => {
-        frappe.ui.button.dress(frappe.msg_dialog.get_primary_btn(), {
-            label: __("Refresh"), icon: "refresh-cw", variant: "solid",
+        const label = __("Refresh");
+        const button = frappe.msg_dialog.set_primary_action(label, () => {
+            const url = new URL(location.href);
+            url.searchParams.set("_lang", frappe.boot.lang);
+            history.replaceState({vectorRefresh: {state: history.state, url: location.href}}, "", url);
+            location.reload();
         });
+        frappe.ui.button.dress(button, {label, icon: "refresh-cw", variant: "solid"});
     }));
 
     // Frappe clears the shared dialog's text but keeps the previous notice's controls.

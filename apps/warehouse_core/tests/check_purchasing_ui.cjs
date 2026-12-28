@@ -96,6 +96,130 @@ const base = "http://localhost:" + httpPort;
             await tab("needs");
         };
         try {
+            const supplierMail = {
+                uk: ["Додати постачальника", "Запит пропозицій", "Просимо у відповідь", "Рахунок із пошти", "Прикріпити рахунок"],
+                ru: ["Добавить поставщика", "Запрос предложений", "Просим в ответном", "Счёт из почты", "Прикрепить счёт"],
+                en: ["Add Supplier", "Request for Quotation", "Please reply with", "Invoice from email", "Attach invoice"],
+            };
+            for (const [lang, module, heading, demand, available, negative, zero, toBuy] of [
+                ["uk", "Закупівлі", "Потреба в закупівлі", "Зобов’язання", "Доступно", "Від’ємна доступність", "Нульова доступність", "До закупівлі"],
+                ["ru", "Закупки", "Потребность в закупке", "Обязательства", "Доступно", "Отрицательная доступность", "Нулевая доступность", "К закупке"],
+                ["en", "Buying", "Replenishment", "Committed quantity", "Available", "Negative availability", "Zero availability", "To purchase"],
+            ]) {
+                await language(lang);
+                await page.goto(base + "/desk/stock");
+                await page.locator("#desk-dock").getByRole("button", {name: module, exact: true}).click();
+                await ready();
+                assert.equal(await panel.locator("h2").innerText(), heading);
+                await page.evaluate(() => document.fonts.ready);
+                const tabBounds = () => panel.locator(".vb-tabs").evaluate(nav => {
+                    const origin = nav.getBoundingClientRect();
+                    return [...nav.querySelectorAll("button")].map(button => {
+                        const box = button.getBoundingClientRect();
+                        return [box.left - origin.left, box.top - origin.top, box.width, box.height];
+                    });
+                });
+                const bounds = await tabBounds();
+                for (const view of ["orders", "receipts", "payments", "needs"]) {
+                    await tab(view);
+                    assert.deepEqual(await tabBounds(), bounds, `${lang}: tabs moved on ${view}`);
+                }
+                const filter = panel.locator('[data-filter="available"]');
+                assert.equal(await filter.getAttribute("aria-label"), available);
+                assert.equal(await filter.locator('[value="negative"]').textContent(), negative);
+                assert.equal(await filter.locator('[value="zero"]').textContent(), zero);
+                await filter.selectOption("negative");
+                await ready();
+                const row = panel.locator("tbody tr").filter({hasText: "TRAIN-CONTROL"});
+                await row.waitFor();
+                const cell = key => row.locator(`td[data-column="buy:needs:${key}"]`);
+                for (const [key, label] of [["reserved", demand], ["free", available], ["need", toBuy]]) {
+                    assert.equal(await cell(key).getAttribute("data-label"), label);
+                }
+                assert.equal(await cell("minimum").locator("a").count(), 0);
+                assert.equal(await cell("free").innerText(), "-1");
+                assert.match(await cell("need").innerText(), /^1\b/);
+                assert(await cell("free").evaluate(el => el.classList.contains("vb-deficit")
+                    && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color));
+                await page.setViewportSize({width: 390, height: 845});
+                assert(await cell("free").isVisible());
+                assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
+                await page.setViewportSize({width: 1440, height: 920});
+                await filter.selectOption("zero");
+                await ready();
+                assert.equal(await row.count(), 0);
+                const [add, quote, greeting, invoice, attach] = supplierMail[lang];
+                const actions = panel.locator(".vs-actions");
+                const supplier = actions.getByRole("button", {name: add, exact: true});
+                assert.equal(await supplier.locator("svg").count(), 1);
+                await supplier.click();
+                const entry = page.locator(".modal:visible").filter({has: page.locator('[data-fieldname="email_address"]')});
+                await entry.locator('[data-fieldname="supplier_name"] input:visible').waitFor();
+                assert.equal(await entry.locator(".btn-modal-primary svg").count(), 1);
+                await entry.locator(".btn-modal-close").click();
+                await entry.waitFor({state: "hidden"});
+                await filter.selectOption("negative");
+                await ready();
+                await row.locator('input[type="checkbox"]').check();
+                await actions.getByRole("button", {name: quote, exact: true}).click();
+                await page.waitForFunction(() => window.cur_frm?.doctype === "Request for Quotation" &&
+                    cur_frm.is_new() && cur_frm.doc.items[0]?.item_code === "TRAIN-CONTROL");
+                await page.waitForFunction(text => cur_frm.doc.message_for_supplier.includes(text), greeting);
+                assert(await page.evaluate(label => cur_frm.doc.subject === label &&
+                    !!cur_frm.doc.send_document_print && cur_frm.doc.items[0].qty === 1, quote));
+                await go("");
+                await ready();
+                await tab("orders");
+                await panel.locator("a").filter({hasText: /^PO-001$/}).click();
+                const inbox = page.locator(".vb-progress:visible").getByRole("button", {name: invoice, exact: true});
+                await inbox.waitFor();
+                assert.equal(await inbox.locator("svg").count(), 1);
+                // The server check uses real MIME mail. Keep the browser independent of the owner's inbox.
+                const endpoint = "**/warehouse_core.purchase_mail.invoice_emails*";
+                await page.route(endpoint, route => route.fulfill({json: {message: {rows: [{
+                    sender: "vendor@example.test", subject: "Invoice <b>001</b>", date: "2026-01-02 12:00:00",
+                    filename: "sample.pdf", url: "/private/files/sample.pdf", file: "sample",
+                }]}}}));
+                await inbox.click();
+                const picker = page.locator(".modal:visible").filter({hasText: "vendor@example.test"});
+                await picker.getByText("Invoice <b>001</b>", {exact: true}).waitFor();
+                assert.equal(await picker.getByRole("button", {name: attach, exact: true}).locator("svg").count(), 1);
+                await picker.locator(".btn-modal-close").click();
+                await page.unroute(endpoint);
+
+                // Replay carrier data only. Receipt posting and cancellation use real vouchers in verify_purchasing.
+                const [caption, receive, partial, prepare] = {
+                    uk: ["Вхідні ТТН Нової пошти", "Прийняти", "За цією ТТН очікується ще товар", "Підготувати надходження"],
+                    ru: ["Входящие ТТН Новой почты", "Принять", "По этой ТТН ожидается ещё товар", "Подготовить поступление"],
+                    en: ["Incoming Nova Poshta waybills", "Receive goods", "More goods expected under this waybill", "Prepare receipt"],
+                }[lang];
+                const progressUrl = "**/warehouse_core.purchasing.progress*";
+                await page.route(progressUrl, async route => {
+                    const response = await route.fetch();
+                    const data = await response.json();
+                    data.message.shipments = ["received", "partial", "waiting"].map((state, index) => ({
+                        waybill: "2040000000000" + index, state, receipts: [],
+                    }));
+                    await route.fulfill({response, json: data});
+                });
+                await go("");
+                await ready();
+                await tab("receipts");
+                await panel.locator("a").filter({hasText: /^TRAIN-PO-SPINDLES$/}).click();
+                const parcels = page.locator(".vb-progress:visible .vb-parcel");
+                await parcels.nth(2).waitFor();
+                assert.equal(await parcels.first().locator("button").count(), 0);
+                assert.equal(await page.evaluate(() => __(cur_frm.fields_dict.custom_inbound_waybills.df.label)), caption);
+                const action = parcels.nth(1).getByRole("button", {name: receive + " 20400000000001", exact: true});
+                assert.equal(await action.locator("svg").count(), 1);
+                await action.click();
+                const dialog = page.locator(".modal:visible").filter({hasText: partial});
+                await dialog.locator('[data-fieldname="quantity_0"] input:visible').first().waitFor();
+                assert.equal(await dialog.getByRole("button", {name: prepare, exact: true}).locator("svg").count(), 1);
+                await dialog.locator(".btn-modal-close").click();
+                await page.unroute(progressUrl);
+            }
+            console.log("PASS: UK/RU/EN buying navigation, availability, mobile rows, supplier entry, RFQ and invoice picker.");
             for (const lang of ["uk", "en"]) {
                 const uk = lang === "uk";
                 await language(lang);
@@ -112,6 +236,16 @@ const base = "http://localhost:" + httpPort;
                 await panel.locator("input[type=search]").fill("no-buying-results-998");
                 await panel.getByText(uk ? "Товарів не знайдено. Перевірте фільтри або задайте мінімальні залишки."
                     : "No matching items. Check the filters or set stock minimums.", {exact: true}).waitFor();
+                const zeroTotals = uk ? "Нижче мінімуму: 0 · До закупівлі: 0" : "Below minimum: 0 · To purchase: 0";
+                await tab("needs");
+                assert.equal(await panel.locator("input[type=search]").inputValue(), "no-buying-results-998");
+                const refreshing = await panel.evaluate(el => {
+                    el.querySelector('.vs-filters button:has(use[href="#icon-refresh-cw"])').click();
+                    return el.querySelector(".vb-summary").innerText;
+                });
+                assert.equal(refreshing, zeroTotals);
+                await ready();
+                assert.equal(await panel.locator(".vb-summary").innerText(), zeroTotals);
                 await panel.locator("input[type=search]").fill("TRAIN-BUY-BEARING");
                 const sample = panel.locator("tr").filter({hasText: "TRAIN-BUY-BEARING"});
                 const stock = await page.evaluate(async () => (await frappe.db.get_list("Stock Minimum",

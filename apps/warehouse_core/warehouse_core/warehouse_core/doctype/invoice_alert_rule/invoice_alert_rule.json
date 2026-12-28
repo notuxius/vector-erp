@@ -1,0 +1,179 @@
+{
+ "doctype": "DocType",
+ "name": "Invoice Alert Rule",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "allow_rename": 0,
+ "field_order": [
+  "company",
+  "accountant",
+  "erp_url",
+  "enabled",
+  "send_email",
+  "telegram_section",
+  "send_telegram",
+  "telegram_chat",
+  "telegram_token",
+  "viber_section",
+  "send_viber",
+  "viber_user",
+  "viber_token",
+  "whatsapp_section",
+  "send_whatsapp",
+  "whatsapp_number",
+  "whatsapp_phone_id",
+  "whatsapp_template",
+  "whatsapp_token"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "accountant",
+   "label": "Accountant",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Choose a user who can read purchase orders and payment entries. Only the order link is shared."
+  },
+  {
+   "fieldname": "erp_url",
+   "label": "ERP web address",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "description": "Enter the address your accountant uses to sign in, including https://."
+  },
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "default": "0",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "send_email",
+   "label": "Notify by email",
+   "fieldtype": "Check",
+   "default": "0",
+   "description": "Uses the purchasing mailbox and the email address in the accountant’s profile."
+  },
+  {
+   "fieldname": "telegram_section",
+   "label": "Telegram",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "send_telegram",
+   "label": "Notify by Telegram",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "telegram_chat",
+   "label": "Private Telegram chat ID",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.send_telegram",
+   "mandatory_depends_on": "eval:doc.send_telegram",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "telegram_token",
+   "label": "Telegram bot token",
+   "fieldtype": "Password",
+   "depends_on": "eval:doc.send_telegram",
+   "mandatory_depends_on": "eval:doc.send_telegram",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "viber_section",
+   "label": "Viber",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "send_viber",
+   "label": "Notify by Viber",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "viber_user",
+   "label": "Viber subscriber ID",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.send_viber",
+   "mandatory_depends_on": "eval:doc.send_viber",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "viber_token",
+   "label": "Viber bot token",
+   "fieldtype": "Password",
+   "depends_on": "eval:doc.send_viber",
+   "mandatory_depends_on": "eval:doc.send_viber",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "label": "WhatsApp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "send_whatsapp",
+   "label": "Notify by WhatsApp",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "whatsapp_number",
+   "label": "WhatsApp number with country code (digits only)",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.send_whatsapp",
+   "mandatory_depends_on": "eval:doc.send_whatsapp",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_phone_id",
+   "label": "WhatsApp sender phone number ID",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.send_whatsapp",
+   "mandatory_depends_on": "eval:doc.send_whatsapp",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_template",
+   "label": "Approved WhatsApp template name",
+   "fieldtype": "Data",
+   "depends_on": "eval:doc.send_whatsapp",
+   "mandatory_depends_on": "eval:doc.send_whatsapp",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "whatsapp_token",
+   "label": "WhatsApp access token",
+   "fieldtype": "Password",
+   "depends_on": "eval:doc.send_whatsapp",
+   "mandatory_depends_on": "eval:doc.send_whatsapp",
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "title_field": "company",
+ "show_title_field_in_link": 1
+}

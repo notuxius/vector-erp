@@ -6,7 +6,7 @@ import time
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from erp import ERP_SEND, ERP_ROUTE, ERP_OPTIONS, ERP_COMBINED, ERP_USAGE, HELP, knowledge_text, render, render_auto
+from erp import ERP_SEND, ERP_ROUTE, ERP_OPTIONS, ERP_COMBINED, ERP_USAGE, HELP, knowledge_section, knowledge_text, render, render_auto
 
 WORKER = 'https://mtech-telegram-bot.notuxius.workers.dev/ai-bridge'
 GATEWAY = 'http://ai-gateway:8091'
@@ -115,11 +115,10 @@ class Bridge:
             return render_auto(*answer['results'])
         question, = requests
         result = self.transport(ERP_SEND, question, self.erp_token)['message']
-        results = {question['mode']: result}
-        if 'knowledge' in results:
-            return '📚 База знань\n' + knowledge_text(results['knowledge'], 3300)
-        if 'draft' in results:
-            return 'Чернетка відповіді клієнту\n' + knowledge_text(results['draft'], 3300)
+        if question['mode'] == 'knowledge':
+            return knowledge_section(result, 3300)
+        if question['mode'] == 'draft':
+            return 'Чернетка відповіді клієнту\n' + knowledge_text(result, 3300)
         return render(result, conversational=needs_ai)
 
     def tick(self):

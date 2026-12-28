@@ -22,10 +22,10 @@ Scroll left,Прокрутити ліворуч
 Scroll right,Прокрутити праворуч
 Showing 1–{0} of {1},Показано 1–{0} із {1}
 TRAIN-CNC-1325,TRAIN-CNC-1325
-Telegram,Телеграма
+Telegram,Telegram
 Total records: {0},Усього записів: {0}
 Vector CSV,Вектор CSV
-Viber,Вібер
+Viber,Viber
 {0} ({1} КБ),{0} ({1} КБ)
 {0} · {1} · Редакція {2} · {3},{0} · {1} · Редакція {2} · {3}
 {0} · редакція {1},{0} · редакція {1}
@@ -777,6 +777,7 @@ Reserved,У резерві,Warehouse
 Collapsed sidebar,Згорнута бічна панель
 Icons only,Лише значки
 Hide completely,Сховати повністю
+Collapse after selection,Згортати після вибору
 Stock availability,Наявність товарів
 All stock,Усі залишки
 With free stock,Є вільний залишок
@@ -807,6 +808,8 @@ Could not load orders. Refresh to try again.,Не вдалося заванта�
 Pin {0} to toolbar,Закріпити «{0}» на панелі інструментів
 Unpin {0} from toolbar,Відкріпити «{0}» від панелі інструментів
 Pin {0} in the sidebar,Закріпити «{0}» на бічній панелі
+Pin {0} to Overview,Закріпити «{0}» в огляді
+Unpin {0} from Overview,Відкріпити «{0}» з огляду
 Unpin {0} and move it to More,Відкріпити «{0}» і перемістити в «Ще»
 Could not save toolbar buttons in this browser.,Не вдалося зберегти кнопки панелі інструментів у цьому браузері.
 Set a warehouse for each outstanding item before estimating completion.,"Перш ніж оцінити строк виконання, укажіть склад для кожної позиції, яку ще потрібно виконати."
@@ -922,6 +925,10 @@ Below minimum,Нижче мінімуму
 Below minimum: {0} · To purchase: {1},Нижче мінімуму: {0} · До закупівлі: {1}
 Check settlement,Перевірити розрахунки
 Check your purchasing filters.,Перевірте фільтри закупівель.
+Committed quantity,Зобов’язання
+Negative availability,Від’ємна доступність
+Zero availability,Нульова доступність
+Physical stock cannot be negative. Check shortages in Buying.,Фізичний залишок не може бути від’ємним. Перевірте дефіцит у розділі «Закупівлі».
 Choose an active receiving warehouse.,Виберіть активний склад для приймання.
 Choose an active stock item available for purchase.,"Виберіть активний складський товар, доступний для закупівлі."
 Choose an active supplier and a delivery date from today onwards.,Виберіть активного постачальника та дату поставки не раніше ніж сьогодні.
@@ -930,7 +937,7 @@ Deferred payment,Відтерміновано
 Discrepancy reported,Є розбіжності
 Discrepancy resolved,Розбіжність усунено
 Enter a description of up to 500 characters.,Введіть опис до 500 символів.
-Enter a minimum quantity greater than zero.,"Укажіть мінімальну кількість, більшу за нуль."
+Enter zero or a positive minimum quantity.,Укажіть нуль або додатну мінімальну кількість.
 Expected delivery date,Очікувана дата поставки
 Expected receipts,Очікувані надходження
 In progress,В роботі
@@ -987,3 +994,107 @@ Freeze column,Закріпити колонку
 Unfreeze column,Відкріпити колонку
 Filter by {0},Фільтр за полем «{0}»
 Save Sorting,Зберегти сортування
+major,мажорні
+minor,мінорні
+patch,коригувальні
+Light,Світла,Login theme
+Dark,Темна,Login theme
+System,Системна,Login theme
+Connect the outgoing email account in Buying Settings before sending requests.,"Щоб надсилати запити, підключіть вихідну пошту в налаштуваннях закупівель."
+Connect the incoming email account in Buying Settings to receive invoices.,"Щоб отримувати рахунки, підключіть вхідну пошту в налаштуваннях закупівель."
+Add an email address to the supplier contact first.,Спочатку вкажіть електронну адресу контактної особи постачальника.
+No PDF or image attachments from this supplier in the last 50 emails with attachments.,В останніх 50 листах із вкладеннями від цього постачальника немає доступних PDF-файлів або зображень.
+The order changed. Refresh it and select the invoice again.,Замовлення змінилося. Оновіть його й повторно виберіть рахунок.
+Select an available attachment from this supplier.,Виберіть доступне вкладення від цього постачальника.
+Select items from one company.,Виберіть товари однієї компанії.
+Invoice from email,Рахунок із пошти
+"Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.","Перевірте відправника, замовлення й суму. Файл зможуть відкрити всі, хто має доступ до замовлення."
+Selecting a file will replace the current invoice.,Вибраний файл замінить поточний рахунок.
+Attach invoice,Прикріпити рахунок
+"Please reply with your prices, delivery dates and payment terms for the attached items.","Просимо у відповідь на цей лист вказати ціни, строки постачання й умови оплати для товарів у вкладенні."
+Send Document Print,Додати друковану форму у форматі PDF
+Send Emails to Suppliers,Надіслати листи постачальникам
+Request for Quotation,Запит пропозицій
+Submitting queues a separate email for each supplier marked for email. Suppliers can reply by email without a portal account.,Після проведення кожен постачальник із позначкою «Надсилати лист» отримає окремий лист. Відповісти можна електронною поштою без реєстрації на порталі.
+Enter one email address per supplier.,Укажіть одну електронну адресу для кожного постачальника.
+Ask an administrator for access to the purchasing inbox.,"Зверніться до адміністратора, щоб отримати доступ до пошти відділу закупівель."
+Invoice Alert Rule,Правило сповіщень про рахунки
+Invoice Alert,Сповіщення про рахунок
+Invoice alerts,Сповіщення про рахунки
+Alert log,Журнал сповіщень
+Choose a user who can read purchase orders and payment entries. Only the order link is shared.,Виберіть користувача з доступом до замовлень постачальникам і платіжних документів. У повідомленні буде лише посилання на замовлення.
+ERP web address,Вебадреса ERP
+"Enter the address your accountant uses to sign in, including https://.","Введіть адресу для входу бухгалтера, починаючи з https://."
+Notify by email,Сповіщати електронною поштою
+Uses the purchasing mailbox and the email address in the accountant’s profile.,Листи надходять зі скриньки закупівель на адресу з профілю бухгалтера.
+Notify by Telegram,Сповіщати в Telegram
+Private Telegram chat ID,Ідентифікатор приватного чату Telegram
+Telegram bot token,Токен бота Telegram
+Notify by Viber,Сповіщати у Viber
+Viber subscriber ID,Ідентифікатор підписника Viber
+Viber bot token,Токен бота Viber
+Notify by WhatsApp,Сповіщати у WhatsApp
+WhatsApp number with country code (digits only),Номер WhatsApp із кодом країни (лише цифри)
+WhatsApp sender phone number ID,Ідентифікатор номера відправника WhatsApp
+Approved WhatsApp template name,Назва схваленого шаблону WhatsApp
+WhatsApp access token,Токен доступу WhatsApp
+Enter the HTTPS address of your ERP site without a path.,Введіть HTTPS-адресу сайту ERP без шляху до сторінки.
+Select at least one invoice alert channel.,Виберіть хоча б один канал сповіщень про рахунки.
+Choose an active user with access to purchase orders and payment entries.,Виберіть активного користувача з доступом до замовлень постачальникам і платіжних документів.
+Connect the outgoing email account in Buying Settings to enable invoice alerts by email.,"Щоб сповіщати про рахунки поштою, підключіть вихідну пошту в налаштуваннях закупівель."
+Enter a private Telegram chat ID and a valid bot token.,Введіть ідентифікатор приватного чату Telegram і дійсний токен бота.
+Enter the Viber subscriber ID and bot token.,Введіть ідентифікатор підписника Viber і токен бота.
+"Check the WhatsApp number, sender ID, template name and access token.","Перевірте номер WhatsApp, ідентифікатор відправника, назву шаблону й токен доступу."
+Email queued,Лист у черзі
+Accepted by provider,Сервіс прийняв повідомлення
+Access denied,Немає доступу
+Rule changed,Правило змінено
+No longer pending,Рахунок уже не в черзі
+Last Modified,Остання зміна
+A supplier invoice is ready for review in the payment queue.,У черзі на оплату є новий рахунок постачальника. Перевірте його.
+Open purchase order,Відкрити замовлення постачальнику
+Payment confirmation queued,Підтвердження оплати в черзі на надсилання
+Incoming Nova Poshta waybill,Вхідна ТТН Нової пошти
+Carrier status,Статус перевізника
+Last tracking check,Остання перевірка відправлення
+Last tracking attempt,Остання спроба відстеження
+Enter a valid 14-digit Nova Poshta waybill number.,Введіть коректний 14-значний номер ТТН Нової пошти.
+New purchase request {0} is ready for review.,Нова заявка на закупівлю {0} чекає на розгляд.
+Payment overdue for purchase order {0}.,Прострочено оплату замовлення постачальнику {0}.
+Payment due today for purchase order {0}.,Сьогодні строк оплати замовлення постачальнику {0}.
+Save a waybill on an order awaiting delivery.,"Збережіть ТТН у замовленні, за яким очікується поставка."
+Nova Poshta returned no status for this waybill.,Нова пошта не повернула статус цієї ТТН.
+Refresh the order and check the current waybill.,Оновіть замовлення та перевірте поточну ТТН.
+Select a submitted supplier payment.,Виберіть проведений платіж постачальнику.
+Payment confirmation has already been queued.,Підтвердження оплати вже додано в чергу на надсилання.
+Connect the outgoing email account in Buying Settings before sending confirmations.,Перед надсиланням підтверджень підключіть вихідну пошту в налаштуваннях закупівель.
+Set one primary email address for this supplier.,Укажіть одну основну електронну адресу постачальника.
+"Attach a private PDF, PNG or JPEG bank confirmation to this payment.","Додайте до платежу банківське підтвердження як приватний файл PDF, PNG або JPEG."
+Payment confirmation for {0},Підтвердження оплати за документом {0}
+Please find the bank confirmation for payment {0} attached.,У вкладенні надсилаємо банківське підтвердження платежу {0}.
+Check the supplier address and attachment again.,Ще раз перевірте адресу постачальника й вкладення.
+Could not queue a private email to this supplier. Check the outgoing mailbox.,Не вдалося додати приватний лист постачальнику в чергу. Перевірте вихідну пошту.
+Payment confirmation queued for {0} with attachment {1}.,Підтвердження оплати для {0} з вкладенням {1} додано до черги.
+Send payment confirmation,Надіслати підтвердження оплати
+Queue email to supplier,Додати лист постачальнику в чергу
+Bank confirmation,Банківське підтвердження
+I checked the recipient and the selected bank confirmation.,Я перевірив отримувача та вибране банківське підтвердження.
+Awaiting tracking check,Очікується перевірка ТТН
+Last tracking check failed,Остання перевірка ТТН не вдалася
+No invoice handoff,Рахунок ще не передано
+Track incoming shipment,Відстежити поставку
+Incoming Waybill,Вхідна ТТН
+Incoming Nova Poshta waybills,Вхідні ТТН Нової пошти
+More goods expected under this waybill,За цією ТТН очікується ще товар
+Enter each waybill only once per purchase order.,Укажіть кожну ТТН у замовленні лише один раз.
+A waybill linked to a draft or submitted receipt cannot be removed or changed.,"Не можна видалити чи змінити ТТН, пов’язану з чернеткою або проведеним надходженням."
+Choose a waybill on the purchase order awaiting delivery.,"Виберіть ТТН із замовлення, за яким очікується поставка."
+This waybill has already been fully received.,Товар за цією ТТН уже прийнято повністю.
+All items in a waybill receipt must belong to the same purchase order.,Усі позиції надходження за ТТН мають належати одному замовленню постачальнику.
+Enter the quantities received in this parcel.,"Укажіть кількість товарів, отриманих у цій посилці."
+Refresh the order and check the remaining quantities.,"Оновіть замовлення та перевірте, скільки товару залишилося прийняти."
+Receive parcel {0},Прийняти посилку {0}
+Prepare receipt,Підготувати надходження
+Remaining on order: {0} {1},Залишилося прийняти за замовленням {0} {1}
+Enter only the quantities in this parcel. Leave other items blank.,Укажіть лише кількості з цієї посилки. Інші позиції залиште порожніми.
+Workspace guide (PDF),Посібник користувача (PDF)

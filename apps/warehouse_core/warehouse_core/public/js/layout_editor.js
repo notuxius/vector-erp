@@ -231,7 +231,7 @@
         let index = main.findIndex(isMore);
         if (index < 0) {
             index = main.length;
-            if (more.length) main.push({ type: "Section Break", label: moreLabel(), icon: "ellipsis",
+            if (more.length) main.push({ type: "Section Break", key: "layout:more", label: moreLabel(), icon: "ellipsis",
                 collapsible: 1, keep_closed: 1, indent: 1 });
         }
         main.splice(index + 1, 0, ...more);
@@ -258,20 +258,27 @@
         if (!focusKey) return;
         const button = [...owner.$items_container[0].querySelectorAll(".vector-sidebar-pin")]
             .find(node => node.dataset.layoutLink === focusKey);
-        const group = button?.closest(".section-item");
+        const group = button?.closest(".nested-container")?.closest(".section-item");
         if (group) owner.get_item(group.dataset.id)?.open();
         button?.focus();
     }
     const makeSidebar = sidebar.make_sidebar;
     sidebar.make_sidebar = function (...args) {
         const result = makeSidebar.apply(this, args);
-        const prefs = draft?.[sidebarKey(this)];
-        if (!prefs) return result;
-        for (const { item, wrapper } of this.items.flatMap(row => row.items || row)) {
+        const editing = draft?.[sidebarKey(this)];
+        const prefs = editing || preferences(sidebarKey(this));
+        if (!editing && !prefs.hidden.size) return result;
+        for (const { item, wrapper } of this.items.flatMap(row => [row, ...(row.items || [])])) {
             const key = linkKey(item);
-            if (item.type !== "Link" || !wrapper || !key) continue;
-            const pinned = !isMore(item.parent);
-            const label = pinned ? __("Unpin {0} and move it to More", [item.label]) : __("Pin {0} in the sidebar", [item.label]);
+            const group = item.type === "Section Break" && (item.collapsible || item.show_arrow);
+            if (!wrapper || !key || (!group && item.type !== "Link")) continue;
+            // Keep the dropdown intact, including More itself. The editor always shows it for restoration.
+            const pinned = group ? !prefs.hidden.has(key) : !isMore(item.parent);
+            if (group && !pinned) wrapper.addClass(editing ? "vector-layout-muted" : "hidden");
+            if (!editing) continue;
+            const label = group
+                ? (pinned ? __("Unpin and hide {0}", [item.label]) : __("Pin and show {0}", [item.label]))
+                : (pinned ? __("Unpin {0} and move it to More", [item.label]) : __("Pin {0} in the sidebar", [item.label]));
             const row = wrapper.find(".standard-sidebar-item").first().addClass("vector-pinnable-row");
             const button = $("<button>", { type: "button", class: "btn-reset vector-sidebar-pin",
                 "data-layout-link": key, "aria-pressed": String(pinned), "aria-label": label })
@@ -384,6 +391,30 @@
             if (visible.length > 1) arrange(list, prefs, "section");
         }
     }
+
+    $(document).on("form-refresh.vectorActivity", (_, frm) => {
+        const heading = frm.timeline?.wrapper.find(".activity-title h4")[0];
+        if (!heading) return;
+        let button = heading.querySelector(".vector-activity-toggle");
+        if (!button) {
+            button = document.createElement("button");
+            button.type = "button";
+            button.className = "vector-activity-toggle";
+            button.innerHTML = frappe.utils.icon("chevron-right", "sm");
+            button.append(heading.firstChild);
+            heading.prepend(button);
+            button.addEventListener("click", () => expand(button.getAttribute("aria-expanded") !== "true"));
+        }
+        function expand(open) {
+            button.setAttribute("aria-expanded", String(open));
+            button.querySelector("use").setAttribute("href", open ? "#icon-chevron-down" : "#icon-chevron-right");
+        }
+        // Desk reuses the same form when switching records.
+        if (button.dataset.docname !== frm.docname) {
+            button.dataset.docname = frm.docname;
+            expand(false);
+        }
+    });
 
     function formLayout(frm, prefs) {
         const required = new Set();
@@ -920,6 +951,9 @@
     }
     frappe.vector_layout = {
         addColumnMenus,
+        sidebarRows(module, rows) {
+            return sidebarRows(rows, preferences("sidebar:" + module));
+        },
         available() {
             const owner = dock();
             const current = frappe.container?.page;

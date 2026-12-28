@@ -137,6 +137,15 @@
         }};
     }
 
+    // The first column stays fixed when users rearrange the other columns.
+    document.addEventListener("click", event => {
+        const row = event.target.closest('.vs-results tbody tr, [data-layout-table="assemblies"] tbody tr');
+        if (!row || event.defaultPrevented || event.button !== 0 || !window.getSelection().isCollapsed ||
+            event.target.closest("a, button, input, label, select, textarea, [contenteditable], [role=button]")) return;
+        const link = row.cells[0]?.querySelector("a[href]");
+        link?.dispatchEvent(new MouseEvent("click", event));
+    });
+
     // Desk otherwise keeps the current query when both links share a pathname.
     document.addEventListener("click", event => {
         const page = pages.get(frappe.get_route()?.[1]);

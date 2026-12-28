@@ -15,11 +15,13 @@ export class Store {
       method, json(payload), payload.chat_id ?? payload.scope?.chat_id ?? null, requestId, now);
   }
   commands(chatId, hasDraft, subscribed = false) {
+    const languages = chatId === this.aiOwner || (this.aiPaused && chatId === this.staff) ? ['', 'uk', 'en', 'ru'] : ['', 'uk'];
     return [this.sql("DELETE FROM outbox WHERE chat_id=? AND method IN ('setMyCommands','deleteMyCommands') AND status IN ('pending','failed')", chatId),
-      ...['', 'uk'].map(language => {
+      ...languages.map(language => {
         const commands = menuCommands(hasDraft, subscribed);
         if (chatId === this.aiOwner) commands.splice(1, 0,
           { command: 'ai', description: 'ШІ-помічниця' },
+          { command: 'kb', description: this.c.kb_search[language || 'uk'].description },
           { command: 'usage', description: 'Використання та ліміти' });
         return this.enqueue('setMyCommands', { scope: { type: 'chat', chat_id: chatId }, language_code: language, commands });
       })];
@@ -119,7 +121,7 @@ export class Store {
         const engine = new Engine(this.c, state, chat.id, submit, customer, subscribe, saveProfile);
         for (const [method, payload] of engine.handle(message, callback)) statements.push(this.enqueue(method, payload));
       }
-      const menuVersion = chat.id === this.aiOwner ? '18-ai' : 7;
+      const menuVersion = chat.id === this.aiOwner ? '19-ai' : 7;
       if (wasSubscribed !== subscribed || hadDraft !== !!state.draft || state.command_menu_version !== menuVersion) {
         statements.push(...this.commands(chat.id, !!state.draft, subscribed)); state.command_menu_version = menuVersion;
       }

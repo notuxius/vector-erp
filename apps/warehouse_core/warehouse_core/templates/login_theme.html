@@ -1,0 +1,119 @@
+{% extends "www/login.html" %}
+
+{% block head %}
+<script>
+    // Apply the guest preference before loading the page styles.
+    (() => {
+        const key = "vector_login_theme";
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const root = document.documentElement;
+        let mode = "system";
+        try {
+            const saved = localStorage.getItem(key);
+            if (saved === "light" || saved === "dark") mode = saved;
+        } catch { /* Storage may be disabled. */ }
+
+        function apply() {
+            const theme = mode === "system" ? (system.matches ? "dark" : "light") : mode;
+            root.dataset.theme = theme;
+            root.style.colorScheme = theme;
+        }
+
+        apply();
+        system.addEventListener("change", apply);
+        document.addEventListener("DOMContentLoaded", () => {
+            const picker = document.getElementById("login-theme");
+            picker.querySelector(`input[value="${mode}"]`).checked = true;
+            picker.addEventListener("change", event => {
+                mode = event.target.value;
+                apply();
+                try {
+                    localStorage.setItem(key, mode);
+                } catch { /* Keep the choice for this page. */ }
+            });
+        });
+    })();
+</script>
+{{ super() }}
+{% endblock %}
+
+{% block style %}
+{{ super() }}
+<style>
+    body { color: var(--text-color); }
+    .login-content .text-ink-gray-5,
+    .login-content .page-card-body input::placeholder { color: var(--ink-gray-6); }
+
+    #login-theme {
+        display: flex;
+        width: fit-content;
+        margin: 20px 20px 0 auto;
+        padding: 3px;
+        background: var(--surface-gray-2);
+        border-radius: var(--radius-lg);
+    }
+
+    #login-theme label {
+        position: relative;
+        margin: 0;
+        color: var(--ink-gray-6);
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    #login-theme input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    #login-theme span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 10px;
+        min-height: 32px;
+        border-radius: var(--radius);
+    }
+
+    #login-theme .icon { stroke: currentColor; }
+    #login-theme label:hover { color: var(--ink-gray-9); }
+    #login-theme input:checked + span {
+        color: var(--ink-gray-9);
+        background: var(--surface-base);
+        box-shadow: var(--shadow-sm);
+    }
+    #login-theme input:checked + span .icon { stroke: var(--ink-blue-8); }
+    #login-theme input:focus-visible + span { outline: 2px solid var(--ink-gray-9); }
+
+    @media (max-width: 575.98px) {
+        body .page-content-wrapper,
+        .page-content-wrapper .login-content.page-card { min-height: auto; }
+        .page-content-wrapper .login-content.page-card { padding: 32px 8px; }
+        #login-theme { margin: 16px auto 0; }
+        #login-theme span { padding: 0 7px; min-height: 38px; }
+    }
+</style>
+{% endblock %}
+
+{% block navbar %}
+{{ super() }}
+<div id="login-theme" role="radiogroup" aria-label="{{ _('Theme') | e }}">
+    {% for mode, icon, label in [
+        ("light", "sun", _("Light", context="Login theme")),
+        ("dark", "moon", _("Dark", context="Login theme")),
+        ("system", "monitor", _("System", context="Login theme"))
+    ] %}
+    <label>
+        <input type="radio" name="login-theme" value="{{ mode }}">
+        <span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-{{ icon }}"></use></svg>
+            {{ label | e }}
+        </span>
+    </label>
+    {% endfor %}
+</div>
+{% endblock %}

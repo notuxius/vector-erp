@@ -5,12 +5,18 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate, nowdate, now_datetime
 
-from warehouse_core import availability
+from warehouse_core import availability, incoming
 from warehouse_core.automation import lock_document
 
 ORDER = "Purchase Order"
 MINIMUM = "Stock Minimum"
 PAGE_SIZE = 40
+ORDER_FIELDS = ["name", "supplier", "supplier_name", "docstatus", "status", "per_received", "per_billed",
+                "schedule_date", "custom_deferred", "custom_payment_due", "custom_sent_to_accounts",
+                "custom_receipt_issue", "currency", "party_account_currency", "rounded_total", "grand_total",
+                "base_rounded_total", "base_grand_total"]
+DEMAND_FIELDS = ("reserved_qty", "reserved_qty_for_production", "reserved_qty_for_production_plan",
+                 "reserved_qty_for_sub_contract")
 
 
 def install():
@@ -26,12 +32,26 @@ def install():
         dict(fieldname="custom_deferred", label="Deferred payment", fieldtype="Check", allow_on_submit=1),
         dict(fieldname="custom_sent_to_accounts", label="Sent to accounting", fieldtype="Datetime", read_only=1, allow_on_submit=1),
         dict(fieldname="custom_receipt_issue", label="Receiving discrepancy", fieldtype="Small Text", read_only=1, hidden=1),
+        dict(fieldname="custom_inbound_waybills", label="Incoming Nova Poshta waybills", fieldtype="Table",
+             options="Incoming Waybill", allow_on_submit=1),
     ]
     previous = "supplier_warehouse"
     for field in fields:
         field.update(insert_after=previous, no_copy=1, print_hide=1)
         previous = field["fieldname"]
-    create_custom_fields({ORDER: fields})
+    create_custom_fields({ORDER: fields, "Purchase Receipt": [
+        dict(fieldname="custom_inbound_waybill", label="Incoming Nova Poshta waybill", fieldtype="Data",
+             insert_after="supplier_delivery_note", depends_on="eval:!doc.is_return", no_copy=1),
+        dict(fieldname="custom_inbound_partial", label="More goods expected under this waybill", fieldtype="Check",
+             insert_after="custom_inbound_waybill", depends_on="eval:!doc.is_return && doc.custom_inbound_waybill",
+             no_copy=1, print_hide=1),
+        dict(fieldname="custom_inbound_order", label="Purchase Order", fieldtype="Data", hidden=1,
+             read_only=1, no_copy=1, print_hide=1, search_index=1, insert_after="custom_inbound_partial"),
+    ], "Payment Entry": [
+        dict(fieldname="custom_supplier_proof_queued", fieldtype="Datetime", label="Payment confirmation queued",
+             insert_after="reference_date", read_only=1, no_copy=1, print_hide=1,
+             depends_on="eval:doc.custom_supplier_proof_queued")
+    ]})
 
 
 def accounting_access():
@@ -57,6 +77,7 @@ def check_upload(doc, method=None):
 
 def validate_order(doc, method=None):
     previous = doc.get_doc_before_save()
+    incoming.validate_waybills(doc, previous)
     for field in ("custom_sent_to_accounts", "custom_receipt_issue"):
         if str(doc.get(field) or "") != str((previous and previous.get(field)) or ""):
             frappe.throw(_("Use the purchasing actions to update this order."))
@@ -90,6 +111,8 @@ def send_to_accounts(order):
     if not doc.custom_sent_to_accounts:
         doc.db_set("custom_sent_to_accounts", now_datetime())
         doc.add_comment("Comment", _("Supplier invoice sent to accounting."))
+        from warehouse_core.invoice_alerts import queue_alerts
+        queue_alerts(doc)
 
 
 @frappe.whitelist(methods=["POST"])
@@ -125,6 +148,63 @@ def _list(doctype, fields, filters=None, **kwargs):
     return frappe.get_list(doctype, fields=fields, filters=filters or {}, limit_page_length=0, **kwargs)
 
 
+def _commitments(stock):
+    # The ERP's open demand already includes the quantities physically reserved
+    # for those orders. Never deduct the same reservation twice.
+    demand = sum(max(0, availability.qty(stock.get(field))) for field in DEMAND_FIELDS)
+    return max(demand, availability.qty(stock.reserved_stock))
+
+
+def _targets(scope, selected):
+    """A shortage without a configured minimum uses zero, without creating a record."""
+    limits = {"warehouse": ["in", scope]}
+    if selected:
+        limits["name"] = ["in", selected]
+    minima = _list(MINIMUM, ["name", "item_code", "warehouse", "minimum_qty"], limits,
+                   order_by="item_code asc, warehouse asc")
+    pairs = {(m.item_code, m.warehouse) for m in minima}
+    codes = list({m.item_code for m in minima})
+    conditions = [["item_code", "in", codes]] if codes else []
+    if selected:
+        names = [key[4:] for key in selected if key.startswith("bin:")]
+        if names:
+            conditions.append(["name", "in", names])
+    else:
+        conditions.extend([[field, ">", 0] for field in (*DEMAND_FIELDS, "reserved_stock")])
+        conditions.append(["actual_qty", "<", 0])
+    if not conditions:
+        return [], {}
+    bins = {}
+    deficits = []
+    check_permission = frappe.get_hooks("has_permission", {}).get("Bin")
+    for b in _list("Bin", availability.BIN_FIELDS, {"warehouse": ["in", scope]},
+                   or_filters=conditions, order_by="item_code asc, warehouse asc"):
+        pair = b.item_code, b.warehouse
+        if check_permission and not availability.readable("Bin", b):
+            continue
+        bins[pair] = b
+        if pair not in pairs and (not selected or "bin:" + b.name in selected):
+            if availability.qty(b.actual_qty) < _commitments(b):
+                deficits.append(b)
+
+    # A hidden balance is not zero. A hidden (or newly added) minimum must
+    # never turn into an implicit zero when a buyer refreshes a selection.
+    if pairs - bins.keys():
+        existing = {(b.item_code, b.warehouse) for b in frappe.get_all("Bin",
+            filters={"warehouse": ["in", scope], "item_code": ["in", codes]}, fields=["item_code", "warehouse"])}
+        hidden = existing - bins.keys()
+        minima = [m for m in minima if (m.item_code, m.warehouse) not in hidden]
+    if deficits:
+        configured = {(m.item_code, m.warehouse) for m in frappe.get_all(MINIMUM,
+            filters={"warehouse": ["in", scope], "item_code": ["in", list({b.item_code for b in deficits})]},
+            fields=["item_code", "warehouse"])}
+        for b in deficits:
+            if (b.item_code, b.warehouse) not in configured:
+                minima.append(frappe._dict(name="bin:" + b.name, item_code=b.item_code, warehouse=b.warehouse,
+                                           minimum_qty=0, implicit=True))
+    return minima, bins
+
+
 def _stock(filters, selected=None):
     frappe.has_permission(MINIMUM, "read", throw=True)
     frappe.has_permission("Supplier", "read", throw=True)
@@ -140,11 +220,7 @@ def _stock(filters, selected=None):
             frappe.throw(_("Check your purchasing filters."))
 
     scope = [filters.warehouse] if filters.warehouse else list(warehouses)
-    limits = {"warehouse": ["in", scope]}
-    if selected:
-        limits["name"] = ["in", selected]
-    minima = _list(MINIMUM, ["name", "item_code", "warehouse", "minimum_qty"], limits,
-                   order_by="item_code asc, warehouse asc") if scope else []
+    minima, bins = _targets(scope, selected) if scope else ([], {})
     if not minima:
         return [], options
     criteria = {"name": ["in", list({m.item_code for m in minima})], "is_purchase_item": 1,
@@ -173,11 +249,6 @@ def _stock(filters, selected=None):
                 "items.item_code": ["in", list(items)], "items.warehouse": ["in", scope],
                 "items.delivered_by_supplier": 0}):
         incoming_qty[line.item, line.warehouse] += max(0, flt(line.qty) - flt(line.received)) * flt(line.factor)
-    criteria = {"item_code": ["in", list(items)], "warehouse": ["in", scope]}
-    bins = {(b.item_code, b.warehouse): b for b in _list("Bin", availability.BIN_FIELDS, criteria)}
-    # A never-stocked pair is zero. A row excluded by access rules is unknown.
-    existing = {(b.item_code, b.warehouse) for b in frappe.get_all("Bin", filters=criteria,
-                fields=["item_code", "warehouse"])}
     rows = []
     for minimum in minima:
         code, place = minimum.item_code, minimum.warehouse
@@ -189,30 +260,28 @@ def _stock(filters, selected=None):
                          and (not filters.country or filters.country == suppliers[s].country))
         if not vendors and (filters.supplier or filters.country):
             continue
-        stock = bins.get((code, place))
-        if stock and frappe.get_hooks("has_permission", {}).get("Bin") and not availability.readable("Bin", stock):
-            continue
-        if not stock and (code, place) in existing:
-            continue
-        row = availability.stock_row(stock or frappe._dict(), items[code], warehouses[place])
-        actual, free = row["actual_qty"], row["free_qty"]
+        stock = bins.get((code, place), frappe._dict())
+        actual = availability.qty(stock.actual_qty)
+        committed = _commitments(stock)
+        free = flt(actual - committed, 9)
         if ((filters.stock == "zero" and actual != 0) or (filters.stock == "positive" and actual <= 0)
                 or (filters.available == "zero" and free != 0)
+                or (filters.available == "negative" and free >= 0)
                 or (filters.available == "below" and free >= minimum.minimum_qty)):
             continue
         incoming = flt(incoming_qty[code, place], 9)
         need = max(0, flt(minimum.minimum_qty - free - incoming, 9))
         rows.append(dict(name=minimum.name, item_code=code, item_name=items[code].item_name,
                          company=company, warehouse=place, uom=items[code].stock_uom, suppliers=vendors,
-                         actual=actual, reserved=row["reserved_stock"], free=free, incoming=incoming,
-                         minimum=minimum.minimum_qty, need=need))
+                         actual=float(actual), reserved=float(committed), free=free, incoming=incoming,
+                         minimum=minimum.minimum_qty, implicit=bool(minimum.get("implicit")), need=need))
     return rows, options
 
 
 @frappe.whitelist(methods=["GET"])
 def replenishment(filters=None, start=0):
     filters = _filters(filters, ("warehouse", "supplier", "country", "item_group", "query", "stock", "available"))
-    if filters.stock not in ("", "zero", "positive") or filters.available not in ("", "below", "zero"):
+    if filters.stock not in ("", "zero", "positive") or filters.available not in ("", "below", "zero", "negative"):
         frappe.throw(_("Check your purchasing filters."))
     rows, options = _stock(filters)
     start = max(0, cint(start))
@@ -233,7 +302,7 @@ def prepare_order(supplier, selections, delivery):
         frappe.throw(_("Choose an active supplier and a delivery date from today onwards."))
     rows, _options = _stock(frappe._dict(), list(selections))
     if (len(rows) != len(selections) or len({r["company"] for r in rows}) != 1
-            or any(r["need"] <= 0 or r["need"] != selections[r["name"]] for r in rows)):
+            or any(r["need"] <= 0 or r["need"] != selections.get(r["name"]) for r in rows)):
         frappe.throw(_("Needs changed or span multiple companies. Refresh and select the items again."))
     order = frappe.new_doc(ORDER)
     order.update(dict(company=rows[0]["company"], supplier=vendor.name, transaction_date=nowdate(),
@@ -258,6 +327,7 @@ def _payments(names):
     unpaid = defaultdict(list)
     invoiced = set()
     outstanding = defaultdict(float)
+    invoice_due = {}
     references = {(ORDER, name): name for name in names}
     invoices = frappe.get_all("Purchase Invoice Item", filters={"docstatus": 1, "purchase_order": ["in", names]},
                               pluck="parent", distinct=True)
@@ -278,6 +348,8 @@ def _payments(names):
             references["Purchase Invoice", inv.name] = order
             if inv.outstanding_amount > 0:
                 unpaid[order].append(inv.name)
+                if inv.due_date:
+                    invoice_due.setdefault(order, inv.due_date)
                 outstanding[order] += flt(inv.outstanding_amount)
             if inv.is_paid:
                 currency = frappe.get_cached_value("Account", inv.credit_to, "account_currency")
@@ -297,23 +369,24 @@ def _payments(names):
             entry = payments.get(ref.parent)
             if order and entry and entry.party_type == "Supplier":
                 paid[order] += flt(ref.allocated_amount) * (1 if entry.payment_type == "Pay" else -1)
-    return paid, review, unpaid, invoiced, outstanding
+    return paid, review, unpaid, invoiced, outstanding, invoice_due
 
 
 def _progress(orders):
     if not orders:
         return []
     names = [doc.name for doc in orders]
-    paid, review, unpaid, invoiced, outstanding = _payments(names)
+    paid, review, unpaid, invoiced, outstanding, invoice_due = _payments(names)
+    parcels = incoming.shipments(names)
     pending = defaultdict(list)
     for line in frappe.get_all("Purchase Order Item", filters={"parent": ["in", names]},
-            fields=["parent", "item_code", "qty", "received_qty", "uom", "warehouse", "schedule_date", "returned_qty", "delivered_by_supplier"],
+            fields=["name", "parent", "item_code", "qty", "received_qty", "uom", "warehouse", "schedule_date", "returned_qty", "delivered_by_supplier"],
             order_by="schedule_date asc, idx asc"):
         if line.returned_qty:
             review.add(line.parent)
         remaining = flt(line.qty - line.received_qty, 9)
         if remaining > 0 and not line.delivered_by_supplier:
-            pending[line.parent].append(dict(item=line.item_code, qty=remaining, uom=line.uom,
+            pending[line.parent].append(dict(line=line.name, item=line.item_code, qty=remaining, uom=line.uom,
                                               warehouse=line.warehouse, due=line.schedule_date))
     today = getdate()
     result = []
@@ -340,15 +413,23 @@ def _progress(orders):
                  "done" if done else "open")
         delivery = pending_lines[0]["due"] if pending_lines else doc.schedule_date
         receiving = state == "open" and bool(pending_lines or doc.custom_receipt_issue)
+        due = doc.custom_payment_due or invoice_due.get(name)
         result.append(dict(name=name, supplier=doc.supplier_name or doc.supplier, state=state,
-            payment=payment, receipt=receipt, due=doc.custom_payment_due, delivery=delivery,
+            payment=payment, receipt=receipt, due=due, delivery=delivery,
+            shipments=parcels[name],
             late=bool(receiving and pending_lines and delivery and getdate(delivery) < today),
-            overdue=bool(payment != "paid" and doc.custom_payment_due and getdate(doc.custom_payment_due) < today),
+            overdue=bool(payment != "paid" and due and getdate(due) < today),
             pending=pending_lines, sent=bool(doc.custom_sent_to_accounts),
             receiving=receiving, can_receive=bool(receiving and pending_lines
                 and frappe.has_permission("Purchase Receipt", "create")),
             _invoiced=name in invoiced, _unpaid=unpaid[name]))
     return result
+
+
+def needs_accounting(doc):
+    # The file handoff is optional for a submitted liability. Keep unsent drafts out.
+    return bool(doc.custom_sent_to_accounts or (doc.docstatus == 1 and (
+        doc.custom_deferred or doc.per_received or doc.per_billed)))
 
 
 def _public(row):
@@ -377,17 +458,15 @@ def orders(view="orders", query="", status="", start=0):
         frappe.throw(_("Check your purchasing filters."))
     if view == "payments":
         frappe.has_permission("Payment Entry", "read", throw=True)
-    fields = ["name", "supplier", "supplier_name", "docstatus", "status", "per_received", "per_billed",
-              "schedule_date", "custom_deferred", "custom_payment_due", "custom_sent_to_accounts",
-              "custom_receipt_issue", "currency", "party_account_currency", "rounded_total", "grand_total",
-              "base_rounded_total", "base_grand_total"]
     criteria = {}
     if view == "receipts":
         criteria = {"docstatus": 1, "status": ["not in", ["Closed", "On Hold"]]}
     if view == "payments":
-        criteria = {"docstatus": ["<", 2], "custom_sent_to_accounts": ["is", "set"]}
-    docs = _list(ORDER, fields, criteria, or_filters=_search(query.strip(), ("name", "supplier", "supplier_name")),
+        criteria = {"docstatus": ["<", 2], "status": ["!=", "Closed"]}
+    docs = _list(ORDER, ORDER_FIELDS, criteria, or_filters=_search(query.strip(), ("name", "supplier", "supplier_name")),
                  order_by="modified desc, name asc")
+    if view == "payments":
+        docs = [doc for doc in docs if needs_accounting(doc)]
     rows = []
     for offset in range(0, len(docs), 200):
         batch = docs[offset:offset + 200]

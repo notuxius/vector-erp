@@ -15,7 +15,101 @@
         method: "erpnext.buying.doctype.purchase_order.purchase_order.make_purchase_receipt",
         source_name: name,
     });
-    frappe.vector_purchase = {progress, receive};
+    function receiveParcel(row, waybill) {
+        const title = __("Receive parcel {0}", [waybill]);
+        const label = __("Prepare receipt");
+        const fields = row.pending.map((part, index) => ({
+            fieldname: "quantity_" + index, fieldtype: "Float", non_negative: 1,
+            label: frappe.utils.escape_html([part.item, __(part.warehouse || "", null, "Warehouse")].join(" · ")),
+            description: frappe.utils.escape_html(__("Remaining on order: {0} {1}", [number.format(part.qty), __(part.uom)])),
+        }));
+        const dialog = new frappe.ui.Dialog({
+            title, fields: [{fieldname: "instructions", fieldtype: "HTML"}, ...fields, {
+                fieldname: "partial", fieldtype: "Check", label: __("More goods expected under this waybill"),
+            }],
+            primary_action_label: label,
+            async primary_action(values) {
+                const quantities = {};
+                for (const [index, part] of row.pending.entries()) {
+                    const qty = values["quantity_" + index] || 0;
+                    if (qty < 0 || qty > part.qty) return frappe.msgprint(__("Refresh the order and check the remaining quantities."));
+                    if (qty) quantities[part.line] = qty;
+                }
+                if (!Object.keys(quantities).length) return frappe.msgprint(__("Enter the quantities received in this parcel."));
+                dialog.disable_primary_action();
+                try {
+                    await frappe.model.open_mapped_doc({
+                        method: "warehouse_core.incoming.make_receipt", source_name: row.name,
+                        args: {waybill, quantities, partial: !!values.partial},
+                    });
+                    dialog.hide();
+                } finally {
+                    dialog.enable_primary_action();
+                }
+            },
+        });
+        dialog.fields_dict.instructions.$wrapper.text(__("Enter only the quantities in this parcel. Leave other items blank."));
+        frappe.ui.button.dress(dialog.get_primary_btn(), {label, icon: "package-plus"});
+        dialog.show();
+    }
+
+    function shipment(row, container, frm) {
+        for (const parcel of row.shipments || []) {
+            const {waybill, state, carrier, checked, attempted, receipts} = parcel;
+            const block = $('<div class="vb-parcel">').appendTo(container);
+            const heading = $("<div>").appendTo(block);
+            $("<strong>").text(waybill).appendTo(heading);
+            $("<span>").attr("data-state", state).text(" · " + progress.receipt[state]).appendTo(heading);
+            const details = [];
+            if (carrier) details.push(carrier, frappe.datetime.str_to_user(checked));
+            if (state !== "received" && row.receiving && row.pending.length) {
+                if (!attempted) details.push(__("Awaiting tracking check"));
+                else if (attempted !== checked) details.push(__("Last tracking check failed"));
+            }
+            if (details.length) $("<small>").text(details.join(" · ")).appendTo(block);
+            for (const receipt of receipts) {
+                $("<a>").attr("href", frappe.utils.get_form_link("Purchase Receipt", receipt))
+                    .text(receipt).appendTo(block);
+            }
+            if (state === "received" || !row.receiving || !row.pending.length) continue;
+            const actions = $('<div class="vb-actions">').appendTo(block);
+            const button = (label, icon, action) => frappe.ui.button({
+                label, icon, variant: "subtle", onclick() {
+                    if (frm?.is_dirty()) return frappe.msgprint(__("Save the document."));
+                    return action();
+                },
+            }).attr("aria-label", label + " " + waybill).appendTo(actions);
+            if (row.can_receive) button(__("Receive goods"), "package-plus", () => receiveParcel(row, waybill));
+            if (frm && (row.can_receive || frm.has_perm("write"))) {
+                button(__("Track incoming shipment"), "truck", async () => {
+                    await frappe.call({method: "warehouse_core.incoming.track",
+                        args: {order: row.name, waybill}, freeze: true});
+                    await frm.reload_doc();
+                });
+            }
+        }
+    }
+    const canReceiveDirectly = row => row.can_receive && !(row.shipments || []).some(p => p.state !== "received");
+    frappe.vector_purchase = {progress, receive, shipment, canReceiveDirectly};
+
+    function requestQuotes(selected) {
+        const rows = Array.from(selected.values());
+        if (new Set(rows.map(row => row.company)).size > 1) {
+            frappe.msgprint(__("Select items from one company."));
+            return;
+        }
+        frappe.new_doc("Request for Quotation", {}, doc => {
+            if (!rows.length) return;
+            doc.company = rows[0].company;
+            doc.items = [];
+            for (const row of rows) {
+                Object.assign(frappe.model.add_child(doc, "items"), {
+                    item_code: row.item_code, item_name: row.item_name, qty: row.need,
+                    uom: row.uom, stock_uom: row.uom, warehouse: row.warehouse, conversion_factor: 1,
+                });
+            }
+        });
+    }
 
     function createOrder(selected, supplier) {
         if (!selected.size) return;
@@ -73,14 +167,15 @@
                 '<div class="vs-status" role="status"></div></div>').appendTo(panel);
             const status = results.find(".vs-status");
             const summary = heading.find(".vb-summary");
+            const summaries = {};
             const tbody = results.find("tbody");
             const selected = new Map();
-            let view, timer, request = 0, fields, next, create, makeCells;
+            let view, timer, request = 0, fields, openingFilters, next, create, makeCells;
             const more = frappe.ui.button({label: __("Load More"), icon: "chevron-down", variant: "subtle",
                 onclick: () => load(next)}).appendTo($('<div class="vs-footer">').appendTo(panel)).hide();
             for (const [key, tab] of Object.entries(tabs)) {
                 if (tab) frappe.ui.button({label: tab[0], icon: tab[1], attrs: {"data-view": key},
-                    variant: "ghost", onclick: () => open(key)}).appendTo(nav);
+                    variant: "ghost", onclick: () => { if (view !== key) open(key); }}).appendTo(nav);
             }
             const action = (label, icon, onclick, primary = false) => frappe.ui.button({
                 label, icon, onclick, variant: primary ? "solid" : "subtle",
@@ -123,10 +218,21 @@
                 panel.attr({"data-view": key, "data-print-doctype": needs ? "Stock Minimum" : orderType});
                 nav.find("button").each((_, btn) => btn.setAttribute("aria-pressed", String(btn.dataset.view === key)));
                 heading.find("h2").text(tabs[key][0]);
+                summary.text(summaries[key] ?? summaryText());
                 actions.empty();
                 filters.empty();
                 if (needs) {
                     action(__("Stock minimums"), "sliders-horizontal", () => frappe.set_route("List", "Stock Minimum"));
+                    if (frappe.model.can_create("Supplier")) {
+                        action(__("Add Supplier"), "user-plus", () => frappe.new_doc("Supplier", {}, form => {
+                            if (form.get_primary_btn) {
+                                frappe.ui.button.dress(form.get_primary_btn(), {label: __("Save"), icon: "save"});
+                            }
+                        }));
+                    }
+                    if (frappe.model.can_create("Request for Quotation")) {
+                        action(__("Request for Quotation"), "mail-plus", () => requestQuotes(selected));
+                    }
                     if (frappe.model.can_create(orderType)) {
                         create = action(__("Create Purchase Order"), "shopping-cart",
                             () => createOrder(selected, fields.supplier.val()), true);
@@ -139,10 +245,15 @@
                     ]) field(id, title, icon, [["", title]]);
                     field("stock", __("On Hand"), "package", [["", __("Any stock")], ["positive", __("In stock")],
                         ["zero", __("Zero stock")]]);
-                    field("available", __("Free stock"), "list-filter", [["below", __("Below minimum")],
-                        ["zero", __("No free stock")], ["", __("Any availability")]]);
+                    field("available", __("Available"), "list-filter", [["below", __("Below minimum")],
+                        ["negative", __("Negative availability")], ["zero", __("Zero availability")],
+                        ["", __("Any availability")]]);
                 } else {
                     if (fullList) action(__("Full list"), "list", () => frappe.set_route(path(fullList)));
+                    if (key === "payments" && frappe.model.can_read("Invoice Alert Rule")) {
+                        action(__("Invoice alerts"), "bell", () => frappe.set_route("List", "Invoice Alert Rule"));
+                        action(__("Alert log"), "history", () => frappe.set_route("List", "Invoice Alert"));
+                    }
                     if (key === "orders" && frappe.model.can_create(orderType)) {
                         action(__("New order"), "plus", () => frappe.new_doc(orderType), true);
                     }
@@ -164,8 +275,8 @@
                 iconButton("refresh-cw", __("Refresh"), () => load());
                 iconButton("chart-no-axes-column", __("Reports and charts"), () => location.assign("/desk/buying?reports=1"));
                 const columns = needs ? [
-                    [null, __("Item")], ["actual", __("On Hand")], ["reserved", __("Reserved", null, "Warehouse")],
-                    ["free", __("Free stock")], ["minimum", __("Minimum")], ["incoming", __("Incoming quantity")],
+                    [null, __("Item")], ["actual", __("On Hand")], ["reserved", __("Committed quantity")],
+                    ["free", __("Available")], ["minimum", __("Minimum")], ["incoming", __("Incoming quantity")],
                     ["need", __("To purchase")],
                 ] : [
                     [null, __("Order No")], key === "payments" ? ["due", __("Payment due date")] :
@@ -195,14 +306,19 @@
                     $("<small>").text([row.item_code, warehouseLabel, ...row.suppliers].join(" · ")).appendTo(first);
                     ["actual", "reserved", "free", "minimum", "incoming", "need"].forEach((key, i) =>
                         cells[i].text(number.format(row[key])));
-                    cells[3].empty().append($("<a>").attr("href", frappe.utils.get_form_link("Stock Minimum", row.name))
-                        .text(number.format(row.minimum)));
+                    cells[2].toggleClass("vb-deficit", row.free < 0);
+                    if (!row.implicit) {
+                        cells[3].empty().append($("<a>").attr("href", frappe.utils.get_form_link("Stock Minimum", row.name))
+                            .text(number.format(row.minimum)));
+                    }
                     cells[5].toggleClass("vb-need", row.need > 0).append($("<small>").text(__(row.uom)));
                 } else {
                     link(orderType, row.name, row.name);
                     $("<small>").text(row.supplier).appendTo(first);
                     if (row.sent && view !== "payments") $("<small>").text(__("Sent to accounting")).appendTo(first);
                     const paying = view === "payments";
+                    if (paying && !row.sent) $("<small>").text(__("No invoice handoff")).appendTo(first);
+                    if (view === "receipts") shipment(row, first);
                     cells[0].text(date(paying ? row.due : row.delivery)).toggleClass("vb-late", paying ? row.overdue : row.late);
                     for (const [i, group] of ["payment", "receipt", "state"].entries()) {
                         const value = row[group];
@@ -211,16 +327,24 @@
                     if (view === "receipts") {
                         for (const part of row.pending) $("<small>").text(part.item + " · " + number.format(part.qty) +
                             " " + __(part.uom) + " · " + __(part.warehouse || "", null, "Warehouse") + " · " + date(part.due)).appendTo(cells[4]);
-                        if (row.can_receive) frappe.ui.button({label: __("Receive goods"), icon: "package-plus",
+                        if (canReceiveDirectly(row)) frappe.ui.button({label: __("Receive goods"), icon: "package-plus",
                             variant: "subtle", onclick: () => receive(row.name)}).appendTo(cells[4]);
                     }
                 }
+            }
+            function summaryText({below, needed, counts = {}} = {}) {
+                const pair = (a, b) => [a ?? "—", b ?? "—"];
+                return view === "needs" ? __("Below minimum: {0} · To purchase: {1}", pair(below, needed)) :
+                    view === "payments" ? __("Overdue: {0} · Partially paid: {1}", pair(counts.overdue, counts.partial)) :
+                    view === "receipts" ? __("Late: {0} · Discrepancies: {1}", pair(counts.late, counts.issue)) :
+                    __("In progress: {0} · Late deliveries: {1}", pair(counts.open, counts.late));
             }
             async function load(start = 0, presetKey) {
                 clearTimeout(timer);
                 const id = ++request;
                 const needs = view === "needs";
                 const values = read();
+                if (presetKey) openingFilters = values;
                 results.attr("aria-busy", "true");
                 more.hide();
                 status.text(__("Loading…"));
@@ -228,7 +352,6 @@
                     selected.clear();
                     create?.prop("disabled", true);
                     tbody.empty();
-                    summary.empty();
                 }
                 try {
                     const [{message: data}, preset] = await Promise.all([frappe.call({
@@ -243,13 +366,15 @@
                             : ["country", "item_group"].includes(key) ? __(value) : value, value));
                         el.val(values[key]);
                     }
-                    if (preset && apply(preset)) return;
+                    if (preset && apply(preset)) {
+                        openingFilters = read();
+                        return;
+                    }
                     if (preset) frappe.ui.toast({message: __("These filters are no longer available on this page."), type: "error"});
-                    const c = data.counts;
-                    summary.text(needs ? __("Below minimum: {0} · To purchase: {1}", [data.below, data.needed]) :
-                        view === "payments" ? __("Overdue: {0} · Partially paid: {1}", [c.overdue, c.partial]) :
-                        view === "receipts" ? __("Late: {0} · Discrepancies: {1}", [c.late, c.issue]) :
-                        __("In progress: {0} · Late deliveries: {1}", [c.open, c.late]));
+                    const text = summaryText(data);
+                    // Reopening a tab resets its filters, so only reuse its opening totals.
+                    if (Object.keys(values).every(key => values[key] === openingFilters[key])) summaries[view] = text;
+                    summary.text(text);
                     for (const row of data.rows) render(row);
                     status.empty();
                     if (!data.total) status.text(needs ? __("No matching items. Check the filters or set stock minimums.") :
@@ -257,7 +382,9 @@
                     next = start + data.rows.length;
                     more.toggle(next < data.total);
                 } catch {
-                    if (id === request) status.text(__("Could not load purchasing data. Check the filters and refresh."));
+                    if (id !== request) return;
+                    if (!start) summary.text(summaryText());
+                    status.text(__("Could not load purchasing data. Check the filters and refresh."));
                 } finally {
                     if (id === request) results.attr("aria-busy", "false");
                 }

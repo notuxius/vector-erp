@@ -61,6 +61,20 @@ def check_realtime(opener, base):
             request(session_url, b"1")
 
 
+def check_report_language(opener, base):
+    """Language overrides must not reach the report database query as keywords."""
+    name = "Daily Dispatch List"
+    for method, expected in (("get_list", [{"name": name}]), ("get_count", 1), ("get", [[name]])):
+        for lang in ("uk", "en", "ru"):
+            params = urllib.parse.urlencode({"doctype": "Report", "fields": '["name"]',
+                                             "filters": json.dumps({"name": name}), "_lang": lang})
+            url = f"{base}/api/method/frappe.desk.reportview.{method}?{params}"
+            with opener.open(url, timeout=30) as response:
+                result = json.load(response)["message"]
+            assert (result["values"] if method == "get" else result) == expected, (method, lang)
+    print("PASS: report list, count and grid with UK/EN/RU language overrides.")
+
+
 def check_banking(opener, base):
     for route in ("/banking", "/banking/statement-importer"):
         with opener.open(base + route, timeout=30) as response:
@@ -159,6 +173,7 @@ def main():
         with opener.open(base + "/api/method/frappe.auth.get_logged_user", timeout=30) as response:
             assert json.load(response)["message"] == "Administrator", "Session verification failed"
         check_realtime(opener, base)
+        check_report_language(opener, base)
         check_banking(opener, base)
         with opener.open(base + "/desk", timeout=30) as response:
             html = response.read().decode()

@@ -1309,6 +1309,7 @@ A standard workspace stays in the module that ships it.,"Стандартний 
 "A step in your sales process, like qualification or negotiation.","Етап продажу, наприклад кваліфікація або переговори."
 A sub-agent's thread opens here.,Тут відкривається гілка підагенту.
 A sub-assembly BOM is made for one unit.,Підроздільна об'єкт складається з однієї об'єкти.
+A supplier invoice is ready for review in the payment queue.,У черзі на оплату є новий рахунок постачальника. Перевірте його.
 A symbol for this currency. For e.g. $,"Символ цієї валюти. Наприклад, ₴"
 A task becomes Overdue on its own once its Expected End Date passes,Завдання автоматично стає простроченим після очікуваної дати завершення
 "A task shared by several people counts for each of them. Group tasks are left out, as their subtasks carry the work.","Задача, поділена кількома людьми, розраховується на кожного з них. Групові завдання залишаються, оскільки їхні підзадачі несуть роботу."
@@ -1332,6 +1333,7 @@ The value of the should change on any update of the client software with the sam
 A view of your workstations and what each is doing.,Огляд робочих центрів і їхніх поточних операцій.
 A visit to service or repair what a customer bought.,Візит для обслуговування або ремонту придбаного клієнтом товару.
 "A way you pay or get paid, like cash, bank transfer or card.","Спосіб оплати, наприклад готівка, банківський переказ або картка."
+A waybill linked to a draft or submitted receipt cannot be removed or changed.,"Не можна видалити чи змінити ТТН, пов’язану з чернеткою або проведеним надходженням."
 A word by itself is easy to guess.,Слово саме по собі легко вгадати.
 A {0} cannot be made from a {1} Blanket Order,А {0} не може бути зроблено з {1} Бланк ордену
 A+,A+
@@ -1420,6 +1422,7 @@ Accepted Qty in Stock UOM,Прийнята кількість у складсь�
 Accepted Quantity,Прийнята кількість
 Accepted Stock Value Difference,Прийнята різниця вартості запасів
 Accepted Warehouse,Склад прийнятих товарів
+Accepted by provider,Сервіс прийняв повідомлення
 Accepting the suggestion will reconcile both transactions.,Прийняття пропозиції призведе до звірки обох транзакцій.
 Access,Доступ
 Access Control,Контроль доступу
@@ -1429,6 +1432,7 @@ Access Log,Журнал доступу
 Access Token,Токен доступу
 Access Token URL,URL-адреса токена доступу
 Access added.,Доступ додано.
+Access denied,Немає доступу
 Access not allowed from this IP Address,Доступ заборонено з цієї IP-адреси
 According to CEFACT/ICG/2010/IC013 or CEFACT/ICG/2010/IC010,Відповідно до CEFACT/ICG/2010/IC013 або CEFACT/ICG/2010/IC010
 "According to the BOM {0}, the Item '{1}' is missing in the stock entry.","У складській операції бракує товару «{1}», передбаченого специфікацією {0}."
@@ -1823,6 +1827,7 @@ Add a supplier,Додайте постачальника
 Add a {0} Chart,Додати діаграму для {0}
 Add all accounts that you want to split the transaction into.,"Додайте всі рахунки, між якими треба розподілити операцію."
 Add an asset item,Додайте товар для обліку активів
+Add an email address to the supplier contact first.,Спочатку вкажіть електронну адресу контактної особи постачальника.
 "Add an item and a customer, bill them and collect the payment.","Додайте товар і клієнта, виставте рахунок та отримайте оплату."
 Add an item you buy,Додайте товар для закупівлі
 Add an item you sell,Додайте товар для продажу
@@ -2098,6 +2103,7 @@ Aggregate a group of Items into another Item. This is useful if you are maintain
 Agriculture,Сільське господарство
 Airline,Авіакомпанія
 Alert dismissed,Повідомлення відкинуто
+Alert log,Журнал сповіщень
 Algorithm,Алгоритм
 Alias,Псевдонім
 Alias must be a string,Псевдонім має бути рядком
@@ -2161,6 +2167,7 @@ All items have already been Invoiced/Returned,На всі позиції вже 
 All items have already been delivered,Всі товари вже доставлені
 All items have already been received,Усі позиції вже отримано
 All items have already been transferred for this Work Order.,Усю номенклатуру для цього замовлення на виробництво вже передано.
+All items in a waybill receipt must belong to the same purchase order.,Усі позиції надходження за ТТН мають належати одному замовленню постачальнику.
 All items in this document already have a linked Quality Inspection.,Усі номенклатури цього документа вже мають пов’язаний контроль якості.
 All items must be linked to a Sales Order or Subcontracting Inward Order for this Sales Invoice.,Усі позиції цього рахунку-фактури (продаж) мають бути пов’язані із замовленням на продаж або вхідним замовленням на субпідряд.
 All knowledge bases,Усі бази знань
@@ -2672,6 +2679,7 @@ Approval mode,Режим підтвердження
 Approval mode: {0},Режим підтвердження: {0}
 Approve,Підтвердити
 Approve {0}?,Підтвердити {0}?
+Approved WhatsApp template name,Назва схваленого шаблону WhatsApp
 Approving Role (above authorized value),Роль погоджувача (понад дозволене значення)
 Approving Role cannot be same as role the rule is Applicable To,"Роль, що погоджує, не може збігатися з роллю, до якої застосовується правило"
 Approving User  (above authorized value),Користувач-погоджувач (понад дозволене значення)
@@ -2754,6 +2762,7 @@ Ascending,За зростанням
 Ask,Запитувати
 Ask a Stock Manager to repost from this entry.,Попросіть керівника складу повторно провести операції з цього запису.
 "Ask a customer to pay, by email with a payment link.",Запит оплати клієнту електронною поштою з платіжним посиланням.
+Ask an administrator for access to the purchasing inbox.,"Зверніться до адміністратора, щоб отримати доступ до пошти відділу закупівель."
 Ask an administrator to enable an agent.,Попросіть адміністратора увімкнути агента.
 Ask flow…,Запитайте Потік…
 Ask for approval,Запитати підтвердження
@@ -2969,6 +2978,7 @@ Attach Print,Вкласти друковану форму
 Attach a PDF or an image. Other file types cannot be previewed.,Додайте PDF або зображення. Інші типи файлів не можуть бути переглянуті.
 Attach a STEP file (.step or .stp) or a CSV file.,Додайте файл STEP (.step або .stp) або файл CSV.
 "Attach a comma separated .csv file with two columns, one for the old name and one for the new name.","Прикріпіть файл .csv із двома колонками, розділеними комою: стара назва і нова назва."
+"Attach a private PDF, PNG or JPEG bank confirmation to this payment.","Додайте до платежу банківське підтвердження як приватний файл PDF, PNG або JPEG."
 Attach a private supplier invoice to this order.,Прикріпіть до замовлення рахунок постачальника як приватний файл.
 Attach a web link,Прикріпити веб-посилання
 Attach an import file to validate rows and mappings.,Додайте файл імпорту для перевірки рядків і зіставлень.
@@ -2978,6 +2988,7 @@ Attach document print,Додати друковану форму докумен�
 Attach files,Додати файли
 Attach files / urls and add in table.,Прикріпіть файли / URL-адреси та додайте до таблиці.
 Attach images,Додати зображення
+Attach invoice,Прикріпити рахунок
 Attached File,Вкладений файл
 Attached To DocType,Прикріплено до типу документа
 Attached To Field,Прикріплено до поля
@@ -3220,6 +3231,7 @@ Awaiting Return,Очікується повернення
 Awaiting delivery,Очікується
 Awaiting password,Очікується пароль
 Awaiting payment,Чекає на оплату
+Awaiting tracking check,Очікується перевірка ТТН
 Awesome Work,Чудова робота
 "Awesome, now try making an entry yourself","Чудово, тепер спробуйте створити запис самі"
 B+,B+
@@ -3446,6 +3458,7 @@ Bank account {0} already exists and could not be created again,Банківсь�
 Bank accounts added,Банківські рахунки додано
 Bank and Cash,Банк і каса
 Bank and Cash Payment Voucher,Документ банківської або готівкової оплати
+Bank confirmation,Банківське підтвердження
 "Bank entries posted after the report date but given a clearance date on or before it, which distort the bank reconciliation.","Банківські операції, проведені після дати звіту із датою підтвердження до неї включно, які спотворюють звірку."
 Bank statement imported.,Банківську виписку імпортовано.
 Bank transaction creation error,Помилка створення банківської операції
@@ -4283,6 +4296,7 @@ Carriage Paid To,Перевезення оплачено до (CPT)
 Carriage and Insurance Paid to,Перевезення і страхування оплачено до (CIP)
 Carrier,Перевізник
 Carrier Service,Послуга перевізника
+Carrier status,Статус перевізника
 Carry Forward Communication and Comments,Переносити комунікації та коментарі
 Cash,Готівка
 Cash Entry,Касовий запис
@@ -4431,8 +4445,11 @@ Check row {0} for account {1}: Party is only allowed if Party Type is set,"Пе�
 Check settlement,Перевірити розрахунки
 Check the Error Log for details.,Подробиці наведено в журналі помилок.
 Check the Error Log for more information: {0},Перегляньте журнал помилок для отримання додаткової інформації: {0}
+"Check the WhatsApp number, sender ID, template name and access token.","Перевірте номер WhatsApp, ідентифікатор відправника, назву шаблону й токен доступу."
 "Check the hours. The estimate exceeds 10,000 working days.",Перевірте кількість годин. Оцінка перевищує 10 000 робочих днів.
 "Check the link, or open one from the dashboard list.","Перевірте посилання, або відкрийте один з списку панелей."
+"Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.","Перевірте відправника, замовлення й суму. Файл зможуть відкрити всі, хто має доступ до замовлення."
+Check the supplier address and attachment again.,Ще раз перевірте адресу постачальника й вкладення.
 Check this if the Update Value is a formula or expression (e.g. doc.amount * 2). Leave unchecked for plain text values.,"Позначте, якщо значення — формула або вираз (напр. doc.amount * 2). Для звичайного тексту залиште знятим."
 Check this if you don't want users to sign up for an account on your site. Users won't get desk access unless you explicitly provide it.,"Поставте цей прапорець, якщо ви не хочете, щоб користувачі реєстрували обліковий запис на вашому сайті. Користувачі не отримають доступ до робочого місця, якщо ви прямо не надасте його."
 Check this if you want to force the user to select a series before saving. There will be no default if you check this.,"Позначте, щоб користувач обов’язково вибирав серію перед збереженням. Значення за замовчуванням не буде."
@@ -4516,11 +4533,14 @@ Choose a submitted Sales Order for this direct cost.,Виберіть прове
 Choose a submitted UAH sales invoice for payment verification.,Виберіть проведений рахунок продажу в гривні для перевірки оплати.
 Choose a submitted delivery with a valid Nova Poshta waybill and its linked UAH sales invoice.,Виберіть проведену видаткову накладну з дійсною ТТН Нової пошти та пов’язаний з нею проведений рахунок у гривнях.
 Choose a submitted delivery without a waybill.,Виберіть проведене відвантаження без ТТН.
+Choose a user who can read purchase orders and payment entries. Only the order link is shared.,Виберіть користувача з доступом до замовлень постачальникам і платіжних документів. У повідомленні буде лише посилання на замовлення.
+Choose a waybill on the purchase order awaiting delivery.,"Виберіть ТТН із замовлення, за яким очікується поставка."
 Choose a work order or sales order.,Виберіть виробниче замовлення або замовлення клієнта.
 Choose an active receiving warehouse.,Виберіть активний склад для приймання.
 Choose an active selling price list.,Виберіть активний прайс-лист продажу.
 Choose an active stock item available for purchase.,"Виберіть активний складський товар, доступний для закупівлі."
 Choose an active supplier and a delivery date from today onwards.,Виберіть активного постачальника та дату поставки не раніше ніж сьогодні.
+Choose an active user with access to purchase orders and payment entries.,Виберіть активного користувача з доступом до замовлень постачальникам і платіжних документів.
 Choose an active warehouse for this company.,Виберіть активний склад цієї компанії.
 Choose an agent,Виберіть агента
 Choose an enabled System Manager for scheduled imports.,Виберіть активного системного адміністратора для планового імпорту.
@@ -4746,6 +4766,7 @@ Code must not call <code>main()</code> directly (line {0}).,Код не пови
 Cold Calling,Холодні дзвінки
 Collapse,Згорнути
 Collapse All,Згорнути все
+Collapse after selection,Згортати після вибору
 Collapse all,Згорнути все
 Collapse sidebar,Згорнути бічну панель
 Collapse {0},Згорнути {0}
@@ -4829,6 +4850,7 @@ Commit Every,Фіксувати після кожних
 Commit or roll back the open transaction before starting a read-only one.,"Замовити або повернути відкриту транзакцію, перш ніж почати читати тільки одну."
 Commitment Version,Версія зобов’язання
 Committed,Зафіксовано
+Committed quantity,Зобов’язання
 Common Code,Загальний код
 Common names and surnames are easy to guess.,Поширені імена і прізвища легко вгадати.
 Common words are easy to guess.,Поширені слова легко вгадати.
@@ -5087,6 +5109,10 @@ Connect mailbox,Підключення Mailbox
 Connect mailboxes to send and receive email.,"Підключіть поштові скриньки, щоб надсилати й отримувати листи."
 Connect model providers,Підключити постачальників моделей
 Connect provider,Підключити постачальника
+Connect the incoming email account in Buying Settings to receive invoices.,"Щоб отримувати рахунки, підключіть вхідну пошту в налаштуваннях закупівель."
+Connect the outgoing email account in Buying Settings before sending confirmations.,Перед надсиланням підтверджень підключіть вихідну пошту в налаштуваннях закупівель.
+Connect the outgoing email account in Buying Settings before sending requests.,"Щоб надсилати запити, підключіть вихідну пошту в налаштуваннях закупівель."
+Connect the outgoing email account in Buying Settings to enable invoice alerts by email.,"Щоб сповіщати про рахунки поштою, підключіть вихідну пошту в налаштуваннях закупівель."
 Connect to flow,Підключити до потоку
 Connect to {},Підключитися до {}
 Connect {0},Підключити {0}
@@ -5428,6 +5454,7 @@ Could not open the sidebar editor. Please refresh the page.,Не вдалося 
 Could not parse field: {0},Не вдалося розібрати поле: {0}
 Could not prepare the PDF for printing. Try Download PDF.,Ви не можете підготувати PDF для друку. спробуйте завантажити PDF.
 Could not prepare {0}: {1},Не вдалося підготувати {0}: {1}
+Could not queue a private email to this supplier. Check the outgoing mailbox.,Не вдалося додати приватний лист постачальнику в чергу. Перевірте вихідну пошту.
 Could not re-extract the table.,Не вдалося повторно розпізнати таблицю.
 Could not reach Frappe Cloud. Please try again in a few minutes.,Не вдалося підключитися до Frappe Cloud. Повторіть спробу за кілька хвилин.
 Could not reach the daemon.,Не вдалося підключитися до фонової служби.
@@ -6065,6 +6092,7 @@ Danger,Небезпека
 Dark,Темна
 Dark Color,Темний колір
 Dark Theme,Темна тема
+Dark,Темна,Login theme
 Dashboard,Огляд
 Dashboard Chart,Діаграма інформаційної панелі
 Dashboard Chart Field,Поле діаграми інформаційної панелі
@@ -7253,6 +7281,7 @@ EAN-8,EAN-8
 EMU Of Charge,Абкулон (EMU заряду)
 EMU of current,Одиниця струму СГСМ
 ERP Modules,Модулі ERP
+ERP web address,Вебадреса ERP
 ERP відхилила звернення.,ERP відхилила звернення.
 ERPNext,Вектор ERP
 ERPNext Integrations,Інтеграції Вектор ERP
@@ -7467,6 +7496,7 @@ Email not sent to {0} (unsubscribed / disabled),Лист не надіслано
 Email not verified with {0},Адресу електронної пошти не підтверджено в {0}
 Email or Phone/Mobile of the Contact are mandatory to continue.,"Щоб продовжити, у контакту мають бути пошта або телефон."
 Email queue is currently suspended. Resume to automatically send other emails.,"Чергу листів призупинено. Відновіть її, щоб інші листи надсилалися автоматично."
+Email queued,Лист у черзі
 Email sending undone,Надсилання листа скасовано
 Email sent successfully.,Електронний лист успішно надіслано.
 Email sent to,Електронний лист надіслано на адресу
@@ -7736,7 +7766,6 @@ Enter a description of up to 500 characters.,Введіть опис до 500 с
 Enter a direct cost greater than zero.,Уведіть суму прямої витрати більшу за нуль.
 Enter a filter name.,Введіть назву фільтра.
 Enter a loyalty earning rate greater than 0 and up to 100 percent.,Вкажіть відсоток нарахування бонусів понад 0 і до 100 включно.
-Enter a minimum quantity greater than zero.,"Укажіть мінімальну кількість, більшу за нуль."
 Enter a name for Routing.,Введіть назву маршруту.
 "Enter a name for the Operation, for example, Cutting.","Введіть назву операції, напр. «Різання»."
 Enter a name for this Holiday List.,Введіть назву цього календаря святкових днів.
@@ -7745,7 +7774,9 @@ Enter a packing quantity within the outstanding quantity.,Укажіть кіл�
 Enter a password.,Введіть пароль.
 Enter a positive exchange rate to UAH.,"Укажіть курс до гривні, більший за нуль."
 Enter a positive quantity or remove the part from this shipment.,"Укажіть кількість, більшу за нуль, або вилучіть деталь із поставки."
+Enter a private Telegram chat ID and a valid bot token.,Введіть ідентифікатор приватного чату Telegram і дійсний токен бота.
 Enter a supplier's bill,Уведіть рахунок постачальника
+Enter a valid 14-digit Nova Poshta waybill number.,Введіть коректний 14-значний номер ТТН Нової пошти.
 Enter a valid email address,Введіть коректну адресу електронної пошти
 Enter a valid http or https URL,Введіть коректну адресу з http або https
 Enter a valid monobank invoice ID.,Уведіть дійсний ідентифікатор рахунка monobank.
@@ -7766,13 +7797,17 @@ Enter date to scrap asset,Вкажіть дату списання активу
 Enter depreciation details,Введіть дані про амортизацію
 Enter discount percentage.,Введіть відсоток знижки.
 Enter each serial no in a new line,Кожен серійний номер — з нового рядка
+Enter each waybill only once per purchase order.,Укажіть кожну ТТН у замовленні лише один раз.
 Enter expressions that will be evaluated when the card is displayed. For example:,"Уведіть вирази, що обчислюватимуться під час показу картки. Наприклад:"
 Enter folder name,Введіть назву папки
 "Enter it here, not in the chat",Введіть тут
 "Enter list of Options, each on a new line.","Введіть перелік варіантів, кожен з нового рядка."
 Enter non-negative quantities and costs.,Кількість і витрати не можуть бути від’ємними.
+Enter one email address per supplier.,Укажіть одну електронну адресу для кожного постачальника.
+Enter only the quantities in this parcel. Leave other items blank.,Укажіть лише кількості з цієї посилки. Інші позиції залиште порожніми.
 "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)","Введіть тут статичні параметри URL-адреси (наприклад, sender=ERPNext, username=ERPNext, password=1234 тощо)"
 Enter the Bank Guarantee Number before submitting.,Вкажіть номер банківської гарантії перед проведенням.
+Enter the HTTPS address of your ERP site without a path.,Введіть HTTPS-адресу сайту ERP без шляху до сторінки.
 Enter the Incoming Rate (Costing) in the {0} Item table.,Введіть наступну ставку (костинг) в {0} Стаття таблиці.
 Enter the Item Code that this customer uses at their end. This will be shown in Sales Orders for the customer's reference.,"Введіть код товару, який використовує цей клієнт у своїй системі. Він відображатиметься в замовленнях клієнта як довідкова інформація."
 "Enter the Operation, the table will fetch the Operation details like Hourly Rate, Workstation automatically.
@@ -7780,6 +7815,8 @@ Enter the Item Code that this customer uses at their end. This will be shown in 
  After that, set the Operation Time in minutes and the table will calculate the Operation Costs based on the Hourly Rate and Operation Time.","Введіть операцію — таблиця сама підтягне її дані: погодинну ставку, робочий центр.
 
  Далі задайте час операції у хвилинах, і таблиця розрахує вартість операції за погодинною ставкою і часом."
+Enter the Viber subscriber ID and bot token.,Введіть ідентифікатор підписника Viber і токен бота.
+"Enter the address your accountant uses to sign in, including https://.","Введіть адресу для входу бухгалтера, починаючи з https://."
 Enter the bank statement reference used to verify the payout.,"Вкажіть номер операції з банківської виписки, за якою звірили виплату."
 Enter the closing balance you see in your bank statement for {0} as of the {1},"Введіть кінцеве сальдо, яке бачите у виписці для {0} станом на {1}",Do MMM YYYY
 Enter the declaration number and customs release date.,Укажіть номер митної декларації та дату випуску товарів митницею.
@@ -7789,6 +7826,7 @@ Enter the monobank merchant token.,Уведіть токен продавця mo
 Enter the name of the Beneficiary before submitting.,Вкажіть найменування бенефіціара перед проведенням.
 Enter the name of the bank or lending institution before submitting.,Вкажіть назву банку або кредитної установи перед проведенням.
 Enter the opening stock units.,Вкажіть початковий залишок.
+Enter the quantities received in this parcel.,"Укажіть кількість товарів, отриманих у цій посилці."
 Enter the quantity of the Item that will be manufactured from this Bill of Materials.,"Введіть кількість номенклатури, яку буде виготовлено за цією специфікацією."
 Enter the quantity to manufacture. Raw material Items will be fetched only when this is set.,Вкажіть кількість до виготовлення. Сировинна номенклатура підтягнеться лише після цього.
 Enter the remaining labor in person-hours.,"Укажіть, скільки людино-годин роботи залишилося."
@@ -7799,6 +7837,7 @@ Enter this code to complete your login.,Уведіть цей код для за
 Enter url parameter for message,Введіть параметр URL-адреси для повідомлення
 Enter url parameter for receiver nos,Уведіть параметр URL для номерів одержувачів
 Enter your password,Введіть пароль
+Enter zero or a positive minimum quantity.,Укажіть нуль або додатну мінімальну кількість.
 Enter {0},Вхід {0}
 Enter {0} amount.,Введіть суму {0}.
 Enter {0} for {1} {2},Вхід {0} Для {1} {2}
@@ -9594,6 +9633,7 @@ Hybrid,Гібридний
 Hybrid fuses vector similarity with keyword matching. Vector uses similarity alone.,Гібрид поєднує подібність вектора з відповіддю ключових слів.
 I - J,I - J
 I - K,I - K
+I checked the recipient and the selected bank confirmation.,Я перевірив отримувача та вибране банківське підтвердження.
 "I guess you don't have access to any workspace yet, but you can create one just for yourself. Click on the <b>Create Workspace</b> button to create one.<br>","Схоже, у вас поки немає доступу до жодного робочого простору, але ви можете створити власний. Натисніть кнопку <b>Створити робочий простір</b>.<br>"
 "I understand, continue","Розумію, продовжити"
 IBAN,IBAN
@@ -10076,11 +10116,14 @@ Incoming Call Handling Schedule,Розклад обробки вхідних д�
 Incoming Call Settings,Налаштування вхідних дзвінків
 Incoming Emails (Last 7 days),Вхідні листи (останні 7 днів)
 Incoming Leads,Нові потенційні клієнти
+Incoming Nova Poshta waybill,Вхідна ТТН Нової пошти
+Incoming Nova Poshta waybills,Вхідні ТТН Нової пошти
 Incoming Payment,Вхідний платіж
 Incoming Rate,Вхідна ціна
 Incoming Rate (Costing),Вхідна ціна (калькуляція собівартості)
 Incoming Server,Сервер вхідної пошти
 Incoming Settings,Налаштування вхідної пошти
+Incoming Waybill,Вхідна ТТН
 Incoming call from {0},Вхідний дзвінок від {0}
 Incoming email account not correct,Обліковий запис вхідної пошти вказано неправильно
 Incoming port,Порт вхідної пошти
@@ -10649,6 +10692,8 @@ Invite as User,Запросити як користувача
 Invite your team,Запросіть команду
 Invited By,Запросив
 Invoice,Рахунок-фактура
+Invoice Alert,Сповіщення про рахунок
+Invoice Alert Rule,Правило сповіщень про рахунки
 Invoice Balance Due,Є залишок до сплати
 Invoice Cancellation,Скасування рахунку-фактури
 Invoice Date,Дата рахунку-фактури
@@ -10666,11 +10711,13 @@ Invoice Series,Серія рахунків-фактур
 Invoice Status,Статус рахунку-фактури
 Invoice Type,Тип рахунку-фактури
 Invoice Type Created via POS Screen,"Тип рахунку, створеного через екран POS"
+Invoice alerts,Сповіщення про рахунки
 Invoice already created for all billing hours,Рахунок-фактуру вже створено за всі оплачувані години
 Invoice and Billing,Рахунки-фактури та виставлення рахунків
 Invoice and shared charges,Інвойс і спільні витрати
 Invoice can't be made for zero billing hour,Не можна створити рахунок-фактуру за нульову кількість оплачуваних годин
 Invoice currency,Валюта інвойсу
+Invoice from email,Рахунок із пошти
 Invoice is not blocked. Block the invoice to change the release date.,"Рахунок не заблоковано. Щоб змінити дату розблокування, заблокуйте рахунок."
 Invoice price,Ціна за інвойсом
 Invoice value (UAH),Вартість за інвойсом (грн)
@@ -11351,6 +11398,7 @@ Last Integration Date,Дата останньої інтеграції
 Last Interaction On,Остання взаємодія
 Last Known Versions,Останні відомі версії
 Last Login,Останній візит
+Last Modified,Остання зміна
 Last Modified Date,Дата останньої зміни
 Last Modified On,Остання зміна
 Last Month,Минулого місяця
@@ -11392,6 +11440,9 @@ Last modified on,Дата останньої зміни
 Last synced,Остання синхронізація
 Last synced {0},Востаннє синхронізовано {0}
 Last time this scheduled trigger fired. Set by the system.,Останній раз цей запланований вибуховий пристрій був випущений. встановлено системою.
+Last tracking attempt,Остання спроба відстеження
+Last tracking check,Остання перевірка відправлення
+Last tracking check failed,Остання перевірка ТТН не вдалася
 Last transacted,Остання операція
 Last updated,Останнє оновлення
 Last {0} Amount,Останній {0} Кількість
@@ -11567,6 +11618,7 @@ Light Blue,Світло-синій
 Light Color,Світлий колір
 Light Theme,Світла тема
 Light,Тонкий,Font weight
+Light,Світла,Login theme
 Like,Подобається
 Liked,Вподобано
 Liked By,Сподобалося
@@ -12498,6 +12550,7 @@ More Options,Додаткові параметри
 More actions,Інші дії
 More articles on {0},Більше статей про {0}
 More content for the bottom of the page.,Більше контенту для нижньої частини сторінки.
+More goods expected under this waybill,За цією ТТН очікується ще товар
 More matches not shown — narrow the search,"Щоб побачити інші збіги, уточніть пошук"
 More matches than shown — keep typing to narrow.,"Уточніть пошук, щоб побачити інші збіги."
 More options,Інші параметри
@@ -12659,6 +12712,7 @@ Negative Stock,Від’ємні залишки
 Negative Stock Error,Помилка від’ємного залишку
 Negative Valuation Rate is not allowed,Від’ємна собівартість не допускається
 Negative Value,Від'ємне значення
+Negative availability,Від’ємна доступність
 Negotiation/Review,Переговори / розгляд
 Nested Product Bundle,Продукція NESTED BUNDLE
 Nested filters must be provided as a list or tuple.,Вкладені фільтри треба передавати списком або кортежем.
@@ -12812,6 +12866,7 @@ New opportunities coming in each week.,Нові можливості прода�
 New order,Нове замовлення
 New password cannot be same as old password,Новий пароль не може збігатися зі старим
 New preset,Новий набір налаштувань
+New purchase request {0} is ready for review.,Нова заявка на закупівлю {0} чекає на розгляд.
 New release date should be in the future,Нова дата розблокування має бути в майбутньому.
 New revised budget created successfully,Нову редакцію бюджету створено
 New role created successfully.,Нову роль успішно створено.
@@ -12921,6 +12976,7 @@ No New Notifications,Немає нових сповіщень
 No New notifications,Нових сповіщень немає
 No Notes,Нотаток немає
 No Outstanding Invoices found for this party,Непогашених рахунків-фактур для цього контрагента не знайдено
+No PDF or image attachments from this supplier in the last 50 emails with attachments.,В останніх 50 листах із вкладеннями від цього постачальника немає доступних PDF-файлів або зображень.
 No POS Profile found. Please create a New POS Profile first,Профілів POS не знайдено. Спочатку створіть новий профіль POS
 No Payout Recorded,Виплату не зареєстровано
 No Pending Materials,Немає матеріалів в очікуванні
@@ -13075,6 +13131,7 @@ No global skills yet.,Глобальних навичок ще немає.
 No hidden field matches,Серед прихованих полів збігів немає
 No icon matches “{0}”,Піктограм за запитом «{0}» не знайдено
 No image — set one in the panel,Немає зображення — вкажіть його на панелі
+No invoice handoff,Рахунок ще не передано
 No invoice linked,Немає пов’язаного рахунку-фактури
 No invoices in this period,У цьому періоді немає рахунків
 No invoices yet,Рахунків ще немає
@@ -13091,6 +13148,7 @@ No limit,Без обмеження
 No limits set. Every item can be bought from this supplier.,Ніяких обмежень не встановлюється. кожен товар можна придбати від цього постачальника.
 No limits set. Every item can be sold to this customer.,Ніяких обмежень не встановлюється.Кожен товар може бути проданий цьому клієнту.
 No linked field set,Пов’язане поле не задано
+No longer pending,Рахунок уже не в черзі
 No matches,Збігів немає
 No matches occurred via auto reconciliation,Автоматична звірка не знайшла відповідників
 No matching agents,Немає агентів за запитом
@@ -13516,7 +13574,10 @@ Notify Supplier,Повідомити постачальника
 Notify Users On Every Login,Повідомляти користувачів під час кожного входу
 Notify Via Email,Повідомити електронною поштою
 Notify by Email,Повідомити електронною поштою
-Notify by email,Повідомляти електронною поштою
+Notify by Telegram,Сповіщати в Telegram
+Notify by Viber,Сповіщати у Viber
+Notify by WhatsApp,Сповіщати у WhatsApp
+Notify by email,Сповіщати електронною поштою
 Notify by email on creation of automatic Material Request,Сповіщати поштою про автоматичне створення заявки на товари
 Notify customer and agent via email on the day of the appointment.,Повідомляти клієнта та агента електронною поштою в день зустрічі.
 Notify if unreplied,"Повідомляти, якщо немає відповіді"
@@ -13528,6 +13589,7 @@ Nova Poshta Settings,Налаштування Нової пошти
 Nova Poshta Shipment,Відправлення Нової пошти
 Nova Poshta Status,Статус Нової пошти
 Nova Poshta has not confirmed delivery of this parcel.,Нова пошта ще не підтвердила вручення цієї посилки.
+Nova Poshta returned no status for this waybill.,Нова пошта не повернула статус цієї ТТН.
 NovaPay CSV File,CSV-файл NovaPay
 NovaPay Payout,Виплата NovaPay
 Now,Зараз
@@ -13916,6 +13978,7 @@ Open inspector,Відкрити інспектор
 Open linked documents in a side panel instead of navigating away from the report.,Відкривати пов’язані документи у бічній панелі без виходу зі звіту.
 Open list item,Відкрити елемент списку,Description of a list view shortcut
 Open panel,Відкрити панель
+Open purchase order,Відкрити замовлення постачальнику
 Open purchase orders + material requests,Відкриті замовлення + матеріали запитів
 Open reference document,Відкрити пов’язаний документ
 "Open sales orders, material requests or work orders with qty still to make, and whether their raw materials are in stock: required and allotted qty, and expected arrivals from POs.","Відкриті замовлення клієнтів, заявки на матеріали й виробничі замовлення із залишком до випуску, потребою в сировині, резервами та очікуваними поставками."
@@ -14780,11 +14843,17 @@ Payment Verified,Оплату підтверджено
 Payment against {0} {1} cannot be greater than Outstanding Amount {2},Оплата за {0} {1} не може бути більшою за суму заборгованості {2}
 Payment amount cannot be less than or equal to 0,Сума платежу не може бути меншою або рівною 0
 Payment amount must be greater than 0.,"Сума оплати повинна бути більшою, ніж 0."
+Payment confirmation for {0},Підтвердження оплати за документом {0}
+Payment confirmation has already been queued.,Підтвердження оплати вже додано в чергу на надсилання.
+Payment confirmation queued,Підтвердження оплати в черзі на надсилання
+Payment confirmation queued for {0} with attachment {1}.,Підтвердження оплати для {0} з вкладенням {1} додано до черги.
 Payment due date,Строк оплати
+Payment due today for purchase order {0}.,Сьогодні строк оплати замовлення постачальнику {0}.
 Payment methods are mandatory. Please add at least one payment method.,"Способи оплати є обов’язковими. Будь ласка, додайте принаймні один спосіб оплати."
 Payment methods refreshed. Please review before proceeding.,"Способи оплати оновлено. Перегляньте їх, перш ніж продовжити."
 Payment of {0} received successfully.,Платіж на суму {0} успішно отримано.
 Payment of {0} received successfully. Waiting for other requests to complete...,Оплату {0} отримано. Очікуємо завершення інших запитів…
+Payment overdue for purchase order {0}.,Прострочено оплату замовлення постачальнику {0}.
 Payment queue,Черга на оплату
 Payment related to {0} is not completed,"Оплата, пов’язана з {0}, не виконана"
 Payment request failed,Запит на оплату не вдався
@@ -14963,6 +15032,7 @@ Phone No.,Номер телефону
 Phone Number,Номер телефону
 Phone Number {0} set in field {1} is not valid.,Номер телефону {0} у полі {1} некоректний.
 Phone Required,Потрібно вказати номер телефону
+Physical stock cannot be negative. Check shortages in Buying.,Фізичний залишок не може бути від’ємним. Перевірте дефіцит у розділі «Закупівлі».
 Pick Columns,Вибрати колонки
 Pick List,Лист відбору
 Pick List Incomplete,Лист відбору неповний
@@ -15016,6 +15086,7 @@ Pin and show {0},Закріпити й показати «{0}»
 Pin app dock,Закріпити панель застосунків
 Pin to Overview,Закріпити в огляді
 Pin {0} in the sidebar,Закріпити «{0}» на бічній панелі
+Pin {0} to Overview,Закріпити «{0}» в огляді
 Pin {0} to toolbar,Закріпити «{0}» на панелі інструментів
 Pincode,Поштовий індекс
 Pink,Рожевий
@@ -15269,6 +15340,7 @@ Please fill the following mandatory fields before saving:,Заповніть о�
 Please fill up the Availability of Slots table to enable Appointment Scheduling.,"Заповніть таблицю доступних інтервалів, щоб увімкнути планування зустрічей."
 Please find attached the proforma invoice {0}.,"Будь ласка, знайдіть у вкладенні рахунок-проформу {0}."
 Please find attached {0}: {1},У вкладенні — {0}: {1}
+Please find the bank confirmation for payment {0} attached.,У вкладенні надсилаємо банківське підтвердження платежу {0}.
 "Please first set Full Name, Email and Phone for the user","Спочатку задайте користувачу повне ім’я, пошту і телефон"
 Please fix overlapping time slots for {0},Виправте перекриття часових інтервалів для {0}
 Please fix overlapping time slots for {0}.,Виправте перекриття часових інтервалів для {0}.
@@ -15291,6 +15363,7 @@ Please rectify and try again.,Виправте й спробуйте ще раз
 Please refresh or reset the Plaid linking of the Bank {}.,Оновіть або скиньте зв’язок Plaid для банку {}.
 Please refresh to get the latest document.,"Оновіть сторінку, щоб отримати актуальну версію документа."
 Please remove the printer mapping in Printer Settings and try again.,Приберіть прив’язку принтера в налаштуваннях принтера і спробуйте ще раз.
+"Please reply with your prices, delivery dates and payment terms for the attached items.","Просимо у відповідь на цей лист вказати ціни, строки постачання й умови оплати для товарів у вкладенні."
 Please review the details below and click the 'Import' button to proceed.,"Перегляньте дані нижче і натисніть «Імпортувати», щоб продовжити."
 Please review the {0} configuration and complete any required financial setup activities.,Перевірте налаштування {0} і виконайте потрібні кроки фінансового налаштування.
 Please save before attaching.,"Будь ласка, збережіть документ перед прикріпленням файлу."
@@ -15634,6 +15707,7 @@ Prepare Material Request,Підготувати потребу в закупів
 Prepare Nova Poshta Draft,Підготувати чернетку Нової пошти
 Prepare Stock Return,Підготувати складське повернення
 Prepare draft,Підготувати чернетку
+Prepare receipt,Підготувати надходження
 Prepared Report,Підготовлений звіт
 Prepared Report Analytics,Аналітика підготовлених звітів
 Prepared Report User,Користувач підготовлених звітів
@@ -15830,6 +15904,7 @@ Private,Особисті
 Private Equity,Приватний капітал
 Private Files (MB),Приватні файли (МБ)
 Private Files Backup:,Резервна копія приватних файлів:
+Private Telegram chat ID,Ідентифікатор приватного чату Telegram
 ProTip: Add <code>Reference: {{ reference_doctype }} {{ reference_name }}</code> to send document reference,"Корисна порада: додайте <code>Посилання: {{ reference_doctype }} {{ reference_name }}</code>, щоб надіслати посилання на документ"
 Probability,Ймовірність
 Probability (%),Ймовірність (%)
@@ -16362,6 +16437,7 @@ Queue Retention Days,Термін зберігання черги (дні)
 Queue Size should be between 5 and 100,Розмір черги має бути від 5 до 100
 Queue Status,Стан черги
 Queue Type(s),Типи черг
+Queue email to supplier,Додати лист постачальнику в чергу
 Queue in Background (BETA),Ставити в чергу у фоні (BETA)
 Queue should be one of {0},Черга має бути однією з {0}
 Queue(s),Черги
@@ -16622,6 +16698,7 @@ Receive email,Отримувати листи
 Receive from Customer,Отримання від клієнта
 Receive goods,Прийняти
 Receive goods from a supplier,Отримайте товари від постачальника
+Receive parcel {0},Прийняти посилку {0}
 Received,Отримано
 Received Amount,Отримана сума
 Received Amount (Company Currency),Отримана сума (у валюті організації)
@@ -16829,6 +16906,8 @@ Refresh Token,Токен оновлення
 Refresh models,Оновити моделі
 Refresh providers,Оновити постачальників
 Refresh the order and check the current discrepancy.,Оновіть замовлення та перевірте поточну розбіжність.
+Refresh the order and check the current waybill.,Оновіть замовлення та перевірте поточну ТТН.
+Refresh the order and check the remaining quantities.,"Оновіть замовлення та перевірте, скільки товару залишилося прийняти."
 Refresh to see changes,"Оновіть сторінку, щоб побачити зміни"
 Refreshing...,Оновлюємо…
 Refreshing,Оновлення,Document count in list view
@@ -16899,6 +16978,7 @@ Remaining,Залишок
 Remaining Amount,Залишок до сплати
 Remaining Balance,Залишок
 Remaining items,Залишилося отримати
+Remaining on order: {0} {1},Залишилося прийняти за замовленням {0} {1}
 Remaining person-hours,"Залишок роботи, люд.-год"
 Remark,Зауваження
 Remarks,Примітки
@@ -18144,6 +18224,7 @@ Rule Applied,Правило застосовано
 Rule Conditions,Умови правила
 Rule Description,Опис правила
 Rule Name,Назва правила
+Rule changed,Правило змінено
 Rule created successfully,Правило створено
 Rule deleted.,Правило видалено.
 "Rule for this doctype, role, permlevel and if-owner combination already exists.","Правило для такого поєднання типу документа, ролі, рівня дозволів і ознаки власника вже існує."
@@ -18435,6 +18516,7 @@ Save Report,Зберегти звіт
 Save Section as Snippet,Зберегти розділ як фрагмент
 Save Sorting,Зберегти сортування
 Save a named version,Зберегти іменовану версію
+Save a waybill on an order awaiting delivery.,"Збережіть ТТН у замовленні, за яким очікується поставка."
 Save and Submit,Зберегти і подати
 Save as Draft,Зберегти як проект
 Save as Template,Зберегти як шаблон
@@ -18836,6 +18918,7 @@ Select a purchase order.,Виберіть замовлення постачал�
 Select a record,Виберіть запис
 Select a submitted Maintenance Schedule for the scheduled visits,Виберіть проведений графік технічного обслуговування для запланованих візитів
 Select a submitted purchase order.,Виберіть проведене замовлення постачальнику.
+Select a submitted supplier payment.,Виберіть проведений платіж постачальнику.
 Select a transaction to match and reconcile with vouchers,Виберіть транзакцію для зіставлення та звірки з документами
 Select a valid Sales Order row for Item {0}.,Виберіть діючу рядку замовлення продажів для товару {0}.
 Select a valid Sender Field for creating documents from Email,Виберіть дійсне поле відправника для створення документів з електронної пошти
@@ -18846,6 +18929,7 @@ Select an Image,Виберіть зображення
 Select an Item Group.,Виберіть групу товарів.
 Select an account to print in account currency,Виберіть рахунок для друку у валюті рахунку
 Select an active purchase order.,Виберіть активне замовлення постачальнику.
+Select an available attachment from this supplier.,Виберіть доступне вкладення від цього постачальника.
 Select an existing format to edit or start a new format.,Виберіть існуючий формат або створіть новий.
 Select an image of approx width 150px with a transparent background for best results.,Для кращого результату виберіть зображення шириною ~150px з прозорим фоном.
 Select an invoice to load summary data,Виберіть рахунок-фактуру для завантаження зведених даних
@@ -18853,6 +18937,7 @@ Select an item from each set to be used in the Sales Order.,Виберіть п�
 Select at least one Item,Виберіть щонайменше один товар.
 Select at least one attribute value.,Виберіть щонайменше одне значення атрибута.
 Select at least one field,Виберіть принаймні одне поле
+Select at least one invoice alert channel.,Виберіть хоча б один канал сповіщень про рахунки.
 Select atleast 1 record for printing,Виберіть принаймні 1 запис для друку
 Select atleast 2 actions,Виберіть принаймні 2 дії
 Select attachments,Виберіть вкладення
@@ -18871,6 +18956,7 @@ Select format,Виберіть формат
 Select item,Вибір предмета
 Select item group,Виберіть групу номенклатури
 Select items for one supplier and company.,Виберіть товари для одного постачальника й однієї компанії.
+Select items from one company.,Виберіть товари однієї компанії.
 Select list item,Виберіть пункт списку,Description of a list view shortcut
 Select multiple list items,Виберіть кілька елементів списку,Description of a list view shortcut
 Select number of days,Виберіть кількість днів
@@ -18930,6 +19016,7 @@ Selected date is,Вибрана дата —
 Selected document must be in submitted state,Вибраний документ має бути проведеним
 "Selected row, descriptions and links","Вибраний ряд, описи та посилання"
 Selected {0} does not contain the Item Code {1},Вибраний {0} не містить коду номенклатури {1}
+Selecting a file will replace the current invoice.,Вибраний файл замінить поточний рахунок.
 Selection,Вибір
 Select…,Виберіть…
 Self approval is not allowed,Погоджувати власний документ заборонено
@@ -18962,14 +19049,14 @@ Send After (days),Надіслати через (днів)
 Send Alert On,Надсилати сповіщення за подією
 Send As Raw HTML,Надсилати як чистий HTML
 Send Attached Files,Надсилати вкладені файли
-Send Document Print,Надсилати друковану форму документа
+Send Document Print,Додати друковану форму у форматі PDF
 Send Email,Надсилати лист
 Send Email Alert,Надіслати повідомлення електронною поштою
 Send Email On State,Надсилати лист у стані
 Send Email Print Attachments as PDF (Recommended),Надсилати друковані форми у вигляді PDF (Рекомендовано)
 Send Email To Creator,Надсилати лист автору
 Send Emails,Надіслати листи
-Send Emails to Suppliers,Надіслати електронні листи постачальникам
+Send Emails to Suppliers,Надіслати листи постачальникам
 Send Link,Надіслати посилання
 Send Me A Copy of Outgoing Emails,Надсилати мені копію вихідних листів
 Send Notification to,Надіслати сповіщення (кому)
@@ -19004,6 +19091,7 @@ Send me a copy of outgoing emails,Надсилати мені копію вих�
 Send notifications for email threads,Сповіщати про нові листи в обговореннях
 Send only if there is any data,Надсилати лише за наявності даних
 Send outgoing email through this mailbox.,Надсилати вихідні листи через цю скриньку.
+Send payment confirmation,Надіслати підтвердження оплати
 Send raw ESC/POS commands to a label or thermal printer.,Надсилати команди ESC/POS безпосередньо на етикетковий або термопринтер.
 Send read receipt,Надіслати підтвердження прочитання
 Send regular summary reports via Email.,Відправити регулярні зведені звіти по електронній пошті.
@@ -19302,6 +19390,7 @@ Set location,Указати розташування
 Set non-standard precision for a Float or Currency field,Встановлення нестандартної точності для поля типу «Дійсне число» або «Валюта»
 "Set non-standard precision for a Float, Currency or Percent field","Задати нестандартну точність для поля типу «Дійсне число», «Валюта» або «Відсоток»"
 Set one for {0} to check new orders and invoices against it.,"Встановіть один для {0}, щоб перевіряти нові замовлення та рахунки-фактури відносно нього."
+Set one primary email address for this supplier.,Укажіть одну основну електронну адресу постачальника.
 Set only once,Задається лише один раз
 Set quantity of process loss item:,Вкажіть кількість номенклатури технологічних втрат:
 Set rate of sub-assembly item based on BOM,Встановити ціну номенклатури підзбірки на основі специфікації
@@ -20533,6 +20622,7 @@ Submitted,Проведено,Asset
 Submitted,Проведено,Stock Entry
 Submitted,Проведено,Supplier Quotation
 Submitting,Проведення
+Submitting queues a separate email for each supplier marked for email. Suppliers can reply by email without a portal account.,Після проведення кожен постачальник із позначкою «Надсилати лист» отримає окремий лист. Відповісти можна електронною поштою без реєстрації на порталі.
 Submitting {0},Проведення {0}
 Submitting...,Проведення…
 Submitting,Проведено,Freeze message while submitting a document
@@ -20779,6 +20869,7 @@ System will notify to increase or decrease quantity or amount ,"Система �
 "System will use the latest saved Currency Exchange rate on or before the transaction date, however old it is. <br>
 Uncheck to ignore rates older than Stale Days and fetch a fresh rate from the exchange rate provider instead.","Система візьме останній збережений курс на дату документа або раніше, хоч би яким давнім він був. <br>
 Зніміть позначку, щоб ігнорувати курси, старші за задану кількість днів, і брати свіжий курс у постачальника курсів."
+System,Системна,Login theme
 T,трлн,Number system
 TDS / withholding tax category applied when paying this supplier,"Категорія TDS / утримання податку, що застосовується при оплаті цьому постачальнику"
 TDS Computation Summary,Підсумок обчислень TDS
@@ -20953,7 +21044,8 @@ Teaspoon,Чайна ложка
 Technical Atmosphere,Технічна атмосфера
 Technology,Технології
 Telecommunications,Телекомунікації
-Telegram,Телеграма
+Telegram,Telegram
+Telegram bot token,Токен бота Telegram
 Telemetry,Телеметрія
 Telephone Expenses,Витрати на телефонний зв'язок
 Telephony,Телефонія
@@ -21333,6 +21425,7 @@ The opening balance might not match your bank statement. Would you like to recon
 The operation {0} can not add multiple times,Операцію {0} не можна додати кілька разів
 The operation {0} can not be the sub operation,Операція {0} не може бути підоперацією
 The opportunities you win each month.,Успішні можливості продажу за місяцями.
+The order changed. Refresh it and select the invoice again.,Замовлення змінилося. Оновіть його й повторно виберіть рахунок.
 The order of operations to make an item.,Послідовність операцій виготовлення товару.
 The order total differs from the source total.,Сума замовлення відрізняється від суми в джерелі.
 "The ordered entries this layer has an opinion about. Row order is the arrangement; an entry this layer never names keeps its incoming order and follows the ones it does, which is how a newly installed app's modules still reach someone who has already arranged their dock.","Упорядковані елементи, задані цим рівнем. Невказані елементи зберігають попередній порядок і додаються в кінці, щоб модулі нових застосунків залишалися доступними після налаштування панелі."
@@ -21862,6 +21955,7 @@ This verification link is invalid. Please book the appointment again.,Це по�
 This version does not belong to {0},Ця версія не належить {0}
 This warehouse does not have enough available stock for those scans.,На вибраному складі недостатньо доступного запасу для цих сканів.
 This was recalculated after earlier-dated entries changed,Перераховано після змін у записах із ранішою датою
+This waybill has already been fully received.,Товар за цією ТТН уже прийнято повністю.
 This waybill is already registered to another delivery.,Цю ТТН вже зареєстровано для іншого відправлення.
 This will automatically run transaction matching rules on unreconciled transactions every hour.,Це автоматично запускатиме правила зіставлення транзакцій для незвірених транзакцій щогодини.
 "This will be appended to the Item Code of the variant. For example, if your abbreviation is ""SM"", and the item code is ""T-SHIRT"", the item code of the variant will be ""T-SHIRT-SM""","Це буде додано до коду номенклатури варіанта. Наприклад, якщо абревіатура — «SM», а код номенклатури — «T-SHIRT», код варіанта буде «T-SHIRT-SM»"
@@ -22376,6 +22470,7 @@ Track each unit with a unique serial number for warranty and return tracking. Ca
 Note: If you're sending to multiple recipients, even if 1 recipient reads the email, it'll be considered ""Opened""","Відстежувати, чи відкрив отримувач ваш лист.
 <br>
 Примітка: якщо отримувачів кілька, лист вважатиметься відкритим, щойно його прочитає бодай один."
+Track incoming shipment,Відстежити поставку
 Track milestones for any document,Відстеження віх для будь-якого документа
 Track only,Трейк тільки
 Track progress and costs,Відстежуйте виконання й витрати
@@ -22779,6 +22874,7 @@ Unpin,Відкріпити
 Unpin and hide {0},Відкріпити й сховати «{0}»
 Unpin from Overview,Відкріпити з огляду
 Unpin {0} and move it to More,Відкріпити «{0}» і перемістити в «Ще»
+Unpin {0} from Overview,Відкріпити «{0}» з огляду
 Unpin {0} from toolbar,Відкріпити «{0}» від панелі інструментів
 Unplanned machine maintenance,Незаплановане обслуговування машини
 Unpublish,Зняти з публікації
@@ -23158,6 +23254,7 @@ Users with this role can still submit invoices for customers who have crossed th
 Users with this role will be notified if the asset depreciation gets failed,"Користувачів з цією роллю сповістять, якщо нарахування амортизації завершиться збоєм"
 Uses existing BOM {0},Використання існуючої бомби {0}
 Uses system's theme to switch between light and dark mode,Використовує тему системи для перемикання світлого і темного режимів
+Uses the purchasing mailbox and the email address in the accountant’s profile.,Листи надходять зі скриньки закупівель на адресу з профілю бухгалтера.
 Using negative stock disables FIFO/Moving average valuation when inventory is negative.,"Використання від’ємних залишків вимикає оцінку за FIFO і за середньозваженою собівартістю, коли запаси від’ємні."
 Using this console may allow attackers to impersonate you and steal your information. Do not enter or paste code that you do not understand.,Використання цієї консолі може дозволити зловмисникам видавати себе за вас та викрадати вашу інформацію. Не вводьте та не вставляйте незрозумілий код.
 Utilities,Службові засоби
@@ -23361,7 +23458,9 @@ Vertical whitespace,Вертикальний відступ
 "Vertical, with icons","Вертикальні, з іконами"
 Via Customer Portal,Через портал клієнтів
 Via Landed Cost Voucher,Через документ додаткових витрат
-Viber,Вібер
+Viber,Viber
+Viber bot token,Токен бота Viber
+Viber subscriber ID,Ідентифікатор підписника Viber
 Vice President,Віцепрезидент
 Video,Відео
 Video Settings,Налаштування відео
@@ -23791,7 +23890,10 @@ What your suppliers bill you each month.,Суми рахунків постач�
 What your work orders planned against what they produced.,Планова та фактично вироблена кількість за виробничими замовленнями.
 What's New,Що нового
 WhatsApp,WhatsApp
+WhatsApp access token,Токен доступу WhatsApp
+WhatsApp number with country code (digits only),Номер WhatsApp із кодом країни (лише цифри)
 WhatsApp requires a phone number ID and webhook verification token.,Для WhatsApp потрібні ідентифікатор номера телефону й токен перевірки вебхука.
+WhatsApp sender phone number ID,Ідентифікатор номера відправника WhatsApp
 Wheels,Колеса
 When,Коли
 "When a parent warehouse is chosen, the system conducts Project Qty checks against the associated child warehouses","Якщо вибрано батьківський склад, система перевіряє прогнозовану кількість за його дочірніми складами"
@@ -24008,6 +24110,7 @@ Workspace Sidebar,Бічна панель робочого простору
 Workspace Sidebar Item,Пункт бічної панелі робочого простору
 Workspace added to desktop,Робочий простір додано на робочий стіл
 Workspace deleted,Робочу область видалено
+Workspace guide (PDF),Посібник користувача (PDF)
 Workspace options,Параметри робочої області
 Workspace renamed,Робочу область перейменовано
 Workspace reset to standard,Робочий простір скинуто до стандартного
@@ -24458,6 +24561,7 @@ ZIP Code,Поштовий індекс
 Zero,Нуль
 Zero Balance,Нульове сальдо
 Zero Rated,За нульовою ставкою
+Zero availability,Нульова доступність
 Zero means send records updated at anytime,Нуль означає надсилання оновлених записів у будь-який час
 Zero quantity,Нульова кількість
 Zero stock,Нульовий залишок
@@ -24625,11 +24729,13 @@ list of data processors,перелік обробників даних
 logged in,увійшов
 long,довга
 m,хв,Minutes (Field: Duration)
+major,мажорні
 makes {0} {1},виробляє {0} {1}
 material_request_item,material_request_item
 memory,пам’ять
 merged {0} into {1},об'єднано {0} у {1}
 min,мінус
+minor,мінорні
 mm-dd-yyyy,мм-дд-рррр
 mm/dd/yyyy,мм/дд/рррр
 model,модель
@@ -24666,6 +24772,7 @@ out of 5,з 5
 output,вивід
 paid to,сплачено на користь
 partners,партнерів
+patch,коригувальні
 payments app is not installed. Please install it from {0} or {1},Застосунок payments не встановлено. Установіть його з {0} або {1}
 payments app is not installed. Please install it from {} or {},Застосунок payments не встановлено. Установіть його з {} або {}
 per hour,за годину

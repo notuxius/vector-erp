@@ -57,6 +57,47 @@ test('AI pilot accepts only owner private commands; unavailable relay or disable
   assert.equal((await bot.sql('SELECT COUNT(*) AS n FROM ai_jobs').first()).n, 0);
   assert.equal(await ai.process(message(123, '/menu')), false);
 });
+test('owner KB commands search articles even for SKUs and stock terms until /ai or /menu', async () => {
+  const { bot, ai } = aiFixture();
+  await ai.bridge({ action: 'claim', ready: true });
+  for (const [text, expected] of [
+    ['/kb SERVO-1', 'знання: SERVO-1'], ['залишки', 'знання: залишки'],
+    ['/Knowledge@mtech_customer_support_bot  stock: A-2', 'знання: stock: A-2'],
+    ['/ai SERVO-1', 'SERVO-1'], ['залишки', 'залишки']
+  ]) {
+    const update = message(123, text);
+    await ai.process(update);
+    await ai.process(update);
+    const { job } = await ai.bridge({ action: 'claim', ready: true });
+    assert.equal(job.prompt, expected);
+    await ai.bridge({ action: 'complete', ...job, text: 'OK' });
+  }
+  assert.equal(await ai.process(message(123, '/menu')), false);
+  assert.equal(await ai.process(message(123, 'SERVO-2')), false);
+  assert.equal(await ai.process(message(999, '/kb private')), false);
+  await ai.process(message(123, '/knowledge secret', { chat: { type: 'group', id: 123 } }));
+  assert.equal((await bot.sql('SELECT count(*) AS n FROM ai_jobs').first()).n, 5);
+});
+test('bare KB commands prompt without a job and use the Telegram language for search and help', async () => {
+  for (const [language_code, language] of [['uk','uk'], ['en-US','en'], ['ru','ru'], ['pl','uk']]) {
+    const { bot, ai } = aiFixture();
+    bot.aiOwner = 123;
+    const copy = content.kb_search[language];
+    const event = text => message(123, text, { from: { id: 123, language_code } });
+    const replies = async () => (await bot.sql("SELECT payload FROM outbox WHERE method='sendMessage' ORDER BY id").all())
+      .results.map(row => JSON.parse(row.payload).text);
+    await ai.bridge({ action: 'claim', ready: true });
+    await ai.process(event(language === 'en' ? '/knowledge' : '/kb  '));
+    assert.deepEqual(await replies(), [copy.prompt]);
+    assert.equal((await ai.bridge({ action: 'claim', ready: true })).job, null);
+    await ai.process(event('SERVO-1'));
+    assert.equal((await replies()).at(-1), copy.progress);
+    assert.equal((await ai.bridge({ action: 'claim', ready: true })).job.prompt, 'знання: SERVO-1');
+    await bot.process(event('/help'));
+    assert.ok((await replies()).join('').includes(copy.help));
+    assert.match((await replies()).join(''), /\/kb .*\/knowledge/);
+  }
+});
 test('AI jobs are deduplicated, claimed once and complete into durable outbox exactly once', async () => {
   const { bot, ai } = aiFixture();
   await ai.bridge({ action: 'claim', ready: true });
@@ -469,8 +510,10 @@ test('help explains the current menus and shows AI guidance only to the enabled 
   const ownerHelp = (await bot.sql(
     "SELECT payload FROM outbox WHERE method='sendMessage' AND chat_id=123 AND id>? ORDER BY id", beforeHelp
   ).all()).results.map(row => JSON.parse(row.payload).text);
-  assert.equal(ownerHelp.join(''), [content.texts.help, content.texts.help_ai, content.texts.help_layout].join('\n\n'));
+  assert.equal(ownerHelp.join(''), [content.texts.help, content.texts.help_ai.replace('{kb_help}', content.kb_search.uk.help), content.texts.help_layout, content.invoice_alert_help.uk].join('\n\n'));
   assert.match(ownerHelp.join(''), /Редагувати макет сторінки/);
+  assert.ok(ownerHelp.join('').includes('Від’ємна доступність'));
+  assert.match(ownerHelp.join(''), /Запит пропозицій.*Рахунок із пошти.*Прикріпити рахунок/);
   assert.ok(ownerHelp.join('').includes('\n\nВекторія ✦ ШІ-помічниця · лише для власника\n\n'));
   assert.match(ownerHelp.join(''), /Шлюз автоматично поновлює перевірку тарифів/);
   assert.ok(ownerHelp.every(text => text.length <= 3500));
@@ -484,7 +527,11 @@ test('help explains the current menus and shows AI guidance only to the enabled 
   assert.equal(await helpText(123), content.texts.help);
   bot.staff = 123;
   await bot.process(message(123, '/help'));
-  assert.equal(await helpText(123), content.texts.help_staff);
+  assert.equal(await helpText(123), content.texts.help_staff + '\n\n' + content.invoice_alert_help.uk);
+  for (const language_code of ['en', 'ru']) {
+    await bot.process(message(123, '/help', { from: { id: 123, language_code } }));
+    assert.ok((await helpText(123)).endsWith(content.invoice_alert_help[language_code]));
+  }
 });
 
 test('paused assistant drops stale buttons and queued work while the bot menu and owner help still work', async () => {
@@ -496,6 +543,8 @@ test('paused assistant drops stale buttons and queued work while the bot menu an
   await bot.enqueue('sendMessage', { chat_id: 123, text: 'Old answer', _erp_result: 7 }).run();
   await bot.enqueue('sendMessage', { chat_id: 123, text: 'Old menu', reply_markup: erpKeyboard }).run();
   await bot.process(message(123, '/ai old question'));
+  await bot.process(message(123, '/kb SERVO-1'));
+  await bot.process(message(123, '/knowledge'));
   await bot.process(erpClick('stock', 123));
   await bot.process(message(123, '/help'));
   await bot.process(message(123, '/menu'));
@@ -503,12 +552,12 @@ test('paused assistant drops stale buttons and queued work while the bot menu an
   await bot.dispatch({ call: async (method, payload) => sent.push([method, payload]) }, 25);
   const notice = content.texts.help_ai_paused;
   assert.ok(sent.some(([method, payload]) => method === 'answerCallbackQuery' && payload.text === notice));
-  assert.ok(sent.some(([method, payload]) => method === 'sendMessage' && payload.text === notice));
+  assert.equal(sent.filter(([method, payload]) => method === 'sendMessage' && payload.text === notice).length, 3);
   assert.ok(sent.some(([method, payload]) => method === 'sendMessage' &&
-    payload.text === [content.texts.help, notice, content.texts.help_layout].join('\n\n')));
+    payload.text === [content.texts.help, notice, content.texts.help_layout, content.invoice_alert_help.uk].join('\n\n')));
   assert.ok(sent.every(([, payload]) => !payload.text?.startsWith('Old')));
   const menus = sent.filter(([method]) => method === 'setMyCommands');
-  assert.equal(menus.length, 2);
+  assert.equal(menus.length, 4);
   for (const [, payload] of menus) assert.deepEqual(payload.commands, menuCommands());
   assert.deepEqual({ ...await bot.sql('SELECT state,prompt FROM ai_jobs WHERE id=7').first() },
     { state: 'expired', prompt: 'old question' });
@@ -518,7 +567,7 @@ test('paused assistant drops stale buttons and queued work while the bot menu an
 test('owner AI entry remains in commands but is absent from the main menu', async () => {
   const { bot, ai } = aiFixture(); bot.aiOwner = 123;
   await bot.sql('INSERT INTO sessions(chat_id,state,updated_at) VALUES(?,?,?)',
-    123, JSON.stringify({ command_menu_version: '17-ai' }), Date.now() / 1000).run();
+    123, JSON.stringify({ command_menu_version: '18-ai' }), Date.now() / 1000).run();
   await bot.process(message(123,'/menu'));
   const ownerState = await state(bot,123);
   assert.equal(ownerState.buttons['erp:home'],undefined);
@@ -530,11 +579,11 @@ test('owner AI entry remains in commands but is absent from the main menu', asyn
   assert.equal(await ai.process(home),true);
   assert.equal(await bot.sql("SELECT value FROM meta WHERE key='erp_input:123'").first(),null);
   const ownerMenus=(await bot.sql("SELECT payload FROM outbox WHERE method='setMyCommands' AND chat_id=123").all()).results;
-  assert.equal(ownerMenus.length, 2);
-  assert.deepEqual(ownerMenus.map(row => JSON.parse(row.payload).language_code).sort(), ['', 'uk']);
+  assert.deepEqual(ownerMenus.map(row => JSON.parse(row.payload).language_code).sort(), ['', 'en', 'ru', 'uk']);
   for (const row of ownerMenus) {
-    const { commands } = JSON.parse(row.payload);
-    assert.deepEqual(commands.map(c => c.command), ['menu','ai','usage','help']);
+    const { commands, language_code } = JSON.parse(row.payload);
+    assert.deepEqual(commands.map(c => c.command), ['menu','ai','kb','usage','help']);
+    assert.equal(commands[2].description, content.kb_search[language_code || 'uk'].description);
     assert.equal(commands[1].description, 'ШІ-помічниця');
   }
   assert.equal(erpKeyboard.inline_keyboard[0][0].text, 'Векторія ✦ ШІ-помічниця');

@@ -60,6 +60,16 @@
         });
     };
 
+    // Opening a group from the icon strip must not save an expanded desktop layout.
+    const saveCollapsed = sidebar.save_collapsed_state;
+    sidebar.save_collapsed_state = function (collapsed) {
+        if (collapsed || !this.vectorFromIcons) saveCollapsed.call(this, collapsed);
+    };
+    $(document).on("sidebar-expand.vectorIconStrip", () => {
+        const navigation = frappe.app?.sidebar;
+        if (navigation && !navigation.sidebar_expanded) navigation.vectorFromIcons = false;
+    });
+
     const setupSectionClick = section.setup_event_listner;
     section.setup_event_listner = function () {
         setupSectionClick.apply(this, arguments);
@@ -68,7 +78,9 @@
         // Expanding labels and other groups can push this group's children
         // below the viewport, making its icon look like an inactive link.
         heading.addEventListener("click", event => {
-            if (frappe.app.sidebar.sidebar_expanded) return;
+            const navigation = frappe.app.sidebar;
+            if (navigation.sidebar_expanded || navigation.panel_can_close()) return;
+            navigation.vectorFromIcons = frappe.vector_sidebar.mode === "icons";
             const before = heading.getBoundingClientRect();
             // Keyboard activation uses the same anchor as a centered click.
             const anchorY = event.detail ? event.clientY : before.top + before.height / 2;

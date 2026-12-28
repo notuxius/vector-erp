@@ -73,7 +73,7 @@ Correction Reason,коррекция причина
 Correction noted as {0}. Previous values were {1}.,Коррекция отмечается как {0}Предыдущие ценности были {1}.
 Cost Reference,Стоимость ссылки
 Could not open the sidebar editor. Please refresh the page.,"Вы не можете открыть страничный редактор. пожалуйста, обновляйте страницу."
-Could not save overview shortcuts in this browser.,Нельзя сохранить обзорные сокращения в этом браузере.
+Could not save overview shortcuts in this browser.,Не удалось сохранить ярлыки обзора в этом браузере.
 "Create a new channel to change the order source, company, or warehouse.","Создайте новый канал, чтобы изменить источник заказа, компанию или склад."
 Create a new channel to change this messaging account.,"Создайте новый канал, чтобы изменить этот счет сообщения."
 Create a new monobank account to change the company.,"Создайте новый монобанковский счет, чтобы изменить компанию."
@@ -197,6 +197,16 @@ No records found,Никаких записей не найдено
 NonCash,Непокупка
 Nova Poshta Settings,Настройки Новой почты
 Nova Poshta Shipment,Отправление Новой почты
+Відправлення Нової пошти,Отправление Новой почты
+Налаштування Нової пошти,Настройки Новой почты
+Журнал операцій,Журнал складских операций
+Готовність замовлень до відправлення,Готовность заказов к отправке
+Історія сервісу верстата,История обслуживания станка
+Встановлення серійних вузлів,Установка серийных узлов
+Очікуваний випуск виробництва,Ожидаемый выпуск продукции
+Знання та інструкції,Знания и инструкции
+Автоматизація,Автоматизация
+Налаштування автоматизації,Настройки автоматизации
 NovaPay CSV File,Файлы CSV
 NovaPay Payout,Выплата NovaPay
 Only an unsubmitted commerce draft can be discarded.,Можно отменить только несубъективный торговый проект.
@@ -241,9 +251,10 @@ Payout Fee,Платежные платежи
 Payout Gross,Платеж Gross
 Payout Net,Платеж в сети
 Payout Reference,Референт платежей
-Pin to Overview,Пин к обзору
+Pin to Overview,Закрепить в обзоре
+Pin {0} to Overview,Закрепить «{0}» в обзоре
 Pinned,Закреплено
-Pinned,Закреплено,Overview navigation
+Pinned,Закреплённые,Overview navigation
 Platform,Платформа
 Post a Sales Invoice for this order to see its profitability.,"Поставьте счета по продажам для этого заказа, чтобы увидеть его прибыльность."
 Preferences,Настройки
@@ -328,7 +339,7 @@ Submit the Delivery Note before preparing a waybill.,Поставьте запи
 Submit the stock return before preparing a credit note.,Представьте возврат акций перед подготовкой кредитной ноты.
 Suggest,Предложение
 TRAIN-CNC-1325,TRAIN-CNC-1325
-Telegram,Телеграмма
+Telegram,Telegram
 That scan would exceed the quantity left to pack.,"Этот сканирование превысило бы количество, оставшееся для упаковки."
 The NovaPay CSV contains no payout rows.,NovaPay CSV не содержит платежных строк.
 The channel changed during retrieval. Run the import again.,Канал изменился во время восстановления. запустить импорт снова.
@@ -368,7 +379,8 @@ Total records: {0},Всего записей: {0}
 Uncertain,Неопределенный
 Undo Last Scan,Последнее сканирование
 Undo scans before reducing the quantity below what was packed.,"Undo сканируют, прежде чем уменьшить количество ниже того, что было упаковано."
-Unpin from Overview,Unpin из обзора
+Unpin from Overview,Открепить от обзора
+Unpin {0} from Overview,Открепить «{0}» от обзора
 Upload a CSV with exactly one corrected payout row.,Загрузить CSV с одним корректированным платежным строком.
 Use Suggest mode to review imported Prom.ua orders.,Используйте режим предложения для пересмотра импортируемых заказов Prom.ua.
 Use a dedicated Vector Agent account.,Используйте специальный векторный агент.
@@ -385,7 +397,7 @@ Vectoria uses the articles you can access to explain how to work in Vector ERP. 
 Vectoria ✦ AI-assistant,Вектория ✦ ИИ-помощница
 Verification Status,Проверка статуса
 Verify Monobank Payment,Проверьте платеж Monobank
-Viber,Вибер
+Viber,Viber
 Warehouse Core,Склад
 Warehouse Operation Log,Операционный журнал складов
 Waybill,ТТН
@@ -1154,6 +1166,7 @@ Reserved,В резерве,Warehouse
 Collapsed sidebar,Свёрнутая боковая панель
 Icons only,Только значки
 Hide completely,Скрыть полностью
+Collapse after selection,Сворачивать после выбора
 Stock availability,Наличие товаров
 All stock,Все остатки
 With free stock,Есть свободный остаток
@@ -1308,7 +1321,7 @@ Deferred payment,Отсрочка платежа
 Discrepancy reported,Есть расхождения
 Discrepancy resolved,Расхождение устранено
 Enter a description of up to 500 characters.,Введите описание до 500 символов.
-Enter a minimum quantity greater than zero.,Укажите минимальное количество больше нуля.
+Enter zero or a positive minimum quantity.,Укажите ноль или положительное минимальное количество.
 Expected delivery date,Ожидаемая дата поставки
 Expected receipts,Ожидаемые поступления
 In progress,В работе
@@ -1367,3 +1380,118 @@ Filter by {0},Фильтр по полю «{0}»
 Save Sorting,Сохранить сортировку
 Email,Электронная почта
 Email Signature,Подпись в письмах
+major,мажорные
+minor,минорные
+patch,исправленные
+Light,Светлая,Login theme
+Dark,Тёмная,Login theme
+System,Системная,Login theme
+Committed quantity,Обязательства
+Negative availability,Отрицательная доступность
+Zero availability,Нулевая доступность
+Physical stock cannot be negative. Check shortages in Buying.,Физический остаток не может быть отрицательным. Проверьте дефицит в разделе «Закупки».
+Login with Email Link,Войти по ссылке из письма
+Connect the outgoing email account in Buying Settings before sending requests.,"Чтобы отправлять запросы, подключите исходящую почту в настройках закупок."
+Connect the incoming email account in Buying Settings to receive invoices.,"Чтобы получать счета, подключите входящую почту в настройках закупок."
+Add an email address to the supplier contact first.,Сначала укажите электронную почту контактного лица поставщика.
+No PDF or image attachments from this supplier in the last 50 emails with attachments.,В последних 50 письмах с вложениями от этого поставщика нет доступных PDF-файлов или изображений.
+The order changed. Refresh it and select the invoice again.,Заказ изменился. Обновите его и снова выберите счёт.
+Select an available attachment from this supplier.,Выберите доступное вложение от этого поставщика.
+Select items from one company.,Выберите товары одной компании.
+Invoice from email,Счёт из почты
+"Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.","Проверьте отправителя, заказ и сумму. Файл смогут открыть все, у кого есть доступ к заказу."
+Selecting a file will replace the current invoice.,Выбранный файл заменит текущий счёт.
+Attach invoice,Прикрепить счёт
+"Please reply with your prices, delivery dates and payment terms for the attached items.","Просим в ответном письме указать цены, сроки поставки и условия оплаты для товаров во вложении."
+Send Document Print,Прикрепить печатную форму в формате PDF
+Send Emails to Suppliers,Отправить письма поставщикам
+Request for Quotation,Запрос предложений
+Submitting queues a separate email for each supplier marked for email. Suppliers can reply by email without a portal account.,После проведения каждому поставщику с отметкой «Отправить электронное письмо» будет отправлено отдельное письмо. Ответить можно по электронной почте без регистрации на портале.
+Enter one email address per supplier.,Укажите один адрес электронной почты для каждого поставщика.
+Ask an administrator for access to the purchasing inbox.,Обратитесь к администратору за доступом к почте отдела закупок.
+Email Id,Адрес электронной почты
+Email ID,Адрес электронной почты
+Email Template,Шаблон письма
+Email Details,Параметры письма
+Primary Address Details,Основной адрес
+Preview Email,Предпросмотр письма
+Invoice Alert Rule,Правило уведомлений о счетах
+Invoice Alert,Уведомление о счёте
+Invoice alerts,Уведомления о счетах
+Alert log,Журнал уведомлений
+Choose a user who can read purchase orders and payment entries. Only the order link is shared.,Выберите пользователя с доступом к заказам поставщикам и платёжным документам. В сообщении будет только ссылка на заказ.
+ERP web address,Веб-адрес ERP
+"Enter the address your accountant uses to sign in, including https://.","Введите адрес для входа бухгалтера, начиная с https://."
+Notify by email,Уведомлять по электронной почте
+Uses the purchasing mailbox and the email address in the accountant’s profile.,Письма приходят из почтового ящика отдела закупок на адрес из профиля бухгалтера.
+Notify by Telegram,Уведомлять в Telegram
+Private Telegram chat ID,Идентификатор личного чата Telegram
+Telegram bot token,Токен бота Telegram
+Notify by Viber,Уведомлять в Viber
+Viber subscriber ID,Идентификатор подписчика Viber
+Viber bot token,Токен бота Viber
+Notify by WhatsApp,Уведомлять в WhatsApp
+WhatsApp number with country code (digits only),Номер WhatsApp с кодом страны (только цифры)
+WhatsApp sender phone number ID,Идентификатор номера отправителя WhatsApp
+Approved WhatsApp template name,Название одобренного шаблона WhatsApp
+WhatsApp access token,Токен доступа WhatsApp
+Enter the HTTPS address of your ERP site without a path.,Введите HTTPS-адрес сайта ERP без пути к странице.
+Select at least one invoice alert channel.,Выберите хотя бы один канал уведомлений о счетах.
+Choose an active user with access to purchase orders and payment entries.,Выберите активного пользователя с доступом к заказам поставщикам и платёжным документам.
+Connect the outgoing email account in Buying Settings to enable invoice alerts by email.,"Чтобы уведомлять о счетах по почте, подключите исходящую почту в настройках закупок."
+Enter a private Telegram chat ID and a valid bot token.,Введите идентификатор личного чата Telegram и действующий токен бота.
+Enter the Viber subscriber ID and bot token.,Введите идентификатор подписчика Viber и токен бота.
+"Check the WhatsApp number, sender ID, template name and access token.","Проверьте номер WhatsApp, идентификатор отправителя, название шаблона и токен доступа."
+Email queued,Письмо в очереди
+Accepted by provider,Сервис принял сообщение
+Access denied,Нет доступа
+Rule changed,Правило изменено
+No longer pending,Счёт уже не в очереди
+Last Modified,Последнее изменение
+A supplier invoice is ready for review in the payment queue.,В очереди на оплату новый счёт поставщика. Проверьте его.
+Open purchase order,Открыть заказ поставщику
+Payment confirmation queued,Подтверждение оплаты в очереди на отправку
+Incoming Nova Poshta waybill,Входящая ТТН Новой почты
+Carrier status,Статус перевозчика
+Last tracking check,Последняя проверка отправления
+Last tracking attempt,Последняя попытка отслеживания
+Enter a valid 14-digit Nova Poshta waybill number.,Введите корректный 14-значный номер ТТН Новой почты.
+New purchase request {0} is ready for review.,Новая заявка на закупку {0} ожидает рассмотрения.
+Payment overdue for purchase order {0}.,Просрочена оплата заказа поставщику {0}.
+Payment due today for purchase order {0}.,Сегодня срок оплаты заказа поставщику {0}.
+Save a waybill on an order awaiting delivery.,"Сохраните ТТН в заказе, по которому ожидается поставка."
+Nova Poshta returned no status for this waybill.,Новая почта не вернула статус этой ТТН.
+Refresh the order and check the current waybill.,Обновите заказ и проверьте текущую ТТН.
+Select a submitted supplier payment.,Выберите проведённый платёж поставщику.
+Payment confirmation has already been queued.,Подтверждение оплаты уже добавлено в очередь на отправку.
+Connect the outgoing email account in Buying Settings before sending confirmations.,Перед отправкой подтверждений подключите исходящую почту в настройках закупок.
+Set one primary email address for this supplier.,Укажите один основной электронный адрес поставщика.
+"Attach a private PDF, PNG or JPEG bank confirmation to this payment.","Прикрепите к платежу банковское подтверждение как приватный файл PDF, PNG или JPEG."
+Payment confirmation for {0},Подтверждение оплаты по документу {0}
+Please find the bank confirmation for payment {0} attached.,Во вложении отправляем банковское подтверждение платежа {0}.
+Check the supplier address and attachment again.,Ещё раз проверьте адрес поставщика и вложение.
+Could not queue a private email to this supplier. Check the outgoing mailbox.,Не удалось добавить приватное письмо поставщику в очередь. Проверьте исходящую почту.
+Payment confirmation queued for {0} with attachment {1}.,Подтверждение оплаты для {0} с вложением {1} добавлено в очередь.
+Send payment confirmation,Отправить подтверждение оплаты
+Queue email to supplier,Добавить письмо поставщику в очередь
+Bank confirmation,Банковское подтверждение
+I checked the recipient and the selected bank confirmation.,Я проверил получателя и выбранное банковское подтверждение.
+Awaiting tracking check,Ожидается проверка ТТН
+Last tracking check failed,Последняя проверка ТТН не удалась
+No invoice handoff,Счёт ещё не передан
+Track incoming shipment,Отследить поставку
+Incoming Waybill,Входящая ТТН
+Incoming Nova Poshta waybills,Входящие ТТН Новой почты
+More goods expected under this waybill,По этой ТТН ожидается ещё товар
+Enter each waybill only once per purchase order.,Укажите каждую ТТН в заказе только один раз.
+A waybill linked to a draft or submitted receipt cannot be removed or changed.,"Нельзя удалить или изменить ТТН, связанную с черновиком или проведённым поступлением."
+Choose a waybill on the purchase order awaiting delivery.,"Выберите ТТН из заказа, по которому ожидается поставка."
+This waybill has already been fully received.,Товар по этой ТТН уже принят полностью.
+All items in a waybill receipt must belong to the same purchase order.,Все позиции поступления по ТТН должны относиться к одному заказу поставщику.
+Enter the quantities received in this parcel.,"Укажите количество товаров, полученных в этой посылке."
+Refresh the order and check the remaining quantities.,"Обновите заказ и проверьте, сколько товара осталось принять."
+Receive parcel {0},Принять посылку {0}
+Prepare receipt,Подготовить поступление
+Remaining on order: {0} {1},Осталось принять по заказу {0} {1}
+Enter only the quantities in this parcel. Leave other items blank.,Укажите только количества из этой посылки. Остальные позиции оставьте пустыми.
+Workspace guide (PDF),Руководство пользователя (PDF)

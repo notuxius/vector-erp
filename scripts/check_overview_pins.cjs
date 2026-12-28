@@ -49,7 +49,9 @@ const base = `http://localhost:${httpPort}`;
         await pins.first().waitFor({ state: 'attached' });
         await page.evaluate(() => frappe.app.sidebar.open());
         const linkCount = await page.locator('.body-sidebar .sidebar-items a.item-anchor[href]').count();
-        assert.equal(await pins.count(), linkCount, 'every destination has a pin, section headings do not');
+        const groupPin = page.locator('.body-sidebar .section-item > .standard-sidebar-item > .vector-overview-pin');
+        assert.equal(await groupPin.count(), 1, 'Stock has a pinnable More menu');
+        assert.equal(await pins.count(), linkCount + 1, 'every destination and dropdown has a pin');
         const pin = pins.locator('visible=true').first();
         const key = await pin.getAttribute('data-pin-key');
         const sourceRow = pin.locator('..');
@@ -191,6 +193,39 @@ const base = `http://localhost:${httpPort}`;
         await page.locator('[data-overview-section="attention"]').waitFor();
         assert.equal(await group.count(), 0, 'dropdown removals survive reload');
 
+        // Whole dropdowns and direct shortcuts have separate identities, even for the same page.
+        await page.goto(base + '/desk/stock');
+        await groupPin.click();
+        const menuKey = await groupPin.getAttribute('data-pin-key');
+        const menu = page.locator('.body-sidebar [data-overview-group]:not([data-overview-group="pinned"])');
+        await overview();
+        assert.equal(await menu.getAttribute('data-overview-key'), menuKey);
+        const toggle = menu.locator('.drop-icon');
+        await toggle.click();
+        const member = menu.locator('.vector-overview-pin[data-pin-key="/desk/item"]');
+        await member.press('Enter');
+        assert.equal(await member.getAttribute('aria-pressed'), 'true');
+        assert.deepEqual(await pinnedKeys(), ['/desk/item']);
+        const menuPosition = (await keys()).indexOf(menuKey);
+        await toggle.press('Alt+ArrowUp');
+        await page.reload();
+        await menu.waitFor();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        assert.equal((await keys()).indexOf(menuKey), menuPosition - 1);
+        const remaining = await page.evaluate(menuKey => {
+            const stock = frappe.boot.module_sidebars.Stock;
+            const original = stock.items;
+            try {
+                stock.items = original.filter(row => !row.child);
+                return frappe.vector_overview_pins.arrange([]).some(row => row.overview_key === menuKey);
+            } finally { stock.items = original; }
+        }, menuKey);
+        assert.equal(remaining, false, 'a dropdown with no remaining permitted links disappears');
+        await menu.locator(':scope > .standard-sidebar-item .vector-overview-pin').press('Enter');
+        assert.equal(await menu.count(), 0);
+        assert.deepEqual(await pinnedKeys(), ['/desk/item'], 'unpinning the dropdown keeps separately pinned links');
+        await pinnedRows.locator('.vector-overview-pin').click();
+
         const destinations = await page.evaluate(() => {
             const all = Object.entries(frappe.boot.module_sidebars).filter(([name]) => name !== 'Operations Overview')
                 .flatMap(([, sidebar]) => sidebar.items);
@@ -259,6 +294,23 @@ const base = `http://localhost:${httpPort}`;
         await mobile.waitForFunction(() => frappe.app?.sidebar?.current_module === 'Stock');
         await mobile.evaluate(() => frappe.app.sidebar.open());
         if (!process.env.VECTOR_TEST_LOCAL_ASSETS) {
+            const mobileGroup = mobile.locator('.section-item > .standard-sidebar-item > .vector-overview-pin');
+            await mobileGroup.tap();
+            assert.equal(await mobileGroup.getAttribute('aria-pressed'), 'true');
+            await mobile.goto(base + '/desk/operations-overview');
+            await mobile.locator('[data-overview-section="attention"]').waitFor({ state: 'attached' });
+            await mobile.evaluate(() => frappe.app.sidebar.open());
+            const mobileToggle = mobile.locator('[data-overview-group] .drop-icon');
+            if (await mobileToggle.getAttribute('aria-expanded') === 'false') await mobileToggle.tap();
+            const child = mobile.locator('[data-overview-group] [data-pin-key="/desk/item"]');
+            await child.tap();
+            await mobileGroup.tap();
+            assert(await mobile.evaluate(() => frappe.app.sidebar.sidebar_expanded), 'pin changes keep the drawer open');
+            await child.tap();
+            await mobile.goto(base + '/desk/stock');
+            await mobile.waitForFunction(() => frappe.app?.sidebar?.current_module === 'Stock');
+            await mobile.evaluate(() => frappe.app.sidebar.open());
+            assert.equal(await mobileGroup.getAttribute('aria-pressed'), 'false');
             const mobilePin = mobile.locator('.vector-overview-pin').first();
             assert.equal(await mobilePin.evaluate(el => getComputedStyle(el).opacity), '1');
             await mobilePin.click();
@@ -286,7 +338,7 @@ const base = `http://localhost:${httpPort}`;
             assert.equal(await mobile.locator('[data-overview-group]').count(), 0, 'touch can unpin directly from the group');
         }
         assert.deepEqual(errors, []);
-        console.log('PASS: every sidebar link, hover/focus pin, failed storage, no navigation on pin, Overview exclusion, drag and keyboard order, reload/refresh, cross-tab updates, shortcut navigation, unpin, filters, deduplication, permissions and user isolation.'
+        console.log('PASS: sidebar links and dropdowns, independent pins, hover/focus pin, failed storage, no navigation on pin, Overview exclusion, drag and keyboard order, reload/refresh, cross-tab updates, shortcut navigation, unpin, filters, deduplication, permissions and user isolation.'
             + ' Pinned workspaces, lists, record forms, pages and reports keep Overview; reload, Back, section links and explicit module switching passed.'
             + (process.env.VECTOR_TEST_LOCAL_ASSETS ? '' : ' Touch pinning and dragging passed.'));
     } finally { await browser.close(); }

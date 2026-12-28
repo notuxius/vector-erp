@@ -3,6 +3,15 @@ frappe.ui.form.on("Purchase Order", {
     async refresh(frm) {
         const field = frm.fields_dict.custom_purchase_progress;
         if (!field) return;
+        const grid = frm.fields_dict.custom_inbound_waybills?.grid?.wrapper;
+        for (const [selector, icon] of [[".grid-add-row", "plus"], [".grid-remove-rows", "trash-2"],
+            [".grid-remove-all-rows", "trash-2"], [".grid-duplicate-rows", "copy"],
+            [".grid-edit-rows", "pencil"], [".grid-add-multiple-rows", "list-plus"]]) {
+            const control = grid?.find(selector);
+            if (control?.length && !control.find("svg").length) {
+                control.prepend(frappe.utils.icon(icon, "sm"), " ");
+            }
+        }
         const wrap = field.$wrapper.empty();
         if (frm.is_new() || frm.is_dirty()) {
             wrap.text(__("Save the order to attach an invoice and check progress."));
@@ -29,6 +38,7 @@ frappe.ui.form.on("Purchase Order", {
             $("<dd>").text(progress[group][row[group]]).attr("data-state", row[group]).appendTo(block);
         }
         if (frm.doc.custom_receipt_issue) $("<p>").text(frm.doc.custom_receipt_issue).appendTo(panel);
+        frappe.vector_purchase.shipment(row, panel, frm);
         const buttons = $('<div class="vb-actions">').appendTo(panel);
         const button = (label, icon, action) => frappe.ui.button({label, icon, variant: "subtle", onclick() {
             if (frm.is_dirty()) return frappe.msgprint(__("Save the document."));
@@ -38,13 +48,49 @@ frappe.ui.form.on("Purchase Order", {
             await frappe.call({method: "warehouse_core.purchasing." + method, args: {order, ...args}, freeze: true});
             await frm.reload_doc();
         };
+        if (["draft", "open"].includes(row.state) && frm.has_perm("write")) {
+            button(__("Invoice from email"), "mail", async () => {
+                if (frm.is_dirty()) return frappe.msgprint(__("Save the document."));
+                const modified = frm.doc.modified;
+                const {message} = await frappe.call({method: "warehouse_core.purchase_mail.invoice_emails",
+                    args: {order}, type: "GET", freeze: true});
+                if (frm.doc.name !== order || frm.doc.modified !== modified || frm.is_dirty()) return;
+                if (message.notice) return frappe.msgprint(message.notice);
+                const dialog = new frappe.ui.Dialog({
+                    title: __("Invoice from email"),
+                    fields: [{fieldtype: "HTML", fieldname: "invoices"}],
+                });
+                const list = dialog.fields_dict.invoices.$wrapper;
+                $("<p>").text(__("Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.")).appendTo(list);
+                if (frm.doc.custom_supplier_bill) {
+                    $("<p>").addClass("text-warning").text(__("Selecting a file will replace the current invoice.")).appendTo(list);
+                }
+                for (const mail of message.rows) {
+                    const item = $('<div class="border-top py-3 text-break">').appendTo(list);
+                    $("<strong>").text(mail.subject).appendTo(item);
+                    $('<div class="text-muted mb-2">').text(mail.sender + " · " +
+                        frappe.datetime.str_to_user(mail.date)).appendTo(item);
+                    $('<a target="_blank" rel="noopener noreferrer" class="mr-2">')
+                        .attr("href", mail.url).text(mail.filename).appendTo(item);
+                    frappe.ui.button({label: __("Attach invoice"), icon: "paperclip", variant: "subtle",
+                        onclick: async () => {
+                            if (frm.doc.name !== order || frm.is_dirty()) return frappe.msgprint(__("Save the document."));
+                            await frappe.call({method: "warehouse_core.purchase_mail.attach_invoice",
+                                args: {order, file: mail.file, modified}, freeze: true});
+                            dialog.hide();
+                            await frm.reload_doc();
+                        }}).appendTo(item);
+                }
+                dialog.show();
+            });
+        }
         if (["draft", "open"].includes(row.state) && !row.sent && row.payment !== "paid" && frm.has_perm("write")) {
             button(__("Send for payment"), "send", () => run("send_to_accounts"));
         }
         if (row.sent && row.state === "draft") {
             $("<p>").text(__("Accounting can review this draft. Submit the order before payment.")).appendTo(panel);
         }
-        if (row.can_receive) button(__("Receive goods"), "package-plus", () => receive(order));
+        if (frappe.vector_purchase.canReceiveDirectly(row)) button(__("Receive goods"), "package-plus", () => receive(order));
         if (row.advance || row.invoice) {
             button(row.invoice ? __("Pay supplier invoice") : __("Record advance"), "wallet", async () => {
                 const {message} = await frappe.call({

@@ -634,7 +634,7 @@ Back to Profile,Вернуться в профиль
 Back to chat,Вернуться в чат
 Back to models,Вернуться к моделям
 Back to presets,Возвращение к прецедам
-Back to sign in,Вернуться к подписанию
+Back to sign in,Вернуться ко входу
 Back to skills,Вернуться к навыкам
 Back to the builder,Вернуться к строителю
 Back to the editor,Вернуться к редактору
@@ -1464,7 +1464,7 @@ Email Read Tracker URL,Просмотр URL Read Tracker
 Email Template can only be used with the Email channel,Шаблон электронной почты может использоваться только с помощью электронного канала
 Email Template {0} has no content to send,Шаблон электронной почты {0} Нет контента для отправки
 Email everyone for <b>{0}</b> notifications? This adds it to every user's email preferences. Users can still opt out individually afterwards.,Электронная почта для всех <b>{0}</b> Это добавляет его к электронным предпочтениям каждого пользователя. пользователи все еще могут отбираться индивидуально после этого.
-Email is required.,Электронная почта необходима.
+Email is required.,Введите адрес электронной почты.
 Email me for these notification types,Электронная почта для этих типов уведомлений
 Email users for progress updates,Электронная почта пользователей для обновлений прогресса
 Emailed {0},Электронная {0}
@@ -2337,7 +2337,7 @@ Local Ollama,Местная Оллама
 Locked steps,Закрытые шаги
 Log position of the approval batch the questions belong to.,"Регистрация позиций пакета одобрения, к которым относятся вопросы."
 Log time,Время лог
-Login with password,Login с паролем
+Login with password,Войти с паролем
 Login with {0} is not enabled,Login с {0} Не допускается
 Long,Долгое
 Long current page (truncates),Длинная текущая страница (тринаты)
@@ -3096,11 +3096,11 @@ Please add accounts for the following Account Types: {0},"Пожалуйста, 
 Please add at least one naming series.,"Пожалуйста, добавьте хотя бы одну серию имен."
 Please attach a CSV file to rename,"Пожалуйста, добавьте файл CSV для переименования"
 Please attach an import file or provide a Google Sheets URL.,"Пожалуйста, добавьте импортный файл или предоставите URL Google Sheets."
-Please check your email.,"Пожалуйста, проверьте свой email."
+Please check your email.,Проверьте электронную почту.
 "Please delete Item Lead Time {0}, before merging {1} into {2}","Пожалуйста, удалите Item Lead Time {0}До того, как объединиться {1} Внутри {2}"
 Please enter Account Name for every row in the uploaded template,"Пожалуйста, введите имя аккаунта для каждой строки в загруженном шаблоне"
 Please enter a valid email.,"Пожалуйста, введите валидный email."
-"Please enter your email, we'll send you password reset link","Пожалуйста, введите свой e-mail, мы отправим вам пароль перезагрузка"
+"Please enter your email, we'll send you password reset link",Введите адрес электронной почты. Мы отправим ссылку для сброса пароля.
 Please fill in {0},"Пожалуйста, заполните {0}"
 Please fill the following mandatory fields before saving:,"Пожалуйста, заполните следующие обязательные поля, прежде чем сэкономить:"
 Please make sure you really want to delete all the transactions for {0}. Your master data will remain as it is. Naming series counters will not be reset. This action cannot be undone.,"Пожалуйста, убедитесь, что вы действительно хотите удалить все транзакции для {0}Ваши основные данные останутся такими, какие они есть. название серийных бронеров не будет перенаправлено."
@@ -3420,7 +3420,7 @@ Requires approval for transactions above a limit.,"Требуется одобр
 Requires confirmation,Требуется подтверждение
 Research & Development - DEMO,Исследование и развитие - DEMO
 Research & Development - MTech,Исследование и развитие - MTech
-Resend,Отправка
+Resend,Отправить ещё раз
 Reserved Function Name,Резервированное название функции
 Reserved Quantity for Production Plan,Зарегистрированное количество для плана производства
 Reserved Quantity for Subcontracting,Зарегистрированное количество для подготовительных работ
@@ -3850,7 +3850,7 @@ Selection,Выбор
 Select…,Выберите...
 Sells several items together as one item.,Продает несколько предметов вместе как один элемент.
 Semi-Finished,Полуокончательный
-Send Link,Послать линк
+Send Link,Отправить ссылку
 Send automatic notifications for events on any {0}.,Отправлять автоматические уведомления о событиях на любой {0}.
 Send it now,Посылайте сейчас
 Send materials for Job Card {0} to the supplier from its Subcontracting Order.,Посылайте материалы для рабочей карты {0} Поставщику от его подконтрактного заказа.
@@ -4015,7 +4015,7 @@ Sidebar saved to its app,Сериал спасен для своей прило�
 Sidebar updated,Актуализирована страница
 Sidebar updated for everyone,Актуальность сайта для всех
 Sides,Страны
-Sign In,Подписывайтесь
+Sign In,Войти
 Sign Up,Подписаться
 Sign in,Подпишите в
 Sign in to this site:,Войдите на этот сайт:
@@ -4927,7 +4927,7 @@ Web search saved,WEB поиск спасен
 Week of the year,Неделя года
 Weekly time to send,Время для еженедельного отправки
 Welcome to the Portal,Добро пожаловать на портал
-Welcome! Please sign in to continue.,"Добро пожаловать! пожалуйста, подпишитесь и продолжайте."
+Welcome! Please sign in to continue.,"Добро пожаловать! Войдите, чтобы продолжить."
 "What a subscription bills for, and at what price.",За что и за какую цену и за какую подписку.
 What agents have remembered.,Какие агенты помнят.
 What an employee costs and bills per hour for an activity.,Какие затраты и счета за час за работу работника.

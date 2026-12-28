@@ -12,6 +12,20 @@ AUDITED_DOCTYPES = (
 )
 
 
+def prevent_negative_stock(doc, method=None):
+    if doc.get("allow_negative_stock"):
+        frappe.throw(frappe._("Physical stock cannot be negative. Check shortages in Buying."))
+
+
+def disable_negative_stock():
+    """Use the native ledger check for all future issues, including item overrides."""
+    if frappe.db.get_single_value("Stock Settings", "allow_negative_stock"):
+        frappe.db.set_single_value("Stock Settings", "allow_negative_stock", 0)
+        frappe.db.set_default("allow_negative_stock", 0)
+    for code in frappe.get_all("Item", filters={"allow_negative_stock": 1}, pluck="name"):
+        frappe.db.set_value("Item", code, "allow_negative_stock", 0, update_modified=False)
+
+
 def validate_machine(doc, method=None):
     if doc.get("custom_is_machine") and doc.get("custom_is_serialized_assembly"):
         frappe.throw(frappe._("Товар може бути верстатом або серійним вузлом, але не обома одночасно."))

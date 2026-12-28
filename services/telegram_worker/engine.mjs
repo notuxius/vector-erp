@@ -5,6 +5,14 @@ export const pop = (object, key, fallback = null) => {
   return value;
 };
 export const truncate = (text, length) => Array.from(text).slice(0, length).join('');
+export const assistantCommand = /^\/(ai|erp|kb|knowledge)(?:@mtech_customer_support_bot)?(?:\s+([\s\S]*))?$/i;
+function helpLanguage(language) {
+  const code = typeof language === 'string' && language.split('-')[0].toLowerCase();
+  return code === 'en' || code === 'ru' ? code : 'uk';
+}
+export function knowledgeCopy(content, language) {
+  return content.kb_search[helpLanguage(language)];
+}
 export function chunks(text, limit = 3500) {
   const result = []; let part = '';
   for (const ch of text) {
@@ -261,13 +269,16 @@ export class Engine {
     const labels = [...Object.values(this.s.buttons || {}), ...['home', 'back', 'cancel'].map(k => this.label(k))];
     text = labels.find(label => this.buttonLabel(label) === text) || text;
     const command = text.split(' ')[0].split('@')[0].toLowerCase();
+    const assistant = assistantCommand.exec(text);
     if (['/start', '/menu', '/cancel'].includes(command) || text === this.label('home')) this.s.draft ? this.exitDraft() : this.menu();
     else if (command === '/help') {
       const assistantHelp = this.customer.erp ? 'help_ai' : this.customer.aiPaused ? 'help_ai_paused' : '';
-      this.send(this.text('help') + (assistantHelp ? '\n\n' + this.text(assistantHelp) + '\n\n' + this.text('help_layout') : ''));
-      if (this.customer.staff) this.send(this.text('help_staff'));
+      const guidance = assistantHelp && this.text(assistantHelp, { kb_help: knowledgeCopy(this.c, message.from?.language_code).help });
+      const alerts = this.c.invoice_alert_help[helpLanguage(message.from?.language_code)];
+      this.send(this.text('help') + (guidance ? '\n\n' + guidance + '\n\n' + this.text('help_layout') + '\n\n' + alerts : ''));
+      if (this.customer.staff) this.send(this.text('help_staff') + (guidance ? '' : '\n\n' + alerts));
     }
-    else if (this.customer.aiPaused && ['/ai', '/erp', '/usage'].includes(command)) this.send(this.text('help_ai_paused'));
+    else if (this.customer.aiPaused && (assistant || command === '/usage')) this.send(this.text('help_ai_paused'));
     else if (['/status', '/news'].includes(command)) this.s.draft ? this.exitDraft() : this.menu(command.slice(1));
     else if ([this.label('back'), this.label('cancel')].includes(text) && (this.s.draft || this.s.profile_field)) this.action(text === this.label('back') ? 'back' : 'cancel');
     else if (message.voice || message.audio || message.video_note) {
@@ -279,10 +290,7 @@ export class Engine {
     else {
       const action = Object.entries(this.s.buttons || {}).find(([, label]) => label === text)?.[0];
       if (action) this.action(action);
-      else {
-        const question = text.replace(/^\/(?:ai|erp)(?:@mtech_customer_support_bot)?(?:\s+|$)/i, '');
-        this.fallback(question, '', message.date);
-      }
+      else this.fallback(assistant ? assistant[2] || '' : text, '', message.date);
     }
     return this.actions;
   }

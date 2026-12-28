@@ -1,4 +1,4 @@
-"""Render the selected Desk app's icon before its JavaScript starts."""
+"""Set the guest login template and Desk splash image before rendering."""
 import re
 from urllib.parse import unquote
 
@@ -73,6 +73,10 @@ def app_logo_for_path(boot, path):
 
 def update_website_context(context):
     import frappe
+
+    if context.get("template") == "www/login.html":
+        context["template"] = "templates/login_theme.html"
+        return
 
     boot = context.get("boot")
     # Background/CLI print rendering has a boot context without an HTTP request.

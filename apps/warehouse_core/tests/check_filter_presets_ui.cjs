@@ -32,6 +32,8 @@ const base = "http://localhost:" + httpPort;
             await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
         };
         const open = async () => {
+            // Changing or clearing stock filters starts an asynchronous table rebuild.
+            await page.locator('.vector-stock .vs-results[aria-busy="true"]').waitFor({state: "hidden"});
             await button.click();
             await dialog.waitFor();
             // Bootstrap ignores hide() while the opening transition is still running.
@@ -66,6 +68,7 @@ const base = "http://localhost:" + httpPort;
         };
         const change = async (action, target = row) => {
             await open();
+            assert.equal(await target.count(), 1, `Expected one saved preset to ${action}`);
             await target.locator(".vector-preset-" + action).click();
             await page.locator(".modal:visible:has(.frappe-confirm-message) .btn-modal-primary").click();
             await dialog.waitFor({state: "hidden"});

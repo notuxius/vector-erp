@@ -50,7 +50,7 @@ async function packing_call(action, args, type = "POST", freeze = true) {
 
 function show_packing_progress(frm, rows) {
     const escape = value => frappe.utils.escape_html(String(value ?? ""));
-    const qty = value => frappe.format(value, {fieldtype: "Float"});
+    const qty = value => frappe.vector_format_qty(value);
     const headings = ["Item", "Stock UOM", "Planned Quantity", "Packed Quantity", "Quantity Left to Pack"];
     frm.fields_dict.packing_progress.$wrapper.html(`
         <div class="table-responsive">

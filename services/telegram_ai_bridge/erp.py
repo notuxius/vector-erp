@@ -86,15 +86,26 @@ def knowledge_text(result, limit):
     return clipped(answer, limit - units(citations)) + citations
 
 
+def knowledge_section(result, limit, *, optional=False):
+    if result.get('ok') and result.get('sources'):
+        return '📚 База знань\n' + knowledge_text(result, limit)
+    # Empty searches succeed. Keep real lookup errors visible alongside stock.
+    if optional and (result.get('ok') or not result.get('message')):
+        return ''
+    return knowledge_text(result, limit)
+
+
 def render_auto(products, knowledge):
     """Reserve room for both sources, stock freshness and article citations."""
+    section = knowledge_section(knowledge, 1700, optional=True)
+    limit = 1550 if section else 3300
     stock = products.get('availability') if products.get('ok') else None
     if stock:
-        product_text = conversational_stock(stock, limit=1550)
+        product_text = conversational_stock(stock, limit=limit)
     else:
         product_text = products.get('message') or 'Не вдалося перевірити залишки в ERP.'
-    product_text = clipped(product_text, 1550)
-    return '📦 Товари та залишки\n' + product_text + '\n\n📚 База знань\n' + knowledge_text(knowledge, 1700)
+    text = '📦 Товари та залишки\n' + clipped(product_text, limit)
+    return text + '\n\n' + section if section else text
 
 
 def render(result, conversational=False):

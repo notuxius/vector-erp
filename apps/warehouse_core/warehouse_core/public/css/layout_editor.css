@@ -311,6 +311,23 @@ th[data-vector-layout-required] .vector-layout-tools::before,
 }
 :is(.vo-panel-heading h3, .vo-chart figcaption strong) > .vector-layout-inline { order: 1; }
 
+.vector-activity-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--margin-xs);
+    padding: var(--padding-xs) 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.new-timeline:has(.vector-activity-toggle[aria-expanded="false"])::before,
+.new-timeline:has(.vector-activity-toggle[aria-expanded="false"]) > :not(.activity-title),
+.activity-title:has(.vector-activity-toggle[aria-expanded="false"]) > :not(h4) {
+    display: none !important;
+}
+
 /* Keep each filter and its actions together when the row wraps. */
 :is(.page-form, .standard-filter-section):has(> .frappe-control > .vector-layout-tools) {
     align-items: center;

@@ -83,6 +83,24 @@ const base = `http://localhost:${httpPort}`;
                 await panel.getByText(empty[i], {exact: true}).waitFor();
                 assert(await page.locator(".main-section").evaluate(el => el.scrollHeight === el.clientHeight),
                     `${lang} ${key}: an empty workspace should fit without scrolling`);
+                await panel.locator('input[type="search"]').clear();
+                const row = panel.locator("tbody tr").first();
+                const name = await row.locator("td:first-child a").evaluate(link =>
+                    decodeURIComponent(link.pathname.split("/").pop()));
+                await row.locator("td[data-column]:visible").first().click({position: {x: 4, y: 4}});
+                await page.waitForFunction(name => window.cur_frm?.doc?.name === name, name);
+                assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
+                const timeline = page.locator(".form-footer .new-timeline:visible");
+                const activity = {uk: "Активність", en: "Activity", ru: "Активность"}[lang];
+                const toggle = timeline.getByRole("button", {name: activity, exact: true});
+                const items = timeline.locator(":scope > .timeline-items");
+                assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+                assert(await items.isHidden());
+                await toggle.click();
+                assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+                await items.locator(".timeline-item").first().waitFor();
+                await toggle.press("Enter");
+                assert(await items.isHidden());
             }
         };
         const verifyReport = async lang => {

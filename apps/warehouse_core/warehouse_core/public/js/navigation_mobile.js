@@ -13,11 +13,18 @@
     // Keep the desktop collapse style separate from Desk's open/closed state.
     const key = `vector-sidebar-collapse:${frappe.session.user || frappe.boot.user?.name}`;
     let mode = "icons";
+    let autoCollapse = false;
     try {
         if (localStorage.getItem(key) === "hidden") mode = "hidden";
+        autoCollapse = localStorage.getItem(key + ":auto") === "1";
     } catch (_) { /* Storage is optional. */ }
     frappe.vector_sidebar = {
         get mode() { return mode; },
+        get autoCollapse() { return autoCollapse; },
+        setAutoCollapse(value) {
+            autoCollapse = value;
+            try { localStorage.setItem(key + ":auto", value ? "1" : "0"); } catch (_) { /* In memory only. */ }
+        },
         get options() {
             return [
                 { value: "icons", label: __("Icons only"), icon: "panel-left-dashed" },
@@ -32,6 +39,14 @@
         },
     };
     frappe.ui.Sidebar.prototype.hides_when_collapsed = () => !mobile.matches && mode === "hidden";
+
+    // Overview links handle navigation themselves and stop the click from bubbling.
+    document.addEventListener("click", event => {
+        const sidebar = frappe.app?.sidebar;
+        if (mobile.matches || !sidebar?.sidebar_expanded || !(autoCollapse || sidebar.vectorFromIcons)) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (event.target.closest(".body-sidebar .sidebar-items a.item-anchor[href]")) sidebar.close();
+    }, true);
 
     function focusWorkspace(dock) {
         // Opening changes inherited visibility. Focus after the menu has painted,

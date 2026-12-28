@@ -36,9 +36,16 @@
                 // Resolve page-specific and site help on every open, using the
                 // native links/actions and visibility rules in both user menus.
                 const help = frappe.app?.sidebar?.sidebar_header?.get_help_siblings() || [];
-                const helpItem = help.some(section => section.options.length) ? {
-                    name: "help", label: __("Help"), icon: "info", submenu: help,
-                } : null;
+                const guide = {
+                    name: "vector-workspace-guide", label: __("Workspace guide (PDF)"),
+                    icon: "book-open", target: "_blank",
+                    href: "/api/method/warehouse_core.workspace_guide.open_guide?_lang="
+                        + encodeURIComponent(frappe.boot.lang || "en"),
+                };
+                const helpItem = {
+                    name: "help", label: __("Help"), icon: "info",
+                    submenu: [guide, ...help],
+                };
                 const returnToERP = frappe.app?.sidebar?.get_sidebar_app()?.app_name === "frappe";
                 const targetApp = returnToERP ? "erpnext" : "frappe";
                 const app = (frappe.boot.app_data || []).find(app =>
@@ -47,7 +54,7 @@
                 const insertLink = items => items.filter(item => !["vector-framework", "vector-support", "help"].includes(item.name))
                     .flatMap(item => {
                         if (Array.isArray(item.options)) return [{ ...item, options: insertLink(item.options) }];
-                        if (item.name === "reload" && helpItem) return [item, helpItem];
+                        if (item.name === "reload") return [item, helpItem];
                         if (item.name !== "settings" || !route) return [item];
                         return [{ name: "vector-framework",
                             label: returnToERP ? __("Return to MTech ERP") : __("Platform"),

@@ -356,7 +356,9 @@ class Engine:
         elif command == "/help":
             self.send(self.text("help"))
             if self.customer.get("staff"):
-                self.send(self.text("help_staff"))
+                language = (message.get("from", {}).get("language_code") or "uk").lower().split("-")[0]
+                alerts = self.c["invoice_alert_help"]
+                self.send(self.text("help_staff") + "\n\n" + alerts.get(language, alerts["uk"]))
         elif command in {"/status", "/news"}:
             self.exit_draft() if self.s.get("draft") else self.menu(command[1:])
         elif text in {self.label("back"), self.label("cancel")} and (self.s.get("draft") or self.s.get("profile_field")):
@@ -379,7 +381,7 @@ class Engine:
             if action:
                 self.action(action)
             else:
-                question = re.sub(r"^/(?:ai|erp)(?:@mtech_customer_support_bot)?(?:\s+|$)", "", text, flags=re.I)
+                question = re.sub(r"^/(?:ai|erp|kb|knowledge)(?:@mtech_customer_support_bot)?(?:\s+|$)", "", text, flags=re.I)
                 self.fallback(question, timestamp=message.get("date"))
         return self.actions
 

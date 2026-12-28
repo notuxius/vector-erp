@@ -31,10 +31,19 @@ RUN mkdir -m 700 flow-server
 # The pinned Frappe image requires the vulnerable versions. Refresh its editable
 # metadata and let the app and photo tools select the actual package versions.
 COPY infra/pillow-requirements.txt /tmp/pillow-requirements.txt
-RUN sed -i 's/"pypdf==6.21.4"/"pypdf>=7.2.0,<8"/; s/"Pillow~=13.0.0"/"Pillow>=13.1.0.dev0,<13.2"/' apps/frappe/pyproject.toml \
+# Keep a compatible wheel between app builds when the nightly index is unavailable.
+RUN --mount=type=cache,id=vector-erp-pillow,target=/tmp/pillow-wheels,uid=1000 \
+    sed -i 's/"pypdf==6.21.4"/"pypdf>=7.2.0,<8"/; s/"Pillow~=13.0.0"/"Pillow>=13.1.0.dev0,<13.2"/' apps/frappe/pyproject.toml \
     && env/bin/pip install --no-deps -e apps/frappe \
-    && env/bin/pip install --only-binary=pillow -r /tmp/pillow-requirements.txt -e apps/warehouse_core \
+    && env/bin/pip download --only-binary=pillow --find-links=/tmp/pillow-wheels --dest=/tmp/pillow-wheels -r /tmp/pillow-requirements.txt \
+    && env/bin/pip install --only-binary=pillow --find-links=/tmp/pillow-wheels -r /tmp/pillow-requirements.txt -e apps/warehouse_core \
     && env/bin/python -m pip check
+COPY infra/patch_pdf_merge.py /tmp/patch_pdf_merge.py
+RUN env/bin/python /tmp/patch_pdf_merge.py
+COPY infra/patch_session_metadata.py /tmp/patch_session_metadata.py
+RUN env/bin/python /tmp/patch_session_metadata.py
+COPY infra/patch_quantity_display.py /tmp/patch_quantity_display.py
+RUN env/bin/python /tmp/patch_quantity_display.py
 # The base image points sites/assets outside the shared sites volume. Include
 # the app asset link in every service image, including the Nginx frontend.
 RUN ln -s /home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/public /home/frappe/frappe-bench/assets/warehouse_core

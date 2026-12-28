@@ -14,4 +14,4 @@ where = ["."]
 include = ["warehouse_core*"]
 
 [tool.setuptools.package-data]
-warehouse_core = ["*.txt", "assistant_content/*.json", "translations/*.csv", "translation_sources/*", "public/js/*.js", "templates/print_formats/*.html", "warehouse_core/doctype/*/*.json", "warehouse_core/report/*/*.json", "warehouse_core/report/*/*.js"]
+warehouse_core = ["*.txt", "guides/*.pdf", "assistant_content/*.json", "translations/*.csv", "translation_sources/*", "public/js/*.js", "templates/*.html", "templates/print_formats/*.html", "warehouse_core/doctype/*/*.json", "warehouse_core/report/*/*.json", "warehouse_core/report/*/*.js"]

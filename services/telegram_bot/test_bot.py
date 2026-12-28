@@ -27,6 +27,16 @@ class BotCase(unittest.TestCase):
     def tearDown(self):
         self.store.close()
 
+    def test_invoice_help_is_private_to_staff(self):
+        self.send("/help")
+        self.assertNotIn("WhatsApp", self.queued("sendMessage")[-1]["text"])
+        self.staff = self.chat
+        for lang, copy in self.content["invoice_alert_help"].items():
+            self.send("/help", **{"from": {"id": self.chat, "language_code": lang}})
+            self.assertTrue(self.queued("sendMessage")[-1]["text"].endswith(copy))
+            self.assertIn("Telegram, Viber", copy)
+            self.assertIn("WhatsApp", copy)
+
     def test_main_menu_sections_have_only_back_navigation_and_original_labels(self):
         self.send(contact={"user_id": self.chat, "phone_number": "+380630000000", "first_name": "Тест"})
         home_items = self.content["menus"]["home"]["items"]
@@ -670,6 +680,11 @@ class BotCase(unittest.TestCase):
             self.assertIn("flow:callback", self.store.state(self.chat)["buttons"])
         self.send(action="flow:callback")
         self.assertEqual(self.store.state(self.chat)["draft"]["answers"]["callback_topic"], "Яка гарантія?")
+
+    def test_customer_kb_commands_offer_handoff_without_the_command(self):
+        for command in ("/kb", "/knowledge@mtech_customer_support_bot"):
+            self.send(command + " SERVO-1")
+            self.assertEqual(self.store.state(self.chat)["pending_text"], "SERVO-1")
 
     def test_written_question_review_and_staff_reply(self):
         self.send("Яка гарантія?")

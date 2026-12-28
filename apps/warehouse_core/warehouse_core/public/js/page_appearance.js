@@ -47,8 +47,15 @@
             },
             ...(!frappe.is_mobile() ? [{
                 group: __("Collapsed sidebar"),
-                options: sidebar.options.map(({ label, icon, value }) =>
-                    choice(label, icon, sidebar.mode === value, () => sidebar.set(value))),
+                options: [
+                    ...sidebar.options.map(({ label, icon, value }) =>
+                        choice(label, icon, sidebar.mode === value, () => sidebar.set(value))),
+                    {
+                        ...choice(__("Collapse after selection"), sidebar.autoCollapse ? "panel-left-open" : "panel-left-close",
+                            sidebar.autoCollapse, () => sidebar.setAutoCollapse(!sidebar.autoCollapse)),
+                        css_class: "vector-appearance-choice vector-auto-collapse",
+                    },
+                ],
             }] : []),
             ...(frappe.vector_layout?.available() ? [{
                 label: __("Edit page layout"), icon: "square-pen", css_class: "vector-edit-layout",
@@ -68,9 +75,9 @@
             align: "end",
             options,
             on_open() {
-                // The native menu's selected flag is visual; expose radio state to AT too.
+                // The native menu's selected flag is visual. Expose the choice type and state too.
                 document.querySelectorAll(".es-menu .vector-appearance-choice").forEach((row) => {
-                    row.setAttribute("role", "menuitemradio");
+                    row.setAttribute("role", row.classList.contains("vector-auto-collapse") ? "menuitemcheckbox" : "menuitemradio");
                     row.setAttribute("aria-checked", String(row.getAttribute("data-state") === "checked"));
                 });
             },

@@ -1,5 +1,6 @@
 // Owner-only, stateless pilot. The cloud never receives the OpenAI credential.
 import quickInputs from '../../apps/warehouse_core/warehouse_core/assistant_content/quick_inputs.json' with { type: 'json' };
+import { assistantCommand, knowledgeCopy } from './engine.mjs';
 
 export async function cloudUsage(env) {
   try {
@@ -17,16 +18,15 @@ export const erpKeyboard = { inline_keyboard: [
   [{ text: 'Векторія ✦ ШІ-помічниця', callback_data: 'erp:assistant' }]
 ] };
 const panel = 'Вектор ERP\n\nВекторія знаходить товари й залишки та пояснює, як працювати у Вектор ERP. Відкрийте чат із Векторією й напишіть запитання.';
-const inputPrompts = {
+const prompts = {
   assistant: 'Векторія ✦ ШІ-помічниця\n\nОберіть розділ готових запитань або напишіть своє. Доступ лише для читання.',
   draft: 'Чернетка відповіді клієнту',
   search: '🔎 Без ШІ\n\nНапишіть назву товару або артикул одним повідомленням. Щоб переглянути всі залишки, напишіть «залишки». Перевірю актуальні дані в ERP без виклику моделі.',
-  ai: '🤖 З ШІ\n\nЗапитайте про залишок, характеристики чи обидва разом. Векторія вибере потрібне джерело.',
-  knowledge: '📚 База знань · ШІ\n\nНапишіть запитання. Відповім лише за доступними, опублікованими та дозволеними для ШІ статтями.'
+  ai: '🤖 З ШІ\n\nЗапитайте про залишок, характеристики чи обидва разом. Векторія вибере потрібне джерело.'
 };
 const closeButton = '↩️ Завершити';
 const closedText = 'Розмову з Векторією завершено. Щоб повернутися, відкрийте /ai.';
-const sectionNames = { assistant: 'Залишки та база знань', draft: inputPrompts.draft };
+const sectionNames = { assistant: 'Залишки та база знань', draft: prompts.draft };
 const sectionMenu = { inline_keyboard: [
   ...Object.entries(sectionNames).map(([key, text]) => [{ text, callback_data: `erp:list:${key}:0` }]),
   [{ text: closeButton, callback_data: 'erp:close' }]
@@ -58,7 +58,7 @@ export class AIQueue {
     const callback = update.callback_query, m = callback?.message || update.message;
     const sender = callback?.from || m?.from;
     const raw = typeof m?.text === 'string' && !callback ? m.text.trim() : '';
-    const command = /^\/(ai|erp)(?:@mtech_customer_support_bot)?(?:\s+([\s\S]*))?$/i.exec(raw);
+    const command = assistantCommand.exec(raw);
     const homeButton = typeof callback?.data === 'string' && /^[a-z0-9]{8}\|erp:home$/.test(callback.data);
     const erpCallback = typeof callback?.data === 'string' && (callback.data.startsWith('erp:') || homeButton);
     const owner = Number(this.env.TELEGRAM_STAFF_CHAT_ID);
@@ -66,6 +66,9 @@ export class AIQueue {
     if (m?.chat?.type !== 'private' || sender?.id !== m.chat.id || sender?.is_bot) return !!(command || erpCallback);
     // Private customer commands go to the regular handoff, without touching the AI tables.
     if (!Number.isSafeInteger(owner) || owner <= 0 || m.chat.id !== owner) return erpCallback;
+    const kb = knowledgeCopy(this.bot.c, sender.language_code);
+    const inputPrompts = { ...prompts, knowledge: kb.prompt };
+    const commandMode = command && ['kb', 'knowledge'].includes(command[1].toLowerCase()) ? 'knowledge' : 'assistant';
     const key = `erp_input:${owner}`;
     for (let attempt = 0; attempt < 4; attempt++) {
       if (await this.sql('SELECT id FROM updates WHERE id=?', update.update_id).first()) return !!(command || erpCallback) || !callback;
@@ -94,8 +97,8 @@ export class AIQueue {
       }
       if (command) {
         const argument = (command[2] || '').trim();
-        if (argument) prompt = argument;
-        else action = 'assistant';
+        if (argument) prompt = questionPrompt(argument, commandMode);
+        else action = commandMode;
       }
       if (action === 'home') action = 'assistant';
       const list = /^list:(assistant|draft):([01])$/.exec(action || '');
@@ -115,7 +118,8 @@ export class AIQueue {
       } else if (action === 'stock') prompt = 'залишки';
       else if (Object.hasOwn(inputPrompts, action)) {
         nextInput = { mode: action, expires: now + 600, revision: crypto.randomUUID() };
-        text = inputPrompts[action] + '\n\nЩоб завершити, натисніть «Завершити» або відкрийте /menu. Кожне запитання обробляється окремо.';
+        text = inputPrompts[action];
+        if (action !== 'knowledge') text += '\n\nЩоб завершити, натисніть «Завершити» або відкрийте /menu. Кожне запитання обробляється окремо.';
         markup = action === 'assistant' ? sectionMenu : inputKeyboard;
         if (list) {
           text = sectionNames[action] + '\n\nНатисніть тему, щоб одразу надіслати запитання.';
@@ -132,12 +136,12 @@ export class AIQueue {
           const entry = quickInputs.find(item => item.question === raw);
           prompt = questionPrompt(raw, entry?.kind ?? input.mode);
         }
-        else prompt = input.mode === 'search' ? (/^(?:залишки|stock)$/i.test(raw) ? 'залишки' : `залишки: ${raw}`)
-          : input.mode === 'knowledge' ? `знання: ${raw}` : `auto: ${raw}`;
+        else if (input.mode === 'search') prompt = /^(?:залишки|stock)$/i.test(raw) ? 'залишки' : `залишки: ${raw}`;
+        else prompt = input.mode === 'knowledge' ? questionPrompt(raw, input.mode) : `auto: ${raw}`;
       }
       if (prompt) {
         nextInput = (command || erpCallback) && !choice
-          ? { mode: topic?.kind === 'draft' ? 'draft' : 'assistant', revision: crypto.randomUUID() } : { ...input };
+          ? { mode: topic?.kind === 'draft' ? 'draft' : commandMode, revision: crypto.randomUUID() } : { ...input };
         nextInput.expires = now + 600;
         markup = inputKeyboard;
         const beat = await this.sql("SELECT value FROM meta WHERE key='ai_bridge'").first();
@@ -175,8 +179,9 @@ export class AIQueue {
         statements.push(this.sql(`UPDATE meta SET value=json_remove(json_set(value,'$.lastJob',?),'$.subject')
           WHERE key=? AND EXISTS (SELECT 1 FROM ai_jobs WHERE id=?)`, update.update_id, key, update.update_id));
         // UI feedback belongs to the accepted job, never to a rejected or duplicate request.
-        const progress = !topic && /^(?:залишки|stock)(?:\s*:[\s\S]*)?$/i.test(prompt)
-          ? '🔎 Шукаю у Вектор ERP…' : '🤖 Готую відповідь…';
+        let progress = '🤖 Готую відповідь…';
+        if (nextInput.mode === 'knowledge') progress = kb.progress;
+        else if (!topic && /^(?:залишки|stock)(?:\s*:[\s\S]*)?$/i.test(prompt)) progress = '🔎 Шукаю у Вектор ERP…';
         const feedback = [
           ['sendMessage', { chat_id: owner, text: progress, disable_notification: true, _erp_progress: update.update_id }],
           ['sendChatAction', { chat_id: owner, action: 'typing', _erp_progress: update.update_id }]

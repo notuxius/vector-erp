@@ -23,6 +23,10 @@ from pathlib import Path as _Path
 # rendering adapter changes so existing browser sessions receive the new code.
 _ui_version = _sha256((_Path(__file__).parent / "public/js/uk_ui.js").read_bytes()).hexdigest()[:12]
 app_include_js = [f"/assets/warehouse_core/js/uk_ui.js?v={_ui_version}"]
+_quantity_version = _sha256((_Path(__file__).parent / "public/js/quantity_display.js").read_bytes()).hexdigest()[:12]
+_quantity_js = f"/assets/warehouse_core/js/quantity_display.js?v={_quantity_version}"
+app_include_js.append(_quantity_js)
+web_include_js = [_quantity_js]
 # Keep essential navigation separate from onboarding display customization.
 for _ui_asset in ("inner_button_icons", "module_preferences", "order_profitability", "interface_preferences", "chart_rendering", "table_column_fit", "styled_tooltips", "support_feedback", "error_feedback", "filter_presets", "daily_workspace", "stock_workspace", "selling_workspace", "buying_workspace", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "layout_editor", "page_print", "page_appearance", "menu_pins", "dialog_navigation", "pos_navigation", "list_updates"):
     _asset_version = _sha256((_Path(__file__).parent / f"public/js/{_ui_asset}.js").read_bytes()).hexdigest()[:12]
@@ -58,7 +62,11 @@ app_include_js.append(f"/assets/warehouse_core/js/ai_chat_launcher.js?v={_launch
 _chat_css_version = _sha256((_Path(__file__).parent / "public/css/ai_chat.css").read_bytes()).hexdigest()[:12]
 app_include_css.append(f"/assets/warehouse_core/css/ai_chat.css?v={_chat_css_version}")
 
+extend_doctype_class = {"Request for Quotation": ["warehouse_core.purchase_mail.QuotationMail"]}
+
 doctype_js = {
+    "Payment Entry": "public/js/supplier_confirmation.js",
+    "Request for Quotation": "public/js/quotation_mail.js",
     "Report": "public/js/report.js",
     "Purchase Order": ["public/js/purchase_customs.js", "public/js/purchase_progress.js"],
     "Delivery Note": ["public/js/nova_poshta.js", "public/js/return_delivery.js"],
@@ -77,17 +85,20 @@ doctype_js = {
 _loyalty_pos_version = _sha256((_Path(__file__).parent / "public/js/loyalty_pos.js").read_bytes()).hexdigest()[:12]
 app_include_js.append(f"/assets/warehouse_core/js/loyalty_pos.js?v={_loyalty_pos_version}")
 
-after_install = ["warehouse_core.install.apply", "warehouse_core.purchasing.accounting_access", "warehouse_core.navigation.install_daily_sidebars"]
+after_install = ["warehouse_core.install.apply", "warehouse_core.purchasing.accounting_access", "warehouse_core.purchase_mail.buyer_access", "warehouse_core.navigation.install_daily_sidebars"]
 after_migrate = "warehouse_core.install.apply"
 auth_hooks = ["warehouse_core.telegram_access.restrict_api", "warehouse_core.agent_access.restrict_api"]
 flow_tools = ["warehouse_core.flow_tools.vector_module_records"]
 scheduler_events = {"cron": {
+    "* * * * *": ["warehouse_core.invoice_alerts.flush"],
     "*/5 * * * *": ["warehouse_core.commerce.enqueue_prom_sync"],
-    "*/30 * * * *": ["warehouse_core.cod_reconciliation.enqueue_tracking"],
+    "*/30 * * * *": ["warehouse_core.cod_reconciliation.enqueue_tracking",
+                      "warehouse_core.incoming.refresh_incoming"],
+    "0 9 * * *": ["warehouse_core.purchase_followup.remind_accounts"],
 }}
 boot_session = ["warehouse_core.branding.boot_session", "warehouse_core.user_identity.boot_session",
                 "warehouse_core.ai_chat.boot_session", "warehouse_core.automation.boot_session",
-                "warehouse_core.module_preferences.boot_session"]
+                "warehouse_core.module_preferences.boot_session", "warehouse_core.quantity_display.boot_session"]
 override_whitelisted_methods = {
     "frappe.desk.query_report.run": "warehouse_core.report_fixes.run",
     "frappe.desk.doctype.custom_sidebar.custom_sidebar.get_sidebar_layer": "warehouse_core.navigation.sidebar_layer",
@@ -100,7 +111,11 @@ doc_events = {doctype: {
     "on_submit": "warehouse_core.operations.record_operation",
     "on_cancel": "warehouse_core.operations.record_operation",
 } for doctype in _AUDITED_DOCTYPES}
-doc_events["Item"] = {"before_validate": "warehouse_core.operations.validate_machine"}
+doc_events["Item"] = {"before_validate": ["warehouse_core.operations.prevent_negative_stock",
+                                         "warehouse_core.operations.validate_machine"]}
+doc_events["Stock Settings"] = {"before_validate": "warehouse_core.operations.prevent_negative_stock"}
+doc_events.setdefault("Material Request", {})["on_submit"] = "warehouse_core.purchase_followup.notify_buyers"
+doc_events["Purchase Receipt"]["validate"] = "warehouse_core.incoming.validate_receipt"
 doc_events["Maintenance Visit"]["validate"] = "warehouse_core.operations.validate_service"
 doc_events["Delivery Note"]["validate"] = "warehouse_core.operations.validate_shipping"
 doc_events["Delivery Note"]["before_update_after_submit"] = "warehouse_core.operations.validate_shipping"

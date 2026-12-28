@@ -1,0 +1,76 @@
+{
+ "doctype": "DocType",
+ "name": "Invoice Alert",
+ "module": "Warehouse Core",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "allow_rename": 0,
+ "field_order": [
+  "purchase_order",
+  "channel",
+  "status",
+  "accountant",
+  "sent_at",
+  "rule",
+  "rule_modified"
+ ],
+ "fields": [
+  {
+   "fieldname": "purchase_order",
+   "label": "Purchase Order",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "channel",
+   "label": "Channel",
+   "fieldtype": "Select",
+   "options": "Email\nTelegram\nViber\nWhatsApp",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Pending\nEmail queued\nAccepted by provider\nAccess denied\nRule changed\nNo longer pending\nFailed",
+   "default": "Pending",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "accountant",
+   "label": "Accountant",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sent_at",
+   "label": "Sent to accounting",
+   "fieldtype": "Datetime",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rule",
+   "label": "Invoice Alert Rule",
+   "fieldtype": "Data",
+   "hidden": 1
+  },
+  {
+   "fieldname": "rule_modified",
+   "label": "Last Modified",
+   "fieldtype": "Datetime",
+   "hidden": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

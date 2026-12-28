@@ -26,6 +26,11 @@ replace("../boot.py", "\tfrappe.set_user_lang(frappe.session.user)",
 replace("../sessions.py", 'bootinfo["lang"] = frappe.translate.get_user_lang()',
         'bootinfo["lang"] = frappe.local.lang')
 
+# Desk forwards its language override to list requests. Frappe has already
+# resolved the locale by the time these parameters reach DatabaseQuery.
+replace("../desk/reportview.py", 'DISALLOWED_PARAMS = ("cmd",',
+        'DISALLOWED_PARAMS = ("_lang", "cmd",')
+
 replace("desk.py", "\treturn context", """\tfrom warehouse_core.desk_translations import prepare
 
 \tprepare(context)

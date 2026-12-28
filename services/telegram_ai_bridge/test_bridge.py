@@ -28,7 +28,9 @@ class BridgeTest(unittest.TestCase):
         if url == ERP_USAGE:
             return {'message': {'text': 'Shared limit: 72 remaining'}}
         if url == ERP_COMBINED:
-            return {'message': {'ok': True, 'results': [{'ok': True, 'text': 'Вітаю!'}] * 2}}
+            return {'message': {'ok': True, 'results': [{'ok': True, 'availability': {
+                'rows': [], 'checked_at': 'now', 'timezone': 'Europe/Kyiv'}},
+                {'ok': True, 'text': 'Умови [1]', 'sources': [{'name': 'KB-1', 'title': 'Гарантія', 'revision': 2}]}]}}
         if url == ERP_ROUTE:
             self.assertEqual(token, 'erp-test-key:secret')
             return {'message': {'requests': plan(payload['message']), 'clarification': CLARIFY}}
@@ -217,6 +219,24 @@ class BridgeTest(unittest.TestCase):
         self.assertIn('[1] Гарантія (KB-1, редакція 2)', answer)
         self.assertNotIn('Unsupported product question', answer)
 
+    def test_no_articles_omit_the_section_but_a_direct_search_still_answers(self):
+        missing = {'ok': True, 'sources': [], 'text': 'Уточніть модель.'}
+        stock = {'ok': True, 'availability': {'rows': [], 'checked_at': 'now', 'timezone': 'Europe/Kyiv'}}
+
+        def transport(url, payload=None, token=None):
+            if url == ERP_COMBINED:
+                return {'message': {'ok': True, 'results': [stock, missing]}}
+            if url == ERP_SEND:
+                self.assertEqual(payload, {'mode': 'knowledge', 'message': 'SERVO-1'})
+                return {'message': missing}
+            return self.transport(url, payload, token)
+
+        bridge = Bridge(self.path, 'private-token', transport, erp_token='erp-test-key:secret')
+        self.addCleanup(bridge.db.close)
+        answer = bridge.answer('Чи є сервопривід і яка гарантія?')
+        self.assertEqual(answer, '📦 Товари та залишки\n' + render(stock, conversational=True))
+        self.assertEqual(bridge.answer('знання: SERVO-1'), missing['text'])
+
     def test_auto_keeps_products_when_knowledge_fails_and_never_retries(self):
         row = dict(item_code='X', item_name='Деталь', warehouse='Склад', company='MTech', actual_qty=2,
                    stock_uom='Nos', reserved_stock=0, free_qty=2, production_demand=0,
@@ -236,6 +256,12 @@ class BridgeTest(unittest.TestCase):
         answer = next(c[1]['text'] for c in self.calls if c[0] == WORKER and c[1]['action'] == 'complete')
         self.assertIn('Вільний залишок — 2 шт.', answer)
         self.assertIn('База знань зараз недоступна', answer)
+        self.assertNotIn('📚', answer)
+        without_articles = render_auto({'ok': True, 'availability': stock}, {'ok': True, 'sources': []})
+        self.assertIn('Вільний залишок — 2 шт.', without_articles)
+        self.assertIn('Перевірено у Вектор ERP:', without_articles)
+        self.assertNotIn('📚', without_articles)
+        self.assertLess(units(without_articles), 3400)
         long = render_auto({'ok': True, 'availability': stock}, {'ok': True, 'text': '😀' * 5000,
             'sources': [{'name': 'KB-1', 'title': 'Гарантія', 'revision': 2}]})
         self.assertLess(units(long), 3400)
