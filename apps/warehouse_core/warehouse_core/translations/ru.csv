@@ -2098,6 +2098,8 @@ All parts are mapped to items,Все части картографированы
 All parts on this order are already assigned to customs shipments.,Все детали из этого заказа уже распределены по импортным поставкам.
 All picked items have already been transferred against this Pick List,Все отобранные товары уже были перемещены по этому листу отбора
 "All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""","Все возможные состояния рабочего процесса и роли рабочего процесса. Варианты статуса документа: 0 - ""Сохранен"", 1 - ""Отправлен"" и 2 - ""Отменен"""
+All quantities have been received but some waybills are open. Check the receipts and waybills before making corrections.,"Весь товар уже принят, но некоторые ТТН ещё открыты. Сверьте поступления с ТТН перед внесением изменений."
+All quantities have been received. Check the receipts before adding another waybill.,Весь товар уже принят. Проверьте поступления перед добавлением новой ТТН.
 All quantities of Item {0} in {1} are already linked to Assets.,Все объемы предмета {0} В {1} Они уже связаны с активами.
 All raw materials are already mapped to finished goods,Всё сырьё уже сопоставлено с готовой продукцией
 All rejected qty of {0} {1} is already returned.,Все отклоненное количество {0} {1} уже возвращено.
@@ -4327,6 +4329,7 @@ Check the Error Log for more information: {0},Для получения допо
 "Check the WhatsApp number, sender ID, template name and access token.","Проверьте номер WhatsApp, идентификатор отправителя, название шаблона и токен доступа."
 "Check the hours. The estimate exceeds 10,000 working days.",Проверьте количество часов. Оценка превышает 10 000 рабочих дней.
 "Check the link, or open one from the dashboard list.","Проверьте ссылку, или открыть одну из списка панелей."
+Check the purchase order and order item on each receipt line.,Проверьте заказ поставщику и соответствующую позицию заказа в каждой строке поступления.
 "Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.","Проверьте отправителя, заказ и сумму. Файл смогут открыть все, у кого есть доступ к заказу."
 Check the supplier address and attachment again.,Ещё раз проверьте адрес поставщика и вложение.
 Check this if the Update Value is a formula or expression (e.g. doc.amount * 2). Leave unchecked for plain text values.,"Установите этот флажок, если обновляемое значение представляет собой формулу или выражение (например, doc.amount * 2). Оставьте флажок снятым для значений в виде обычного текста."
@@ -8988,6 +8991,7 @@ Goods In Transit,Товары в пути,Warehouse
 Goods Received,"Продукты, полученные"
 Goods Transferred,Товар передан
 Goods are already received against the outward entry {0},Товар уже получен против выездной записи {0}
+Goods are still expected. Add the next waybill or correct the previous receipt.,Ожидается ещё товар. Добавьте следующую ТТН или исправьте предыдущее поступление.
 Goods or services you buy from suppliers. See [Item](https://docs.frappe.io/erpnext/user/manual/en/item).,"Товары или услуги, которые вы покупаете у поставщиков. См. [Товар](https://docs.frappe.io/erpnext/user/manual/en/item)."
 Google,Google
 Google Analytics ID,Идентификатор Google Analytics
@@ -13856,6 +13860,7 @@ Other Info,Другая информация
 Other Reports,Другие отчеты
 Other Settings,Другие настройки
 Other import costs (UAH),Прочие расходы на импорт (грн)
+Other waybills are still open. Enter only this parcel’s quantities or correct the waybills on the order.,По другим ТТН ещё ожидается товар. Укажите только количество товаров в этой посылке или исправьте ТТН в заказе.
 Others,Другие
 Ounce,Унция
 Ounce-Force,Унция-сила
@@ -21354,10 +21359,12 @@ This name is taken. Use the update button beside it or choose another name.,Та
 This option can be checked to edit the 'Posting Date' and 'Posting Time' fields.,"Эту опцию можно установить, чтобы редактировать поля «Дата публикации» и «Время публикации»."
 This option is useful if you want to ensure a constant supply of raw materials/products and avoid shortage. A Material Request will be raised automatically when stock reached the re-order level defined in the Item form.,"Эта опция полезна, если вы хотите обеспечить постоянное снабжение сырьём/продуктами и избежать дефицита. Заявка на материалы будет создана автоматически, когда остаток на складе достигнет уровня дозаказа, определённого в форме товара."
 This order has no stock items to pack at this warehouse.,"У этого заказа нет запасных предметов, которые можно упаковать в этом складе."
+This order has waybills. Choose the parcel in Expected receipts or enter its waybill on the receipt.,В заказе есть ТТН. Выберите посылку в разделе «Ожидаемые поступления» или укажите её ТТН в поступлении.
 This page has not been built,Эта страница не была построена
 This page was changed outside the editor. Refresh to load the latest version before editing.,"Эта страница была изменена за пределами редактора. обновляется, чтобы загрузить последнюю версию перед редактированием."
 This password box is no longer waiting.,Эта парольная коробка больше не ждет.
 This provider invoice is linked to another ERP invoice.,Данная счета поставщика связана с другой счетом ERP.
+This receipt covers all remaining goods. Clear the partial receipt checkbox or reduce the quantities.,Это поступление охватывает весь остаток заказа. Снимите отметку об ожидании товара по этой ТТН или уменьшите количества.
 "This receipt has a zero rate, so it adds no value.","Цена поступления нулевая, поэтому стоимость не увеличивается."
 "This report contains {0} rows and is too big to display in browser, you can {1} this report instead.","Этот отчет содержит {0} строк и слишком велик для отображения в браузере, вместо него можно использовать {1}."
 This report shows all entries in the system where the <strong>clearance date is before the posting date</strong> which is incorrect.,"В этом отчёте отображаются все записи в системе, у которых <strong>дата клиринга раньше даты проведения</strong>, что является ошибкой."

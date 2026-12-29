@@ -395,7 +395,8 @@ def _progress(orders):
         pending_lines = pending[name]
         received = not pending_lines and doc.per_received >= 100
         receipt = "received" if received else "partial" if doc.per_received else "waiting"
-        if doc.custom_receipt_issue:
+        open_parcel = any(p["state"] != "received" for p in parcels[name])
+        if doc.custom_receipt_issue or (open_parcel and not pending_lines):
             receipt = "issue"
         party_currency = doc.party_account_currency or doc.currency
         total = (doc.rounded_total or doc.grand_total) if doc.currency == party_currency else (
@@ -412,7 +413,7 @@ def _progress(orders):
                  "closed" if doc.status == "Closed" else "hold" if doc.status == "On Hold" else
                  "done" if done else "open")
         delivery = pending_lines[0]["due"] if pending_lines else doc.schedule_date
-        receiving = state == "open" and bool(pending_lines or doc.custom_receipt_issue)
+        receiving = state == "open" and bool(pending_lines or receipt == "issue")
         due = doc.custom_payment_due or invoice_due.get(name)
         result.append(dict(name=name, supplier=doc.supplier_name or doc.supplier, state=state,
             payment=payment, receipt=receipt, due=due, delivery=delivery,
@@ -420,7 +421,7 @@ def _progress(orders):
             late=bool(receiving and pending_lines and delivery and getdate(delivery) < today),
             overdue=bool(payment != "paid" and due and getdate(due) < today),
             pending=pending_lines, sent=bool(doc.custom_sent_to_accounts),
-            receiving=receiving, can_receive=bool(receiving and pending_lines
+            receiving=receiving, can_receive=bool(receiving and pending_lines and (not parcels[name] or open_parcel)
                 and frappe.has_permission("Purchase Receipt", "create")),
             _invoiced=name in invoiced, _unpaid=unpaid[name]))
     return result

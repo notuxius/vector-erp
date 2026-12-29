@@ -55,6 +55,8 @@ def validate_waybills(doc, previous):
         for key in ("carrier_status", "checked_at", "attempted_at"):
             parcel.set(key, prior.get(key) if prior else None)
     removed = set(old) - seen
+    if previous and previous.per_received >= 100 and seen.difference(old):
+        frappe.throw(_("All quantities have been received. Check the receipts before adding another waybill."))
     if removed and frappe.db.exists(RECEIPT, {"custom_inbound_order": doc.name,
             "custom_inbound_waybill": ["in", list(removed)], "docstatus": ["<", 2]}):
         frappe.throw(_("A waybill linked to a draft or submitted receipt cannot be removed or changed."))
@@ -76,13 +78,45 @@ def _check_parcel(doc, number):
         frappe.throw(_("This waybill has already been fully received."))
 
 
+def _check_remaining(order, receipt):
+    # ERPNext updates the order in its own UOM, including rejected quantities.
+    stock = defaultdict(float)
+    for item in receipt.items:
+        stock[item.purchase_order_item] += item.received_qty * item.conversion_factor
+    for line in order.items:
+        if not line.delivered_by_supplier and flt(
+                line.qty - line.received_qty - stock[line.name] / line.conversion_factor, 9) > 0:
+            return
+    if receipt.custom_inbound_partial:
+        frappe.throw(_("This receipt covers all remaining goods. Clear the partial receipt checkbox or reduce the quantities."))
+    if any(p.waybill != receipt.custom_inbound_waybill and not _finished(order.name, p.waybill)
+           for p in order.get(TABLE)):
+        frappe.throw(_("Other waybills are still open. Enter only this parcel’s quantities or correct the waybills on the order."))
+
+
 def validate_receipt(doc, method=None):
     number = (doc.custom_inbound_waybill or "").strip()
-    if doc.is_return or not number:
+    if doc.is_return:
         doc.custom_inbound_waybill = doc.custom_inbound_order = None
         doc.custom_inbound_partial = 0
         return
     orders = {item.purchase_order for item in doc.items}
+    # Stock updates follow the order item link even if the order field was cleared.
+    links = [item.purchase_order_item for item in doc.items if item.purchase_order_item]
+    parents = dict(frappe.db.get_values("Purchase Order Item", {"name": ["in", links]},
+                                       ["name", "parent"])) if links else {}
+    if any(item.purchase_order_item and parents.get(item.purchase_order_item) != item.purchase_order
+           for item in doc.items):
+        frappe.throw(_("Check the purchase order and order item on each receipt line."))
+    if not number:
+        for name in sorted(filter(None, orders)):
+            frappe.db.get_value(ORDER, name, "name", for_update=True)
+            if frappe.db.get_value(PARCEL, {"parent": name, "parenttype": ORDER, "parentfield": TABLE},
+                                   "name", for_update=True):
+                frappe.throw(_("This order has waybills. Choose the parcel in Expected receipts or enter its waybill on the receipt."))
+        doc.custom_inbound_waybill = doc.custom_inbound_order = None
+        doc.custom_inbound_partial = 0
+        return
     if len(orders) != 1 or not all(orders):
         frappe.throw(_("All items in a waybill receipt must belong to the same purchase order."))
     # Serialize receipt submissions, including stale drafts, against the parent order.
@@ -91,6 +125,10 @@ def validate_receipt(doc, method=None):
     _check_parcel(order, number)
     doc.custom_inbound_waybill = number
     doc.custom_inbound_order = order.name
+    if any(not item.purchase_order_item for item in doc.items):
+        frappe.throw(_("Check the purchase order and order item on each receipt line."))
+    if doc.docstatus == 1:
+        _check_remaining(order, doc)
 
 
 def shipments(names):
@@ -125,7 +163,8 @@ def make_receipt(source_name: str):
     frappe.has_permission(RECEIPT, "create", throw=True)
     args = frappe.flags.args or {}
     number, quantities = args.get("waybill"), args.get("quantities")
-    _check_parcel(_order(source_name), number)
+    order = _order(source_name)
+    _check_parcel(order, number)
     if not isinstance(quantities, dict) or not quantities:
         frappe.throw(_("Enter the quantities received in this parcel."))
     receipt = make_purchase_receipt(source_name, args={"filtered_children": list(quantities)})
@@ -140,6 +179,7 @@ def make_receipt(source_name: str):
     receipt.custom_inbound_waybill = number
     receipt.custom_inbound_order = source_name
     receipt.custom_inbound_partial = int(bool(args.get("partial")))
+    _check_remaining(order, receipt)
     receipt.calculate_taxes_and_totals()
     return receipt
 

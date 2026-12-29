@@ -1098,3 +1098,10 @@ Prepare receipt,Підготувати надходження
 Remaining on order: {0} {1},Залишилося прийняти за замовленням {0} {1}
 Enter only the quantities in this parcel. Leave other items blank.,Укажіть лише кількості з цієї посилки. Інші позиції залиште порожніми.
 Workspace guide (PDF),Посібник користувача (PDF)
+All quantities have been received. Check the receipts before adding another waybill.,Увесь товар уже прийнято. Перевірте надходження перед додаванням нової ТТН.
+This receipt covers all remaining goods. Clear the partial receipt checkbox or reduce the quantities.,Це надходження охоплює весь залишок замовлення. Зніміть позначку про очікування товару за цією ТТН або зменште кількості.
+Other waybills are still open. Enter only this parcel’s quantities or correct the waybills on the order.,За іншими ТТН ще очікується товар. Укажіть лише кількості з цієї посилки або виправте ТТН у замовленні.
+Check the purchase order and order item on each receipt line.,Перевірте замовлення постачальнику та відповідну позицію замовлення в кожному рядку надходження.
+This order has waybills. Choose the parcel in Expected receipts or enter its waybill on the receipt.,У замовленні є ТТН. Виберіть посилку в розділі «Очікувані надходження» або вкажіть її ТТН у надходженні.
+All quantities have been received but some waybills are open. Check the receipts and waybills before making corrections.,"Увесь товар уже прийнято, але деякі ТТН досі відкриті. Звірте надходження з ТТН перед внесенням змін."
+Goods are still expected. Add the next waybill or correct the previous receipt.,Очікується ще товар. Додайте наступну ТТН або виправте попереднє надходження.

@@ -194,12 +194,16 @@ const base = "http://localhost:" + httpPort;
                     en: ["Incoming Nova Poshta waybills", "Receive goods", "More goods expected under this waybill", "Prepare receipt"],
                 }[lang];
                 const progressUrl = "**/warehouse_core.purchasing.progress*";
+                let inconsistent = false;
                 await page.route(progressUrl, async route => {
                     const response = await route.fetch();
                     const data = await response.json();
                     data.message.shipments = ["received", "partial", "waiting"].map((state, index) => ({
                         waybill: "2040000000000" + index, state, receipts: [],
                     }));
+                    if (inconsistent) Object.assign(data.message, {
+                        pending: [], receipt: "issue", receiving: true, can_receive: false,
+                    });
                     await route.fulfill({response, json: data});
                 });
                 await go("");
@@ -217,6 +221,16 @@ const base = "http://localhost:" + httpPort;
                 await dialog.locator('[data-fieldname="quantity_0"] input:visible').first().waitFor();
                 assert.equal(await dialog.getByRole("button", {name: prepare, exact: true}).locator("svg").count(), 1);
                 await dialog.locator(".btn-modal-close").click();
+                inconsistent = true;
+                await page.evaluate(() => cur_frm.reload_doc());
+                const warning = {
+                    uk: "Увесь товар уже прийнято, але деякі ТТН досі відкриті.",
+                    ru: "Весь товар уже принят, но некоторые ТТН ещё открыты.",
+                    en: "All quantities have been received but some waybills are open.",
+                }[lang];
+                await page.locator(".vb-progress:visible").getByText(warning).waitFor();
+                assert.equal(await parcels.locator("button").count(), 0);
+                assert.equal(await page.locator(".vb-progress:visible").getByRole("button", {name: receive}).count(), 0);
                 await page.unroute(progressUrl);
             }
             console.log("PASS: UK/RU/EN buying navigation, availability, mobile rows, supplier entry, RFQ and invoice picker.");

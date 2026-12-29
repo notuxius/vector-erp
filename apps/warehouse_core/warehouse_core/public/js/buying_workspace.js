@@ -54,6 +54,14 @@
     }
 
     function shipment(row, container, frm) {
+        if (row.receiving && row.shipments?.length) {
+            const open = row.shipments.some(p => p.state !== "received");
+            if (open && !row.pending.length) {
+                $("<p>").text(__("All quantities have been received but some waybills are open. Check the receipts and waybills before making corrections.")).appendTo(container);
+            } else if (!open && row.pending.length) {
+                $("<p>").text(__("Goods are still expected. Add the next waybill or correct the previous receipt.")).appendTo(container);
+            }
+        }
         for (const parcel of row.shipments || []) {
             const {waybill, state, carrier, checked, attempted, receipts} = parcel;
             const block = $('<div class="vb-parcel">').appendTo(container);
@@ -89,7 +97,7 @@
             }
         }
     }
-    const canReceiveDirectly = row => row.can_receive && !(row.shipments || []).some(p => p.state !== "received");
+    const canReceiveDirectly = row => row.can_receive && !row.shipments?.length;
     frappe.vector_purchase = {progress, receive, shipment, canReceiveDirectly};
 
     function requestQuotes(selected) {

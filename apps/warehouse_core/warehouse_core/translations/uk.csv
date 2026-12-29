@@ -2177,6 +2177,8 @@ All parts are mapped to items,Всі частини переміщені на е
 All parts on this order are already assigned to customs shipments.,Усі деталі із цього замовлення вже розподілено між імпортними поставками.
 All picked items have already been transferred against this Pick List,Усі відібрані позиції вже переміщено за цим листом відбору
 "All possible Workflow States and roles of the workflow. Docstatus Options: 0 is ""Saved"", 1 is ""Submitted"" and 2 is ""Cancelled""","Усі можливі стани і ролі робочого процесу. Значення docstatus: 0 — «збережено», 1 — «проведено», 2 — «скасовано»"
+All quantities have been received but some waybills are open. Check the receipts and waybills before making corrections.,"Увесь товар уже прийнято, але деякі ТТН досі відкриті. Звірте надходження з ТТН перед внесенням змін."
+All quantities have been received. Check the receipts before adding another waybill.,Увесь товар уже прийнято. Перевірте надходження перед додаванням нової ТТН.
 All quantities of Item {0} in {1} are already linked to Assets.,Усі обсяги предметів {0} в {1} Вони вже пов'язані з активами.
 All raw materials are already mapped to finished goods,Усю сировину вже зіставлено з готовою продукцією
 All rejected qty of {0} {1} is already returned.,Усю відхилену кількість {0} {1} уже повернуто.
@@ -4448,6 +4450,7 @@ Check the Error Log for more information: {0},Перегляньте журна�
 "Check the WhatsApp number, sender ID, template name and access token.","Перевірте номер WhatsApp, ідентифікатор відправника, назву шаблону й токен доступу."
 "Check the hours. The estimate exceeds 10,000 working days.",Перевірте кількість годин. Оцінка перевищує 10 000 робочих днів.
 "Check the link, or open one from the dashboard list.","Перевірте посилання, або відкрийте один з списку панелей."
+Check the purchase order and order item on each receipt line.,Перевірте замовлення постачальнику та відповідну позицію замовлення в кожному рядку надходження.
 "Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.","Перевірте відправника, замовлення й суму. Файл зможуть відкрити всі, хто має доступ до замовлення."
 Check the supplier address and attachment again.,Ще раз перевірте адресу постачальника й вкладення.
 Check this if the Update Value is a formula or expression (e.g. doc.amount * 2). Leave unchecked for plain text values.,"Позначте, якщо значення — формула або вираз (напр. doc.amount * 2). Для звичайного тексту залиште знятим."
@@ -9223,6 +9226,7 @@ Goods In Transit,Товари в дорозі,Warehouse
 Goods Received,Товари прийнято
 Goods Transferred,Товари передано
 Goods are already received against the outward entry {0},Товари вже отримано за видатковим записом {0}
+Goods are still expected. Add the next waybill or correct the previous receipt.,Очікується ще товар. Додайте наступну ТТН або виправте попереднє надходження.
 Goods or services you buy from suppliers. See [Item](https://docs.frappe.io/erpnext/user/manual/en/item).,"Товари або послуги, які ви купуєте в постачальників. Довідка: [Товар](https://docs.frappe.io/erpnext/user/manual/en/item)."
 Google,Google
 Google Analytics ID,Ідентифікатор Google Analytics
@@ -14228,6 +14232,7 @@ Other Info,Інші відомості
 Other Reports,Інші звіти
 Other Settings,Інші налаштування
 Other import costs (UAH),Інші витрати на імпорт (грн)
+Other waybills are still open. Enter only this parcel’s quantities or correct the waybills on the order.,За іншими ТТН ще очікується товар. Укажіть лише кількості з цієї посилки або виправте ТТН у замовленні.
 Others,Інші
 Ounce,Унція
 Ounce-Force,Унція-сила
@@ -21890,10 +21895,12 @@ This name is taken. Use the update button beside it or choose another name.,Ця
 This option can be checked to edit the 'Posting Date' and 'Posting Time' fields.,"Позначте, щоб змінювати поля «Дата проведення» та «Час проведення»."
 This option is useful if you want to ensure a constant supply of raw materials/products and avoid shortage. A Material Request will be raised automatically when stock reached the re-order level defined in the Item form.,"Допомагає підтримувати запас сировини й товарів та уникати дефіциту. Заявка на товари створюється автоматично, коли залишок досягає рівня дозамовлення, заданого в картці товару."
 This order has no stock items to pack at this warehouse.,У цьому замовленні немає складських товарів для пакування на вибраному складі.
+This order has waybills. Choose the parcel in Expected receipts or enter its waybill on the receipt.,У замовленні є ТТН. Виберіть посилку в розділі «Очікувані надходження» або вкажіть її ТТН у надходженні.
 This page has not been built,Ця сторінка не створена
 This page was changed outside the editor. Refresh to load the latest version before editing.,"Ця сторінка була змінена за межами редактора. Оновлюйте, щоб завантажити найновішу версію перед редагуванням."
 This password box is no longer waiting.,Цей пароль більше не чекає.
 This provider invoice is linked to another ERP invoice.,Рахунок провайдера вже пов’язано з іншим рахунком Вектор ERP.
+This receipt covers all remaining goods. Clear the partial receipt checkbox or reduce the quantities.,Це надходження охоплює весь залишок замовлення. Зніміть позначку про очікування товару за цією ТТН або зменште кількості.
 "This receipt has a zero rate, so it adds no value.","Ціна надходження нульова, тому вартість не збільшується."
 "This report contains {0} rows and is too big to display in browser, you can {1} this report instead.",Звіт містить {0} рядків і завеликий для показу в браузері — можна {1} його.
 This report shows all entries in the system where the <strong>clearance date is before the posting date</strong> which is incorrect.,"Звіт показує всі записи, де <strong>дата проходження по банку раніша за дату проведення</strong> — це помилка."

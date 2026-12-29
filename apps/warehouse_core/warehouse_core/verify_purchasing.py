@@ -112,6 +112,7 @@ def run():
             buying.send_to_accounts(name)
         row = buying.orders("receipts", name)["rows"][0]
         assert row["can_receive"] and row["pending"][0]["qty"] == 10
+        stale = make_purchase_receipt(name).insert()
         frappe.set_user(buyer)
         first = "204" + str(int(suffix, 16)).zfill(12)[-11:]
         second = "205" + first[3:]
@@ -161,6 +162,19 @@ def run():
             parcel_receipt(first, 11)
         with check.assertRaises(frappe.ValidationError):
             parcel_receipt("206" + first[3:], 2)
+        with check.assertRaises(frappe.ValidationError):
+            make_purchase_receipt(name).insert()
+        with check.assertRaises(frappe.ValidationError):
+            stale.submit()
+        with check.assertRaises(frappe.ValidationError):
+            parcel_receipt(first, 10)
+        # The standard form can be edited after mapping. Recheck on submission.
+        draft = make_purchase_receipt(name)
+        draft.custom_inbound_waybill = first
+        draft.insert()
+        with check.assertRaises(frappe.ValidationError):
+            draft.submit()
+        assert buying.progress(name)["pending"][0]["qty"] == 10
         received = submit(parcel_receipt(second, 4))
         assert received.items[0].qty == 4 and received.items[0].amount == 400
         row = buying.orders("receipts", name, "partial")["rows"][0]
@@ -230,6 +244,13 @@ def run():
         submit(parcel_receipt(first, 2, partial=True))
         row = buying.progress(name)
         assert row["pending"][0]["qty"] == 4 and row["shipments"][0]["state"] == "partial"
+        with check.assertRaises(frappe.ValidationError):
+            parcel_receipt(first, 4, partial=True)
+        draft = parcel_receipt(first, 4)
+        draft.insert()
+        draft.custom_inbound_partial = 1
+        with check.assertRaises(frappe.ValidationError):
+            draft.submit()
         final = submit(parcel_receipt(first, 4))
         assert [p["state"] for p in buying.progress(name)["shipments"]] == ["received", "received"]
         frappe.set_user("Administrator")
@@ -237,11 +258,20 @@ def run():
         row = buying.progress(name)
         assert row["pending"][0]["qty"] == 4 and row["shipments"][0]["state"] == "partial"
         frappe.set_user(clerk)
-        submit(parcel_receipt(first, 4))
+        replacement = submit(parcel_receipt(first, 4))
         assert buying.orders("receipts", name, "issue")["total"] == 1
         buying.record_issue(name, "Replacement received", resolve=1)
         assert buying.progress(name)["state"] == "done"
         assert not buying.orders("receipts", name)["rows"]
+        # Reproduce old inconsistent postings without adding any stock.
+        for change in ({"custom_inbound_partial": 1}, {"custom_inbound_waybill": None}):
+            frappe.db.savepoint("old_receipt")
+            frappe.db.set_value("Purchase Receipt", replacement.name, change)
+            row = buying.orders("receipts", name, "issue")["rows"][0]
+            assert row["state"] == "open" and row["payment"] == "paid"
+            assert not row["can_receive"] and not row["pending"]
+            frappe.db.rollback(save_point="old_receipt")
+        assert buying.progress(name)["state"] == "done"
         frappe.set_user(buyer)
         assert not buying.replenishment(filters)["rows"]
         postpaid = submit(frappe.get_doc(dict(doctype="Purchase Order", company=COMPANY, supplier=supplier,
@@ -282,6 +312,7 @@ def run():
         return {"ok": True, "checks": ["Warehouse minimum, supplier, stock filters and stale needs",
             "Purchase request alerts, incoming tracking, automatic payment queue and overdue reminders",
             "Independent waybills, out-of-order deliveries, partial parcel, cancellation and stale guards",
+            "Tracked standard receipts, final quantities, stale drafts and historical discrepancies",
             "Signed availability, partial reservations, pending receipts and shortages without a minimum",
             "Private handoff and three role profiles", "Partial advances and split deliveries",
             "Discrepancies and deferred payment", "Payment cancellation and warehouse restrictions"]}
