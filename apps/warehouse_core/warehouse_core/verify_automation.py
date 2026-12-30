@@ -143,6 +143,8 @@ def _verify_payment(sales_order):
     from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
     from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_invoice
 
+    from warehouse_core.order_workflow import issue_request
+    issue_request(sales_order, "Deferred payment", pickup=1)
     delivery = make_delivery_note(sales_order).insert()
     delivery.submit()
     invoice = make_sales_invoice(delivery.name).insert()

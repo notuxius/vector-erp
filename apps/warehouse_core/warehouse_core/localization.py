@@ -191,6 +191,20 @@ def audit(language="uk"):
                 source = json.loads(path.read_text(encoding="utf-8")).get(field)
                 if source:
                     current[key(source)] = (normalize(source), None)
+    english = brand_catalog(translations, current, language)
+    # Contexts keep navigation inflection out of field labels and business data.
+    with (SOURCES / "navigation_names.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            source = row["doctype"]
+            for form in ("record", "list"):
+                context = form.capitalize() + " name"
+                identifier = key(source, context)
+                current[identifier] = (source, context)
+                assert identifier not in translations, f"Duplicate navigation label: {identifier}"
+                for code, catalog in ((language, translations), ("en", english)):
+                    label = row[f"{code}_{form}"]
+                    assert label.strip(), f"Missing {code} navigation label: {identifier}"
+                    catalog[identifier] = (source, label, context)
     missing = [(source, context) for identifier, (source, context) in current.items()
                if identifier not in translations and source not in preserved]
     report = {
@@ -209,7 +223,6 @@ def audit(language="uk"):
         "missing_flow_messages": sorted(source for source in flow
                                         if key(source) not in translations and source not in preserved),
     }
-    english = brand_catalog(translations, current, language)
     english_project = SOURCES / "project.en.csv"
     if language == "uk" and english_project.exists():
         with english_project.open(encoding="utf-8", newline="") as stream:
@@ -273,6 +286,13 @@ def check_gaps(report, baseline):
 
 def verify_upgrade():
     """Require locale review on upgrades and reject new untranslated catalog entries."""
+    modules = frappe.get_all("Module Def", filters={"app_name": ["in", ["frappe", "erpnext", "warehouse_core"]]},
+                             pluck="name")
+    types = frappe.get_all("DocType", filters={"module": ["in", modules], "custom": 0, "istable": 0, "issingle": 0},
+                           pluck="name")
+    with (SOURCES / "navigation_names.csv").open(encoding="utf-8", newline="") as stream:
+        missing = set(types) - {row["doctype"] for row in csv.DictReader(stream)}
+    assert not missing, f"Add record and list names for: {sorted(missing)}"
     return {language: verify_catalog(language) for language in LANGUAGES}
 
 

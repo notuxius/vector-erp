@@ -92,8 +92,8 @@
                 filters: {delivery_note: frm.doc.name}, fields: ["name"], limit: 1
             });
             if (result.length) return frappe.set_route("Form", "Nova Poshta Shipment", result[0].name);
-            if (frm.doc.docstatus !== 1 || frm.doc.is_return || frm.doc.custom_nova_poshta_ttn)
-                return frappe.msgprint(__("Для нової ТТН потрібне проведене відвантаження без ТТН, яке не є поверненням."));
+            if (frm.doc.docstatus === 2 || frm.doc.is_return || frm.doc.custom_nova_poshta_ttn)
+                return frappe.msgprint(__("Select a saved delivery without a waybill. Returns and cancellations are excluded."));
             frappe.new_doc("Nova Poshta Shipment", {delivery_note: frm.doc.name, company: frm.doc.company,
                 declared_value: frm.doc.currency === "UAH" ? frm.doc.grand_total : undefined});
         }, group);

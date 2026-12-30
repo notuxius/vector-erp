@@ -1,7 +1,7 @@
 // Never open a printer dialog on the host. Check the print media layout in isolated Chromium.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -58,12 +58,9 @@ const base = "http://localhost:" + httpPort;
         };
 
         await visit("stock");
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-        const language = lang => page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), lang);
         try {
             for (const [lang, heading] of [["uk", "Залишки товарів"], ["en", "Stock Balance"]]) {
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 await visit("stock", lang);
                 const input = page.locator(".vector-stock input");
                 await page.locator('.vector-stock .vs-results[aria-busy="false"]').waitFor();
@@ -126,7 +123,7 @@ const base = "http://localhost:" + httpPort;
                 }
             }
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
         await visit("system-settings");
         await page.waitForFunction(() => window.cur_frm?.doc?.doctype === "System Settings");

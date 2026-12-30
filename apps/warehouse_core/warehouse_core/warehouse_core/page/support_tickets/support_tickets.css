@@ -1,20 +1,3 @@
-.vector-support tr[data-ticket] {
-    cursor: pointer;
-    position: relative;
-    isolation: isolate;
-}
-
-/* Generate the highlight inside a cell so it does not create an anonymous table cell. */
-.vector-support tr[data-ticket]:is(:hover, :has(button:focus-visible)) > td:first-child::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-color: var(--surface-gray-2);
-    border-radius: var(--radius);
-    pointer-events: none;
-}
-
 .vector-support-context {
     margin-block: 16px;
 }

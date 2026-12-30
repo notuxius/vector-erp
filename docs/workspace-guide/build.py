@@ -63,13 +63,13 @@ def render(lang, images, directory):
     rows = (len(groups) + 1) // 2
     for index, (first, title) in enumerate(groups.items()):
         x = 55 + 502 * (index // rows)
-        y = 184 + (index % rows) * 64
+        y = 184 + (index % rows) * 57
         last = starts[index+1] - 1
-        line(x, y+37, title, 18)
-        line(x+465, y+37, str(first) if first == last else f"{first}–{last}", 17, BLUE, right=True)
-        pdf.linkAbsolute(title, str(first), (x, H-y-62, x+465, H-y), thickness=0)
+        line(x, y+33, title, 18)
+        line(x+465, y+33, str(first) if first == last else f"{first}–{last}", 17, BLUE, right=True)
+        pdf.linkAbsolute(title, str(first), (x, H-y-55, x+465, H-y), thickness=0)
         pdf.setStrokeColor(HexColor("#c6d6e5"))
-        pdf.line(x, H-y-62, x+465, H-y-62)
+        pdf.line(x, H-y-55, x+465, H-y-55)
     pdf.showPage()
 
     for n, (title, text) in enumerate(pages, 2):

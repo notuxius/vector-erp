@@ -190,13 +190,10 @@ async function checkPagination(page) {
         assert.deepEqual(await root.locator("[data-status] use").evaluateAll(icons => icons.map(icon => icon.getAttribute("href"))),
             ["#icon-list", "#icon-circle-dot", "#icon-clock", "#icon-circle-check"]);
         const ticketRow = root.locator('tr[data-ticket="TEST-1"]');
-        const layout = () => root.locator("th, td").evaluateAll(cells => cells.map(cell => cell.getBoundingClientRect().toJSON()));
-        await page.mouse.move(0, 0);
-        const idleLayout = await layout();
-        await ticketRow.getByRole("cell").first().hover();
-        assert.deepEqual(await layout(), idleLayout, "highlight must keep table columns and rows in place");
         await ticketRow.getByRole("cell").last().click();
         const dialog = page.locator(".modal:visible");
+        assert.equal(await dialog.count(), 0);
+        await ticketButton.click();
         const attachment = dialog.getByRole("link", {name: "<звіт>.txt"});
         assert.equal(await attachment.getAttribute("href"), "/api/method/" + api + "download_attachment?name=test-file");
         assert.equal(await attachment.locator("use").getAttribute("href"), "#icon-download");
@@ -244,6 +241,6 @@ async function checkPagination(page) {
         await root.getByRole("button", {name: "TEST-1", exact: true}).waitFor();
         await checkPagination(page);
         assert.deepEqual(errors, []);
-        console.log("PASS: local support page/API, row click and keyboard activation, attachments, status controls, filters, pagination and mobile layout.");
+        console.log("PASS: local support page/API, ticket number click and keyboard activation, attachments, status controls, filters, pagination and mobile layout.");
     } finally { await browser.close(); }
 })().catch(error => {console.error(error); process.exitCode = 1;});

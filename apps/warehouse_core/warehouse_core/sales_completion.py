@@ -76,7 +76,9 @@ def get_completion_check(sales_order):
         # Even settled invoices may include write-offs or allocations shared with
         # other orders. No data here establishes every client completion condition.
         conclusion = "Перевірте оплату та інші умови завершення"
+    from warehouse_core.order_workflow import sales_state
     return {
+        **sales_state(order, returns),
         "shipment": frappe._(shipment),
         "delivered_percent": delivered,
         "payment": frappe._(payment),

@@ -2,6 +2,7 @@
 import json
 import uuid
 from io import BytesIO
+from unittest.mock import patch
 
 import frappe
 from pypdf import PdfReader
@@ -91,6 +92,8 @@ def run():
             "items": [{"item_code": component.name, "qty": 4, "rate": 150, "warehouse": MAIN}]}))
         filters = {"company": COMPANY, "date": nowdate(), "include_overdue": 1}
         assert next(row for row in dispatch(filters)[1] if row["sales_order"] == sale.name)["qty"] == 4
+        from warehouse_core.order_workflow import issue_request
+        issue_request(sale.name, "Cash on delivery", pickup=0)
         delivery = make_delivery_note(sale.name)
         delivery.items[0].qty = 1
         delivery.custom_nova_poshta_ttn = "20400000000001"
@@ -104,40 +107,64 @@ def run():
         delivery.reload()
         assert delivery.custom_nova_poshta_ttn == "20400000000002"
         invoice = submit(make_sales_invoice(delivery.name))
-        for format_name, doc, heading in (("Vector Payment Request", sale, "Рахунок на оплату"),
-                                          ("Vector Sales Invoice", invoice, "Рахунок на оплату"),
-                                          ("Vector Delivery Note", delivery, "Видаткова накладна")):
-            rendered = frappe.get_print(doc.doctype, doc.name, print_format=format_name)
-            assert heading in rendered and doc.name in rendered
-            assert frappe.db.get_value("Print Format", format_name, "pdf_generator") == "chrome"
-            pdf = frappe.get_print(doc.doctype, doc.name, print_format=format_name, as_pdf=True)
-            assert pdf.startswith(b"%PDF-")
-            pdf_text = "\n".join(page.extract_text() for page in PdfReader(BytesIO(pdf)).pages)
-            assert heading in pdf_text and doc.name in pdf_text
-        checks.append("Daily dispatch list subtracts partial shipments, filters warehouses; TTN and Ukrainian print forms work")
+        for lang, format_name, doc, heading in (
+            ("uk", "Vector Payment Request", sale, "Рахунок на оплату"),
+            ("en", "Vector Payment Request", sale, "Payment request"),
+            ("ru", "Vector Payment Request", sale, "Счёт на оплату"),
+            ("uk", "Vector Sales Invoice", invoice, "Рахунок на оплату"),
+            ("uk", "Vector Delivery Note", delivery, "Видаткова накладна"),
+        ):
+            with patch.object(frappe.local, "lang", lang):
+                rendered = frappe.get_print(doc.doctype, doc.name, print_format=format_name)
+                assert heading in rendered and doc.name in rendered, (lang, format_name, heading)
+                if doc is sale:
+                    assert {"uk": "Післяплата", "en": "Cash on delivery", "ru": "Наложенный платёж"}[lang] in rendered
+                assert frappe.db.get_value("Print Format", format_name, "pdf_generator") == "chrome"
+                pdf = frappe.get_print(doc.doctype, doc.name, print_format=format_name, as_pdf=True)
+                assert pdf.startswith(b"%PDF-")
+                pdf_text = "\n".join(page.extract_text() for page in PdfReader(BytesIO(pdf)).pages)
+                assert heading in pdf_text and doc.name in pdf_text, (lang, format_name, heading)
+        checks.append("Partial dispatch, warehouse filters, TTN and payment requests with terms in UK, EN and RU")
 
         email = f"verify-client-{suffix}@example.test"
         user = frappe.get_doc({"doctype": "User", "email": email, "first_name": "Verification",
             "enabled": 1, "send_welcome_email": 0, "user_type": "System User",
             "roles": [{"role": "Stock User"}]}).insert()
-        issue = frappe.get_doc({"doctype": "Stock Entry", "stock_entry_type": "Material Issue",
-            "company": COMPANY, "items": [{"item_code": component.name, "qty": 1, "s_warehouse": MAIN}]})
-        issue.insert()  # Creator and submitting actor intentionally differ.
+        accountant = frappe.get_doc(dict(doctype="User", first_name="Accountant", enabled=1,
+            email=f"verify-accounts-{suffix}@example.test", send_welcome_email=0, user_type="System User",
+            roles=[dict(role="Accounts User")])).insert().name
         frappe.set_user(user.name)
-        issue.submit()
+        issue = frappe.get_doc({"doctype": "Stock Entry", "stock_entry_type": "Material Issue",
+            "company": COMPANY, "items": [{"item_code": component.name, "qty": 1, "s_warehouse": MAIN}]}).insert()
+        reject(lambda: issue.reload().submit(), frappe.PermissionError)
+        assert qty(component.name) == 7
         assert not frappe.has_permission("Warehouse Operation Log", "read")
         reject(lambda: dispatch(filters), frappe.PermissionError) if not frappe.has_permission("Sales Order", "read") else None
         frappe.set_user("Administrator")
+        reject(lambda: issue.reload().submit(), frappe.PermissionError)
+        frappe.set_user(accountant)
+        assert not frappe.has_permission("Stock Entry", "create")
+        assert not frappe.has_permission("Stock Entry", "read", doc=receipt)
+        assert {issue.name} == set(frappe.get_list("Stock Entry",
+            filters={"name": ["in", [issue.name, receipt.name]]}, pluck="name"))
+        issue.reload().submit()
+        assert qty(component.name) == 6
+        frappe.set_user(user.name)
+        reject(lambda: issue.reload().cancel(), frappe.PermissionError)
+        assert qty(component.name) == 6
+        frappe.set_user("Administrator")
         log = frappe.get_doc("Warehouse Operation Log", {"reference_name": issue.name, "action": "Submit"})
-        assert log.actor == user.name and issue.owner == "Administrator"
+        assert log.actor == accountant and issue.owner == user.name
         assert json.loads(log.details)["items"][0]["s_warehouse"] == MAIN
         log.actor = "forged@example.test"
         reject(log.save, frappe.PermissionError)
         reject(log.delete, frappe.PermissionError)
-        issue.cancel()
-        assert frappe.db.exists("Warehouse Operation Log", {"reference_name": issue.name, "action": "Cancel", "actor": "Administrator"})
+        frappe.set_user(accountant)
+        issue.reload().cancel()
+        frappe.set_user("Administrator")
+        assert frappe.db.exists("Warehouse Operation Log", {"reference_name": issue.name, "action": "Cancel", "actor": accountant})
         assert qty(component.name) == 7
-        checks.append("Audit records actual submit/cancel actor and warehouse; ordinary users cannot read or alter audit logs")
+        checks.append("Warehouse drafts, named accounting posts and cancels, stock and immutable audit match both actors")
 
         # A warehouse-restricted user must never see another warehouse in the report.
         user.append("roles", {"role": "Sales User"})

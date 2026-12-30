@@ -340,15 +340,15 @@ def update_session(delivery, method=None):
 @frappe.whitelist(methods=["GET"])
 def prepare_waybill(name: str):
     session, _ = authorize_session(name)
-    if not session.delivery_note or session.status != "Dispatched":
-        frappe.throw(_("Submit the Delivery Note before preparing a waybill."))
+    if not session.delivery_note or session.status not in ("Delivery Draft", "Dispatched"):
+        frappe.throw(_("Save the delivery note before preparing a waybill."))
     delivery = nova_poshta.authorize(session.delivery_note)
     existing = frappe.db.get_value("Nova Poshta Shipment", {"delivery_note": delivery.name}, "name")
     if existing:
         frappe.get_doc("Nova Poshta Shipment", existing).check_permission("read")
         return {"name": existing}
-    if delivery.docstatus != 1 or delivery.is_return or delivery.custom_nova_poshta_ttn:
-        frappe.throw(_("Choose a submitted delivery without a waybill."))
+    if delivery.docstatus == 2 or delivery.is_return or delivery.custom_nova_poshta_ttn:
+        frappe.throw(_("Select a saved delivery without a waybill. Returns and cancellations are excluded."))
     frappe.has_permission("Nova Poshta Shipment", "create", throw=True)
     values = {"delivery_note": delivery.name, "company": delivery.company}
     if delivery.currency == "UAH":

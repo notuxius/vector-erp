@@ -1,4 +1,4 @@
- УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки., NOTE: there are orders with a postoperative number of semi-fabricates; they are not included and require separate checking.
+ УВАГА: є замовлення з поопераційним обліком напівфабрикатів; вони не включені й потребують окремої перевірки., Warning — work orders that track semi-finished goods by operation are excluded. Review them separately.
 . Запаси — поточний стан.,. Stock figures are current.
 3 місяці,3 months
 "<div class=""well"">
@@ -80,10 +80,266 @@
 </div>
 <br>
 "
+API Request Log,API request logs,List name
+API Request Log,API request log,Record name
 API-ключ,API key
+Access Log,Access logs,List name
+Access Log,Access log,Record name
+Account Category,Account categories,List name
+Account Category,Account category,Record name
+Account Closing Balance,Account closing balances,List name
+Account Closing Balance,Account closing balance,Record name
+Account,Accounts,List name
+Account,Account,Record name
+Accounting Dimension Filter,Accounting dimension filters,List name
+Accounting Dimension Filter,Accounting dimension filter,Record name
+Accounting Dimension,Accounting dimensions,List name
+Accounting Dimension,Accounting dimension,Record name
+Accounting Period,Accounting periods,List name
+Accounting Period,Accounting period,Record name
+Activity Cost,Activity costs,List name
+Activity Cost,Activity cost,Record name
+Activity Log,Activity logs,List name
+Activity Log,Activity log,Record name
+Activity Type,Activity types,List name
+Activity Type,Activity type,Record name
+Address Template,Address templates,List name
+Address Template,Address template,Record name
+Address,Addresses,List name
+Address,Address,Record name
+Advance Payment Ledger Entry,Advance payment ledger entries,List name
+Advance Payment Ledger Entry,Advance payment ledger entry,Record name
+Appointment,Appointments,List name
+Appointment,Appointment,Record name
+Asset Activity,Asset activities,List name
+Asset Activity,Asset activity,Record name
+Asset Capitalization,Asset capitalizations,List name
+Asset Capitalization,Asset capitalization,Record name
+Asset Category,Asset categories,List name
+Asset Category,Asset category,Record name
+Asset Depreciation Schedule,Asset depreciation schedules,List name
+Asset Depreciation Schedule,Asset depreciation schedule,Record name
+Asset Maintenance Log,Asset maintenance logs,List name
+Asset Maintenance Log,Asset maintenance log,Record name
+Asset Maintenance Team,Asset maintenance teams,List name
+Asset Maintenance Team,Asset maintenance team,Record name
+Asset Maintenance,Asset maintenance plans,List name
+Asset Maintenance,Asset maintenance plan,Record name
+Asset Movement,Asset movements,List name
+Asset Movement,Asset movement,Record name
+Asset Repair,Asset repairs,List name
+Asset Repair,Asset repair,Record name
+Asset Shift Allocation,Asset shift allocations,List name
+Asset Shift Allocation,Asset shift allocation,Record name
+Asset Shift Factor,Asset shift factors,List name
+Asset Shift Factor,Asset shift factor,Record name
+Asset Value Adjustment,Asset value adjustments,List name
+Asset Value Adjustment,Asset value adjustment,Record name
+Asset,Assets,List name
+Asset,Asset,Record name
+Assignment Rule,Assignment rules,List name
+Assignment Rule,Assignment rule,Record name
+Attachment Queue,Attachment queues,List name
+Attachment Queue,Attachment queue,Record name
+Authorization Rule,Authorization rules,List name
+Authorization Rule,Authorization rule,Record name
+Auto Email Report,Automated email reports,List name
+Auto Email Report,Automated email report,Record name
+Auto Repeat,Auto repeats,List name
+Auto Repeat,Auto repeat,Record name
+Automation Event Subscription,Automation event subscriptions,List name
+Automation Event Subscription,Automation event subscription,Record name
+Automation Flow,Automation flows,List name
+Automation Flow,Automation flow,Record name
+Automation Run,Automation runs,List name
+Automation Run,Automation run,Record name
+Automation Trigger Queue,Automation trigger queues,List name
+Automation Trigger Queue,Automation trigger queue,Record name
+BOM Creator,BOM creators,List name
+BOM Creator,BOM creator,Record name
+BOM Update Log,BOM update logs,List name
+BOM Update Log,BOM update log,Record name
+BOM,BOMs,List name
+BOM,BOM,Record name
+Bank Account Balance,Bank account balances,List name
+Bank Account Balance,Bank account balance,Record name
+Bank Account Subtype,Bank account subtypes,List name
+Bank Account Subtype,Bank account subtype,Record name
+Bank Account Type,Bank account types,List name
+Bank Account Type,Bank account type,Record name
+Bank Account,Bank accounts,List name
+Bank Account,Bank account,Record name
+Bank Guarantee,Bank guarantees,List name
+Bank Guarantee,Bank guarantee,Record name
+Bank Statement Import Log,Bank statement import logs,List name
+Bank Statement Import Log,Bank statement import log,Record name
+Bank Statement Import,Bank statement imports,List name
+Bank Statement Import,Bank statement import,Record name
+Bank Transaction Rule,Bank transaction rules,List name
+Bank Transaction Rule,Bank transaction rule,Record name
+Bank Transaction,Bank transactions,List name
+Bank Transaction,Bank transaction,Record name
+Bank,Banks,List name
+Bank,Bank,Record name
+Batch,Batches,List name
+Batch,Batch,Record name
+Bin,Bins,List name
+Bin,Bin,Record name
+Bisect Nodes,Node splits,List name
+Bisect Nodes,Node split,Record name
+Blanket Order,Blanket orders,List name
+Blanket Order,Blanket order,Record name
+Branch,Branches,List name
+Branch,Branch,Record name
+Brand,Brands,List name
+Brand,Brand,Record name
+Budget,Budgets,List name
+Budget,Budget,Record name
+Bulk Transaction Log Detail,Bulk transaction log details,List name
+Bulk Transaction Log Detail,Bulk transaction log detail,Record name
+Bulk Transaction Log,Bulk transaction logs,List name
+Bulk Transaction Log,Bulk transaction log,Record name
+COD Settlement,COD settlements,List name
+COD Settlement,COD settlement,Record name
+Calendar View,Calendar views,List name
+Calendar View,Calendar view,Record name
+Call Log,Call logs,List name
+Call Log,Call log,Record name
+Campaign,Campaigns,List name
+Campaign,Campaign,Record name
+Cashier Closing,Cashier closings,List name
+Cashier Closing,Cashier closing,Record name
+Cheque Print Template,Cheque print templates,List name
+Cheque Print Template,Cheque print template,Record name
+Client Script,Client scripts,List name
+Client Script,Client script,Record name
+Code List,Code lists,List name
+Code List,Code list,Record name
+Color,Colors,List name
+Color,Color,Record name
+Comment,Comments,List name
+Comment,Comment,Record name
+Commerce Channel,Commerce channels,List name
+Commerce Channel,Commerce channel,Record name
+Commerce Order,Commerce orders,List name
+Commerce Order,Commerce order,Record name
+Common Code,Common codes,List name
+Common Code,Common code,Record name
+Communication Medium,Communication channels,List name
+Communication Medium,Communication channel,Record name
+Communication,Communications,List name
+Communication,Communication,Record name
 Company Abbreviation (requires ERPNext to be installed),Company Abbreviation (requires Vector ERP to be installed)
-Ctrl+Enter — новий рядок,Ctrl+Enter – a new line
-ERP відхилила звернення.,ERP declined the report.
+Company,Companies,List name
+Company,Company,Record name
+Competitor,Competitors,List name
+Competitor,Competitor,Record name
+Connected App,Connected apps,List name
+Connected App,Connected app,Record name
+Console Log,Console logs,List name
+Console Log,Console log,Record name
+Contact,Contacts,List name
+Contact,Contact,Record name
+Contract Template,Contract templates,List name
+Contract Template,Contract template,Record name
+Contract,Contracts,List name
+Contract,Contract,Record name
+Cost Center Allocation,Cost center allocations,List name
+Cost Center Allocation,Cost center allocation,Record name
+Cost Center,Cost centers,List name
+Cost Center,Cost center,Record name
+Country,Countries,List name
+Country,Country,Record name
+Coupon Code,Coupon codes,List name
+Coupon Code,Coupon code,Record name
+Ctrl+Enter — новий рядок,Ctrl+Enter — new line
+Currency Exchange,Exchange rates,List name
+Currency Exchange,Exchange rate,Record name
+Currency,Currencies,List name
+Currency,Currency,Record name
+Custom DocPerm,Custom document permissions,List name
+Custom DocPerm,Custom document permission,Record name
+Custom Field,Custom fields,List name
+Custom Field,Custom field,Record name
+Custom HTML Block,Custom HTML blocks,List name
+Custom HTML Block,Custom HTML block,Record name
+Custom Icon,Custom icons,List name
+Custom Icon,Custom icon,Record name
+Custom Role,Custom roles,List name
+Custom Role,Custom role,Record name
+Custom Sidebar,Custom sidebars,List name
+Custom Sidebar,Custom sidebar,Record name
+Custom Workspace,Custom workspaces,List name
+Custom Workspace,Custom workspace,Record name
+Customer Group,Customer groups,List name
+Customer Group,Customer group,Record name
+Customer,Customers,List name
+Customer,Customer,Record name
+Customs Shipment,Customs shipments,List name
+Customs Shipment,Customs shipment,Record name
+Customs Tariff Number,Customs tariff numbers,List name
+Customs Tariff Number,Customs tariff number,Record name
+Dashboard Chart Source,Dashboard chart sources,List name
+Dashboard Chart Source,Dashboard chart source,Record name
+Dashboard Chart,Dashboard charts,List name
+Dashboard Chart,Dashboard chart,Record name
+Dashboard Settings,Dashboard settings profiles,List name
+Dashboard Settings,Dashboard settings profile,Record name
+Dashboard,Dashboards,List name
+Dashboard,Dashboard,Record name
+Data Import Log,Data import logs,List name
+Data Import Log,Data import log,Record name
+Data Import,Data imports,List name
+Data Import,Data import,Record name
+Deleted Document,Deleted documents,List name
+Deleted Document,Deleted document,Record name
+Delivery Note,Delivery notes,List name
+Delivery Note,Delivery note,Record name
+Delivery Schedule Item,Delivery schedule items,List name
+Delivery Schedule Item,Delivery schedule item,Record name
+Delivery Trip,Delivery trips,List name
+Delivery Trip,Delivery trip,Record name
+Department,Departments,List name
+Department,Department,Record name
+Designation,Designations,List name
+Designation,Designation,Record name
+Desktop Icon,Desktop icons,List name
+Desktop Icon,Desktop icon,Record name
+Desktop Layout,Desktop layouts,List name
+Desktop Layout,Desktop layout,Record name
+Discussion Reply,Discussion replies,List name
+Discussion Reply,Discussion reply,Record name
+Discussion Topic,Discussion topics,List name
+Discussion Topic,Discussion topic,Record name
+DocShare,Document shares,List name
+DocShare,Document share,Record name
+DocType Layout,DocType layouts,List name
+DocType Layout,DocType layout,Record name
+DocType Settings Map,DocType settings maps,List name
+DocType Settings Map,DocType settings map,Record name
+DocType,DocTypes,List name
+DocType,DocType,Record name
+Dock,Docks,List name
+Dock,Dock,Record name
+Document Follow,Document subscriptions,List name
+Document Follow,Document subscription,Record name
+Document Naming Rule,Document naming rules,List name
+Document Naming Rule,Document naming rule,Record name
+Document Share Key,Document share keys,List name
+Document Share Key,Document share key,Record name
+Domain,Domains,List name
+Domain,Domain,Record name
+Downtime Entry,Downtime entries,List name
+Downtime Entry,Downtime entry,Record name
+Driver,Drivers,List name
+Driver,Driver,Record name
+DuckDB Sync,DuckDB syncs,List name
+DuckDB Sync,DuckDB sync,Record name
+Dunning Type,Payment reminder types,List name
+Dunning Type,Payment reminder type,Record name
+Dunning,Payment reminders,List name
+Dunning,Payment reminder,Record name
+ERP відхилила звернення.,ERP rejected the support request.
 ERPNext,Vector ERP
 ERPNext Integrations,Vector ERP Integrations
 ERPNext Settings,Vector ERP Settings
@@ -92,51 +348,702 @@ ERPNext and Frappe HR dashboards have new versions built with Insights.,Vector E
 ERPNext could not reserve the full order quantity.,Vector ERP could not reserve the full order quantity.
 ERPNext could not validate the order. Check permissions and order details.,Vector ERP could not validate the order. Check permissions and order details.
 ERPNext will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.,Vector ERP will make a stock ledger entry for each transaction of this item. Keep unchecked for non-stock or service items.
+Email Account,Email accounts,List name
+Email Account,Email account,Record name
+Email Campaign,Email campaigns,List name
+Email Campaign,Email campaign,Record name
+Email Digest,Email digests,List name
+Email Digest,Email digest,Record name
+Email Domain,Email domains,List name
+Email Domain,Email domain,Record name
+Email Flag Queue,Email flag queues,List name
+Email Flag Queue,Email flag queue,Record name
+Email Group Member,Email group members,List name
+Email Group Member,Email group member,Record name
+Email Group,Email groups,List name
+Email Group,Email group,Record name
+Email Queue,Email queues,List name
+Email Queue,Email queue,Record name
+Email Rule,Email rules,List name
+Email Rule,Email rule,Record name
+Email Template,Email templates,List name
+Email Template,Email template,Record name
+Email Unsubscribe,Email opt-outs,List name
+Email Unsubscribe,Email opt-out,Record name
+Employee Group,Employee groups,List name
+Employee Group,Employee group,Record name
+Employee,Employees,List name
+Employee,Employee,Record name
 Enable ERPNext stock reservation for automatic orders.,Enable Vector ERP stock reservation for automatic orders.
-Enter — надіслати,Enter – send
+Enter — надіслати,Enter — send
+Error Log,Error logs,List name
+Error Log,Error log,Record name
+Event,Events,List name
+Event,Event,Record name
+Exchange Rate Revaluation,Exchange rate revaluations,List name
+Exchange Rate Revaluation,Exchange rate revaluation,Record name
+File,Files,List name
+File,File,Record name
+Finance Book,Finance books,List name
+Finance Book,Finance book,Record name
+Financial Report Template,Financial report templates,List name
+Financial Report Template,Financial report template,Record name
 Fiscal Year (requires ERPNext to be installed),Fiscal Year (requires Vector ERP to be installed)
+Fiscal Year,Fiscal years,List name
+Fiscal Year,Fiscal year,Record name
+Flow Agent Memory,Flow agent memory entries,List name
+Flow Agent Memory,Flow agent memory entry,Record name
+Flow Agent,Flow agents,List name
+Flow Agent,Flow agent,Record name
+Flow Knowledge Base,Flow knowledge bases,List name
+Flow Knowledge Base,Flow knowledge base,Record name
+Flow Knowledge Chunk,Flow knowledge chunks,List name
+Flow Knowledge Chunk,Flow knowledge chunk,Record name
+Flow Knowledge Source,Flow knowledge sources,List name
+Flow Knowledge Source,Flow knowledge source,Record name
+Flow Model,Flow models,List name
+Flow Model,Flow model,Record name
+Flow Provider,Flow providers,List name
+Flow Provider,Flow provider,Record name
+Flow Run,Flow runs,List name
+Flow Run,Flow run,Record name
+Flow Session,Flow sessions,List name
+Flow Session,Flow session,Record name
+Flow Skill,Flow skills,List name
+Flow Skill,Flow skill,Record name
+Flow Tool,Flow tools,List name
+Flow Tool,Flow tool,Record name
+Flow Trigger,Flow triggers,List name
+Flow Trigger,Flow trigger,Record name
+Form Tour,Form tours,List name
+Form Tour,Form tour,Record name
 Frappe CRM data synchronization is not enabled on ERPNext. Contact System Manager of ERPNext.,Frappe CRM data synchronization is not enabled on Vector ERP. Contact System Manager of Vector ERP.
 Frappe Framework,Framework
+GL Entry,GL entries,List name
+GL Entry,GL entry,Record name
+Gender,Genders,List name
+Gender,Gender,Record name
 Get to know ERPNext,Get to know Vector ERP
+Google Calendar,Google calendars,List name
+Google Calendar,Google calendar,Record name
+Google Contacts,Google contacts,List name
+Google Contacts,Google contact,Record name
+Help Article,Help articles,List name
+Help Article,Help article,Record name
+Help Category,Help categories,List name
+Help Category,Help category,Record name
+Holiday List,Holiday lists,List name
+Holiday List,Holiday list,Record name
 "If this option is configured 'Yes', ERPNext will prevent you from creating a Purchase Invoice or Receipt without creating a Purchase Order first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Order' checkbox in the Supplier master.","If this option is configured 'Yes', Vector ERP will prevent you from creating a Purchase Invoice or Receipt without creating a Purchase Order first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Order' checkbox in the Supplier master."
 "If this option is configured 'Yes', ERPNext will prevent you from creating a Purchase Invoice without creating a Purchase Receipt first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Receipt' checkbox in the Supplier master.","If this option is configured 'Yes', Vector ERP will prevent you from creating a Purchase Invoice without creating a Purchase Receipt first. This configuration can be overridden for a particular supplier by enabling the 'Allow Purchase Invoice Creation Without Purchase Receipt' checkbox in the Supplier master."
 "If you are maintaining stock of this Item in your Inventory, ERPNext will make a stock ledger entry for each transaction of this item.","If you are maintaining stock of this Item in your Inventory, Vector ERP will make a stock ledger entry for each transaction of this item."
+Import Supplier Invoice,Supplier invoice imports,List name
+Import Supplier Invoice,Supplier invoice import,Record name
+Incoming Call Settings,Incoming call profiles,List name
+Incoming Call Settings,Incoming call profile,Record name
+Incoterm,Incoterms,List name
+Incoterm,Incoterm,Record name
+Industry Type,Industry types,List name
+Industry Type,Industry type,Record name
+Installation Note,Installation notes,List name
+Installation Note,Installation note,Record name
+Integration Request,Integration requests,List name
+Integration Request,Integration request,Record name
+Inventory Dimension,Inventory dimensions,List name
+Inventory Dimension,Inventory dimension,Record name
+Invoice Alert Rule,Invoice alert rules,List name
+Invoice Alert Rule,Invoice alert rule,Record name
+Invoice Alert,Invoice alerts,List name
+Invoice Alert,Invoice alert,Record name
+Invoice Discounting,Invoice discounting transactions,List name
+Invoice Discounting,Invoice discounting transaction,Record name
+Issue Priority,Issue priorities,List name
+Issue Priority,Issue priority,Record name
+Issue Type,Issue types,List name
+Issue Type,Issue type,Record name
+Issue,Issues,List name
+Issue,Issue,Record name
+Item Alternative,Item alternatives,List name
+Item Alternative,Item alternative,Record name
+Item Attribute,Item attributes,List name
+Item Attribute,Item attribute,Record name
+Item Group,Item groups,List name
+Item Group,Item group,Record name
+Item Lead Time,Item lead times,List name
+Item Lead Time,Item lead time,Record name
+Item Manufacturer,Item manufacturers,List name
+Item Manufacturer,Item manufacturer,Record name
+Item Price,Item prices,List name
+Item Price,Item price,Record name
+Item Standard Cost,Item standard costs,List name
+Item Standard Cost,Item standard cost,Record name
+Item Tax Template,Item tax templates,List name
+Item Tax Template,Item tax template,Record name
+Item,Items,List name
+Item,Item,Record name
+Job Card,Job cards,List name
+Job Card,Job card,Record name
+Journal Entry Template,Journal entry templates,List name
+Journal Entry Template,Journal entry template,Record name
+Journal Entry,Journal entries,List name
+Journal Entry,Journal entry,Record name
+Kanban Board,Kanban boards,List name
+Kanban Board,Kanban board,Record name
+Knowledge Article,Knowledge articles,List name
+Knowledge Article,Knowledge article,Record name
+Knowledge Attachment,Knowledge attachments,List name
+Knowledge Attachment,Knowledge attachment,Record name
+Knowledge Query Log,Knowledge query logs,List name
+Knowledge Query Log,Knowledge query log,Record name
+Landed Cost Voucher,Landed cost vouchers,List name
+Landed Cost Voucher,Landed cost voucher,Record name
+Language,Languages,List name
+Language,Language,Record name
+Lead,Leads,List name
+Lead,Lead,Record name
+Ledger Health,Ledger health checks,List name
+Ledger Health,Ledger health check,Record name
+Ledger Merge,Ledger merges,List name
+Ledger Merge,Ledger merge,Record name
+Letter Head,Letterheads,List name
+Letter Head,Letterhead,Record name
+List Filter,List filters,List name
+List Filter,List filter,Record name
+List View Settings,List view profiles,List name
+List View Settings,List view profile,Record name
+Location,Locations,List name
+Location,Location,Record name
+Lower Deduction Certificate,Lower deduction certificates,List name
+Lower Deduction Certificate,Lower deduction certificate,Record name
+Loyalty Card,Loyalty cards,List name
+Loyalty Card,Loyalty card,Record name
+Loyalty Point Entry,Loyalty point entries,List name
+Loyalty Point Entry,Loyalty point entry,Record name
+Loyalty Program,Loyalty programs,List name
+Loyalty Program,Loyalty program,Record name
+Loyalty Transaction,Loyalty transactions,List name
+Loyalty Transaction,Loyalty transaction,Record name
+Machine Assembly Installation,Machine assembly installations,List name
+Machine Assembly Installation,Machine assembly installation,Record name
+Maintenance Schedule,Maintenance schedules,List name
+Maintenance Schedule,Maintenance schedule,Record name
+Maintenance Visit,Maintenance visits,List name
+Maintenance Visit,Maintenance visit,Record name
+Manufacturer,Manufacturers,List name
+Manufacturer,Manufacturer,Record name
+Market Segment,Market segments,List name
+Market Segment,Market segment,Record name
+Master Production Schedule,Master production schedules,List name
+Master Production Schedule,Master production schedule,Record name
+Material Request,Material requests,List name
+Material Request,Material request,Record name
+Messaging Channel,Messaging channels,List name
+Messaging Channel,Messaging channel,Record name
+Milestone Tracker,Milestone trackers,List name
+Milestone Tracker,Milestone tracker,Record name
+Milestone,Milestones,List name
+Milestone,Milestone,Record name
+Mode of Payment,Modes of payment,List name
+Mode of Payment,Mode of payment,Record name
+Module Def,Module definitions,List name
+Module Def,Module definition,Record name
+Module Onboarding,Module introductions,List name
+Module Onboarding,Module introduction,Record name
+Module Profile,Module profiles,List name
+Module Profile,Module profile,Record name
+Monobank Account,monobank accounts,List name
+Monobank Account,monobank account,Record name
+Monthly Distribution,Monthly distributions,List name
+Monthly Distribution,Monthly distribution,Record name
+Network Printer Settings,Network printer profiles,List name
+Network Printer Settings,Network printer profile,Record name
+Non Conformance,Nonconformities,List name
+Non Conformance,Nonconformity,Record name
+NonCash,Cashless
+Note,Notes,List name
+Note,Note,Record name
+Notification Log,Notification logs,List name
+Notification Log,Notification log,Record name
+Notification Settings,Notification profiles,List name
+Notification Settings,Notification profile,Record name
+Notification Type,Notification types,List name
+Notification Type,Notification type,Record name
+Notification,Notifications,List name
+Notification,Notification,Record name
+Nova Poshta Settings,Nova Poshta profiles,List name
+Nova Poshta Settings,Nova Poshta profile,Record name
+Nova Poshta Shipment,Nova Poshta shipments,List name
+Nova Poshta Shipment,Nova Poshta shipment,Record name
+NovaPay Payout,NovaPay payouts,List name
+NovaPay Payout,NovaPay payout,Record name
+Number Card,Number cards,List name
+Number Card,Number card,Record name
+OAuth Authorization Code,OAuth authorization codes,List name
+OAuth Authorization Code,OAuth authorization code,Record name
+OAuth Bearer Token,OAuth bearer tokens,List name
+OAuth Bearer Token,OAuth bearer token,Record name
+OAuth Client,OAuth clients,List name
+OAuth Client,OAuth client,Record name
+Onboarding Step,Onboarding steps,List name
+Onboarding Step,Onboarding step,Record name
 "One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging ERPNext's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own.","One layer of one app's dock. Three of them share this table, told apart by `app`, `user` and `standard`: the app's own dock, which an app ships as an exported document and a developer authors; the site's arrangement of it, curated by a Workspace Manager and applying to everyone; and one person's own, applied last and winning. A dock belongs to an app, so arranging Vector ERP's rail does not touch frappe's -- and a layer is addressed by app plus user rather than by user alone. Same shape at all three, because the rows are identical and the parent is what says whose they are; see `Custom Sidebar`, which layers a sidebar the same way in a table of its own."
+Operation,Operations,List name
+Operation,Operation,Record name
+Opportunity Lost Reason,Opportunity lost reasons,List name
+Opportunity Lost Reason,Opportunity lost reason,Record name
+Opportunity Type,Opportunity types,List name
+Opportunity Type,Opportunity type,Record name
+Opportunity,Opportunities,List name
+Opportunity,Opportunity,Record name
+Order Direct Cost,Order direct costs,List name
+Order Direct Cost,Order direct cost,Record name
 Original immutable MoySklad entity ID. Leave empty for new ERPNext records.,Original immutable MoySklad entity ID. Leave empty for new Vector ERP records.
-PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та повертають статтю до чернетки. Перевірте текст перед публікацією. Скановані зображення не розпізнаються.,PDF/DOCX/XLSX/TXT adds the drawn text here and returns the article to the chart. Check the text before publishing. Scanned images are not recognized.
+PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та повертають статтю до чернетки. Перевірте текст перед публікацією. Скановані зображення не розпізнаються.,"Uploading a PDF, DOCX, XLSX or TXT file adds the extracted text here and returns the article to draft status. Review the text before publishing. Scanned images are not processed."
+POS Closing Entry,POS closing entries,List name
+POS Closing Entry,POS closing entry,Record name
+POS Invoice Merge Log,POS invoice merge logs,List name
+POS Invoice Merge Log,POS invoice merge log,Record name
+POS Invoice,POS invoices,List name
+POS Invoice,POS invoice,Record name
+POS Opening Entry,POS opening entries,List name
+POS Opening Entry,POS opening entry,Record name
+POS Profile,POS profiles,List name
+POS Profile,POS profile,Record name
+Package Import,Package imports,List name
+Package Import,Package import,Record name
+Package Release,Package releases,List name
+Package Release,Package release,Record name
+Package,Packages,List name
+Package,Package,Record name
+Packing Session,Packing sessions,List name
+Packing Session,Packing session,Record name
+Packing Slip,Packing slips,List name
+Packing Slip,Packing slip,Record name
+Page,Pages,List name
+Page,Page,Record name
+Party Link,Party links,List name
+Party Link,Party link,Record name
+Party Specific Item,Party specific items,List name
+Party Specific Item,Party specific item,Record name
+Party Type,Party types,List name
+Party Type,Party type,Record name
+Patch Log,Patch logs,List name
+Patch Log,Patch log,Record name
+Payment Entry,Payment entries,List name
+Payment Entry,Payment entry,Record name
+Payment Evidence,Payment confirmations,List name
+Payment Evidence,Payment confirmation,Record name
+Payment Gateway Account,Payment gateway accounts,List name
+Payment Gateway Account,Payment gateway account,Record name
+Payment Ledger Entry,Payment ledger entries,List name
+Payment Ledger Entry,Payment ledger entry,Record name
+Payment Order,Payment orders,List name
+Payment Order,Payment order,Record name
+Payment Request,Payment requests,List name
+Payment Request,Payment request,Record name
+Payment Term,Payment terms,List name
+Payment Term,Payment term,Record name
+Payment Terms Template,Payment terms templates,List name
+Payment Terms Template,Payment terms template,Record name
+Period Closing Voucher,Period closing vouchers,List name
+Period Closing Voucher,Period closing voucher,Record name
+Permission Log,Permission logs,List name
+Permission Log,Permission log,Record name
+Permission Type,Permission types,List name
+Permission Type,Permission type,Record name
+Personal Data Deletion Request,Personal data deletion requests,List name
+Personal Data Deletion Request,Personal data deletion request,Record name
+Personal Data Download Request,Personal data download requests,List name
+Personal Data Download Request,Personal data download request,Record name
+Pick List,Pick lists,List name
+Pick List,Pick list,Record name
+Plant Floor,Plant floors,List name
+Plant Floor,Plant floor,Record name
+Prepared Report,Prepared reports,List name
+Prepared Report,Prepared report,Record name
+Price List,Price lists,List name
+Price List,Price list,Record name
+Pricing Rule,Pricing rules,List name
+Pricing Rule,Pricing rule,Record name
+Print Format Field Template,Print format field templates,List name
+Print Format Field Template,Print format field template,Record name
+Print Format Snippet,Print format snippets,List name
+Print Format Snippet,Print format snippet,Record name
+Print Format,Print formats,List name
+Print Format,Print format,Record name
+Print Heading,Print headings,List name
+Print Heading,Print heading,Record name
+Print Style,Print styles,List name
+Print Style,Print style,Record name
+Process Deferred Accounting,Deferred accounting runs,List name
+Process Deferred Accounting,Deferred accounting run,Record name
+Process Payment Reconciliation Log,Payment reconciliation logs,List name
+Process Payment Reconciliation Log,Payment reconciliation log,Record name
+Process Payment Reconciliation,Payment reconciliation runs,List name
+Process Payment Reconciliation,Payment reconciliation run,Record name
+Process Period Closing Voucher,Period closing runs,List name
+Process Period Closing Voucher,Period closing run,Record name
+Process Statement Of Accounts,Account statement mailings,List name
+Process Statement Of Accounts,Account statement mailing,Record name
+Process Subscription,Subscription runs,List name
+Process Subscription,Subscription run,Record name
+Product Bundle,Product bundles,List name
+Product Bundle,Product bundle,Record name
+Production Plan,Production plans,List name
+Production Plan,Production plan,Record name
+Proforma Invoice,Proforma invoices,List name
+Proforma Invoice,Proforma invoice,Record name
+Project Template,Project templates,List name
+Project Template,Project template,Record name
+Project Type,Project types,List name
+Project Type,Project type,Record name
+Project Update,Project updates,List name
+Project Update,Project update,Record name
+Project,Projects,List name
+Project,Project,Record name
+Promotional Scheme,Promotional schemes,List name
+Promotional Scheme,Promotional scheme,Record name
+Property Setter,Property setters,List name
+Property Setter,Property setter,Record name
+Prospect,Prospects,List name
+Prospect,Prospect,Record name
+Purchase Invoice,Purchase invoices,List name
+Purchase Invoice,Purchase invoice,Record name
+Purchase Order,Purchase orders,List name
+Purchase Order,Purchase order,Record name
+Purchase Receipt,Purchase receipts,List name
+Purchase Receipt,Purchase receipt,Record name
+Purchase Taxes and Charges Template,Purchase taxes and charges templates,List name
+Purchase Taxes and Charges Template,Purchase taxes and charges template,Record name
+Putaway Rule,Putaway rules,List name
+Putaway Rule,Putaway rule,Record name
+Quality Action,Quality actions,List name
+Quality Action,Quality action,Record name
+Quality Feedback Template,Quality feedback templates,List name
+Quality Feedback Template,Quality feedback template,Record name
+Quality Feedback,Quality feedback entries,List name
+Quality Feedback,Quality feedback entry,Record name
+Quality Goal,Quality goals,List name
+Quality Goal,Quality goal,Record name
+Quality Inspection Parameter Group,Quality inspection parameter groups,List name
+Quality Inspection Parameter Group,Quality inspection parameter group,Record name
+Quality Inspection Parameter,Quality inspection parameters,List name
+Quality Inspection Parameter,Quality inspection parameter,Record name
+Quality Inspection Template,Quality inspection templates,List name
+Quality Inspection Template,Quality inspection template,Record name
+Quality Inspection,Quality inspections,List name
+Quality Inspection,Quality inspection,Record name
+Quality Meeting,Quality meetings,List name
+Quality Meeting,Quality meeting,Record name
+Quality Procedure,Quality procedures,List name
+Quality Procedure,Quality procedure,Record name
+Quality Review,Quality reviews,List name
+Quality Review,Quality review,Record name
+Quotation Lost Reason,Quotation lost reasons,List name
+Quotation Lost Reason,Quotation lost reason,Record name
+Quotation,Quotations,List name
+Quotation,Quotation,Record name
+RQ Job,RQ jobs,List name
+RQ Job,RQ job,Record name
+RQ Worker,RQ workers,List name
+RQ Worker,RQ worker,Record name
+Recorder,Profile recordings,List name
+Recorder,Profile recording,Record name
+Reminder,Reminders,List name
+Reminder,Reminder,Record name
+Report,Reports,List name
+Report,Report,Record name
+Repost Accounting Ledger,Accounting ledger reposts,List name
+Repost Accounting Ledger,Accounting ledger repost,Record name
+Repost Item Valuation,Item valuation reposts,List name
+Repost Item Valuation,Item valuation repost,Record name
+Repost Payment Ledger,Payment ledger reposts,List name
+Repost Payment Ledger,Payment ledger repost,Record name
+Request for Quotation,Requests for quotation,List name
+Request for Quotation,Request for quotation,Record name
+Return Intake,Return intakes,List name
+Return Intake,Return intake,Record name
+Role Profile,Role profiles,List name
+Role Profile,Role profile,Record name
+Role,Roles,List name
+Role,Role,Record name
+Route History,Route history entries,List name
+Route History,Route history entry,Record name
+Routing,Routings,List name
+Routing,Routing,Record name
+SMS Log,SMS logs,List name
+SMS Log,SMS log,Record name
 "STEP, STL or GLB file of a material added in ERPNext, used to place it in the 3D model.","STEP, STL or GLB file of a material added in Vector ERP, used to place it in the 3D model."
+Sales Forecast,Sales forecasts,List name
+Sales Forecast,Sales forecast,Record name
+Sales Invoice,Sales invoices,List name
+Sales Invoice,Sales invoice,Record name
+Sales Order,Sales orders,List name
+Sales Order,Sales order,Record name
+Sales Partner Type,Sales partner types,List name
+Sales Partner Type,Sales partner type,Record name
+Sales Partner,Sales partners,List name
+Sales Partner,Sales partner,Record name
+Sales Person,Salespeople,List name
+Sales Person,Salesperson,Record name
+Sales Stage,Sales stages,List name
+Sales Stage,Sales stage,Record name
+Sales Taxes and Charges Template,Sales taxes and charges templates,List name
+Sales Taxes and Charges Template,Sales taxes and charges template,Record name
+Salutation,Salutations,List name
+Salutation,Salutation,Record name
+Scheduled Job Log,Scheduled job logs,List name
+Scheduled Job Log,Scheduled job log,Record name
+Scheduled Job Type,Scheduled job types,List name
+Scheduled Job Type,Scheduled job type,Record name
+Scheduler Event,Scheduler events,List name
+Scheduler Event,Scheduler event,Record name
+Serial No,Serial numbers,List name
+Serial No,Serial number,Record name
+Serial and Batch Bundle,Serial and batch bundles,List name
+Serial and Batch Bundle,Serial and batch bundle,Record name
+Server Script,Server scripts,List name
+Server Script,Server script,Record name
+Service Level Agreement,Service level agreements,List name
+Service Level Agreement,Service level agreement,Record name
+Share Transfer,Share transfers,List name
+Share Transfer,Share transfer,Record name
+Share Type,Share types,List name
+Share Type,Share type,Record name
+Shareholder,Shareholders,List name
+Shareholder,Shareholder,Record name
+Shipment Parcel Template,Shipment parcel templates,List name
+Shipment Parcel Template,Shipment parcel template,Record name
+Shipment,Shipments,List name
+Shipment,Shipment,Record name
+Shipping Rule,Shipping rules,List name
+Shipping Rule,Shipping rule,Record name
+Sidebar Item Group,Sidebar item groups,List name
+Sidebar Item Group,Sidebar item group,Record name
+Sidebar Item Type,Sidebar item types,List name
+Sidebar Item Type,Sidebar item type,Record name
+Sidebar,Sidebars,List name
+Sidebar,Sidebar,Record name
+Slack Webhook URL,Slack webhook URLs,List name
+Slack Webhook URL,Slack webhook URL,Record name
+Social Login Key,Social login keys,List name
+Social Login Key,Social login key,Record name
 "Something you bought before using ERPNext, with what you paid, where it is, and how much has already depreciated. See [Asset](https://docs.frappe.io/erpnext/user/manual/en/asset).","Something you bought before using Vector ERP, with what you paid, where it is, and how much has already depreciated. See [Asset](https://docs.frappe.io/erpnext/user/manual/en/asset)."
+South Africa VAT Settings,South Africa VAT profiles,List name
+South Africa VAT Settings,South Africa VAT profile,Record name
+Stock Closing Balance,Stock closing balances,List name
+Stock Closing Balance,Stock closing balance,Record name
+Stock Closing Entry,Stock closing entries,List name
+Stock Closing Entry,Stock closing entry,Record name
+Stock Entry Type,Stock entry types,List name
+Stock Entry Type,Stock entry type,Record name
+Stock Entry,Stock entries,List name
+Stock Entry,Stock entry,Record name
+Stock Ledger Entry,Stock ledger entries,List name
+Stock Ledger Entry,Stock ledger entry,Record name
+Stock Minimum,Stock minimums,List name
+Stock Minimum,Stock minimum,Record name
+Stock Reconciliation,Stock reconciliations,List name
+Stock Reconciliation,Stock reconciliation,Record name
+Stock Reservation Entry,Stock reservation entries,List name
+Stock Reservation Entry,Stock reservation entry,Record name
+Studio App File,Studio app files,List name
+Studio App File,Studio app file,Record name
+Studio App,Studio apps,List name
+Studio App,Studio app,Record name
+Studio Component,Studio components,List name
+Studio Component,Studio component,Record name
+Studio Page,Studio pages,List name
+Studio Page,Studio page,Record name
+Subcontracting BOM,Subcontracting BOMs,List name
+Subcontracting BOM,Subcontracting BOM,Record name
+Subcontracting Inward Order,Subcontracting inward orders,List name
+Subcontracting Inward Order,Subcontracting inward order,Record name
+Subcontracting Order,Subcontracting orders,List name
+Subcontracting Order,Subcontracting order,Record name
+Subcontracting Receipt,Subcontracting receipts,List name
+Subcontracting Receipt,Subcontracting receipt,Record name
+Submission Queue,Submission queues,List name
+Submission Queue,Submission queue,Record name
+Subscription Plan,Subscription plans,List name
+Subscription Plan,Subscription plan,Record name
+Subscription,Subscriptions,List name
+Subscription,Subscription,Record name
+Success Action,Success actions,List name
+Success Action,Success action,Record name
+Supplier Group,Supplier groups,List name
+Supplier Group,Supplier group,Record name
+Supplier Quotation,Supplier quotations,List name
+Supplier Quotation,Supplier quotation,Record name
+Supplier Scorecard Criteria,Supplier scorecard criteria,List name
+Supplier Scorecard Criteria,Supplier scorecard criterion,Record name
+Supplier Scorecard Period,Supplier scorecard periods,List name
+Supplier Scorecard Period,Supplier scorecard period,Record name
+Supplier Scorecard Standing,Supplier scorecard standings,List name
+Supplier Scorecard Standing,Supplier scorecard standing,Record name
+Supplier Scorecard Variable,Supplier scorecard variables,List name
+Supplier Scorecard Variable,Supplier scorecard variable,Record name
+Supplier Scorecard,Supplier scorecards,List name
+Supplier Scorecard,Supplier scorecard,Record name
+Supplier,Suppliers,List name
+Supplier,Supplier,Record name
+Tag Link,Tag links,List name
+Tag Link,Tag link,Record name
+Tag,Tags,List name
+Tag,Tag,Record name
+Task Type,Task types,List name
+Task Type,Task type,Record name
+Task,Tasks,List name
+Task,Task,Record name
+Tax Category,Tax categories,List name
+Tax Category,Tax category,Record name
+Tax Rule,Tax rules,List name
+Tax Rule,Tax rule,Record name
+Tax Withholding Category,Tax withholding categories,List name
+Tax Withholding Category,Tax withholding category,Record name
+Tax Withholding Group,Tax withholding groups,List name
+Tax Withholding Group,Tax withholding group,Record name
+Telephony Call Type,Telephony call types,List name
+Telephony Call Type,Telephony call type,Record name
+Terms and Conditions,Terms and conditions templates,List name
+Terms and Conditions,Terms and conditions template,Record name
+Territory,Territories,List name
+Territory,Territory,Record name
 The 3D viewer files are missing. Run yarn install for ERPNext.,The 3D viewer files are missing. Run yarn install for Vector ERP.
 The ERPNext and Frappe HR dashboards will open their Insights version for all users on this site. You can switch back anytime in System Settings → Dashboards.,The Vector ERP and Frappe HR dashboards will open their Insights version for all users on this site. You can switch back anytime in System Settings → Dashboards.
 This action will unlink this account from any external service integrating ERPNext with your bank accounts. It cannot be undone. Are you certain ?,This action will unlink this account from any external service integrating Vector ERP with your bank accounts. It cannot be undone. Are you certain ?
 This customer already uses an ERPNext loyalty program. Remove the pilot card to continue.,This customer already uses an Vector ERP loyalty program. Remove the pilot card to continue.
+Timesheet,Timesheets,List name
+Timesheet,Timesheet,Record name
+ToDo,To-dos,List name
+ToDo,To-do,Record name
+Token Cache,Token caches,List name
+Token Cache,Token cache,Record name
+Transaction Deletion Record,Transaction deletion records,List name
+Transaction Deletion Record,Transaction deletion record,Record name
+Translation,Translations,List name
+Translation,Translation,Record name
+UAE VAT Settings,UAE VAT profiles,List name
+UAE VAT Settings,UAE VAT profile,Record name
+UOM Category,UOM categories,List name
+UOM Category,UOM category,Record name
+UOM Conversion Factor,UOM conversion factors,List name
+UOM Conversion Factor,UOM conversion factor,Record name
+UOM,Units of measure,List name
+UOM,Unit of measure,Record name
+UTM Campaign,UTM campaigns,List name
+UTM Campaign,UTM campaign,Record name
+UTM Medium,UTM channels,List name
+UTM Medium,UTM channel,Record name
+UTM Source,UTM sources,List name
+UTM Source,UTM source,Record name
+Unhandled Email,Unhandled emails,List name
+Unhandled Email,Unhandled email,Record name
+Unreconcile Payment,Payment reconciliation reversals,List name
+Unreconcile Payment,Payment reconciliation reversal,Record name
+User Group,User groups,List name
+User Group,User group,Record name
+User Invitation,User invitations,List name
+User Invitation,User invitation,Record name
+User Permission,User permissions,List name
+User Permission,User permission,Record name
+User Type,User types,List name
+User Type,User type,Record name
 User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System Manager of ERPNext.,User not allowed to synchronize data from Frappe CRM on Vector ERP. Contact System Manager of Vector ERP.
+User,Users,List name
+User,User,Record name
+Vector Message,Vector messages,List name
+Vector Message,Vector message,Record name
+Vectoria Feedback,Vectoria feedback messages,List name
+Vectoria Feedback,Vectoria feedback message,Record name
+Vehicle,Vehicles,List name
+Vehicle,Vehicle,Record name
+Version,Versions,List name
+Version,Version,Record name
+Video,Videos,List name
+Video,Video,Record name
+View Log,View logs,List name
+View Log,View log,Record name
+Voice Call Settings,Voice call profiles,List name
+Voice Call Settings,Voice call profile,Record name
 "WARNING: Exotel app has been separated from ERPNext, please install the app to continue using Exotel integration.","WARNING: Exotel app has been separated from Vector ERP, please install the app to continue using Exotel integration."
+Warehouse Operation Log,Warehouse operation logs,List name
+Warehouse Operation Log,Warehouse operation log,Record name
+Warehouse Type,Warehouse types,List name
+Warehouse Type,Warehouse type,Record name
+Warehouse,Warehouses,List name
+Warehouse,Warehouse,Record name
+Warranty Claim,Warranty claims,List name
+Warranty Claim,Warranty claim,Record name
+Web Form Request,Web form requests,List name
+Web Form Request,Web form request,Record name
+Web Form,Web forms,List name
+Web Form,Web form,Record name
+Web Page View,Web page views,List name
+Web Page View,Web page view,Record name
+Web Page,Web pages,List name
+Web Page,Web page,Record name
+Web Template,Web templates,List name
+Web Template,Web template,Record name
+Webhook Request Log,Webhook request logs,List name
+Webhook Request Log,Webhook request log,Record name
+Webhook,Webhooks,List name
+Webhook,Webhook,Record name
+Website Route Meta,Website route metadata entries,List name
+Website Route Meta,Website route metadata entry,Record name
+Website Sidebar,Website sidebars,List name
+Website Sidebar,Website sidebar,Record name
+Website Slideshow,Website slideshows,List name
+Website Slideshow,Website slideshow,Record name
+Website Theme,Website themes,List name
+Website Theme,Website theme,Record name
+Work Order,Work orders,List name
+Work Order,Work order,Record name
+Workflow Action Master,Workflow action masters,List name
+Workflow Action Master,Workflow action master,Record name
+Workflow Action,Workflow actions,List name
+Workflow Action,Workflow action,Record name
+Workflow State,Workflow states,List name
+Workflow State,Workflow state,Record name
+Workflow Transition Tasks,Workflow transition tasks,List name
+Workflow Transition Tasks,Workflow transition task,Record name
+Workflow,Workflows,List name
+Workflow,Workflow,Record name
+Workspace Sidebar,Workspace sidebars,List name
+Workspace Sidebar,Workspace sidebar,Record name
+Workspace,Workspaces,List name
+Workspace,Workspace,Record name
+Workstation Operating Component,Workstation operating components,List name
+Workstation Operating Component,Workstation operating component,Record name
+Workstation Type,Workstation types,List name
+Workstation Type,Workstation type,Record name
+Workstation,Workstations,List name
+Workstation,Workstation,Record name
 [Important] [ERPNext] Auto Reorder Errors,[Important] [Vector ERP] Auto Reorder Errors
-{0} ({1} КБ),{0} ({1} by KB)
-{0} · {1} · Редакція {2} · {3},{0} · {1} · Editorial {2} · {3}
+{0} ({1} КБ),{0} ({1} KB)
+{0} · {1} · Редакція {2} · {3},{0} · {1} · Revision {2} · {3}
 {0} · редакція {1},{0} · revision {1}
 {0} місяців,{0} months
 {0}. {1}. Точні значення — у таблиці нижче.,{0}. {1}. Exact values are in the table below.
-{0}: вкажіть додатне {1}число.,{0}indicate the additional {1}The number.
 · Дані в межах вашого доступу,· Only records you can access are shown
-· Результатів на сторінці:,Results on the page:
-Є аванс; рахунок не виставлено,There is an advance; the account is not presented
-Є виробнича потреба,There is a production need.
-Є вільний залишок,There is a free remainder.
-Є повернення — перевірте товар і кошти,There is a return – check the goods and funds
-Є фізично,It is physically
-Ідентифікатор навчального сценарію зайнятий іншим записом.,The educational scenario identificator is taken by another record.
-Ідентифікатор статті не можна змінювати.,The identity of the article cannot be changed.
+· Результатів на сторінці:,· Results per page:
+Є аванс; рахунок не виставлено,"Advance received, no invoice issued"
+Є виробнича потреба,With production demand
+Є вільний залишок,With free stock
+Є повернення — перевірте товар і кошти,Return recorded — check the goods and refund
+Є фізично,With stock on hand
+ЄДРПОУ / РНОКПП:,EDRPOU / Tax ID:
+Ідентифікатор навчального сценарію зайнятий іншим записом.,Another record already uses this training scenario ID.
+Ідентифікатор статті не можна змінювати.,The article ID cannot be changed.
 Ідентифікатор файлу не можна змінювати.,The file ID cannot be changed.
-Ім’я,The name I
+Ім’я,First name
 Інструкції,Instructions
-"Інструкції, товари та внутрішні правила. Тут відображаються лише матеріали, до яких ви маєте доступ.","Instructions, goods and internal rules. Here are displayed only the materials to which you have access."
-Інший документ ще обробляється. Повторіть завантаження за кілька секунд.,Another document is still being processed. Repeat the download in a few seconds.
+"Інструкції, товари та внутрішні правила. Тут відображаються лише матеріали, до яких ви маєте доступ.","Instructions, items and internal policies. Only content you can access is shown."
+Інший документ ще обробляється. Повторіть завантаження за кілька секунд.,Another document is being processed. Try uploading again in a few seconds.
 Інші склади,Other warehouses
-Історію встановлення вузлів не можна видаляти.,The history of the installation of nodes cannot be removed.
-Історія вузлів,History of nodes
-Історія заміни,History of Replacement
+Історію встановлення вузлів не можна видаляти.,Assembly installation history cannot be deleted.
+Історія вузлів,Assembly history
+Історія заміни,Replacement history
 Історія сервісу верстата,Machine Service History
 Автоматизація,Automation
 Автора статті не можна змінювати.,The author of the article cannot be changed.
@@ -144,131 +1051,134 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Аналіз має містити від 1 до 8000 символів.,"The analysis should contain from 1 to 8,000 characters."
 База знань,Knowledge base
 Без дати,No date
-Без післяплати. Оголошена вартість у гривнях; вага в кілограмах.,No postpayment. The cost is declared in pounds; weight in kilograms.
-Бракує,missed
-Бракує товару,Lack of goods
+Без післяплати. Оголошена вартість у гривнях; вага в кілограмах.,No cash on delivery. Enter the declared value in UAH and the weight in kilograms.
+Бракує,Shortage
+Бракує товару,Insufficient stock
 Бухгалтерія,Accounting
-В архіві,in the archive
-"Вага, кг",Weight and kg
-"Вартість доставки, грн","Cost of delivery, UAH"
+В архіві,Archived
+"Вага, кг","Weight, kg"
+Валюта:,Currency:
+"Вартість доставки, грн","Shipping cost, UAH"
 Вартість запасів,Stock value
 Вартість запасів за складами,Stock value by warehouse
 Ваше повідомлення,Your message
-Ваші надіслані звернення та їхні поточні статуси.,Your addresses and their current status.
-Верстат,Verstappen
-Верстат TRAIN-CNC-1325,Train-CNC 1325 by Train
-Верстат або серійний вузол має бути складським товаром із серійним обліком.,Verstat or serial nodes must be a complex product with a serial calculation.
-Верстат і вузол мають бути різними серійними записами.,Verstat and nodes must be different series records.
-Верстат і вузол мають належати компанії встановлення.,Verstat and nodes must belong to the installation company.
-Верстат із серійним обліком,A series of accounts.
+Ваші надіслані звернення та їхні поточні статуси.,Your support tickets and their current status.
+Верстат,Machine
+Верстат TRAIN-CNC-1325,Machine TRAIN-CNC-1325
+Верстат або серійний вузол має бути складським товаром із серійним обліком.,A machine or serialized assembly must be a stock item tracked by serial number.
+Верстат і вузол мають бути різними серійними записами.,The machine and assembly must have separate serial number records.
+Верстат і вузол мають належати компанії встановлення.,The machine and assembly must belong to the company on the installation record.
+Верстат із серійним обліком,Serialized machine
 Версія вебчату: {0},Web chat version: {0}
-Ви,You are
-Виберіть компанію та серійний номер верстата.,Select the company and serial number.
-Виберіть компанію.,Choose the company.
+Ви,You
+Виберіть компанію та серійний номер верстата.,Select the company and the machine serial number.
+Виберіть компанію.,Select a company.
 Виберіть конкретні робочі ролі. Адміністратори та видавці вже мають доступ.,Select specific work roles. Administrators and publishers already have access.
-"Виберіть місто, відділення та контакт із довідника Нової пошти.","Select the city, department and contact from the New Mail directory."
-Виберіть платника та спосіб оплати доставки.,Choose the payer and the way to pay for delivery.
-"Виберіть проведене відвантаження без ТТН, яке не є поверненням.",Select a carried out with no TDN that is not a return.
-Вибраний {0} не знайдено серед доступних записів.,Selected {0} Not found among the available records.
+"Виберіть місто, відділення та контакт із довідника Нової пошти.","Select a city, branch and contact from the Nova Poshta directory."
+Виберіть платника та спосіб оплати доставки.,Select who pays for shipping and how.
+"Виберіть проведене відвантаження без ТТН, яке не є поверненням.",Select a submitted delivery note without a waybill. Returns are not eligible.
+Вибраний {0} не знайдено серед доступних записів.,The selected {0} was not found in the available records.
 Вибрані файли,Selected files
-Вибрати,Choose
-Вибрати відділення,Choose the department
-Вибрати відправника,Choose the sender
-Вибрати контакт,Choose the contact
-Вибрати місто,Choose the city
-Вибір лінзи,Selection of lenses
-Вид,Viewed
+Вибрати,Select
+Вибрати відділення,Select branch
+Вибрати відправника,Select sender
+Вибрати контакт,Select contact
+Вибрати місто,Select city
+Вибір лінзи,Lens selection
+Вид,Type
 Видалити файл {0},Remove file {0}
-Виконавець,The Executive
-"Виконано — усі необхідні умови виконані, переважно товар відвантажено й повністю оплачено. За наявності повернення перевірте повернення товару та коштів. Погашення рахунків може включати залік або списання; відсутність документа повернення не підтверджує відсутність звернення клієнта. Ця перевірка не завершує замовлення автоматично.","Fulfilled - all the necessary conditions fulfilled, mostly the goods are retrieved and fully paid. In the presence of return, check the return of the goods and funds. The termination of the bills may include accounting or recording; the absence of the return document does not confirm the absence of the customer's return. This check does not complete the order automatically."
-Виконані роботи,Work done
-Виплати,Payments
-Випущено,Released
-Виробниче замовлення,Manufacturer Order
-Виробничих замовлень,Manufacturing orders
+Виконавець,Assigned to
+"Виконано — усі необхідні умови виконані, переважно товар відвантажено й повністю оплачено. За наявності повернення перевірте повернення товару та коштів. Погашення рахунків може включати залік або списання; відсутність документа повернення не підтверджує відсутність звернення клієнта. Ця перевірка не завершує замовлення автоматично.","Completed means all required conditions are met. Usually the goods have shipped and payment is complete. For returns, check both the goods and the refund. Invoices can also be settled by offset or write-off. A customer may have requested a return even if there is no return document. This check does not complete the order automatically."
+Виконані роботи,Work performed
+Виплати,Payments made
+Випущено,Produced
+Виробниче замовлення,Work order
+Виробничих замовлень,Work orders
 Виробничі замовлення,Work orders
-Виробничі плани,Manufacturing plans
+Виробничі плани,Production plans
 Вирішено,Resolved
-Виставлені рахунки погашено; решта не виставлена,The accounts are paid; the rest are not paid.
-Витягнуто символів,Removed Symbols
-Вкажіть 14-значну ТТН з кабінету перевізника.,Enter a 14-significant TTN from the carrier's office.
-Вкажіть ТТН або підтвердьте її відсутність.,Enter the TNT or confirm its absence.
+Виставлені рахунки погашено; решта не виставлена,"Issued invoices settled, remaining amount not yet invoiced"
+Витягнуто символів,Characters extracted
+Вкажіть 14-значну ТТН з кабінету перевізника.,Enter the 14-digit waybill number from the carrier portal.
+Вкажіть ТТН або підтвердьте її відсутність.,Enter the waybill number or confirm that no waybill was created.
 Вкажіть назву до 180 символів і текст до 100 000 символів.,"Enter a name up to 180 characters and text up to 100,000 characters."
-Вкажіть назву та збережіть чернетку. Потім завантажте PDF/DOCX/XLSX/TXT — текст буде додано автоматично для перевірки.,Enter the name and save the chart. Then venture PDF/DOCX/XLSX/TXT — text will be added automatically to check.
-Вкажіть причину зняття.,Reveal the cause of removal.
-Вкажіть справжню 14-значну ТТН.,Show the real 14-significant TTN.
-Вкладення,Investment
-Вкладення недоступне.,The deposit is unavailable.
+Вкажіть назву та збережіть чернетку. Потім завантажте PDF/DOCX/XLSX/TXT — текст буде додано автоматично для перевірки.,"Enter a title and save the draft. Then upload a PDF, DOCX, XLSX or TXT file. Its text will be added automatically for review."
+Вкажіть причину зняття.,Enter the reason for removal.
+Вкажіть справжню 14-значну ТТН.,Enter a valid 14-digit waybill number.
+Вкладення,Attachments
+Вкладення недоступне.,The attachment is unavailable.
 Включити прострочені,Include Overdue Orders
-Вміст файлу,The file
+Вміст файлу,File contents
+Внесіть існуючу ТТН або створіть її через меню «Нова пошта».,Enter an existing waybill number or create one from the Nova Poshta menu.
 Внутрішні правила,Internal rules
 Внутрішній аналіз,Internal analysis
-Встановити вузол,Installing the nodes
-Встановлення,establishment
-Встановлення зафіксував,Installation is recorded
+Встановити вузол,Install assembly
+Встановлення,Installation
+Встановлення зафіксував,Installation recorded by
 Встановлення серійних вузлів,Machine Assembly Installation
-Встановлено,established
-Встановлені вузли,Installed nodes
-Втрати процесу,Loss of process
-Вузол,The nodes
-Вузол уже встановлено. Спочатку зафіксуйте його зняття.,The nodus is already installed. first record its removal.
-Вузол із серійним обліком,A series with a series count.
-Входи DM542,Entrance of DM542
-Відбиток запиту,Requirements
-Відвантаження,Loaded
+Встановлено,Installed
+Встановлені вузли,Installed assemblies
+Втрати процесу,Process loss
+Вузол,Assembly
+Вузол уже встановлено. Спочатку зафіксуйте його зняття.,This assembly is already installed. Record its removal first.
+Вузол із серійним обліком,Serialized assembly
+Входи DM542,DM542 inputs
+Відбиток запиту,Request fingerprint
+Відвантаження,Shipment
 Відвантаження до проведення,Draft delivery notes
-Відвантаження скасовано лише в ERP. Скасуйте ТТН окремо в кабінеті Нової пошти.,The download is cancelled only in ERP. Download the TDN separately in the New Mail office.
+Відвантаження скасовано лише в ERP. Скасуйте ТТН окремо в кабінеті Нової пошти.,The shipment was cancelled only in ERP. Cancel the waybill separately in the Nova Poshta portal.
 "Відвантаження, що потребують уваги",Shipments needing attention
-Відвантажено повністю,fully downloaded
-Відвантажено та виставлено рахунки,Loans and accounts.
-Відвантажено частково,Partly downloaded
-Відділення,Separation
-Відділення відправника,Separation of the sender
-Відділення отримувача,Separation of recipient
-Відкрити відвантаження,Opening the Load
+Відвантажено повністю,Fully shipped
+Відвантажено та виставлено рахунки,Shipped and invoiced
+Відвантажено частково,Partially shipped
+Відділення,Branch
+Відділення відправника,Sender branch
+Відділення отримувача,Recipient branch
+Відкрити відвантаження,Open shipment
 Відкрити розділ →,Open section →
-Відповідальний,Responsible
-Відправлення,Delivery
+Відповідальний,Person responsible
+Відправлення,Shipment
 Відправлення Нової пошти,Nova Poshta Shipment
-Відправлення до,Delivery to
-Відправник,The sender
-Відпустив(ла): ____________________ &nbsp;&nbsp; Отримав(ла): ____________________,I have left (la): ____________________ &nbsp;&nbsp; I received (la ) : ____________________
-Вільний залишок,Free remains
-Вільно від резервів,Free from reserves
-Габарити трубки,Toughened Laminates
-Гарантійне звернення,Guarantee of return
-Готова допомогти,Ready to Help
+Відправлення до,Ship by
+Відправник,Sender
+Відпустив(ла): ____________________ &nbsp;&nbsp; Отримав(ла): ____________________,Released by ____________________ &nbsp;&nbsp; Received by ____________________
+Вільний залишок,Free stock
+Вільно від резервів,Unreserved stock
+Габарити трубки,Tube dimensions
+Гарантійне звернення,Warranty claim
+Готова допомогти,Ready to help
 Готовність до відправлення,Order readiness
 Готовність замовлень до відправлення,Order Readiness
-Готові запитання,Ready Questions
-Готові звернення,Ready to turn
-Готую відповідь…,Ready to answer...
+Готові запитання,Suggested questions
+Готові звернення,Suggested requests
+Готую відповідь…,Preparing an answer…
 Графіки не об’єднують компанії з різними валютами.,Charts cannot combine companies that use different currencies.
 Графіки:,Charts:
-Група,The group
-Група товарів,Group of goods
-Далі,further
+Група,Group
+Група товарів,Item group
+Далі,Next
 Дані графіка,Chart data
-Дані для гарантії,Data for Guarantee
-Дата,date
-Дата встановлення,Date of installation
-Дата встановлення не може передувати попередньому зняттю цього вузла.,The date of installation cannot be preceded by the previous extinction of this nod.
-Дата встановлення обов’язкова й не може бути в майбутньому.,The date is mandatory and cannot be in the future.
+Дані для гарантії,Warranty details
+Дата,Date
+Дата встановлення,Installation date
+Дата встановлення не може передувати попередньому зняттю цього вузла.,The installation date cannot precede this assembly’s last removal.
+Дата встановлення обов’язкова й не може бути в майбутньому.,Enter an installation date that is not in the future.
 Дата відправлення,Dispatch Date
-Дата відправлення не може бути в минулому.,The date of delivery cannot be in the past.
-Дата зняття,Date of removal
+Дата відправлення не може бути в минулому.,The dispatch date cannot be in the past.
+Дата зняття,Removal date
 Дата публікації,Date of publication
-Де вказати серійний номер шпиндельного вузла під час часткового приймання?,Where to specify the serial number of the spindle nodes during part-reception?
+Де вказати серійний номер шпиндельного вузла під час часткового приймання?,Where do I enter the spindle assembly serial number during partial receipt?
 Деталі операції,Details of Operation
-Джерела,The source
-Джерела та редакції,Sources and Editions
-Для бази знань використовуйте кнопку «Додати захищений файл» у статті.,"For the knowledge base, use the ""Add a protected file"" button in the article."
+Джерела,Sources
+Джерела та редакції,Sources and revisions
+Для бази знань використовуйте кнопку «Додати захищений файл» у статті.,Use “Add protected file” in the knowledge base article.
 Для вашої ролі немає доступних операційних показників.,No operational metrics are available for your role.
-Для верстата виберіть товар із позначкою «Верстат із серійним обліком».,"For the verstat, select the product with the label ""Verstat with a serial account""."
-Для вузла виберіть товар із позначкою «Вузол із серійним обліком».,"For the nodes, select the item with the label ""Series with serial account""."
-Для навчальної бази знань спочатку налаштуйте роль {0}.,"For the knowledge base, set the role first. {0}."
-"Для нової ТТН потрібне проведене відвантаження без ТТН, яке не є поверненням.","For the new TDN, a carried out with no TDN is required, which is not a return."
-Для сервісного обслуговування верстата вкажіть серійний номер.,"For the service of the verstat, enter the serial number."
+Для верстата виберіть товар із позначкою «Верстат із серійним обліком».,"For a machine, select an item marked “Serialized machine”."
+Для верстатів серійний облік обов’язковий. Не позначайте звичайні запчастини.,Machines require serial numbers. Leave this unchecked for ordinary spare parts.
+Для вузла виберіть товар із позначкою «Вузол із серійним обліком».,"For an assembly, select an item marked “Serialized assembly”."
+Для навчальної бази знань спочатку налаштуйте роль {0}.,Set up the {0} role before creating the training knowledge base.
+"Для нової ТТН потрібне проведене відвантаження без ТТН, яке не є поверненням.",A new waybill requires a submitted delivery note without a waybill. Returns are not eligible.
+Для сервісного обслуговування верстата вкажіть серійний номер.,Enter the machine serial number for servicing.
 Для іншої компанії створіть окремі налаштування.,Create separate settings for another company.
 "До 5 файлів по 4 МБ. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP.","Up to 5 files, 4 MB each. PNG, JPG, GIF, WebP, PDF, TXT, LOG, CSV, DOCX, XLSX, ZIP."
 До 6 найновіших невирішених звернень усіх користувачів,Up to 6 most recent unresolved tickets from all users
@@ -278,260 +1188,267 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 "Додайте повідомлення, контекст або файл.","Add a message, context or file."
 Додайте файл розміром понад 0 байтів і до 4 МБ.,Add a file of more than 0 bytes and up to 4 MB.
 Додано символів: {0}.,Characters added: {0}.
-Додати захищений файл,Add a protected file
+Додати захищений файл,Add protected file
 Додати файли,Add files
+Додаткова знижка:,Additional discount:
 "Дозволені PDF, DOCX, XLSX, TXT та MD.","PDF, DOCX, XLSX, TXT and MD are permitted."
-Дозволити використання тексту в ШІ,Permit the use of the text
-Дозволяє передавати знайдені уривки до OpenAI. Вкладення не передаються. Без цієї позначки стаття доступна лише для локального перегляду та пошуку.,"It allows you to transfer the found errors to OpenAI. Deposits are not transferred. Without this label, the article is only available for local viewing and search."
-Документ,Documentation
-Достатньо за розрахунком,enough for calculation.
+Дозволити використання тексту в ШІ,Allow AI to use this text
+Дозволяє передавати знайдені уривки до OpenAI. Вкладення не передаються. Без цієї позначки стаття доступна лише для локального перегляду та пошуку.,"Allows matching excerpts to be sent to OpenAI. Attachments are excluded. If unchecked, the article is available only for local viewing and search."
+Документ,Document
+Достатньо за розрахунком,Sufficient stock (estimated)
 Доступ до бази знань надається лише через список доступу статті.,Access to the knowledge base is provided only through the list of access to the article.
 Доступ можна надати лише активному працівнику.,Access can only be provided to an active employee.
 Доступ і публікація,Access and Publication
-Доступно за розрахунком,Available by calculation
-Діаметр посадки,The landing diameter
+Доступно за розрахунком,Estimated available quantity
+Діаметр посадки,Mounting diameter
 Дія,Action
-Живлення DM542,Apartment of DM542
-Журнал ведеться автоматично.,The magazine is automatically published.
+Живлення DM542,DM542 power supply
+Журнал ведеться автоматично.,The log is maintained automatically.
 Журнал операцій,Warehouse Operation Log
-З ERP · {0} · {1},with ERP {0} · {1}
-З чим допомогти?,With what to help?
+З ERP · {0} · {1},From ERP · {0} · {1}
+З чим допомогти?,How can I help?
 За цей період немає проведених документів.,No documents were submitted during this period.
 Завантаження графіків…,Loading charts…
 Завантаження огляду…,Loading dashboard…
-Завершення потребує перевірки повернень,The completion requires return checking.
-Завершену історію встановлення не можна скасувати.,The completed history of installation cannot be cancelled.
-Закрити чат,Close the chat
+Завершення потребує перевірки повернень,Review returns before completing the order
+Завершену історію встановлення не можна скасувати.,A completed installation record cannot be cancelled.
+Закрити чат,Close chat
 Закупівлі,Purchases
 Закупівлі за місяцями,Monthly purchases
 Закупівлі та очікувані надходження,Purchases and expected receipts
-Залишки та база знань,Bases and Knowledge
-"Залишки, інструкції з ERP і робочі процеси","Residues, ERP instructions and work processes"
-Залишок,The remains
-Залишок DM542,Receipt of DM542
-Залишок SBR16UU,The SBR16UU
-Залишок SERVO-1,The SERVO-1
+Залишки та база знань,Stock and knowledge base
+"Залишки, інструкції з ERP і робочі процеси","Stock levels, ERP instructions and workflows"
+Залишок,Stock balance
+Залишок DM542,DM542 stock
+Залишок SBR16UU,SBR16UU stock
+Залишок SERVO-1,SERVO-1 stock
 Замовлення,Order
 Замовлення до відвантаження,Orders awaiting shipment
-Замовлення закрито — перевірте розрахунки та причину закриття,Order closed – check the calculations and the cause of closure
+Замовлення до відправлення,Orders to ship
+Замовлення закрито — перевірте розрахунки та причину закриття,Order closed — check settlement and the reason for closure
 Замовлення клієнтів,Sales orders
-Замовлення покупців,Order of Buyers
+Замовлення покупців,Sales orders
 Замовлення постачальникам,Purchase orders
 Замовлення скасовано,Order cancelled
-Замовлено,ordered
-Заміна шпинделя,Replacement of Spindle
+Замовлено,Ordered
+Заміна шпинделя,Spindle replacement
 Замінено реальним користувачем,Replaced by a real user
-Замість видалення переведіть статтю в архів.,"Instead of removing, translate the article into the archives."
-Запис пов’язує серійні номери. Витрату комплектуючих і випуск верстата оформлюйте складськими документами.,The recording connects serial numbers. The expenditure of the completion and the release of the verstat is compiled with the composition documents.
-Записи журналу не можна видаляти через інтерфейс.,Not to remove the journal records via the interface.
-Записи журналу операцій не можна видаляти.,The records of the journal of operations cannot be deleted.
-Записи журналу операцій не можна змінювати.,The records of the journal of operations cannot be changed.
-Записи журналу створюються лише під час проведення або скасування операцій.,Journal records are created only during the operation or cancellation.
+Замість видалення переведіть статтю в архів.,Archive the article instead of deleting it.
+Запис пов’язує серійні номери. Витрату комплектуючих і випуск верстата оформлюйте складськими документами.,This record links serial numbers. Use stock documents to record component consumption and machine production.
+Записи журналу не можна видаляти через інтерфейс.,Log entries cannot be deleted through the interface.
+Записи журналу операцій не можна видаляти.,Operation log entries cannot be deleted.
+Записи журналу операцій не можна змінювати.,Operation log entries cannot be edited.
+Записи журналу створюються лише під час проведення або скасування операцій.,Log entries are created only when operations are submitted or cancelled.
 "Записів, що потребують уваги: {0}",Records needing attention: {0}
 Запит має містити не більше 4000 символів.,"The request must contain no more than 4,000 characters."
-Запит на чернетку або /usage для лімітів,Request for black or /usage for limits
+Запит на чернетку або /usage для лімітів,Request a draft or type /usage to check limits
 Запитай клієнта про модель лазерної головки й діаметр посадкового місця для лінзи.,Ask the customer about the model of the laser head and the diameter of the landing site for the lens.
 "Запитайте про наявність товару, умови гарантії чи порядок дій. Можна поєднати обидва питання в одному повідомленні.","Ask about the availability of the product, the conditions of the guarantee or the procedure of action. You can combine both questions in one message."
-Запитайте про товар або роботу у Вектор ERP,Ask about goods or work at Vector ERP
+Запитайте про товар або роботу у Вектор ERP,Ask about an item or how to use Vector ERP
 Заплановано,Planned
-"Заповніть ім’я, прізвище отримувача та опис вантажу.","Please fill in the name, recipient name and cargo description."
-Зарезервовано фізично,Physically reserved
-Застосувати,Applied
-Зафіксувати зняття,Determine the removal
+"Заповніть ім’я, прізвище отримувача та опис вантажу.",Enter the recipient’s first and last names and describe the shipment.
+Зарезервовано фізично,Reserved from stock on hand
+Застосувати,Apply
+Зафіксувати зняття,Record removal
 Захищених файлів ще немає.,There are no protected files yet.
 Захищені файли,Protected files
-Зачекайте дві хвилини після запиту перед звіркою.,Wait for two minutes after the request before the crew.
-Зберегти статус,Save the status
-"Збережіть замовлення, щоб перевірити оплату та відвантаження.",Save your order to check the payment and downloads.
-Збережіть ключ із бізнес-кабінету Нової пошти. Він не передається до браузера.,Save the key from the Business Office New Mail. It is not transferred to the browser.
-"Збережіть компанію, API-ключ і прапорець «Увімкнено». Далі виберіть відправника, контакт, місто та відділення через меню «Нова пошта».","Save the company, the API key, and the flag ""Closed"". Then select the sender, contact, city and department through the ""New Mail"" menu."
-Зберігаємо файл і витягуємо текст…,We keep the file and draw the text.
-Звернення,Reverse
-Звернення {0} із {1},Reverse {0} with {1}
+Зачекайте дві хвилини після запиту перед звіркою.,Wait two minutes after the request before checking the carrier portal.
+Зберегти статус,Save status
+"Збережіть замовлення, щоб перевірити оплату та відвантаження.",Save the order to check payment and shipping.
+Збережіть ключ із бізнес-кабінету Нової пошти. Він не передається до браузера.,Save the API key from your Nova Poshta business account. The key is never sent to the browser.
+"Збережіть компанію, API-ключ і прапорець «Увімкнено». Далі виберіть відправника, контакт, місто та відділення через меню «Нова пошта».","Select a company, enter the API key, check “Enabled” and save. Then use the Nova Poshta menu to select the sender, contact, city and branch."
+Зберігаємо файл і витягуємо текст…,Saving the file and extracting text…
+Звернення,Support ticket
+Звернення {0} із {1},Ticket {0} of {1}
 Звернення в підтримку,Support tickets
 Звернення за статусом,Tickets by status
-Звірити з кабінетом,Contact with the Cabinet
-Звірка з Новою поштою,The new post.
-Звірка потрібна лише для запиту з невідомим результатом.,The animal is only needed for an unknown result.
+Звірити з кабінетом,Check carrier portal
+Звірка з Новою поштою,Reconcile with Nova Poshta
+Звірка потрібна лише для запиту з невідомим результатом.,Reconciliation is only needed when the request outcome is unknown.
 "Звіт про збій містить операцію, режим, код помилки, час, версію вебчату, тип сторінки, розмір вікна й стан з’єднання.","The error report includes the operation, mode, error code, time, web chat version, page type, window size and connection status."
 "Зміна тексту, доступу або файлів зніме публікацію. Після збереження статтю потрібно опублікувати повторно.","A change in text, access or files will remove the publication. After the article is saved, it must be re-published."
 Змінено з,Changed from
-Знайдено записи {0} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.,Finded records {0} This scenario without the completion mark. Check them; there is no automatic re-recording.
+Знайдено записи {0} цього сценарію без позначки завершення. Перевірте їх; автоматичного перезапису немає.,Found records of type {0} for this scenario without a completion marker. Review them. They will not be overwritten automatically.
 Знайдено статей: {0},Articles found: {0}
-Знайти,Find out
+Знайти,Search
 Знання та інструкції,Knowledge and Guides
-Зняти вузол,Remove the nodes
-Зняти можна лише вузол із чинного проведеного встановлення.,Only the nodes can be removed from the current installation.
-Зняття вузла,Removal of nodes
-Зняття зафіксував,Removal is recorded
-Зняття не може передувати встановленню.,The removal cannot preduce the installation.
-З’єднання перервано. Запит не повторювався автоматично.,The connection was interrupted. the request was not repeated automatically.
-Каталог товарів і послуг,Catalog of goods and services
+Зняти вузол,Remove assembly
+Зняти можна лише вузол із чинного проведеного встановлення.,"Only assemblies with an active, submitted installation record can be removed."
+Зняття вузла,Assembly removal
+Зняття зафіксував,Removal recorded by
+Зняття не може передувати встановленню.,The removal date cannot precede installation.
+З’єднання перервано. Запит не повторювався автоматично.,Connection lost. The request was not retried automatically.
+Каталог товарів і послуг,Item and service catalog
 Категорія,Category
 Клієнт,Customer
-Код ТТН,The TTN code
-Код відділення,Code of department
-Код відділення отримувача,The recipient’s code
-Код відправника,The sender code
-Код контакту,Contact Code
-Код міста,The City Code
-Код міста отримувача,City Code of the recipient
-Код статусу Нової пошти,Status of New Post
+Код ТТН,Waybill ID
+Код відділення,Branch code
+Код відділення отримувача,Recipient branch code
+Код відправника,Sender code
+Код контакту,Contact code
+Код міста,City code
+Код міста отримувача,Recipient city code
+Код статусу Нової пошти,Nova Poshta status code
 Код товару,Item Code
 Компанія,Company
-Компанія відправлення не відповідає відвантаженню.,The shipping company does not respond to the charging.
-Компанія має відповідати відвантаженню.,The company must respond to the load.
-Комплектація та видані комплектуючі,Completion and Released Completion
-Комплектація шафи,The closet
-Контакт відправника,Contact of the sender
-Контактна особа,Contact Persons
-Контекст відправника,Contest of the sender
+Компанія відправлення не відповідає відвантаженню.,The shipment and delivery note belong to different companies.
+Компанія має відповідати відвантаженню.,The company must match the delivery note.
+Комплектація та видані комплектуючі,Picking and issued components
+Комплектація шафи,Control cabinet components
+Контакт відправника,Sender contact
+Контактна особа,Contact person
+Контекст відправника,Sender context
 Контекст для аналізу,Details shared with support
-Контроль виконання,Control of performance
-Контроль виконання замовлення,Control of the order
+Контроль виконання,Fulfillment tracking
+Контроль виконання замовлення,Order fulfillment
 Користувач,User
 Користувачі з доступом,Users with access
-"Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками.","For more complex questions, OpenAI receives a query, pre-filters or context knowledge base with permissible fractions."
-Кількість місць,Number of places
+"Кількості обчислює ERP. Для складніших запитань OpenAI отримує запит, попередні фільтри або контекст бази знань із дозволеними уривками.","ERP calculates quantities. For more complex questions, OpenAI receives the request, previous filters or knowledge base context with permitted excerpts."
+Кількість,Quantity
+Кількість місць,Number of packages
 Кількість проведених рахунків клієнтам із залишком до сплати,Number of submitted sales invoices with an outstanding balance
 Кількість проведених рахунків постачальників із залишком до сплати,Number of submitted purchase invoices with an outstanding balance
-"Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.","Only available warehouses, without transit and marriage. Data is from ERP, not from temporary catalogue."
-Лінзи f-50 і f-75,Lines F-50 and F-75
+"Лише доступні склади, без транзиту й браку. Дані — з ERP, не з тимчасового каталогу.","Only warehouses you can access are shown. Transit and rejected stock are excluded. Figures come from ERP, not the temporary catalog."
+Лінзи f-50 і f-75,f-50 and f-75 lenses
 Максимальний розмір файлу — 5 МБ.,Maximum file size is 5 MB.
-Модель верстата,Model of Verstappen
-Монтаж і введення в експлуатацію,Installation and introduction to operation
+Модель верстата,Machine model
+Монтаж і введення в експлуатацію,Installation and commissioning
 Мої звернення,My support tickets
 Місто,City
-Місто відправника,The Sender's City
-Місто отримувача,City of recipient
-Місце,place
-Місце встановлення,Place of Installation
+Місто відправника,Sender city
+Місто отримувача,Recipient city
+Місце,Location
+Місце встановлення,Installation location
 Місяць,Month
-На перевірці,At the check
-На сайті є інша компанія; навчальні операції не створено.,There is another company on the site; educational operations are not created.
-На сьогодні,for today
+На перевірці,Under review
+На сайті є інша компанія; навчальні операції не створено.,Another company exists on this site. No training transactions were created.
+На сьогодні,Due today
 Надсилання…,Sending…
 Надходження,Receipts
 Надходження та виплати,Receipts and payments
 "Надходження, що потребують уваги",Receipts needing attention
-Надісланий контекст,Envoyed context
-Надіслано,sent by
-Надіслано в підтримку,Send to support
-Надіслано контекст,Enrolled context
-Надіслати,Send to
+Надісланий контекст,Submitted context
+Надіслано,Sent
+Надіслано в підтримку,Sent to support
+Надіслано контекст,Context sent
+Надіслати,Send
 Надіслати в підтримку,Send to support
-Назад,Back to
+Назад,Back
 Назва,Name
-Назва або артикул,Name or article
-Назва або формат вкладення не підтримується.,The name or format of the deposit is not supported.
-Назва товару,Name of goods
-Назва файлу,Name of file
-"Назва, товар або ключові слова…","Name, product or keywords."
-Налаштування DM542,Settings DM542
+Назва або артикул,Name or SKU
+Назва або формат вкладення не підтримується.,Unsupported attachment name or format.
+"Назва отримувача, код ЄДРПОУ/РНОКПП, IBAN та банк — за реквізитами компанії.","Enter the recipient name, EDRPOU or RNOKPP number, IBAN and bank as listed in the company details."
+Назва товару,Item name
+Назва файлу,File name
+"Назва, товар або ключові слова…","Title, item or keywords…"
+Налаштування DM542,DM542 settings
 Налаштування Нової пошти,Nova Poshta Settings
 Налаштування автоматизації,Automation Settings
-Налаштуйте Нову пошту для цієї компанії.,Set a new mail for this company.
+Налаштуйте Нову пошту для цієї компанії.,Set up Nova Poshta for this company.
 Написати в підтримку,Contact support
-Наявність,Presence
+Наявність,Availability
 "Наявність, оплати та залишок до відправлення","Stock availability, payments and quantities left to ship"
-Не вдалося відкрити помічницю. Спробуйте ще раз.,I didn’t get the help. try again.
+Не вдалося відкрити помічницю. Спробуйте ще раз.,Could not open the assistant. Try again.
 Не вдалося завантажити графіки. Спробуйте оновити дані.,Could not load charts. Refresh to try again.
-Не вдалося завантажити звернення. Натисніть «Оновити».,I did not download the address. click “Renew”.
+Не вдалося завантажити звернення. Натисніть «Оновити».,Could not load support tickets. Click “Refresh”.
 Не вдалося завантажити огляд. Спробуйте оновити дані.,Could not load the dashboard. Refresh to try again.
-Не вдалося завантажити статті. Спробуйте ще раз.,I did not download the article. try again.
-Не вдалося завантажити фільтри. Відкрийте панель знову.,Not able to download the filters. Open the panel again.
+Не вдалося завантажити статті. Спробуйте ще раз.,Could not load articles. Try again.
+Не вдалося завантажити фільтри. Відкрийте панель знову.,Could not load filters. Reopen the panel.
 Не вдалося отримати відповідь.,I couldn’t get an answer.
-Не вдалося перевірити виконання. Оновіть замовлення.,I did not check the order.
-Не вдалося перевірити з’єднання. Відкрийте чат ще раз.,I didn’t check the connection. open the chat again.
-Не вдалося прочитати файл.,I couldn’t read the file.
-Не вдалося прочитати файл. Спробуйте ще раз.,I didn't read the file. try again.
-Не вдалося підготувати відповідь. Повторіть запит.,I did not answer. repeat the question.
+Не вдалося перевірити виконання. Оновіть замовлення.,Could not check fulfillment. Refresh the order.
+Не вдалося перевірити з’єднання. Відкрийте чат ще раз.,Could not check the connection. Reopen the chat.
+Не вдалося прочитати файл.,Could not read the file.
+Не вдалося прочитати файл. Спробуйте ще раз.,Could not read the file. Try again.
+Не вдалося підготувати відповідь. Повторіть запит.,Could not prepare an answer. Try again.
 Не вдалося підтвердити надсилання. Ваш текст залишився у формі. Спробуйте ще раз.,We couldn’t confirm delivery. Your message is still here. Please try again.
-"Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз.","You can't confirm the link. Press ""Send in support"" to try again."
+"Не вдалося підтвердити надсилання. Натисніть «Надіслати в підтримку», щоб спробувати ще раз.",Could not confirm delivery. Click “Send to support” to try again.
 Не вдалося підтвердити надсилання. Текст і вибрані файли залишилися у формі. Спробуйте ще раз.,We couldn’t confirm delivery. Your message and files are still here. Please try again.
-Не вдалося розпізнати звернення. Відкрийте форму ще раз.,I did not recognize the address. open the form again.
-Не вказано склад,No storage
-Не відвантажено,Not loaded
-Не завершено: відвантаження не повне,Unfinished: the download is not complete
-Не завершено: є неврегульовані розрахунки,Unfinished: There are unregulated calculations
-"Не можна змінити тип товару, який має проведену історію встановлення вузлів.",You cannot change the type of product that has a history of nodes installation.
+Не вдалося розпізнати звернення. Відкрийте форму ще раз.,Could not identify the ticket. Reopen the form.
+Не вказано склад,No warehouse specified
+Не відвантажено,Not shipped
+Не завершено: відвантаження не повне,Incomplete — items still to ship
+Не завершено: є неврегульовані розрахунки,Incomplete — unsettled payments
+"Не можна змінити тип товару, який має проведену історію встановлення вузлів.",You cannot change the item type when there are submitted assembly installation records.
 Не налаштовано зв’язок із лімітом власника.,There is no connection with the owner’s limit.
-Не призначено,Not designated
-Не призначено відповідального,Not responsible
+Не призначено,Unassigned
+Не призначено відповідального,No one assigned
 Невирішених звернень немає,No unresolved tickets
-Некоректна назва файлу.,Wrong name of the file.
-Некоректна операція Векторії.,The wrong operation of Vector.
-Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію.,Wrong DOCX/XLSX or encrypted file. Enable the unencrypted copy.
-Некоректний PDF.,The wrong PDF.
-Некоректний код помилки Векторії.,Wrong error code of Vector.
-Некоректний стан статті.,The incorrect state of the article.
-Некоректний статус звернення.,Inappropriate status of appeal.
+Некоректна назва файлу.,Invalid file name.
+Некоректна операція Векторії.,Invalid Vectoria operation.
+Некоректний DOCX/XLSX або зашифрований файл. Завантажте дозволену незашифровану копію.,Invalid or encrypted DOCX or XLSX file.
+Некоректний PDF.,Invalid PDF.
+Некоректний код помилки Векторії.,Invalid Vectoria error code.
+Некоректний стан статті.,Invalid article status.
+Некоректний статус звернення.,Invalid ticket status.
 Немає доступних компаній для побудови графіків.,No companies are available for these charts.
 Немає доступних розділів.,No available sections.
-Немає доступу для перевірки повернень,No access to checking returns
-Немає доступу до залишку,There is no access to the remains.
-Немає доступу до залишків.,There is no access to the remains.
+Немає доступу для перевірки повернень,No permission to check returns
+Немає доступу до залишку,No access to stock balance
+Немає доступу до залишків.,You do not have access to stock balances.
 Немає доступу до компанії.,You do not have access to this company.
 Немає доступу до оплат,No access to payments
-Немає доступу до потрібних даних залишків.,There is no access to the required data.
+Немає доступу до потрібних даних залишків.,You do not have access to the required stock data.
 Немає доступу.,Access denied.
 Немає запасів із ненульовою вартістю.,No stock with a nonzero value.
-Немає звернень для показу.,There is no appeal to show.
+Немає звернень для показу.,No tickets to display.
 Неповністю відвантажені складські позиції проведених замовлень за датою відправлення. Список не резервує і не списує товар.,Stock items still to ship from submitted orders by dispatch date. This list does not reserve or deduct stock.
-Непідтримуваний довідник.,Untold the witness.
-Нова пошта,New Post
-"Нова пошта відхилила запит. Перевірте ключ, реквізити та дані відправлення в кабінеті перевізника.","New mail rejected the request. Check the key, the records and the shipping data in the shipping office."
-Нова пошта не повернула коректну відповідь. Перевірте зв’язок і кабінет перевізника.,The new mail did not return the correct answer. Check the contact and the carrier's office.
-Нова пошта не повернула номер ТТН. Звірте результат у кабінеті перевізника.,The new mail did not return the number of the TNT. see the result in the carrier's office.
-Нова пошта не повернула статус цієї ТТН.,The new post did not return the status of this TNT.
+Непідтримуваний довідник.,Unsupported directory.
+Нова пошта,Nova Poshta
+"Нова пошта відхилила запит. Перевірте ключ, реквізити та дані відправлення в кабінеті перевізника.","Nova Poshta rejected the request. Check the API key, account details and shipment data in the carrier portal."
+Нова пошта не повернула коректну відповідь. Перевірте зв’язок і кабінет перевізника.,Nova Poshta returned an invalid response. Check the connection and the carrier portal.
+Нова пошта не повернула номер ТТН. Звірте результат у кабінеті перевізника.,Nova Poshta did not return a waybill number. Check the result in the carrier portal.
+Нова пошта не повернула статус цієї ТТН.,Nova Poshta did not return a status for this waybill.
 Нове,New
-Новий чат,The new chat
+Новий чат,New chat
 Нові,New
-Номер на виробі,Number of Products
-Номер навчального працівника,Number of educational staff
-Нічого не знайдено. Уточніть пошук.,Nothing is found.Contact the search.
+Номер на виробі,Number on the product
+Номер на табличці виробу або рами. Може збігатися; системні серійні номери залишаються унікальними.,"Number on the product or frame nameplate. It may repeat, but system serial numbers must be unique."
+Номер навчального працівника,Demo employee number
+Нічого не знайдено. Уточніть пошук.,No results. Refine your search.
 "Оберіть період: 3, 6 або 12 місяців.","Choose a period of 3, 6 or 12 months."
-Обліковий запис бота має лише обмежений доступ для читання.,The bot record has only limited access to reading.
+Обліковий запис бота має лише обмежений доступ для читання.,The bot account has limited read-only access.
 Огляд,Overview
 Огляд напрямів,Operations overview
-"Оголошена вартість, грн","The price, UAH"
+"Оголошена вартість, грн","Declared value, UAH"
+Од.,Unit
 Од. виміру,UOM
+"Окремо виготовлений серійний вузол або рама, які встановлюються у верстат.","A separately manufactured assembly or frame with its own serial number, installed in a machine."
 Оновити,Refresh
-Оновити залишки,Remaining the remains
-Оновити перевірку,Repeat the check
-Оновити статус ТТН,Renew the status of TTN
-Оновити ці залишки,Repeat the remains.
+Оновити залишки,Refresh stock balances
+Оновити перевірку,Recheck
+Оновити статус ТТН,Refresh waybill status
+Оновити ці залишки,Refresh these stock balances
 Оновлення даних…,Refreshing data…
 Оновлено,Updated
 Оновлено:,Updated:
 Операція доступна працівникам складу.,The operation is available to the staff.
-Опис вантажу,Description of cargo
+Опис вантажу,Shipment contents
 Оплата,Payment
-Оплата доставки,Payment of Delivery
+Оплата доставки,Shipping payment method
 Опубліковано,Published
-Опублікував,Published
-Останнє відвантаження,The Last Load
+Опублікував,Published by
+Останнє відвантаження,Last shipment
 Останній збій: {0},Last error: {0}
-Отримувач — фізична особа,The holder is a physical person
+Отримувач — фізична особа,Recipient is an individual
 Очікуваний випуск виробництва,Expected Production
 Очікувані надходження,Expected receipts
 Очікується з виробництва,Expected from production
-Очікується за закупівлями,Expect for purchases
-Очікується оплата,Payment is expected
-Очікується повернення або залік коштів,Returns or cash count are expected.
-Очікується із закупівель,Expected from the purchase
-Пам’ятаю до 5 обмінів протягом 30 хв. Контекст і дозволені уривки надсилаються до OpenAI. Перевіряйте джерела.,I remember up to 5 exchanges for 30 minutes. Context and permitted fractions are sent to OpenAI. Check the sources.
-"Перевірка оплати, відвантаження та повернень…","Check payment, withdrawal and return."
-Перевірка переміщення,Inspection of Movement
+Очікується за закупівлями,Expected from purchases
+Очікується оплата,Awaiting payment
+Очікується повернення або залік коштів,Refund or credit pending
+Очікується із закупівель,Expected from purchases
+Пам’ятаю до 5 обмінів протягом 30 хв. Контекст і дозволені уривки надсилаються до OpenAI. Перевіряйте джерела.,I remember up to 5 exchanges for 30 minutes. Context and permitted excerpts are sent to OpenAI. Check the sources.
+"Перевірка оплати, відвантаження та повернень…","Checking payments, shipments and returns…"
+Перевірка переміщення,Transfer check
 "Перевірте назву, формат і розмір файлу {0}.","Check the name, format and size of file {0}."
 Перевірте оплату та інші умови завершення,Check the payment and other terms of completion
-"Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).","Check the type of address, message (up to 4000 characters) and context (up to 8000)."
-Перевіряємо доступність…,Check the availability...
-Перевіряємо стан звернення…,Checking report status…
-Перед перевіркою або публікацією додайте текст статті чи завантажте PDF/DOCX/XLSX/TXT.,"Before checking or publishing, add the text of the article or venture PDF/DOCX/XLSX/TXT."
-Перед публікацією вкажіть користувачів або робочі ролі з доступом.,"Before publication, indicate users or work roles with access."
+"Перевірте тип звернення, повідомлення (до 4000 символів) і контекст (до 8000).","Check the ticket type, message (up to 4,000 characters) and context (up to 8,000 characters)."
+Перевіряємо доступність…,Checking availability…
+Перевіряємо стан звернення…,Checking ticket status…
+Перед перевіркою або публікацією додайте текст статті чи завантажте PDF/DOCX/XLSX/TXT.,"Add article text or upload a PDF, DOCX, XLSX or TXT file before review or publication."
+Перед публікацією вкажіть користувачів або робочі ролі з доступом.,"Before publishing, specify which users or roles can access the article."
 Перейти до моїх звернень,Go to my support tickets
-Переміщення між складами,Moving between the warehouses
+Переміщення між складами,Warehouse transfer
 "Переміщення, надходження та списання","Transfers, receipts and write-offs"
 Період графіків,Chart period
 Період графіків:,Chart period:
@@ -539,62 +1456,65 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 План відвантажень на день,Daily dispatch plan
 Планова дата замовлення вже минула,The scheduled delivery date has passed
 Планова дата отримання замовлення вже минула,The expected receipt date has passed
-Планове завершення,Plans of completion
-Платник доставки,Payment of Delivery
-Платіжні реквізити для друку,Payments for printing
-По батькові,by Father
-Повернення,Return of
+Планове завершення,Planned completion
+Платник доставки,Shipping payer
+Платіжні реквізити для друку,Payment details for printing
+По батькові,Patronymic
+Повернення,Return
 Повторюємо надсилання автоматично…,Retrying automatically…
-Повідом клієнту довжину й діаметр RECI W4 за карткою трубки.,Inform the customer the length and diameter of the RECI W4 on the tube card.
+Повідом клієнту довжину й діаметр RECI W4 за карткою трубки.,Tell the customer the length and diameter of the RECI W4 tube using its item record.
 Повідомити підтримку,Report to support
-Повідомлення,Notification
+Повідомлення,Message
 Повідомлення (необов’язково),Message (optional)
-Повідомлення чату,Communication of Chat
-Пов’язаних документів повернення не знайдено,The returns documents are not found.
-Подання,Submission
-Покажи вільні залишки,Show free remains
-Покажи залишки,Show the remains
-Показати,Showing
-Показати залишки,Showing the remains
-Показати ще,Showing more
-Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків.,We show the ERP account. The MTech temporary catalog is not the source of residues.
+Повідомлення чату,Chat messages
+Пов’язаних документів повернення не знайдено,No linked return documents found
+Подання,View
+Покажи вільні залишки,Show free stock
+Покажи залишки,Show stock balances
+Показати,Show
+Показати залишки,Show stock balances
+Показати ще,Show more
+Показуємо облік ERP. Тимчасовий каталог MTech не є джерелом залишків.,Stock balances come from ERP. The temporary MTech catalog is not used for stock data.
+Покупець:,Buyer:
 Помилка,Error
-Попроси клієнта звірити напругу живлення DM542 з паспортом конкретної модифікації.,Ask the customer to report the DM542 power voltage with a specific modification passport.
-Попроси клієнта надати дані для гарантійного звернення через бот MTech.,Requests the customer to provide data for guaranteed reference through the MTech bot.
-Попроси клієнта уточнити артикул і потрібну кількість для перевірки вільного залишку.,Ask the customer to specify the item and the amount required to check the free remains.
-Попроси клієнта уточнити модель і серійний номер верстата для звернення щодо заміни шпинделя.,Ask the customer to specify the model and serial number of the verstat to request the replacement of the spindle.
-Посадка лінзи,Landing of lens
-"Посилка по Україні, відділення → відділення, отримувач — фізична особа. Без післяплати, поштоматів і адресної доставки. Перевірте вагу та оголошену вартість у гривнях.","Shipping in Ukraine, department → department, recipient is a natural person. No postpayment, mailing and address delivery. Check the weight and announced cost in pounds."
-Посилка — відділення / відділення,Department / Division / Division
+Попроси клієнта звірити напругу живлення DM542 з паспортом конкретної модифікації.,Ask the customer to check the DM542 supply voltage against the datasheet for their exact model.
+Попроси клієнта надати дані для гарантійного звернення через бот MTech.,Ask the customer to submit the warranty claim details through the MTech bot.
+Попроси клієнта уточнити артикул і потрібну кількість для перевірки вільного залишку.,Ask the customer for the SKU and quantity needed so we can check free stock.
+Попроси клієнта уточнити модель і серійний номер верстата для звернення щодо заміни шпинделя.,Ask the customer for the machine model and serial number for the spindle replacement request.
+Посадка лінзи,Lens mount
+"Посилка по Україні, відділення → відділення, отримувач — фізична особа. Без післяплати, поштоматів і адресної доставки. Перевірте вагу та оголошену вартість у гривнях.","Domestic parcel in Ukraine, branch to branch, for an individual recipient. Cash on delivery, parcel lockers and address delivery are unavailable. Check the weight and the declared value in UAH."
+Посилка — відділення / відділення,Parcel — branch to branch
+Постачальник:,Supplier:
 "Поточна облікова вартість доступних товарів і складів; не залежить від обраного періоду. До 7 складів, решта — разом.","Current stock value for items and warehouses you can access, regardless of the selected period. Up to 7 warehouses are shown separately. The rest are grouped together."
-"Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. Чернетки, зупинені, закриті й скасовані замовлення не враховуються. Очікування не збільшує фізичний залишок і не резервує товар. Залишки та закупівлі показані для всього товару на складі; порожні значення означають відсутній або недоступний складський запис. Для джерел очікування виберіть «Виробничі замовлення».","Current picture of available production orders: ordered minus was issued and the process loss. Cards, stopped, closed and cancelled orders are not considered. Expectations do not increase the physical remains and do not reserve the goods. Receivers and purchases are shown for the whole goods on the warehouse; empty values mean the missing or unavailable warehouse record. For expectation sources, select ""Made orders""."
-"Поточний стан, не історичний зріз. Кількості — у складських одиницях. Вільний залишок розподілено розрахунково між доступними вам позиціями до вибраної дати за датою відправлення, номером замовлення та рядком; чинні резерви враховано окремо. Фільтри не змінюють цей розрахунок. Це не резервування й не гарантія готовності. Оплата стосується пов’язаних рахунків у межах ваших прав і не блокує відвантаження. Відповідальні — користувачі, призначені в замовленні. Картки рахують унікальні замовлення у вибірці.","Current state, not historical cutting. Quantities are in stock units. Free remains are distributed in calculation between the positions available to you to the selected date by the date of shipping, order number and line; current reservations are calculated separately. Filters do not change this calculation. This is not a reservation and not a guarantee of readiness. Payment applies to the related accounts within your rights and does not block the download. Responsible are the users assigned in order. Cards count unique orders in the selection."
+"Поточний знімок доступних виробничих замовлень: замовлено мінус випущено та втрати процесу. Чернетки, зупинені, закриті й скасовані замовлення не враховуються. Очікування не збільшує фізичний залишок і не резервує товар. Залишки та закупівлі показані для всього товару на складі; порожні значення означають відсутній або недоступний складський запис. Для джерел очікування виберіть «Виробничі замовлення».","Current work orders you can access. Expected output is the ordered quantity less production and process loss. Draft, stopped, closed and cancelled orders are excluded. Expected output does not increase stock on hand or reserve items. Stock and purchase quantities cover the entire item at the warehouse. A blank means the stock record is missing or inaccessible. Choose “Work orders” to see the source orders."
+"Поточний стан, не історичний зріз. Кількості — у складських одиницях. Вільний залишок розподілено розрахунково між доступними вам позиціями до вибраної дати за датою відправлення, номером замовлення та рядком; чинні резерви враховано окремо. Фільтри не змінюють цей розрахунок. Це не резервування й не гарантія готовності. Оплата стосується пов’язаних рахунків у межах ваших прав і не блокує відвантаження. Відповідальні — користувачі, призначені в замовленні. Картки рахують унікальні замовлення у вибірці.","Current figures in stock units. Free stock is allocated for this estimate across accessible lines through the selected date in order of dispatch date, order number and line. Existing reservations are counted separately. Filters do not change the calculation. This estimate neither reserves stock nor guarantees readiness. Payment covers linked invoices you can access and does not block dispatch. Assignees come from the order. Cards count distinct orders in the results."
 Потреби та очікувані закупівлі,Requirements and expected purchases
 Потребує уваги,Needs attention
 Потрібен навчальний сервісний спеціаліст; спочатку виконайте demo.,You need a training service specialist; first perform a demo.
-Потрібен обліковий запис працівника.,Required an employee account.
-"Потрібне проведене відвантаження без ТТН, яке не є поверненням.","It is necessary to carry out a load without TDN, which is not a return."
-Потрібні права видавця бази знань.,Required rights of the knowledge base publisher.
+Потрібен обліковий запис працівника.,An employee account is required.
+"Потрібне проведене відвантаження без ТТН, яке не є поверненням.",A submitted delivery note without a waybill is required. Returns are not eligible.
+Потрібні права видавця бази знань.,Knowledge base publisher permissions are required.
 Потужність RECI W4,Power of RECI W4
-Пошук,Searching
+Пошук,Search
 Пошук за назвою або номером,Search by name or number
-Пошук залишків за фільтрами,Search for filters
-Пошук у базі знань,Search in the knowledge base
-Пояснення резерву,Explanation of Reserve
-"Поясни клієнту за навчальною специфікацією TRAIN-CONTROL, скільки сервоприводів входить до однієї шафи.","Explain the client according to the TRAIN-CONTROL training specification, how many servers are included in one closet."
-Поясни клієнту порядок розгляду гарантійного звернення без обіцянок щодо рішення чи строку.,Explain to the customer the procedure for consideration of the guarantee reference without promises regarding the decision or deadline.
-"Поясни клієнту призначення входів керування STEP, DIR та ENABLE драйвера DM542 за карткою товару.","Clear the customer’s destination of the STEP, DIR and ENABLE driver DM542 control entries on the product card."
-Поясни клієнту розрахунок доступної кількості на навчальному прикладі SBR16UU.,Explain the customer's calculation of the available amount on the SBR16UU educational example.
-Поясни клієнту різницю між номінальною та піковою потужністю трубки RECI W4.,Explain the difference between the nominal and peak power of the RECI W4.
-Поясни клієнту різницю між фокусними відстанями лінз f-50 і f-75.,Explain the difference between the focus distances of the f-50 and f-75.
-"Поясни клієнту, чому однаковий діаметр лінз f-50 і f-75 ще не підтверджує взаємозамінність.",Explain the customer why the same diameter of the f-50 and f-75 lenses does not yet confirm interchangeability.
-"Поясни клієнту, що означає часткове надходження, на навчальному прикладі зі шпинделями.","Explain to the client what part entry means, on the educational example with spindles."
-"Поясни клієнту, як додати фото несправності до гарантійного звернення.",Explain to the customer how to add a photo of a failure to the guarantee address.
-"Поясни клієнту, як за серійним номером простежити заміну шпинделя на прикладі TRAIN-CNC-1325-001.",Tell the customer how to track the spindle replacement by serial number on the example of TRAIN-CNC-1325-001.
-Приймання товару,Reception of goods
-Примітка про встановлення,Note of Installation
-Причина зняття,Cause of removal
-Проведене встановлення змінюється лише дією «Зняти вузол».,"The setup is changed only by the action ""Take the nodes""."
+Пошук залишків за фільтрами,Filter stock balances
+Пошук у базі знань,Search the knowledge base
+Пояснення резерву,Reservation details
+"Поясни клієнту за навчальною специфікацією TRAIN-CONTROL, скільки сервоприводів входить до однієї шафи.",Use the TRAIN-CONTROL training BOM to explain how many servo drives one cabinet contains.
+Поясни клієнту порядок розгляду гарантійного звернення без обіцянок щодо рішення чи строку.,Explain how warranty claims are reviewed without promising a particular outcome or deadline.
+"Поясни клієнту призначення входів керування STEP, DIR та ENABLE драйвера DM542 за карткою товару.","Use the item record to explain the STEP, DIR and ENABLE inputs on the DM542 driver to the customer."
+Поясни клієнту розрахунок доступної кількості на навчальному прикладі SBR16UU.,Explain available quantity to the customer using the SBR16UU training example.
+Поясни клієнту різницю між номінальною та піковою потужністю трубки RECI W4.,Explain the difference between rated and peak power for the RECI W4 tube to the customer.
+Поясни клієнту різницю між фокусними відстанями лінз f-50 і f-75.,Explain the difference in focal length between f-50 and f-75 lenses to the customer.
+"Поясни клієнту, чому однаковий діаметр лінз f-50 і f-75 ще не підтверджує взаємозамінність.",Explain why the same diameter does not guarantee that f-50 and f-75 lenses are interchangeable.
+"Поясни клієнту, що означає часткове надходження, на навчальному прикладі зі шпинделями.",Explain partial receipt to the customer using the spindle training example.
+"Поясни клієнту, як додати фото несправності до гарантійного звернення.",Explain how the customer can attach a photo of the fault to a warranty claim.
+"Поясни клієнту, як за серійним номером простежити заміну шпинделя на прикладі TRAIN-CNC-1325-001.",Use TRAIN-CNC-1325-001 to explain how to trace a spindle replacement by serial number.
+Призначення платежу: оплата за рахунком №,Payment reference: payment request No.
+Приймання товару,Goods receipt
+Примітка про встановлення,Installation note
+Причина зняття,Reason for removal
+Проведене встановлення змінюється лише дією «Зняти вузол».,Use “Remove assembly” to change a submitted installation record.
 Проведені платіжні документи у валюті компанії. Внутрішні перекази та журнальні проводки не включено.,Submitted payments in the company currency. Excludes internal transfers and journal entries.
 Проведені рахунки без податків. Повернення зменшують суму; поточний місяць — до сьогодні.,"Submitted invoices before tax, less returns. The current month includes transactions through today."
 Продажі,Sales
@@ -603,194 +1523,205 @@ User not allowed to synchronize data from Frappe CRM on ERPNext. Contact System 
 Пропозиція,Suggestion
 Прострочених відвантажень немає,No overdue shipments
 Прострочених надходжень немає,No overdue receipts
-Прострочено,extended
-Прострочені,extended
+Прострочено,Overdue
+Прострочені,Overdue
 Прострочені відвантаження,Overdue shipments
 Прострочені замовлення та невирішені звернення в підтримку. У списках замовлень — до 6 найдавніших записів.,Overdue orders and unresolved support tickets. Each list shows up to 6 of the oldest orders.
 Прострочені замовлення. У списках замовлень — до 6 найдавніших записів.,Overdue orders. Each list shows up to 6 of the oldest orders.
 Прострочені надходження,Overdue receipts
-Прізвище,Name
+Прізвище,Last name
 "Публікацію, доступ і передачу до ШІ налаштовує видавець.","Publication, access and transmission to the SI is set by the publisher."
 Публікація доступна лише видавцю.,The publication is only available to the publisher.
-Підготувати текст за затвердженими статтями,Preparing text according to approved articles
-Підготуй відповідь клієнту про максимальний струм обмотки для драйвера DM542.,Prepare the customer response for the maximum voltage stream for the DM542 driver.
-Підготуй чернетку відповіді клієнту про вибір між лінзами f-50 і f-75.,Prepar a black answer to the customer about the choice between the f-50 and f-75.
-Підготуй чернетку відповіді клієнту про подання гарантійного звернення.,Prepare the customer's response to the submission of the guarantee request.
-"Підготуй чернетку відповіді клієнту про різницю між фізичним і вільним залишком, без обіцянки відвантаження.","Prepare the customer's response on the difference between physical and free residues, without promise of recharge."
-Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.,I will prepare the customer's response according to approved articles. Check it before sending.
+Підготувати текст за затвердженими статтями,Draft text using approved articles
+Підготуй відповідь клієнту про максимальний струм обмотки для драйвера DM542.,Draft a reply to the customer about the maximum winding current for the DM542 driver.
+Підготуй чернетку відповіді клієнту про вибір між лінзами f-50 і f-75.,Draft a customer reply about choosing between f-50 and f-75 lenses.
+Підготуй чернетку відповіді клієнту про подання гарантійного звернення.,Draft a customer reply about submitting a warranty claim.
+"Підготуй чернетку відповіді клієнту про різницю між фізичним і вільним залишком, без обіцянки відвантаження.",Draft a customer reply explaining the difference between stock on hand and free stock without promising shipment.
+Підготую відповідь клієнту за затвердженими статтями. Перевірте її перед надсиланням.,I’ll draft a customer reply using approved articles. Review it before sending.
 Підтверджені замовлення з невідвантаженим залишком,Confirmed orders with items still to ship
 Підтверджені замовлення з неотриманим залишком,Confirmed orders with items still to receive
 Підтримка отримає повідомлення та доданий контекст.,Support will receive your message and the details above.
-Після запиту до перевізника дані відправлення заблоковані.,"After the request to the carrier, the shipping data is blocked."
+Після запиту до перевізника дані відправлення заблоковані.,Shipment details are locked after a request is sent to the carrier.
 Рахунки до оплати постачальникам,Unpaid supplier invoices
 Рахунки до отримання оплати,Unpaid customer invoices
 Рахунки клієнтам,Sales invoices
-Рахунки погашено,Accounts disrupted
+Рахунки погашено,Invoices settled
 Рахунки постачальників,Purchase invoices
 Рахунки та залишки до отримання оплати,Invoices and outstanding receivables
 Рахунки та залишки до сплати,Invoices and outstanding payables
-Рахунок не виставлено,The account is not presented
-Редагування статті недоступне.,The article is unavailable.
-Редакція,The editorial
-Режим,Regime
-Режим помічниці,Assistant regime
+Рахунок на оплату №,Payment request No.
+Рахунок не виставлено,Not invoiced
+Редагування статті недоступне.,This article cannot be edited.
+Редакція,Revision
+Режим,Mode
+Режим помічниці,Assistant mode
 Режим: {0},Mode: {0}
-Резерв SBR16UU,The SBR16UU
-Результат,Results
-Результат витягування,Results of drawing
-Результат запиту невідомий. Повторне створення заблоковано. Адміністратор має перевірити кабінет Нової пошти та виконати звірку.,The result of the request is unknown. Re-creation is blocked. The administrator must check the New Mail office and perform a signature.
-Результат попереднього запиту невідомий. Спочатку звірте його з кабінетом Нової пошти.,The result of the previous request is unknown. First contact it with the New Post Office.
-Репетицію виконують до створення сценарію; наявні навчальні дії не скидаються.,The training is carried out until the scenario is created; the available educational actions are not dismissed.
-Розгляд звернення,Consideration of appeal
+Резерв SBR16UU,SBR16UU reservation
+Результат,Result
+Результат витягування,Text extraction result
+Результат запиту невідомий. Повторне створення заблоковано. Адміністратор має перевірити кабінет Нової пошти та виконати звірку.,The request outcome is unknown. Creating another waybill is blocked. An administrator must check the Nova Poshta portal and reconcile the shipment.
+Результат попереднього запиту невідомий. Спочатку звірте його з кабінетом Нової пошти.,The previous request outcome is unknown. Check the Nova Poshta portal first.
+Репетицію виконують до створення сценарію; наявні навчальні дії не скидаються.,Run the rehearsal before creating the scenario. Existing training transactions will not be reset.
+Розгляд звернення,Ticket review
 Розділи огляду,Overview sections
-"Розмір, байт","Size, byte"
-Розміри RECI W4,Size of RECI W4
-Розрахунки,calculations
-Розрахунок резерву,Calculation of Reserve
-Роль,Role of
-Ролі з доступом,Role of Access
-Сервіс і гарантія,Service and Guarantee
-Сервісний виїзд,Service Exit
-Серійний номер,serial number
-Серійний номер верстата,Serious Number of Verstata
-Серійний номер вузла,Series number of nodes
-Серійний номер має відповідати товару та компанії сервісного документа.,The serial number must correspond to the goods and the company of the service document.
-Серійні вузли та верстати,Serious nodes and verstats
+"Розмір, байт","Size, bytes"
+Розміри RECI W4,RECI W4 dimensions
+Розрахунки,Settlement
+Розрахунок резерву,Reservation calculation
+Роль,Role
+Ролі з доступом,Roles with access
+СКАСОВАНО,CANCELLED
+Сервіс і гарантія,Service and warranty
+Сервісний виїзд,Service visit
+Серійний номер,Serial number
+Серійний номер верстата,Machine serial number
+Серійний номер вузла,Assembly serial number
+Серійний номер має відповідати товару та компанії сервісного документа.,The serial number must match the item and company on the service document.
+Серійні вузли та верстати,Serialized assemblies and machines
 Склад,Warehouse
-Склад готової продукції,Storage of finished products
-Склад комплекту,Settings of Set
-Складська од. виміру,Complexity of. measurement
+Склад готової продукції,Finished goods warehouse
+Склад комплекту,Kit contents
+Складська од. виміру,Stock UOM
 Складські операції,Stock entries
 Складські операції до проведення,Draft stock entries
-Скільки сервоприводів потрібно для двох шаф TRAIN-CONTROL?,How many servers do you need for two TRAIN-CONTROL closets?
-Службові дані відправлення змінює лише інтеграція.,Service data shift only integration changes.
+Скільки сервоприводів потрібно для двох шаф TRAIN-CONTROL?,How many servo drives are needed for two TRAIN-CONTROL cabinets?
+Службові дані відправлення змінює лише інтеграція.,Only the integration can change system fields on the shipment.
+Сплатити до:,Due by:
 Спочатку виберіть місто та збережіть документ.,"First, select the city and save the document."
 Спочатку виберіть і збережіть відправника.,First select and save the sender.
-Спочатку збережіть документ.,Keep the document first.
-Спочатку збережіть зміни статті.,Keep the changes to the article first.
-Спочатку налаштуйте навчальні склади MTech командою demo.,"First, set up the MTech teachings with the demo team."
-Спочатку увімкніть інтеграцію та збережіть API-ключ.,Start with the integration and save the API key.
-Спочатку узгодьте скасування з Новою поштою. ERP не скасовує ТТН автоматично.,First agree with the cancellation with the New Mail. ERP does not cancel the TNT automatically.
-Стан,state
-Стан витягування,state of removal
-Стан створення ТТН,State of creation of TTN
-Стан і ТТН заповнює інтеграція.,The state and TNT fills the integration.
-Стандартний статус цього документа означає відвантаження та виставлення рахунків; він не підтверджує отримання коштів.,The standard status of this document means the deployment and the issuance of accounts; it does not confirm the receipt of funds.
-Статей не знайдено. Спробуйте інші ключові слова або зверніться до видавця бази знань.,Try other keywords or contact the knowledge base publisher.
+Спочатку збережіть документ.,Save the document first.
+Спочатку збережіть зміни статті.,Save your changes to the article first.
+Спочатку налаштуйте навчальні склади MTech командою demo.,Run the demo command to set up the MTech training warehouses first.
+Спочатку увімкніть інтеграцію та збережіть API-ключ.,Enable the integration and save the API key first.
+Спочатку узгодьте скасування з Новою поштою. ERP не скасовує ТТН автоматично.,Arrange cancellation with Nova Poshta first. ERP does not cancel the waybill automatically.
+Стан,Status
+Стан витягування,Text extraction status
+Стан створення ТТН,Waybill creation status
+Стан і ТТН заповнює інтеграція.,The integration fills in the status and waybill number.
+Стандартний статус цього документа означає відвантаження та виставлення рахунків; він не підтверджує отримання коштів.,The standard document status confirms shipment and invoicing. It does not confirm receipt of payment.
+Статей не знайдено. Спробуйте інші ключові слова або зверніться до видавця бази знань.,No articles found. Try different keywords or contact the knowledge base publisher.
 Стаття,Article
 Стаття недоступна.,The article is unavailable.
 Статус,Status
-Статус Нової пошти,Status of New Post
-Статус змінює лише адміністратор.,The status changes only the administrator.
+Статус Нової пошти,Nova Poshta status
+Статус змінює лише адміністратор.,Only an administrator can change the status.
 Статус перевірено,Status verified
-Створення ТТН…,The creation of TTN...
-Створити ТТН,Create a TTN
-Створити справжню ТТН у кабінеті Нової пошти та передати дані отримувача?,Create a real TDN in the New Mail Office and transmit the recipient’s data?
-Створити статтю,Create a article
+Створення ТТН…,Creating waybill…
+Створити ТТН,Create waybill
+Створити справжню ТТН у кабінеті Нової пошти та передати дані отримувача?,Create a real waybill in the Nova Poshta portal and send the recipient’s details?
+Створити статтю,Create article
 Створити: Запит,New Request
 Сторінка,Page
 Сторінка: {0},Page: {0}
-Сторінки звернень,pages of appearance
+Сторінки звернень,Ticket pages
 Сторінки результатів,Results pages
-Строк дії статті минув.,The period of entry has passed.
-Струм DM542,Stretch of DM542
-Субпідряд,Subsection
+Строк дії статті минув.,The article has expired.
+Струм DM542,DM542 current
+Субпідряд,Subcontracting
+Сума,Amount
 Сума без податків,Amount before tax
-Сумісність лінз,Compatibility of lenses
+Сума товарів / послуг:,Subtotal:
+Сумісність лінз,Lens compatibility
 Сценарій дозволено лише на налаштованому навчальному сайті MTech.,Scenario is permitted only on the MTech educational website.
-ТТН,Ttn
-ТТН Нової пошти,New Posts
-ТТН Нової пошти має містити 14 цифр.,The new mail must contain 14 numbers.
-ТТН змінено. Оновіть документ та повторіть перевірку.,Update the document and repeat the check.
-ТТН пов’язана з відправленням Нової пошти; її не можна замінити вручну.,The TNT is linked to the sending of the New Mail; it cannot be replaced manually.
-"ТТН створено. Відстеження доступне у відвантаженні. Друк, зміни й скасування ТТН — у бізнес-кабінеті Нової пошти.","TNT is created. Tracking is available in download. Print, change and cancellation of TNT is in the Business Cabinet of New Mail."
-ТТН із кабінету перевізника,TNT from the cabinet of the carrier
-Текст статті,Text of article
+ТТН,Waybill
+ТТН Нової пошти,Nova Poshta waybill
+ТТН Нової пошти має містити 14 цифр.,The Nova Poshta waybill number must contain 14 digits.
+ТТН змінено. Оновіть документ та повторіть перевірку.,The waybill has changed. Refresh the document and check again.
+ТТН пов’язана з відправленням Нової пошти; її не можна замінити вручну.,The waybill is linked to a Nova Poshta shipment and cannot be replaced manually.
+"ТТН створено. Відстеження доступне у відвантаженні. Друк, зміни й скасування ТТН — у бізнес-кабінеті Нової пошти.","Waybill created. Track it on the delivery note. Use the Nova Poshta business portal to print, edit or cancel the waybill."
+ТТН із кабінету перевізника,Waybill number from the carrier portal
+Текст статті,Article text
 Текстовий файл має бути в кодуванні UTF-8.,The text file must be in UTF-8.
-Телефон відправника,Telephone of the sender
-Телефон має бути українським номером у форматі +380XXXXXXXXX.,The phone must be the Ukrainian number in the format +380XXXXXXXXX.
-Телефон отримувача,Telephone receiver
-Термін,The term
-Технічні характеристики,Technical characteristics
-Тип документа,Type of document
+Телефон відправника,Sender phone
+Телефон має бути українським номером у форматі +380XXXXXXXXX.,Enter a Ukrainian phone number in the format +380XXXXXXXXX.
+Телефон отримувача,Recipient phone
+Термін,Dispatch status
+Технічні характеристики,Technical specifications
+Тип документа,Document type
 Тип звернення,Feedback type
 Товар,Item
-"Товар може бути верстатом або серійним вузлом, але не обома одночасно.","The goods can be a verstat or a serial nod, but not both at the same time."
+Товар / послуга,Item / service
+"Товар може бути верстатом або серійним вузлом, але не обома одночасно.","An item can be either a machine or a serialized assembly, but not both."
 Товари,Items
-Товари в наявності,Goods in Presence
-Товари та залишки,Goods and remains
-Товари та склади,Goods and warehouses
-Трубка RECI W4,The Reci W4
+Товари в наявності,Items in stock
+Товари та залишки,Items and stock balances
+Товари та склади,Items and warehouses
+Трубка RECI W4,RECI W4 tube
 У роботі,In progress
-У цьому кабінеті не знайдено ТТН з номером саме цього відправлення в полі клієнтського номера.,In this office there is no TNT with the number of this shipping in the field of customer number.
-Увімкнено,Arrested
-Увімкніть інтеграцію та збережіть API-ключ у налаштуваннях Нової пошти.,Unlock the integration and save the API key in the New Mail settings.
-Усього звернень: {0},All of the appeals: {0}
-Усього результатів:,All of the results:
+У цьому кабінеті не знайдено ТТН з номером саме цього відправлення в полі клієнтського номера.,No waybill in this account has this shipment number in the customer reference field.
+Увімкнено,Enabled
+Увімкніть інтеграцію та збережіть API-ключ у налаштуваннях Нової пошти.,Enable the integration and save the API key in Nova Poshta Settings.
+Усього з округленням:,Rounded total:
+Усього звернень: {0},Total tickets: {0}
+Усього результатів:,Total results:
+Усього:,Total:
 Усі,All
 Усі доступні групи,All available groups
 Усі доступні компанії,All available companies
-Усі доступні склади,All available storage
-Усі залишки,All remains
-"Усі залишки, включно з нульовими","All remains, including zero"
+Усі доступні склади,All available warehouses
+Усі залишки,All stock balances
+"Усі залишки, включно з нульовими","All stock balances, including zero"
 Усі записи →,All records →
 Усі звернення,All tickets
-"Усі надіслані звернення. Відкрийте звернення, щоб змінити статус.",All addresses are sent. Open the address to change status.
-Уточнення наявності,Exactitude of Presence
+"Усі надіслані звернення. Відкрийте звернення, щоб змінити статус.",All submitted tickets. Open a ticket to change its status.
+Уточнення наявності,Availability check
 Файл додано раніше; текст не витягувався автоматично.,The file was added earlier; the text was not automatically drawn out.
-Файл збережено. Стаття — чернетка,File saved. article - black
-Файл зберігається разом зі статтею. За потреби архівуйте статтю.,The file is stored along with the article. for need archive the article.
+Файл збережено. Стаття — чернетка,File saved. Article returned to draft status
+Файл зберігається разом зі статтею. За потреби архівуйте статтю.,The file is stored with the article. Archive the article if needed.
 Файл недоступний.,The file is unavailable.
 Файл порожній або перевищує 5 МБ.,The file is empty or greater than 5 MB.
 Файли,Files
-Файли додаються лише через захищене завантаження у статті.,Files are added only through a protected download in the article.
-Фокусна відстань,Focus distance
-Фото несправності,Photo of misfortune
-Фізичний залишок,Physical remains
-Фізичний резерв,Physical Reserve
-Фізично,Physically
+Файли додаються лише через захищене завантаження у статті.,Files can only be added through secure upload in the article.
+Фокусна відстань,Focal length
+Фото несправності,Photo of the fault
+Фізичний залишок,Stock on hand
+Фізичний резерв,Reserved stock
+Фізично,On hand
 Фільтр за статусом,Filter by status
-Фільтри залишків,Filters of remains
-Характеристики,characteristics
-Характеристики DM542,Features of DM542
-Хто створив запит,Who created the request
-Це звернення недоступне.,This is unavailable.
+Фільтри залишків,Stock filters
+Характеристики,Specifications
+Характеристики DM542,DM542 specifications
+Хто створив запит,Requested by
+Це звернення недоступне.,This ticket is unavailable.
+Ціна,Price
+ЧЕРНЕТКА,DRAFT
 Час (UTC): {0} · Екран: {1} · З’єднання браузера: {2},Time (UTC): {0} · Screen: {1} · Browser connection: {2}
-Час запиту,Time of request
-Час операції,Time of Operation
-Часткове надходження,Partly arrival
+Час запиту,Request time
+Час операції,Operation time
+Часткове надходження,Partial receipt
 Чат доступний лише користувачам робочого простору.,The chat is only available to users of the work space.
-Чернетка,The Black
-Чернетка відповіді клієнту,Black Reply to Customer
-Чернетка — замовлення не проведено,The order is not made.
+Чернетка,Draft
+Чернетка відповіді клієнту,Draft reply to customer
+Чернетка — замовлення не проведено,Draft — order not submitted
 "Чернетки видаткових накладних, без повернень","Draft delivery notes, excluding returns"
 "Чернетки переміщень, надходжень і списань","Draft transfers, receipts and write-offs"
-Чи є RECIW4 на складі та яка номінальна потужність цієї лазерної трубки?,Is there RECIW4 in stock and what is the nominal power of this laser tube?
+Чи є RECIW4 на складі та яка номінальна потужність цієї лазерної трубки?,Is RECIW4 in stock and what is the rated power of this laser tube?
 Чим відрізняються фокусувальні лінзи f-50 і f-75?,What are the differences between f-50 and f-75?
-Чинна до,Acts to
-Чинних встановлень немає.,There are no operational installations.
-ШІ недоступний. Артикул і фільтри можна перевірити без ШІ.,It is not available. Items and filters can be checked without it.
-ШІ тимчасово недоступний.,It is temporarily unavailable.
+Чинна до,Valid until
+Чинних встановлень немає.,No active installations.
+ШІ недоступний. Артикул і фільтри можна перевірити без ШІ.,AI is unavailable. You can still check the SKU and filters.
+ШІ тимчасово недоступний.,AI is temporarily unavailable.
 Швидкий доступ,Quick access
-Шукаємо…,We are looking...
+Шукаємо…,Searching…
 Що перевірити в лазерній головці перед вибором лінзи f-50 або f-75?,What to check in the laser head before choosing the f-50 or f-75 lens?
-Що є в наявності?,What is in presence?
+Що є в наявності?,What’s in stock?
 Щоденний список для комірника,Daily Dispatch List
-Я перевірив кабінет: ТТН не створено,I checked the cabin: TTN was not created
-Як вибрати струм і поділ кроку перемикачами DM542?,How to choose the current and step sharing by DM542 switchers?
-Як оформити переміщення товару між складами на прикладі DM542?,How to make the shift of goods between warehouses on the example of DM542?
-Як оформити часткове приймання шпинделів у навчальній закупівлі?,How do I form part-time spindles in a school purchase?
-Як перевірити залишки DM542 на обох складах після навчального переміщення?,How to check the DM542 remains on both warehouses after a school move?
-Як помічниця обробляє дані,How the Assistant Processes Data
-Як простежити заміну шпинделя у верстаті TRAIN-CNC-1325-001?,How to track the spindle replacement in the TRAIN-CNC-1325-001 version?
-Як розрахувати вільний залишок у прикладі з резервом SBR16UU?,How to calculate the free remains in an example with the SBR16UU reserve?
+Я перевірив кабінет: ТТН не створено,I checked the carrier portal and confirmed that no waybill was created
+Як вибрати струм і поділ кроку перемикачами DM542?,How do I set the current and microstepping using the DM542 switches?
+Як оформити переміщення товару між складами на прикладі DM542?,How do I record a transfer between warehouses using DM542 as an example?
+Як оформити часткове приймання шпинделів у навчальній закупівлі?,How do I record a partial receipt of spindles in the training purchase order?
+Як перевірити залишки DM542 на обох складах після навчального переміщення?,How do I check DM542 stock at both warehouses after the training transfer?
+Як помічниця обробляє дані,How the assistant handles data
+Як простежити заміну шпинделя у верстаті TRAIN-CNC-1325-001?,How can I trace a spindle replacement on machine TRAIN-CNC-1325-001?
+Як розрахувати вільний залишок у прикладі з резервом SBR16UU?,How do I calculate free stock in the SBR16UU reservation example?
 Яка довжина й діаметр лазерної трубки RECI W4?,What is the length and diameter of the RECI W4 laser tube?
-Який струм і які входи керування в драйвера DM542?,What is the current and what is the control input in the DM542 driver?
-виробнича потреба,Production needs
+Який струм і які входи керування в драйвера DM542?,What current and control inputs does the DM542 driver use?
+виробнича потреба,Production demand
+від,dated
 міс.,mo.
-усі залишки,All remains
-є вільний залишок,There is a free remainder.
-є фізично,It is physically
+усі залишки,All stock balances
+є вільний залишок,With free stock
+є фізично,With stock on hand
 "✓ Надішлемо звернення автоматично, щойно відновиться зв’язок.",✓ We’ll send your report automatically as soon as the connection is restored.
 ✓ Підтримка вже отримала це звернення.,✓ Support has already received this report.
 ✓ Підтримка отримала ваше звернення.,✓ Support received your report.

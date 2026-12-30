@@ -86,7 +86,9 @@ frappe.pages["support-tickets"].on_page_load = function (wrapper) {
                     <td class="text-nowrap">${escape(date(ticket.creation))}</td><td class="text-nowrap">${escape(date(ticket.modified))}</td></tr>`).join("")}</tbody></table></div>${pager}`
                     : `<p class="text-center py-4" role="status">${__("Немає звернень для показу.")}</p>`}`);
             $root.find("[data-status]").on("click", function () { status = this.dataset.status; start = 0; refresh(); });
-            $root.find("[data-ticket]").on("click", function () { openTicket(this.dataset.ticket, data.admin); });
+            $root.find("[data-ticket] button").on("click", function () {
+                openTicket(this.closest("[data-ticket]").dataset.ticket, data.admin);
+            });
             $root.find("[data-page]").on("click", function () {
                 if ($root.attr("aria-busy") === "true") return;
                 start += this.dataset.page === "next" ? pageSize : -pageSize;

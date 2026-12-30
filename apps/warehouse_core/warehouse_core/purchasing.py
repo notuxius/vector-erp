@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate, nowdate, now_datetime
 
-from warehouse_core import availability, incoming
+from warehouse_core import availability, incoming, order_workflow
 from warehouse_core.automation import lock_document
 
 ORDER = "Purchase Order"
@@ -13,8 +13,9 @@ MINIMUM = "Stock Minimum"
 PAGE_SIZE = 40
 ORDER_FIELDS = ["name", "supplier", "supplier_name", "docstatus", "status", "per_received", "per_billed",
                 "schedule_date", "custom_deferred", "custom_payment_due", "custom_sent_to_accounts",
-                "custom_receipt_issue", "currency", "party_account_currency", "rounded_total", "grand_total",
-                "base_rounded_total", "base_grand_total"]
+                "custom_receipt_issue", "custom_order_process", "custom_completed_by", "currency", "party_account_currency", "rounded_total", "grand_total",
+                "base_rounded_total", "base_grand_total", "owner", "company", "custom_supplier_bill",
+                "custom_invoice_number", "custom_payment_details", "payment_terms_template"]
 DEMAND_FIELDS = ("reserved_qty", "reserved_qty_for_production", "reserved_qty_for_production_plan",
                  "reserved_qty_for_sub_contract")
 
@@ -28,6 +29,8 @@ def install():
         dict(fieldname="custom_purchase_column", fieldtype="Column Break"),
         dict(fieldname="custom_supplier_bill", label="Supplier invoice file", fieldtype="Attach",
              depends_on="eval:!doc.__islocal", allow_on_submit=1),
+        dict(fieldname="custom_invoice_number", label="Supplier invoice number", fieldtype="Data", allow_on_submit=1),
+        dict(fieldname="custom_payment_details", label="Invoice payment details", fieldtype="Small Text", allow_on_submit=1),
         dict(fieldname="custom_payment_due", label="Payment due date", fieldtype="Date", allow_on_submit=1),
         dict(fieldname="custom_deferred", label="Deferred payment", fieldtype="Check", allow_on_submit=1),
         dict(fieldname="custom_sent_to_accounts", label="Sent to accounting", fieldtype="Datetime", read_only=1, allow_on_submit=1),
@@ -39,7 +42,12 @@ def install():
     for field in fields:
         field.update(insert_after=previous, no_copy=1, print_hide=1)
         previous = field["fieldname"]
-    create_custom_fields({ORDER: fields, "Purchase Receipt": [
+    create_custom_fields({ORDER: fields, "Item": [
+        dict(fieldname="custom_stock_minimums_section", fieldtype="Section Break", label="Stock minimums",
+             insert_after="last_purchase_rate", print_hide=1),
+        dict(fieldname="custom_stock_minimums", fieldtype="HTML", label="Stock minimums",
+             insert_after="custom_stock_minimums_section", print_hide=1),
+    ], "Purchase Receipt": [
         dict(fieldname="custom_inbound_waybill", label="Incoming Nova Poshta waybill", fieldtype="Data",
              insert_after="supplier_delivery_note", depends_on="eval:!doc.is_return", no_copy=1),
         dict(fieldname="custom_inbound_partial", label="More goods expected under this waybill", fieldtype="Check",
@@ -87,9 +95,12 @@ def validate_order(doc, method=None):
         frappe.throw(_("Set a payment due date for deferred payment."))
     if previous and previous.custom_sent_to_accounts and (
             previous.custom_supplier_bill != doc.custom_supplier_bill or
+            previous.custom_invoice_number != doc.custom_invoice_number or
+            previous.custom_payment_details != doc.custom_payment_details or
             (previous.docstatus == 0 and (previous.supplier != doc.supplier or previous.currency != doc.currency
              or previous.grand_total != doc.grand_total))):
         doc.custom_sent_to_accounts = None
+        doc.custom_completed_by = None
 
 
 def _order(name, lock=False):
@@ -104,6 +115,8 @@ def _order(name, lock=False):
 def send_to_accounts(order):
     doc = _order(order, lock=True)
     doc.check_permission("write")
+    if doc.custom_order_process:
+        order_workflow.require_role(order_workflow.BUYERS)
     if doc.docstatus == 2 or doc.status in ("Closed", "On Hold"):
         frappe.throw(_("Select an active purchase order."))
     if not _private_bill(doc):
@@ -125,7 +138,7 @@ def record_issue(order, note, resolve=0):
     if not isinstance(note, str) or not 0 < len(note.strip()) <= 500:
         frappe.throw(_("Enter a description of up to 500 characters."))
     note = note.strip()
-    doc.db_set("custom_receipt_issue", None if cint(resolve) else note)
+    doc.db_set({"custom_receipt_issue": None if cint(resolve) else note, "custom_completed_by": None})
     action = _("Discrepancy resolved") if cint(resolve) else _("Receiving discrepancy")
     doc.add_comment("Comment", f"{action} — {frappe.utils.escape_html(note)}")
 
@@ -205,12 +218,19 @@ def _targets(scope, selected):
     return minima, bins
 
 
+def _region_supplier(supplier):
+    # Some MoySklad imports link an uncontactable country label as a supplier.
+    return bool(supplier.country and not (supplier.supplier_primary_contact or supplier.email_id or supplier.mobile_no)
+                and supplier.name in {supplier.country, _(supplier.country, lang="uk"), _(supplier.country, lang="ru")})
+
+
 def _stock(filters, selected=None):
     frappe.has_permission(MINIMUM, "read", throw=True)
     frappe.has_permission("Supplier", "read", throw=True)
     _, places = availability.scopes({"company": "", "warehouse": ""})
     warehouses = {w.name: w for w in places}
-    suppliers = {s.name: s for s in _list("Supplier", ["name", "country"], {"disabled": 0})}
+    suppliers = {s.name: s for s in _list("Supplier", ["name", "country", "email_id", "mobile_no",
+                "supplier_primary_contact"], {"disabled": 0})}
     groups = _list("Item Group", ["name"], order_by="name asc")
     options = dict(warehouse=sorted(warehouses), supplier=sorted(suppliers),
                    country=sorted({s.country for s in suppliers.values() if s.country}),
@@ -227,7 +247,7 @@ def _stock(filters, selected=None):
                 "disabled": 0, "is_stock_item": 1, "has_variants": 0}
     if filters.item_group:
         criteria["item_group"] = filters.item_group
-    items = {row.name: row for row in _list("Item", availability.ITEM_FIELDS, criteria,
+    items = {row.name: row for row in _list("Item", availability.ITEM_FIELDS + ["custom_moysklad_id"], criteria,
              or_filters=_search(filters.query, ("name", "item_name")))}
     if not items:
         return [], options
@@ -239,6 +259,14 @@ def _stock(filters, selected=None):
                      {"name": ["in", list(items)]}):
         if row.vendor in suppliers:
             links[row.name, row.owner_company].add(row.vendor)
+
+    drafts = defaultdict(list)
+    for line in _list(ORDER, ["name", "owner", "items.item_code as item", "items.warehouse as place",
+            "items.stock_qty as amount", "items.name as line"], {"docstatus": 0,
+            "items.item_code": ["in", list(items)], "items.warehouse": ["in", scope],
+            "items.delivered_by_supplier": 0}):
+        if frappe.session.user == "Administrator" or availability.readable(ORDER, line):
+            drafts[line.item, line.place].append(dict(order=line.name, buyer=line.owner, qty=line.amount))
 
     # Bin.ordered_qty also includes subcontracting and can include held orders.
     incoming_qty = defaultdict(float)
@@ -273,6 +301,9 @@ def _stock(filters, selected=None):
         need = max(0, flt(minimum.minimum_qty - free - incoming, 9))
         rows.append(dict(name=minimum.name, item_code=code, item_name=items[code].item_name,
                          company=company, warehouse=place, uom=items[code].stock_uom, suppliers=vendors,
+                         drafts=drafts[code, place],
+                         region=next((s for s in vendors if items[code].custom_moysklad_id
+                                      and _region_supplier(suppliers[s])), None),
                          actual=float(actual), reserved=float(committed), free=free, incoming=incoming,
                          minimum=minimum.minimum_qty, implicit=bool(minimum.get("implicit")), need=need))
     return rows, options
@@ -290,7 +321,7 @@ def replenishment(filters=None, start=0):
 
 
 @frappe.whitelist(methods=["POST"])
-def prepare_order(supplier, selections, delivery):
+def prepare_order(supplier, selections, delivery, reviewed_drafts=None):
     frappe.has_permission(ORDER, "create", throw=True)
     selections = frappe.parse_json(selections)
     if (not isinstance(supplier, str) or not isinstance(selections, dict) or not 1 <= len(selections) <= 200
@@ -304,6 +335,12 @@ def prepare_order(supplier, selections, delivery):
     if (len(rows) != len(selections) or len({r["company"] for r in rows}) != 1
             or any(r["need"] <= 0 or r["need"] != selections.get(r["name"]) for r in rows)):
         frappe.throw(_("Needs changed or span multiple companies. Refresh and select the items again."))
+    existing = {d["order"] for r in rows for d in r["drafts"]}
+    reviewed = frappe.parse_json(reviewed_drafts or [])
+    if not isinstance(reviewed, list) or any(not isinstance(v, str) for v in reviewed) or existing.difference(reviewed):
+        frappe.throw(_("Another draft exists. Refresh and review orders in progress."))
+    if any(r["region"] == vendor.name for r in rows):
+        frappe.throw(_("Choose the actual supplier instead of the sourcing region."))
     order = frappe.new_doc(ORDER)
     order.update(dict(company=rows[0]["company"], supplier=vendor.name, transaction_date=nowdate(),
                       schedule_date=delivery))
@@ -316,7 +353,13 @@ def prepare_order(supplier, selections, delivery):
     return order
 
 
-def _payments(names):
+def order_total(doc):
+    if not doc.party_account_currency or doc.party_account_currency == doc.currency:
+        return doc.rounded_total or doc.grand_total
+    return doc.base_rounded_total or doc.base_grand_total
+
+
+def _payments(names, sales=False):
     """Summarize actual allocations once, even when an advance moves to an invoice.
 
     Only categorical progress is shared on readable orders. Voucher IDs and
@@ -328,37 +371,40 @@ def _payments(names):
     invoiced = set()
     outstanding = defaultdict(float)
     invoice_due = {}
-    references = {(ORDER, name): name for name in names}
-    invoices = frappe.get_all("Purchase Invoice Item", filters={"docstatus": 1, "purchase_order": ["in", names]},
+    order_type, invoice_type, link, account, paid_flag, party, direction = (
+        ("Sales Order", "Sales Invoice", "sales_order", "debit_to", "is_pos", "Customer", "Receive")
+        if sales else (ORDER, "Purchase Invoice", "purchase_order", "credit_to", "is_paid", "Supplier", "Pay"))
+    references = {(order_type, name): name for name in names}
+    invoices = frappe.get_all(invoice_type + " Item", filters={"docstatus": 1, link: ["in", names]},
                               pluck="parent", distinct=True)
     if invoices:
         linked = defaultdict(set)
-        for row in frappe.get_all("Purchase Invoice Item", filters={"parent": ["in", invoices]},
-                                  fields=["parent", "purchase_order"]):
-            linked[row.parent].add(row.purchase_order)
-        for inv in frappe.get_all("Purchase Invoice", filters={"docstatus": 1, "name": ["in", invoices]},
-                fields=["name", "is_return", "is_paid", "paid_amount", "base_paid_amount", "outstanding_amount",
-                        "currency", "credit_to", "due_date"], order_by="due_date asc"):
+        for row in frappe.get_all(invoice_type + " Item", filters={"parent": ["in", invoices]},
+                                  fields=["parent", link]):
+            linked[row.parent].add(row.get(link))
+        for inv in frappe.get_all(invoice_type, filters={"docstatus": 1, "name": ["in", invoices]},
+                fields=["name", "is_return", paid_flag, "paid_amount", "base_paid_amount", "outstanding_amount",
+                        "currency", account, "due_date"], order_by="due_date asc"):
             orders = linked[inv.name]
             invoiced.update(orders)
             if len(orders) != 1 or inv.is_return or inv.outstanding_amount < 0:
                 review.update(orders)
                 continue
             order = next(iter(orders))
-            references["Purchase Invoice", inv.name] = order
+            references[invoice_type, inv.name] = order
             if inv.outstanding_amount > 0:
                 unpaid[order].append(inv.name)
                 if inv.due_date:
                     invoice_due.setdefault(order, inv.due_date)
                 outstanding[order] += flt(inv.outstanding_amount)
-            if inv.is_paid:
-                currency = frappe.get_cached_value("Account", inv.credit_to, "account_currency")
+            if inv.get(paid_flag):
+                currency = frappe.get_cached_value("Account", inv.get(account), "account_currency")
                 paid[order] += flt(inv.paid_amount if currency == inv.currency else inv.base_paid_amount)
 
     # Native reconciliation replaces a reference or splits it. Never add
     # advance_paid on top of these same submitted Payment Entry allocations.
     refs = frappe.get_all("Payment Entry Reference", filters={"docstatus": 1,
-        "reference_doctype": ["in", [ORDER, "Purchase Invoice"]], "reference_name": ["in", names + invoices]},
+        "reference_doctype": ["in", [order_type, invoice_type]], "reference_name": ["in", names + invoices]},
         fields=["parent", "reference_doctype", "reference_name", "allocated_amount"])
     if refs:
         payments = {p.name: p for p in frappe.get_all("Payment Entry",
@@ -367,8 +413,8 @@ def _payments(names):
         for ref in refs:
             order = references.get((ref.reference_doctype, ref.reference_name))
             entry = payments.get(ref.parent)
-            if order and entry and entry.party_type == "Supplier":
-                paid[order] += flt(ref.allocated_amount) * (1 if entry.payment_type == "Pay" else -1)
+            if order and entry and entry.party_type == party:
+                paid[order] += flt(ref.allocated_amount) * (1 if entry.payment_type == direction else -1)
     return paid, review, unpaid, invoiced, outstanding, invoice_due
 
 
@@ -380,16 +426,17 @@ def _progress(orders):
     parcels = incoming.shipments(names)
     pending = defaultdict(list)
     for line in frappe.get_all("Purchase Order Item", filters={"parent": ["in", names]},
-            fields=["name", "parent", "item_code", "qty", "received_qty", "uom", "warehouse", "schedule_date", "returned_qty", "delivered_by_supplier"],
+            fields=["name", "parent", "item_code", "item_name", "qty", "received_qty", "uom", "warehouse", "schedule_date", "returned_qty", "delivered_by_supplier"],
             order_by="schedule_date asc, idx asc"):
         if line.returned_qty:
             review.add(line.parent)
         remaining = flt(line.qty - line.received_qty, 9)
         if remaining > 0 and not line.delivered_by_supplier:
-            pending[line.parent].append(dict(line=line.name, item=line.item_code, qty=remaining, uom=line.uom,
+            pending[line.parent].append(dict(line=line.name, item=line.item_code, title=line.item_name, qty=remaining, uom=line.uom,
                                               warehouse=line.warehouse, due=line.schedule_date))
     today = getdate()
     result = []
+    warehouse = bool(order_workflow.WAREHOUSE.intersection(frappe.get_roles()))
     for doc in orders:
         name = doc.name
         pending_lines = pending[name]
@@ -399,8 +446,7 @@ def _progress(orders):
         if doc.custom_receipt_issue or (open_parcel and not pending_lines):
             receipt = "issue"
         party_currency = doc.party_account_currency or doc.currency
-        total = (doc.rounded_total or doc.grand_total) if doc.currency == party_currency else (
-            doc.base_rounded_total or doc.base_grand_total)
+        total = order_total(doc)
         amount = flt(paid[name], 6)
         payment = "deferred" if doc.custom_deferred else "waiting"
         if amount > 0:
@@ -408,20 +454,29 @@ def _progress(orders):
         if (name in review or (name in invoiced and doc.per_billed >= 100 and not unpaid[name] and payment != "paid")
                 or flt(amount + outstanding[name] - total, 6) > 0 or amount < 0):
             payment = "review"
-        done = receipt == "received" and payment == "paid"
+        accounting = ("posted" if name in invoiced and doc.per_billed >= 100 else
+                      "billing" if name in invoiced or doc.custom_supplier_bill else "documents")
+        managed = bool(doc.custom_order_process)
+        cleared = not managed or doc.custom_deferred or (doc.custom_sent_to_accounts and payment == "paid")
+        eligible = receipt == "received" and payment == "paid" and cleared
+        done = eligible and (doc.custom_completed_by if managed else accounting == "posted")
         state = ("cancelled" if doc.docstatus == 2 else "draft" if not doc.docstatus else
                  "closed" if doc.status == "Closed" else "hold" if doc.status == "On Hold" else
                  "done" if done else "open")
         delivery = pending_lines[0]["due"] if pending_lines else doc.schedule_date
-        receiving = state == "open" and bool(pending_lines or receipt == "issue")
+        awaiting_completion = bool(state == "open" and managed and eligible)
+        receiving = state == "open" and bool(pending_lines or receipt == "issue" or awaiting_completion)
         due = doc.custom_payment_due or invoice_due.get(name)
         result.append(dict(name=name, supplier=doc.supplier_name or doc.supplier, state=state,
-            payment=payment, receipt=receipt, due=due, delivery=delivery,
+            payment=payment, receipt=receipt, accounting=accounting, due=due, delivery=delivery,
+            _balance=max(0, flt(total-amount, 6)), _currency=party_currency,
             shipments=parcels[name],
             late=bool(receiving and pending_lines and delivery and getdate(delivery) < today),
             overdue=bool(payment != "paid" and due and getdate(due) < today),
             pending=pending_lines, sent=bool(doc.custom_sent_to_accounts),
-            receiving=receiving, can_receive=bool(receiving and pending_lines and (not parcels[name] or open_parcel)
+            can_complete=warehouse and awaiting_completion, awaiting_completion=awaiting_completion,
+            awaiting_payment=bool(managed and not cleared and state == "open"),
+            receiving=receiving, can_receive=bool(receiving and cleared and pending_lines and (not parcels[name] or open_parcel)
                 and frappe.has_permission("Purchase Receipt", "create")),
             _invoiced=name in invoiced, _unpaid=unpaid[name]))
     return result
@@ -442,13 +497,12 @@ def progress(order):
     doc = _order(order)
     row = _progress([doc])[0]
     result = _public(row)
-    if (row["state"] == "open" and row["payment"] not in ("review", "paid")
-            and frappe.has_permission("Payment Entry", "create")):
+    if frappe.has_permission("Payment Entry", "read"):
+        result.update(_account_details(doc, row))
+    if result.get("can_pay"):
         if row["_unpaid"]:
-            invoice = row["_unpaid"][0]
-            if frappe.has_permission("Purchase Invoice", "read", doc=invoice):
-                result["invoice"] = invoice
-        elif not row["_invoiced"] and not doc.per_billed:
+            result["invoice"] = row["_unpaid"][0]
+        else:
             result["advance"] = True
     return result
 
@@ -479,13 +533,101 @@ def orders(view="orders", query="", status="", start=0):
         rows = [r for r in rows if r["receiving"]]
         rows.sort(key=lambda r: (not r["late"], str(r["delivery"] or "9999")))
     elif view == "payments":
-        rows = [r for r in rows if r["payment"] != "paid" and r["state"] != "closed"]
+        rows = [r for r in rows if r["payment"] != "paid"
+                or (r["receipt"] == "received" and r["accounting"] != "posted")]
         rows.sort(key=lambda r: str(r["due"] or "9999"))
     states = {r["name"]: {r[{"payments": "payment", "receipts": "receipt"}.get(view, "state")],
+              "billing" if r["accounting"] != "posted" and r["receipt"] == "received" else "",
               "late" if r["late"] else "", "overdue" if r["overdue"] else ""} for r in rows}
     counts = {key: sum(key in values for values in states.values()) for key in (
         "open", "late", "issue", "partial", "overdue", "deferred", "done")}
     if status:
         rows = [r for r in rows if status in states[r["name"]]]
     start = max(0, cint(start))
-    return dict(rows=[_public(r) for r in rows[start:start + PAGE_SIZE]], total=len(rows), counts=counts)
+    page = rows[start:start + PAGE_SIZE]
+    if view == "payments":
+        by_name = {d.name: d for d in docs}
+        for row in page:
+            row.update(_account_details(by_name[row["name"]], row))
+    return dict(rows=[_public(r) for r in page], total=len(rows), counts=counts)
+
+def _account_details(doc, row):
+    number = (doc.custom_invoice_number or "").strip()
+    file = doc.custom_supplier_bill if _private_bill(doc) else None
+    other = {"company": doc.company, "supplier": doc.supplier, "name": ["!=", doc.name], "docstatus": ["<", 2]}
+    duplicate = bool(number and frappe.db.exists(ORDER, {**other, "custom_invoice_number": number}))
+    if file:
+        digest = frappe.db.get_value("File", {"file_url": file, "attached_to_name": doc.name}, "content_hash")
+        if digest:
+            matches = frappe.get_all("File", filters={"content_hash": digest, "attached_to_doctype": ORDER,
+                "is_private": 1}, pluck="file_url")
+            duplicate |= bool(frappe.db.exists(ORDER, {**other, "custom_supplier_bill": ["in", matches]}))
+    if number:
+        for inv in frappe.get_all("Purchase Invoice", filters={"company": doc.company, "supplier": doc.supplier,
+                "bill_no": number, "docstatus": ["<", 2]}, pluck="name"):
+            if not frappe.db.exists("Purchase Invoice Item", {"parent": inv, "purchase_order": doc.name}):
+                duplicate = True
+    can_pay = (row["state"] == "open" and (not doc.custom_order_process or doc.custom_deferred or row["sent"])
+               and row["payment"] not in ("review", "paid")
+               and frappe.has_permission("Payment Entry", "create"))
+    if row["_unpaid"]:
+        can_pay = can_pay and frappe.has_permission("Purchase Invoice", "read", doc=row["_unpaid"][0])
+    else:
+        can_pay = can_pay and not row["_invoiced"] and not doc.per_billed
+    return dict(buyer=doc.owner, total=doc.rounded_total or doc.grand_total, currency=doc.currency,
+        balance=row["_balance"], balance_currency=row["_currency"], terms=doc.payment_terms_template,
+        deferred=doc.custom_deferred, details=doc.custom_payment_details, bill=file, number=number,
+        duplicate=duplicate, can_pay=bool(can_pay), can_bill=bool(row["state"] in ("open", "done") and row["receipt"] == "received"
+            and row["accounting"] != "posted" and frappe.has_permission("Purchase Invoice", "create")))
+
+
+@frappe.whitelist(methods=["GET"])
+def suppliers(item: str, company: str):
+    """Use the buyer's visible orders and actual delivery dates, in stock units."""
+    from statistics import median
+    from frappe.utils import date_diff
+
+    frappe.has_permission(ORDER, "create", throw=True)
+    doc = frappe.get_doc("Item", item)
+    doc.check_permission("read")
+    frappe.get_doc("Company", company).check_permission("read")
+    preferred = next((r.default_supplier for r in doc.item_defaults if r.company == company), None)
+    vendors = {r.supplier for r in doc.supplier_items}
+    if preferred:
+        vendors.add(preferred)
+    history, dates = {}, {}
+    for line in _list(ORDER, ["name", "supplier", "currency", "transaction_date", "items.name as detail",
+            "items.rate as price", "items.conversion_factor as factor"], {"company": company, "docstatus": 1,
+            "items.item_code": item}, order_by="transaction_date desc, creation desc"):
+        if not availability.readable(ORDER, line):
+            continue
+        vendors.add(line.supplier)
+        dates[line.name] = (line.supplier, line.transaction_date)
+        history.setdefault(line.supplier, dict(date=line.transaction_date, price=line.price/(line.factor or 1),
+                                                currency=line.currency, order=line.name))
+    days = defaultdict(list)
+    if dates and frappe.has_permission("Purchase Receipt", "read"):
+        first = {}
+        for r in _list("Purchase Receipt", ["name", "posting_date", "items.purchase_order as po"],
+                {"docstatus": 1, "is_return": 0, "items.item_code": item,
+                 "items.purchase_order": ["in", list(dates)]}, order_by="posting_date asc"):
+            if r.po not in first and availability.readable("Purchase Receipt", r):
+                first[r.po] = r.posting_date
+        for order, date in first.items():
+            vendor, ordered = dates[order]
+            days[vendor].append(date_diff(date, ordered))
+    result = []
+    for s in _list("Supplier", ["name", "supplier_name", "country", "supplier_primary_contact",
+            "email_id", "mobile_no"], {"disabled": 0, "name": ["in", list(vendors)]}) if vendors else []:
+        if not availability.readable("Supplier", s) or (doc.custom_moysklad_id and _region_supplier(s)):
+            continue
+        contact = s.supplier_primary_contact
+        if contact and frappe.has_permission("Contact", "read", doc=contact):
+            person = frappe.get_doc("Contact", contact)
+            s.email_id = person.email_id or s.email_id
+            s.mobile_no = person.mobile_no or person.phone or s.mobile_no
+        result.append(dict(name=s.name, title=s.supplier_name, country=s.country, email=s.email_id,
+            phone=s.mobile_no, preferred=s.name == preferred, last=history.get(s.name),
+            days=median(days[s.name]) if days[s.name] else None))
+    return sorted(result, key=lambda s: (not s["preferred"], s["title"]))
+

@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {resolve} = require("node:path");
 const {chromium} = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -66,11 +66,8 @@ const base = "http://localhost:" + httpPort;
             await page.keyboard.press("Escape");
         };
         await visit("stock");
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-        const language = lang => page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), lang);
         try {
-            await language("uk");
+            await setDeskLanguage(page, "uk");
             await visit("selling");
             const orders = page.locator(".vector-selling");
             const editOrders = async () => {
@@ -151,7 +148,7 @@ const base = "http://localhost:" + httpPort;
             await page.waitForURL("**/print/Sales%20Order/SO-001*");
             await page.locator("iframe:visible").first().waitFor();
 
-            await language("en");
+            await setDeskLanguage(page, "en");
             await visit(order);
             await printer.waitFor();
             await shortcut("Print Format").waitFor();
@@ -197,7 +194,7 @@ const base = "http://localhost:" + httpPort;
             assert.equal(await header.locator('button:visible:has(use[href="#icon-refresh-cw"])').count(), 0);
             assert.deepEqual(errors, []);
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
         console.log("PASS: unpinned workspace actions and filters, document, list and report menu pins, persistence, keyboard, print, export, mobile and UK/EN.");
     } finally {

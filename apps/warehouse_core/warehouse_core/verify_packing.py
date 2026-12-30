@@ -62,6 +62,7 @@ def run():
         packing.undo_scan(name)
         packing.pack_scan(name, item)
         delivery = create_delivery(name)
+        assert packing.prepare_waybill(name)["values"]["delivery_note"] == delivery.name
         delivery.submit()
         assert delivery.items[0].qty == 3
         assert frappe.db.get_value("Packing Session", name, "status") == "Dispatched"
@@ -103,7 +104,10 @@ def _order(item, quantity):
                             "delivery_date": nowdate(), "reserve_stock": 1,
                             "items": [{"item_code": item, "qty": quantity, "warehouse": MAIN,
                                        "rate": 100, "reserve_stock": 1}]}).insert()
-    return order.submit()
+    from warehouse_core.order_workflow import issue_request
+    order.submit()
+    issue_request(order.name, "Deferred payment", pickup=1)
+    return order.reload()
 
 
 def create_delivery(session):

@@ -8,7 +8,7 @@
     if (original.vectorNavigation) return;
 
     page.get_breadcrumbs = function () {
-        const items = original.call(this);
+        let items = original.call(this);
         const navigation = frappe.app?.sidebar;
         // Cached pages and dialog headers must never inherit the active route.
         if (!items.length || this !== frappe.get_current_page() || !navigation || this.hide_dock) {
@@ -49,6 +49,13 @@
             if (!row.child) section = null;
             if (row.link_to === entity && row.link_type === kind) {
                 if (selected && selected.link_to === entity && selected.link_type === kind && row !== selected) continue;
+                // Follow the active link on cached lists too (e.g. Stock → Receipts,
+                // Buying → Purchase receipts). Never relabel a form or a named view.
+                if (route[0] === "List" && route[2] === "List" && items.length === 1
+                    && items[0].label === __(entity, null, "List name") && row.label
+                    && (row === selected || (!row.filters && !row.route_options))) {
+                    items = [{ ...items[0], label: row.label }];
+                }
                 // A sidebar group is a location cue, not a destination page.
                 if (section) parents.push({ label: __(section) });
                 break;

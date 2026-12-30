@@ -60,7 +60,8 @@ def positive(value, label, integer=False):
     except (TypeError, ValueError):
         number = 0
     if not math.isfinite(number) or number <= 0 or (integer and not number.is_integer()):
-        frappe.throw(frappe._("{0}: вкажіть додатне {1}число.").format(label, 'ціле ' if integer else ''))
+        message = frappe._("{0} must be a positive whole number.") if integer else frappe._("{0} must be a positive number.")
+        frappe.throw(message.format(label))
     return int(number) if integer else number
 
 
@@ -143,8 +144,9 @@ def payload(shipment, settings):
     return {"PayerType": shipment.payer, "PaymentMethod": shipment.payment_method,
         "DateTime": getdate(shipment.shipment_date).strftime("%d.%m.%Y"),
         "CargoType": "Parcel", "ServiceType": "WarehouseWarehouse",
-        "Weight": positive(shipment.weight, "Вага"), "SeatsAmount": positive(shipment.seats, "Кількість місць", True),
-        "Cost": positive(shipment.declared_value, "Оголошена вартість"),
+        "Weight": positive(shipment.weight, frappe._("Вага, кг")),
+        "SeatsAmount": positive(shipment.seats, frappe._("Кількість місць"), True),
+        "Cost": positive(shipment.declared_value, frappe._("Оголошена вартість, грн")),
         "Description": shipment.description[:100],
         "CitySender": settings.sender_city, "Sender": settings.sender_ref,
         "SenderAddress": settings.sender_warehouse, "ContactSender": settings.sender_contact,
@@ -160,15 +162,20 @@ def create_waybill(name):
         return {"waybill": shipment.waybill}
     if shipment.state != "Draft":
         frappe.throw(frappe._("Результат попереднього запиту невідомий. Спочатку звірте його з кабінетом Нової пошти."))
-    if delivery.docstatus != 1 or delivery.is_return or delivery.custom_nova_poshta_ttn:
-        frappe.throw(frappe._("Потрібне проведене відвантаження без ТТН, яке не є поверненням."))
+    if delivery.docstatus == 2 or delivery.is_return or delivery.custom_nova_poshta_ttn:
+        frappe.throw(frappe._("Select a saved delivery without a waybill. Returns and cancellations are excluded."))
+    if delivery.docstatus == 0:
+        from warehouse_core.order_workflow import check_movement
+        delivery.check_permission("submit")
+        check_movement(delivery, "prepare_waybill")
     settings = settings_for(delivery.company)
     if not settings.enabled or not settings.get_password("api_key", raise_exception=False):
         frappe.throw(frappe._("Спочатку увімкніть інтеграцію та збережіть API-ключ."))
     props = payload(shipment, settings)
     # Durable intent BEFORE any external write. A timeout/process crash must never
     # cause an automatic second save. This endpoint is explicitly POST-only.
-    shipment.db_set({"state": "Uncertain", "last_error": "Запит розпочато; якщо результат не з’явився, звірте кабінет перевізника.",
+    shipment.db_set({"state": "Uncertain", "last_error": frappe._(
+        "Request started. If no result appears, check the carrier portal."),
         "requested_by": frappe.session.user, "requested_at": now_datetime()})
     frappe.db.commit()
     try:
@@ -185,7 +192,8 @@ def create_waybill(name):
         if not re.fullmatch(r"[0-9]{14}", number) or not row.get("Ref"):
             raise CarrierError(frappe._("Нова пошта не повернула номер ТТН. Звірте результат у кабінеті перевізника."))
     except (CarrierError, KeyError, IndexError, TypeError) as exc:
-        error = str(exc) if isinstance(exc, CarrierError) else "Неповна відповідь Нової пошти. Звірте результат у кабінеті перевізника."
+        error = str(exc) if isinstance(exc, CarrierError) else frappe._(
+            "Nova Poshta returned an incomplete response. Check the result in the carrier portal.")
         frappe.db.set_value("Nova Poshta Shipment", name, "last_error", error)
         frappe.db.commit()
         return {"state": "Uncertain", "error": error}

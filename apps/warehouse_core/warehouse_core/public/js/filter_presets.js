@@ -131,6 +131,26 @@
     };
     frappe.vector_filter_presets.getDefault = getDefault;
 
+    // "Like" is also a reaction. Only relabel the search operators.
+    $(document).on("show.bs.dropdown", ".input-group-btn", function () {
+        $(this).find('.match-type-dropdown-menu [data-match-type="like"]').text(__("Contains"));
+    });
+
+    const filterLabels = {
+        like: __("Contains"),
+        "not like": __("Does not contain"),
+        in: __("Is one of"),
+        "not in": __("Is not one of"),
+        is: __("Field status"),
+    };
+    const setConditions = frappe.ui.Filter.prototype.set_conditions;
+    frappe.ui.Filter.prototype.set_conditions = function () {
+        setConditions.call(this);
+        for (const condition of this.conditions) {
+            if (Object.hasOwn(filterLabels, condition[0])) condition[1] = filterLabels[condition[0]];
+        }
+    };
+
     const list = frappe.views.ListView.prototype;
     const setup = list.setup_filter_area;
     list.setup_filter_area = function (...args) {

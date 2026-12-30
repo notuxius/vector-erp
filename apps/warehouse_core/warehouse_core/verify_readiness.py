@@ -62,6 +62,8 @@ def run():
         assert row(future, date=add_days(nowdate(), 1))["shortage_qty"] == 1
         checks.append("Due/overdue/future/held orders, stock UOM conversion, competing orders, filter-stable shortages")
 
+        from warehouse_core.order_workflow import issue_request
+        issue_request(earlier.name, "Deferred payment", pickup=1)
         delivery = make_delivery_note(earlier.name)
         delivery.items[0].qty = 1
         submit(delivery)

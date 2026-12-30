@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 const code = "VC-" + "A".repeat(32);
 
@@ -20,14 +20,8 @@ const code = "VC-" + "A".repeat(32);
             });
             assert.equal(response.status(), 200);
             const page = await context.newPage();
-            await page.goto(base + "/desk/operations-overview");
-            await page.waitForFunction(() => window.frappe?.db?.set_value);
-            const originalLanguage = await page.evaluate(async () =>
-                (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-            const setLanguage = value => page.evaluate(lang =>
-                frappe.db.set_value("User", "Administrator", "language", lang), value);
             try {
-                await setLanguage(language);
+                await setDeskLanguage(page, language);
                 await page.route("**/api/method/erpnext.selling.page.point_of_sale.point_of_sale.check_opening_entry",
                     route => route.fulfill({ json: { message: [] } }));
                 await page.route("**/api/method/warehouse_core.loyalty.lookup", route => {
@@ -88,10 +82,10 @@ const code = "VC-" + "A".repeat(32);
                 await fieldLabel("earn_rate", language === "en" ? "Earning Rate" : "Відсоток нарахування");
                 await page.evaluate(() => { frappe.set_route("List", "Loyalty Transaction"); });
                 await page.waitForFunction(() => window.cur_list?.doctype === "Loyalty Transaction");
-                await page.locator(".page-container:visible").getByText(
-                    language === "en" ? /Loyalty Transaction/ : /операція лояльності/i).first().waitFor();
+                await page.locator(".page-head:visible .vector-navigation-breadcrumbs li:last-child")
+                    .getByText(language === "en" ? "Loyalty transactions" : "Операції лояльності",
+                        { exact: true }).waitFor();
             } finally {
-                await setLanguage(originalLanguage);
                 await context.close();
             }
         }

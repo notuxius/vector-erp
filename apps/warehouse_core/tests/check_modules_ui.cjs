@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -21,11 +21,10 @@ const base = "http://localhost:" + httpPort;
             await ready();
         }
         await visit("/desk/stock");
-        const original = await page.evaluate(async () => ({
-            language: (await frappe.db.get_value("User", "Administrator", "language")).message.language,
-            modules: [...frappe.boot.vector_modules.filter(item => item.enabled).map(item => item.key),
-                ...(frappe.boot.vector_overview ? ["Operations Overview"] : [])],
-        }));
+        const original = await page.evaluate(() => [
+            ...frappe.boot.vector_modules.filter(item => item.enabled).map(item => item.key),
+            ...(frappe.boot.vector_overview ? ["Operations Overview"] : []),
+        ]);
         const panel = page.locator(".settings-dialog-panel:visible");
         const home = page.locator("#desk-dock .dock-logo .shell-header");
         const moduleField = async key => {
@@ -102,8 +101,8 @@ const base = "http://localhost:" + httpPort;
             assert.equal(await page.locator(".ce-block, svg.frappe-chart").count(), 0);
             const sidebar = page.locator(".body-sidebar .sidebar-items");
             assert.deepEqual(await collapsedLabels(sidebar), uk
-                ? ["Залишки", "Надходження", "Переміщення", "Відправлення", "Ще"]
-                : ["Stock on hand", "Receipts", "Transfers", "Dispatch", "More"]);
+                ? ["Головна", "Надходження", "Переміщення", "Відправлення", "Ще"]
+                : ["Home", "Receipts", "Transfers", "Dispatch", "More"]);
             const more = sidebar.locator("button.drop-icon").first();
             const checkArrow = async () => {
                 assert(await more.evaluate(button => {
@@ -157,8 +156,8 @@ const base = "http://localhost:" + httpPort;
             assert.equal(await lookup.locator("h2").textContent(), uk ? "Замовлення" : "Orders");
             assert.equal(await page.locator(".ce-block, svg.frappe-chart").count(), 0);
             assert.deepEqual(await collapsedLabels(sidebar),
-                uk ? ["Замовлення", "Клієнти", "Комерційні пропозиції", "Видаткові накладні", "Ще"]
-                    : ["Orders", "Customers", "Quotations", "Delivery Notes", "More"]);
+                uk ? ["Головна", "Клієнти", "Комерційні пропозиції", "Видаткові накладні", "Ще"]
+                    : ["Home", "Customers", "Quotations", "Delivery Notes", "More"]);
             assert.equal(await lookup.locator(".vs-actions button svg").count(), 2);
             await sidebar.locator("button.drop-icon").first().click();
             await sidebar.locator('a[href="/desk/selling?reports=1"]').waitFor();
@@ -242,10 +241,10 @@ const base = "http://localhost:" + httpPort;
             assert.equal(new Set(result.keys).size, result.keys.length, shell + " duplicate keys");
             assert.deepEqual(result.entries, result.panel, shell + " entries");
         }
-        const configure = async (modules, language) => page.evaluate(async values => {
-            await frappe.xcall("warehouse_core.module_preferences.save", {modules: values.modules});
-            await frappe.db.set_value("User", "Administrator", "language", values.language);
-        }, {modules, language});
+        const configure = async (modules, language) => {
+            await setDeskLanguage(page, language);
+            await page.evaluate(modules => frappe.xcall("warehouse_core.module_preferences.save", {modules}), modules);
+        };
         try {
             for (const lang of ["uk", "en"]) {
                 const uk = lang === "uk";
@@ -377,7 +376,7 @@ const base = "http://localhost:" + httpPort;
             console.log("PASS: module settings, sidebar modes, warehouse search, receipts, transfers, dispatch, sales orders, mobile, UK and EN.");
         } finally {
             await visit("/desk");
-            await configure(original.modules, original.language);
+            await configure(original);
         }
     } finally {
         await browser.close();

@@ -1,0 +1,454 @@
+doctype,en_record,en_list,uk_record,uk_list,ru_record,ru_list
+API Request Log,API request log,API request logs,Журнал запитів API,Журнали запитів API,Журнал запросов API,Журналы запросов API
+Access Log,Access log,Access logs,Журнал доступу,Журнали доступу,Журнал доступа,Журналы доступа
+Account,Account,Accounts,Рахунок,Рахунки,Счёт,Счета
+Account Category,Account category,Account categories,Категорія рахунків,Категорії рахунків,Категория счетов,Категории счетов
+Account Closing Balance,Account closing balance,Account closing balances,Кінцевий залишок на рахунку,Кінцеві залишки на рахунку,Конечный остаток по счёту,Конечные остатки по счёту
+Accounting Dimension,Accounting dimension,Accounting dimensions,Вимір обліку,Виміри обліку,Измерение учёта,Измерения учёта
+Accounting Dimension Filter,Accounting dimension filter,Accounting dimension filters,Фільтр вимірів обліку,Фільтри вимірів обліку,Фильтр измерений учёта,Фильтры измерений учёта
+Accounting Period,Accounting period,Accounting periods,Обліковий період,Облікові періоди,Отчётный период,Отчётные периоды
+Activity Cost,Activity cost,Activity costs,Ставка за роботу,Ставки за роботу,Ставка за работу,Ставки за работу
+Activity Log,Activity log,Activity logs,Журнал активності,Журнали активності,Журнал активности,Журналы активности
+Activity Type,Activity type,Activity types,Тип діяльності,Типи діяльності,Тип деятельности,Типы деятельности
+Address,Address,Addresses,Адреса,Адреси,Адрес,Адреса
+Address Template,Address template,Address templates,Шаблон адреси,Шаблони адрес,Шаблон адреса,Шаблоны адресов
+Advance Payment Ledger Entry,Advance payment ledger entry,Advance payment ledger entries,Запис книги авансів,Записи книги авансів,Запись в книге авансов,Записи в книге авансов
+Appointment,Appointment,Appointments,Зустріч,Зустрічі,Встреча,Встречи
+Asset,Asset,Assets,Актив,Активи,Актив,Активы
+Asset Activity,Asset activity,Asset activities,Дія з активом,Дії з активами,Действие с активом,Действия с активами
+Asset Capitalization,Asset capitalization,Asset capitalizations,Капіталізація активу,Капіталізації активів,Капитализация актива,Капитализации активов
+Asset Category,Asset category,Asset categories,Категорія активу,Категорії активів,Категория актива,Категории активов
+Asset Depreciation Schedule,Asset depreciation schedule,Asset depreciation schedules,Графік амортизації активу,Графіки амортизації активів,График амортизации актива,Графики амортизации активов
+Asset Maintenance,Asset maintenance plan,Asset maintenance plans,План обслуговування активів,Плани обслуговування активів,План обслуживания активов,Планы обслуживания активов
+Asset Maintenance Log,Asset maintenance log,Asset maintenance logs,Журнал обслуговування активів,Журнали обслуговування активів,Журнал обслуживания активов,Журналы обслуживания активов
+Asset Maintenance Team,Asset maintenance team,Asset maintenance teams,Команда обслуговування активів,Команди обслуговування активів,Команда обслуживания активов,Команды обслуживания активов
+Asset Movement,Asset movement,Asset movements,Переміщення активу,Переміщення активів,Перемещение актива,Перемещения активов
+Asset Repair,Asset repair,Asset repairs,Ремонт активу,Ремонти активів,Ремонт актива,Ремонты активов
+Asset Shift Allocation,Asset shift allocation,Asset shift allocations,Розподіл змін активу,Розподіли змін активів,Распределение смен актива,Распределения смен активов
+Asset Shift Factor,Asset shift factor,Asset shift factors,Коефіцієнт змінності активу,Коефіцієнти змінності активів,Коэффициент сменности актива,Коэффициенты сменности активов
+Asset Value Adjustment,Asset value adjustment,Asset value adjustments,Коригування вартості активу,Коригування вартості активів,Корректировка стоимости актива,Корректировки стоимости активов
+Assignment Rule,Assignment rule,Assignment rules,Правило призначення,Правила призначення,Правило назначения,Правила назначения
+Attachment Queue,Attachment queue,Attachment queues,Черга вкладень,Черги вкладень,Очередь вложений,Очереди вложений
+Authorization Rule,Authorization rule,Authorization rules,Правило авторизації,Правила авторизації,Правило авторизации,Правила авторизации
+Auto Email Report,Automated email report,Automated email reports,Автоматичний звіт поштою,Автоматичні звіти поштою,Автоматический отчёт по почте,Автоматические отчёты по почте
+Auto Repeat,Auto repeat,Auto repeats,Автоповтор,Автоповтори,Автоповтор,Автоповторы
+Automation Event Subscription,Automation event subscription,Automation event subscriptions,Підписка на подію автоматизації,Підписки на події автоматизації,Подписка на событие автоматизации,Подписки на события автоматизации
+Automation Flow,Automation flow,Automation flows,Сценарій автоматизації,Сценарії автоматизації,Сценарий автоматизации,Сценарии автоматизации
+Automation Run,Automation run,Automation runs,Запуск автоматизації,Запуски автоматизації,Запуск автоматизации,Запуски автоматизации
+Automation Trigger Queue,Automation trigger queue,Automation trigger queues,Черга запуску автоматизації,Черги запуску автоматизації,Очередь запуска автоматизации,Очереди запуска автоматизации
+BOM,BOM,BOMs,Специфікація,Специфікації,Спецификация,Спецификации
+BOM Creator,BOM creator,BOM creators,Конструктор специфікацій,Конструктори специфікацій,Конструктор спецификаций,Конструкторы спецификаций
+BOM Update Log,BOM update log,BOM update logs,Журнал оновлення специфікацій,Журнали оновлення специфікацій,Журнал обновления спецификаций,Журналы обновления спецификаций
+Bank,Bank,Banks,Банк,Банки,Банк,Банки
+Bank Account,Bank account,Bank accounts,Банківський рахунок,Банківські рахунки,Банковский счёт,Банковские счета
+Bank Account Balance,Bank account balance,Bank account balances,Залишок на банківському рахунку,Залишки на банківських рахунках,Остаток на банковском счёте,Остатки на банковских счетах
+Bank Account Subtype,Bank account subtype,Bank account subtypes,Підтип банківського рахунку,Підтипи банківського рахунку,Подтип банковского счёта,Подтипы банковского счёта
+Bank Account Type,Bank account type,Bank account types,Тип банківського рахунку,Типи банківського рахунку,Тип банковского счёта,Типы банковского счёта
+Bank Guarantee,Bank guarantee,Bank guarantees,Банківська гарантія,Банківські гарантії,Банковская гарантия,Банковские гарантии
+Bank Statement Import,Bank statement import,Bank statement imports,Імпорт банківських виписок,Імпорти банківських виписок,Импорт банковских выписок,Импорты банковских выписок
+Bank Statement Import Log,Bank statement import log,Bank statement import logs,Журнал імпорту банківських виписок,Журнали імпорту банківських виписок,Журнал импорта банковских выписок,Журналы импорта банковских выписок
+Bank Transaction,Bank transaction,Bank transactions,Банківська операція,Банківські операції,Банковская операция,Банковские операции
+Bank Transaction Rule,Bank transaction rule,Bank transaction rules,Правило банківських операцій,Правила банківських операцій,Правило банковских операций,Правила банковских операций
+Batch,Batch,Batches,Партія,Партії,Партия,Партии
+Bin,Bin,Bins,Комірка,Комірки,Ячейка,Ячейки
+Bisect Nodes,Node split,Node splits,Поділ вузлів,Поділи вузлів,Разбиение узлов,Разбиения узлов
+Blanket Order,Blanket order,Blanket orders,Рамкова угода,Рамкові угоди,Рамочный заказ,Рамочные заказы
+Branch,Branch,Branches,Філія,Філії,Филиал,Филиалы
+Brand,Brand,Brands,Бренд,Бренди,Бренд,Бренды
+Budget,Budget,Budgets,Бюджет,Бюджети,Бюджет,Бюджеты
+Bulk Transaction Log,Bulk transaction log,Bulk transaction logs,Журнал масових операцій,Журнали масових операцій,Журнал массовых операций,Журналы массовых операций
+Bulk Transaction Log Detail,Bulk transaction log detail,Bulk transaction log details,Рядок журналу масових операцій,Рядки журналу масових операцій,Строка журнала массовых операций,Строки журнала массовых операций
+COD Settlement,COD settlement,COD settlements,Звірка відправлення з післяплатою,Звірки відправлень з післяплатою,Расчёт по наложенному платежу,Расчёты по наложенному платежу
+Calendar View,Calendar view,Calendar views,Вигляд календаря,Вигляди календаря,Вид календаря,Виды календаря
+Call Log,Call log,Call logs,Журнал дзвінків,Журнали дзвінків,Журнал вызовов,Журналы вызовов
+Campaign,Campaign,Campaigns,Кампанія,Кампанії,Кампания,Кампании
+Cashier Closing,Cashier closing,Cashier closings,Закриття каси,Закриття кас,Закрытие кассы,Закрытия касс
+Cheque Print Template,Cheque print template,Cheque print templates,Шаблон друку чеків,Шаблони друку чеків,Шаблон печати чеков,Шаблоны печати чеков
+Client Script,Client script,Client scripts,Клієнтський скрипт,Клієнтські скрипти,Клиентский скрипт,Клиентские скрипты
+Code List,Code list,Code lists,Перелік кодів,Переліки кодів,Список кодов,Списки кодов
+Color,Color,Colors,Колір,Кольори,Цвет,Цвета
+Comment,Comment,Comments,Коментар,Коментарі,Комментарий,Комментарии
+Commerce Channel,Commerce channel,Commerce channels,Канал продажів,Канали продажів,Канал торговли,Каналы торговли
+Commerce Order,Commerce order,Commerce orders,Імпортоване замовлення,Імпортовані замовлення,Заказ из канала торговли,Заказы из каналов торговли
+Common Code,Common code,Common codes,Загальний код,Загальні коди,Общий код,Общие коды
+Communication,Communication,Communications,Комунікація,Комунікації,Коммуникация,Коммуникации
+Communication Medium,Communication channel,Communication channels,Канал комунікації,Канали комунікації,Канал связи,Каналы связи
+Company,Company,Companies,Компанія,Компанії,Компания,Компании
+Competitor,Competitor,Competitors,Конкурент,Конкуренти,Конкурент,Конкуренты
+Connected App,Connected app,Connected apps,Підключений застосунок,Підключені застосунки,Подключённое приложение,Подключённые приложения
+Console Log,Console log,Console logs,Журнал консолі,Журнали консолі,Журнал консоли,Журналы консоли
+Contact,Contact,Contacts,Контакт,Контакти,Контакт,Контакты
+Contract,Contract,Contracts,Договір,Договори,Договор,Договоры
+Contract Template,Contract template,Contract templates,Шаблон договору,Шаблони договорів,Шаблон договора,Шаблоны договоров
+Cost Center,Cost center,Cost centers,Центр витрат,Центри витрат,Центр затрат,Центры затрат
+Cost Center Allocation,Cost center allocation,Cost center allocations,Розподіл за центрами витрат,Розподіли за центрами витрат,Распределение по центрам затрат,Распределения по центрам затрат
+Country,Country,Countries,Країна,Країни,Страна,Страны
+Coupon Code,Coupon code,Coupon codes,Код купона,Коди купонів,Код купона,Коды купонов
+Currency,Currency,Currencies,Валюта,Валюти,Валюта,Валюты
+Currency Exchange,Exchange rate,Exchange rates,Курс обміну валют,Курси обміну валют,Курс обмена валют,Курсы обмена валют
+Custom DocPerm,Custom document permission,Custom document permissions,Власний дозвіл типу документа,Власні дозволи типу документа,Пользовательское разрешение типа документа,Пользовательские разрешения типа документа
+Custom Field,Custom field,Custom fields,Власне поле,Власні поля,Пользовательское поле,Пользовательские поля
+Custom HTML Block,Custom HTML block,Custom HTML blocks,Власний блок HTML,Власні блоки HTML,Пользовательский блок HTML,Пользовательские блоки HTML
+Custom Icon,Custom icon,Custom icons,Власна піктограма,Власні піктограми,Пользовательский значок,Пользовательские значки
+Custom Role,Custom role,Custom roles,Власна роль,Власні ролі,Пользовательская роль,Пользовательские роли
+Custom Sidebar,Custom sidebar,Custom sidebars,Власна бічна панель,Власні бічні панелі,Пользовательская боковая панель,Пользовательские боковые панели
+Custom Workspace,Custom workspace,Custom workspaces,Власний робочий простір,Власні робочі простори,Пользовательское рабочее пространство,Пользовательские рабочие пространства
+Customer,Customer,Customers,Клієнт,Клієнти,Клиент,Клиенты
+Customer Group,Customer group,Customer groups,Група клієнтів,Групи клієнтів,Группа клиентов,Группы клиентов
+Customs Shipment,Customs shipment,Customs shipments,Імпортна поставка,Імпортні поставки,Импортная поставка,Импортные поставки
+Customs Tariff Number,Customs tariff number,Customs tariff numbers,Код митного тарифу,Коди митного тарифу,Код таможенного тарифа,Коды таможенного тарифа
+Dashboard,Dashboard,Dashboards,Огляд,Огляди,Панель мониторинга,Панели мониторинга
+Dashboard Chart,Dashboard chart,Dashboard charts,Діаграма огляду,Діаграми оглядів,Диаграмма панели мониторинга,Диаграммы панелей мониторинга
+Dashboard Chart Source,Dashboard chart source,Dashboard chart sources,Джерело даних діаграми,Джерела даних діаграм,Источник данных диаграммы,Источники данных диаграмм
+Dashboard Settings,Dashboard settings profile,Dashboard settings profiles,Профіль налаштувань огляду,Профілі налаштувань огляду,Профиль настроек панели мониторинга,Профили настроек панели мониторинга
+Data Import,Data import,Data imports,Імпорт даних,Імпорти даних,Импорт данных,Импорты данных
+Data Import Log,Data import log,Data import logs,Журнал імпорту даних,Журнали імпорту даних,Журнал импорта данных,Журналы импорта данных
+Deleted Document,Deleted document,Deleted documents,Видалений документ,Видалені документи,Удалённый документ,Удалённые документы
+Delivery Note,Delivery note,Delivery notes,Видаткова накладна,Видаткові накладні,Расходная накладная,Расходные накладные
+Delivery Schedule Item,Delivery schedule item,Delivery schedule items,Позиція графіка доставки,Позиції графіка доставки,Позиция графика доставки,Позиции графика доставки
+Delivery Trip,Delivery trip,Delivery trips,Рейс доставки,Рейси доставки,Рейс доставки,Рейсы доставки
+Department,Department,Departments,Відділ,Відділи,Отдел,Отделы
+Designation,Designation,Designations,Посада,Посади,Должность,Должности
+Desktop Icon,Desktop icon,Desktop icons,Піктограма робочого столу,Піктограми робочого столу,Значок рабочего стола,Значки рабочего стола
+Desktop Layout,Desktop layout,Desktop layouts,Макет робочого столу,Макети робочого столу,Макет рабочего стола,Макеты рабочего стола
+Discussion Reply,Discussion reply,Discussion replies,Відповідь в обговоренні,Відповіді в обговоренні,Ответ в обсуждении,Ответы в обсуждении
+Discussion Topic,Discussion topic,Discussion topics,Тема обговорення,Теми обговорення,Тема обсуждения,Темы обсуждения
+DocShare,Document share,Document shares,Дозвіл на спільний доступ,Дозволи на спільний доступ,Разрешение на общий доступ,Разрешения на общий доступ
+DocType,DocType,DocTypes,Тип документа,Типи документів,Тип документа,Типы документов
+DocType Layout,DocType layout,DocType layouts,Макет типу документа,Макети типів документів,Макет типа документа,Макеты типов документов
+DocType Settings Map,DocType settings map,DocType settings maps,Карта налаштувань типу документа,Карти налаштувань типів документів,Карта настроек типа документа,Карты настроек типов документов
+Dock,Dock,Docks,Панель застосунків,Панелі застосунків,Панель приложений,Панели приложений
+Document Follow,Document subscription,Document subscriptions,Підписка на документ,Підписки на документи,Подписка на документ,Подписки на документы
+Document Naming Rule,Document naming rule,Document naming rules,Правило найменування документів,Правила найменування документів,Правило именования документов,Правила именования документов
+Document Share Key,Document share key,Document share keys,Ключ доступу до документа,Ключі доступу до документів,Ключ доступа к документу,Ключи доступа к документам
+Domain,Domain,Domains,Домен,Домени,Домен,Домены
+Downtime Entry,Downtime entry,Downtime entries,Запис про простій,Записи про простої,Запись о простое,Записи о простоях
+Driver,Driver,Drivers,Водій,Водії,Водитель,Водители
+DuckDB Sync,DuckDB sync,DuckDB syncs,Синхронізація DuckDB,Синхронізації DuckDB,Синхронизация DuckDB,Синхронизации DuckDB
+Dunning,Payment reminder,Payment reminders,Нагадування про сплату,Нагадування про сплату,Напоминание об оплате,Напоминания об оплате
+Dunning Type,Payment reminder type,Payment reminder types,Тип нагадування,Типи нагадувань,Тип напоминания,Типы напоминаний
+Email Account,Email account,Email accounts,Обліковий запис пошти,Облікові записи пошти,Учётная запись почты,Учётные записи почты
+Email Campaign,Email campaign,Email campaigns,Кампанія електронної розсилки,Кампанії електронної розсилки,Кампания электронной рассылки,Кампании электронной рассылки
+Email Digest,Email digest,Email digests,Поштовий дайджест,Поштові дайджести,Почтовый дайджест,Почтовые дайджесты
+Email Domain,Email domain,Email domains,Домен електронної пошти,Домени електронної пошти,Домен электронной почты,Домены электронной почты
+Email Flag Queue,Email flag queue,Email flag queues,Черга позначок листів,Черги позначок листів,Очередь меток писем,Очереди меток писем
+Email Group,Email group,Email groups,Поштова група,Поштові групи,Почтовая группа,Почтовые группы
+Email Group Member,Email group member,Email group members,Учасник групи розсилки,Учасники групи розсилки,Участник группы рассылки,Участники группы рассылки
+Email Queue,Email queue,Email queues,Черга електронної пошти,Черги електронної пошти,Очередь электронной почты,Очереди электронной почты
+Email Rule,Email rule,Email rules,Правило електронної пошти,Правила електронної пошти,Правило электронной почты,Правила электронной почты
+Email Template,Email template,Email templates,Шаблон листа,Шаблони листів,Шаблон письма,Шаблоны писем
+Email Unsubscribe,Email opt-out,Email opt-outs,Відписка від розсилки,Відписки від розсилки,Отписка от рассылки,Отписки от рассылки
+Employee,Employee,Employees,Працівник,Працівники,Сотрудник,Сотрудники
+Employee Group,Employee group,Employee groups,Група працівників,Групи працівників,Группа сотрудников,Группы сотрудников
+Error Log,Error log,Error logs,Журнал помилок,Журнали помилок,Журнал ошибок,Журналы ошибок
+Event,Event,Events,Подія,Події,Событие,События
+Exchange Rate Revaluation,Exchange rate revaluation,Exchange rate revaluations,Переоцінка валютного курсу,Переоцінки валютного курсу,Переоценка валютного курса,Переоценки валютного курса
+File,File,Files,Файл,Файли,Файл,Файлы
+Finance Book,Finance book,Finance books,Фінансова книга,Фінансові книги,Финансовая книга,Финансовые книги
+Financial Report Template,Financial report template,Financial report templates,Шаблон фінансового звіту,Шаблони фінансових звітів,Шаблон финансового отчёта,Шаблоны финансовых отчётов
+Fiscal Year,Fiscal year,Fiscal years,Фінансовий рік,Фінансові роки,Финансовый год,Финансовые годы
+Flow Agent,Flow agent,Flow agents,Агент Потоку,Агенти Потоку,Агент Flow,Агенты Flow
+Flow Agent Memory,Flow agent memory entry,Flow agent memory entries,Запис пам’яті агента Потоку,Записи пам’яті агента Потоку,Запись памяти агента Flow,Записи памяти агента Flow
+Flow Knowledge Base,Flow knowledge base,Flow knowledge bases,База знань Потоку,Бази знань Потоку,База знаний Flow,Базы знаний Flow
+Flow Knowledge Chunk,Flow knowledge chunk,Flow knowledge chunks,Фрагмент бази знань Потоку,Фрагменти бази знань Потоку,Фрагмент базы знаний Flow,Фрагменты базы знаний Flow
+Flow Knowledge Source,Flow knowledge source,Flow knowledge sources,Джерело знань Потоку,Джерела знань Потоку,Источник знаний Flow,Источники знаний Flow
+Flow Model,Flow model,Flow models,Модель Потоку,Моделі Потоку,Модель Flow,Модели Flow
+Flow Provider,Flow provider,Flow providers,Постачальник Потоку,Постачальники Потоку,Поставщик Flow,Поставщики Flow
+Flow Run,Flow run,Flow runs,Запуск Потоку,Запуски Потоку,Запуск Flow,Запуски Flow
+Flow Session,Flow session,Flow sessions,Сеанс Потоку,Сеанси Потоку,Сеанс Flow,Сеансы Flow
+Flow Skill,Flow skill,Flow skills,Навичка Потоку,Навички Потоку,Навык Flow,Навыки Flow
+Flow Tool,Flow tool,Flow tools,Інструмент Потоку,Інструменти Потоку,Инструмент Flow,Инструменты Flow
+Flow Trigger,Flow trigger,Flow triggers,Тригер Потоку,Тригери Потоку,Триггер Flow,Триггеры Flow
+Form Tour,Form tour,Form tours,Тур формою,Тури формою,Обзор формы,Обзоры формы
+GL Entry,GL entry,GL entries,Запис головної книги,Записи головної книги,Запись главной книги,Записи главной книги
+Gender,Gender,Genders,Стать,Статі,Пол,Полы
+Google Calendar,Google calendar,Google calendars,Календар Google,Календарі Google,Календарь Google,Календари Google
+Google Contacts,Google contact,Google contacts,Контакт Google,Контакти Google,Контакт Google,Контакты Google
+Help Article,Help article,Help articles,Довідкова стаття,Довідкові статті,Справочная статья,Справочные статьи
+Help Category,Help category,Help categories,Категорія довідки,Категорії довідки,Категория справки,Категории справки
+Holiday List,Holiday list,Holiday lists,Календар святкових днів,Календарі святкових днів,Список праздников,Списки праздников
+Import Supplier Invoice,Supplier invoice import,Supplier invoice imports,Імпорт рахунків постачальників,Імпорти рахунків постачальників,Импорт счетов поставщиков,Импорты счетов поставщиков
+Incoming Call Settings,Incoming call profile,Incoming call profiles,Профіль вхідних дзвінків,Профілі вхідних дзвінків,Профиль входящих вызовов,Профили входящих вызовов
+Incoterm,Incoterm,Incoterms,Умова Incoterms,Умови Incoterms,Условие Incoterms,Условия Incoterms
+Industry Type,Industry type,Industry types,Галузь,Галузі,Отрасль,Отрасли
+Installation Note,Installation note,Installation notes,Акт монтажу,Акти монтажу,Акт монтажа,Акты монтажа
+Integration Request,Integration request,Integration requests,Запит на інтеграцію,Запити на інтеграцію,Запрос на интеграцию,Запросы на интеграцию
+Inventory Dimension,Inventory dimension,Inventory dimensions,Вимір складського обліку,Виміри складського обліку,Измерение складского учёта,Измерения складского учёта
+Invoice Alert,Invoice alert,Invoice alerts,Сповіщення про рахунок,Сповіщення про рахунки,Уведомление о счёте,Уведомления о счетах
+Invoice Alert Rule,Invoice alert rule,Invoice alert rules,Правило сповіщень про рахунки,Правила сповіщень про рахунки,Правило уведомлений о счетах,Правила уведомлений о счетах
+Invoice Discounting,Invoice discounting transaction,Invoice discounting transactions,Операція дисконтування рахунків,Операції дисконтування рахунків,Операция дисконтирования счетов,Операции дисконтирования счетов
+Issue,Issue,Issues,Звернення,Звернення,Обращение,Обращения
+Issue Priority,Issue priority,Issue priorities,Пріоритет звернення,Пріоритети звернень,Приоритет обращения,Приоритеты обращений
+Issue Type,Issue type,Issue types,Тип звернення,Типи звернень,Тип обращения,Типы обращений
+Item,Item,Items,Товар,Товари,Товар,Товары
+Item Alternative,Item alternative,Item alternatives,Альтернативний товар,Альтернативні товари,Альтернативный товар,Альтернативные товары
+Item Attribute,Item attribute,Item attributes,Атрибут товару,Атрибути товарів,Атрибут товара,Атрибуты товаров
+Item Group,Item group,Item groups,Група товарів,Групи товарів,Группа товаров,Группы товаров
+Item Lead Time,Item lead time,Item lead times,Строк постачання товару,Строки постачання товарів,Срок поставки товара,Сроки поставки товаров
+Item Manufacturer,Item manufacturer,Item manufacturers,Виробник товару,Виробники товарів,Производитель товара,Производители товаров
+Item Price,Item price,Item prices,Ціна товару,Ціни товарів,Цена товара,Цены товаров
+Item Standard Cost,Item standard cost,Item standard costs,Нормативна собівартість товару,Нормативні собівартості товарів,Нормативная себестоимость товара,Нормативные себестоимости товаров
+Item Tax Template,Item tax template,Item tax templates,Шаблон податків на товар,Шаблони податків на товар,Шаблон налогов на товар,Шаблоны налогов на товар
+Job Card,Job card,Job cards,Робоча картка,Робочі картки,Рабочая карта,Рабочие карты
+Journal Entry,Journal entry,Journal entries,Запис журналу,Записи журналу,Запись журнала,Записи журнала
+Journal Entry Template,Journal entry template,Journal entry templates,Шаблон запису журналу,Шаблони записів журналу,Шаблон записи журнала,Шаблоны записей журнала
+Kanban Board,Kanban board,Kanban boards,Канбан-дошка,Канбан-дошки,Канбан-доска,Канбан-доски
+Knowledge Article,Knowledge article,Knowledge articles,Стаття бази знань,Статті бази знань,Статья базы знаний,Статьи базы знаний
+Knowledge Attachment,Knowledge attachment,Knowledge attachments,Захищений файл бази знань,Захищені файли бази знань,Вложение базы знаний,Вложения базы знаний
+Knowledge Query Log,Knowledge query log,Knowledge query logs,Журнал запитів до бази знань,Журнали запитів до бази знань,Журнал запросов к базе знаний,Журналы запросов к базе знаний
+Landed Cost Voucher,Landed cost voucher,Landed cost vouchers,Документ додаткових витрат,Документи додаткових витрат,Документ дополнительных расходов,Документы дополнительных расходов
+Language,Language,Languages,Мова,Мови,Язык,Языки
+Lead,Lead,Leads,Лід,Ліди,Лид,Лиды
+Ledger Health,Ledger health check,Ledger health checks,Перевірка стану книги проводок,Перевірки стану книги проводок,Проверка состояния бухгалтерской книги,Проверки состояния бухгалтерской книги
+Ledger Merge,Ledger merge,Ledger merges,Об’єднання рахунків,Об’єднання рахунків,Объединение счетов,Объединения счетов
+Letter Head,Letterhead,Letterheads,Бланк,Бланки,Фирменный бланк,Фирменные бланки
+List Filter,List filter,List filters,Фільтр списку,Фільтри списку,Фильтр списка,Фильтры списка
+List View Settings,List view profile,List view profiles,Профіль перегляду списку,Профілі перегляду списку,Профиль просмотра списка,Профили просмотра списка
+Location,Location,Locations,Місце розташування,Місця розташування,Местоположение,Местоположения
+Lower Deduction Certificate,Lower deduction certificate,Lower deduction certificates,Довідка про знижене утримання,Довідки про знижене утримання,Справка о пониженном удержании,Справки о пониженном удержании
+Loyalty Card,Loyalty card,Loyalty cards,Картка лояльності,Картки лояльності,Карта лояльности,Карты лояльности
+Loyalty Point Entry,Loyalty point entry,Loyalty point entries,Запис балів лояльності,Записи балів лояльності,Запись баллов лояльности,Записи баллов лояльности
+Loyalty Program,Loyalty program,Loyalty programs,Програма лояльності,Програми лояльності,Программа лояльности,Программы лояльности
+Loyalty Transaction,Loyalty transaction,Loyalty transactions,Операція лояльності,Операції лояльності,Операция лояльности,Операции лояльности
+Machine Assembly Installation,Machine assembly installation,Machine assembly installations,Встановлення серійного вузла,Встановлення серійних вузлів,Установка серийного узла,Установки серийных узлов
+Maintenance Schedule,Maintenance schedule,Maintenance schedules,Графік технічного обслуговування,Графіки технічного обслуговування,График технического обслуживания,Графики технического обслуживания
+Maintenance Visit,Maintenance visit,Maintenance visits,Візит для технічного обслуговування,Візити для технічного обслуговування,Визит для технического обслуживания,Визиты для технического обслуживания
+Manufacturer,Manufacturer,Manufacturers,Виробник,Виробники,Производитель,Производители
+Market Segment,Market segment,Market segments,Сегмент ринку,Сегменти ринку,Сегмент рынка,Сегменты рынка
+Master Production Schedule,Master production schedule,Master production schedules,Головний графік виробництва,Головні графіки виробництва,Главный график производства,Главные графики производства
+Material Request,Material request,Material requests,Заявка на товари,Заявки на товари,Заявка на товары,Заявки на товары
+Messaging Channel,Messaging channel,Messaging channels,Канал повідомлень,Канали повідомлень,Канал сообщений,Каналы сообщений
+Milestone,Milestone,Milestones,Віха,Віхи,Веха,Вехи
+Milestone Tracker,Milestone tracker,Milestone trackers,Трекер віх,Трекери віх,Трекер вех,Трекеры вех
+Mode of Payment,Mode of payment,Modes of payment,Спосіб оплати,Способи оплати,Способ оплаты,Способы оплаты
+Module Def,Module definition,Module definitions,Визначення модуля,Визначення модулів,Определение модуля,Определения модулей
+Module Onboarding,Module introduction,Module introductions,Вступний курс модуля,Вступні курси модулів,Вводный курс модуля,Вводные курсы модулей
+Module Profile,Module profile,Module profiles,Профіль модулів,Профілі модулів,Профиль модулей,Профили модулей
+Monobank Account,monobank account,monobank accounts,Обліковий запис monobank,Облікові записи monobank,Учётная запись monobank,Учётные записи monobank
+Monthly Distribution,Monthly distribution,Monthly distributions,Місячний розподіл,Місячні розподіли,Ежемесячное распределение,Ежемесячные распределения
+Network Printer Settings,Network printer profile,Network printer profiles,Профіль мережевого принтера,Профілі мережевих принтерів,Профиль сетевого принтера,Профили сетевых принтеров
+Non Conformance,Nonconformity,Nonconformities,Невідповідність,Невідповідності,Несоответствие,Несоответствия
+Note,Note,Notes,Примітка,Примітки,Заметка,Заметки
+Notification,Notification,Notifications,Сповіщення,Сповіщення,Уведомление,Уведомления
+Notification Log,Notification log,Notification logs,Журнал сповіщень,Журнали сповіщень,Журнал уведомлений,Журналы уведомлений
+Notification Settings,Notification profile,Notification profiles,Профіль сповіщень,Профілі сповіщень,Профиль уведомлений,Профили уведомлений
+Notification Type,Notification type,Notification types,Тип сповіщення,Типи сповіщень,Тип уведомления,Типы уведомлений
+Nova Poshta Settings,Nova Poshta profile,Nova Poshta profiles,Профіль Нової пошти,Профілі Нової пошти,Профиль Новой почты,Профили Новой почты
+Nova Poshta Shipment,Nova Poshta shipment,Nova Poshta shipments,Відправлення Нової пошти,Відправлення Нової пошти,Отправление Новой почты,Отправления Новой почты
+NovaPay Payout,NovaPay payout,NovaPay payouts,Виплата NovaPay,Виплати NovaPay,Выплата NovaPay,Выплаты NovaPay
+Number Card,Number card,Number cards,Числова картка,Числові картки,Числовая карточка,Числовые карточки
+OAuth Authorization Code,OAuth authorization code,OAuth authorization codes,Код авторизації OAuth,Коди авторизації OAuth,Код авторизации OAuth,Коды авторизации OAuth
+OAuth Bearer Token,OAuth bearer token,OAuth bearer tokens,Токен доступу OAuth,Токени доступу OAuth,Токен доступа OAuth,Токены доступа OAuth
+OAuth Client,OAuth client,OAuth clients,Клієнт OAuth,Клієнти OAuth,Клиент OAuth,Клиенты OAuth
+Onboarding Step,Onboarding step,Onboarding steps,Крок ознайомлення,Кроки ознайомлення,Шаг ознакомления,Шаги ознакомления
+Operation,Operation,Operations,Операція,Операції,Операция,Операции
+Opportunity,Opportunity,Opportunities,Можливість,Можливості,Возможность,Возможности
+Opportunity Lost Reason,Opportunity lost reason,Opportunity lost reasons,Причина втрати можливості,Причини втрати можливостей,Причина потери возможности,Причины потери возможностей
+Opportunity Type,Opportunity type,Opportunity types,Тип можливості,Типи можливостей,Тип возможности,Типы возможностей
+Order Direct Cost,Order direct cost,Order direct costs,Пряма витрата замовлення,Прямі витрати замовлень,Прямой расход по заказу,Прямые расходы по заказам
+POS Closing Entry,POS closing entry,POS closing entries,Закриття касової зміни,Закриття касових змін,Закрытие кассовой смены,Закрытия кассовых смен
+POS Invoice,POS invoice,POS invoices,Рахунок POS,Рахунки POS,Счёт POS,Счета POS
+POS Invoice Merge Log,POS invoice merge log,POS invoice merge logs,Журнал об’єднання рахунків POS,Журнали об’єднання рахунків POS,Журнал объединения счетов POS,Журналы объединения счетов POS
+POS Opening Entry,POS opening entry,POS opening entries,Відкриття касової зміни,Відкриття касових змін,Открытие кассовой смены,Открытия кассовых смен
+POS Profile,POS profile,POS profiles,Профіль POS,Профілі POS,Профиль POS,Профили POS
+Package,Package,Packages,Пакет,Пакети,Пакет,Пакеты
+Package Import,Package import,Package imports,Імпорт пакета,Імпорти пакетів,Импорт пакета,Импорты пакетов
+Package Release,Package release,Package releases,Випуск пакета,Випуски пакетів,Выпуск пакета,Выпуски пакетов
+Packing Session,Packing session,Packing sessions,Сесія пакування,Сесії пакування,Сеанс упаковки,Сеансы упаковки
+Packing Slip,Packing slip,Packing slips,Пакувальний лист,Пакувальні листи,Упаковочный лист,Упаковочные листы
+Page,Page,Pages,Сторінка,Сторінки,Страница,Страницы
+Party Link,Party link,Party links,Зв’язок контрагентів,Зв’язки контрагентів,Связь контрагентов,Связи контрагентов
+Party Specific Item,Party specific item,Party specific items,Товар контрагента,Товари контрагентів,Товар контрагента,Товары контрагентов
+Party Type,Party type,Party types,Тип контрагента,Типи контрагентів,Тип контрагента,Типы контрагентов
+Patch Log,Patch log,Patch logs,Журнал виправлень,Журнали виправлень,Журнал исправлений,Журналы исправлений
+Payment Entry,Payment entry,Payment entries,Платіж,Платежі,Платёж,Платежи
+Payment Evidence,Payment confirmation,Payment confirmations,Підтвердження оплати,Підтвердження оплат,Подтверждение оплаты,Подтверждения оплат
+Payment Gateway Account,Payment gateway account,Payment gateway accounts,Рахунок платіжного шлюзу,Рахунки платіжного шлюзу,Счёт платёжного шлюза,Счета платёжного шлюза
+Payment Ledger Entry,Payment ledger entry,Payment ledger entries,Запис регістру платежів,Записи регістру платежів,Запись регистра платежей,Записи регистра платежей
+Payment Order,Payment order,Payment orders,Платіжне доручення,Платіжні доручення,Платёжное поручение,Платёжные поручения
+Payment Request,Payment request,Payment requests,Запит на оплату,Запити на оплату,Запрос на оплату,Запросы на оплату
+Payment Term,Payment term,Payment terms,Умова оплати,Умови оплати,Условие оплаты,Условия оплаты
+Payment Terms Template,Payment terms template,Payment terms templates,Шаблон умов оплати,Шаблони умов оплати,Шаблон условий оплаты,Шаблоны условий оплаты
+Period Closing Voucher,Period closing voucher,Period closing vouchers,Документ закриття періоду,Документи закриття періоду,Документ закрытия периода,Документы закрытия периода
+Permission Log,Permission log,Permission logs,Журнал дозволів,Журнали дозволів,Журнал разрешений,Журналы разрешений
+Permission Type,Permission type,Permission types,Тип дозволу,Типи дозволів,Тип разрешения,Типы разрешений
+Personal Data Deletion Request,Personal data deletion request,Personal data deletion requests,Запит на видалення персональних даних,Запити на видалення персональних даних,Запрос на удаление персональных данных,Запросы на удаление персональных данных
+Personal Data Download Request,Personal data download request,Personal data download requests,Запит на завантаження персональних даних,Запити на завантаження персональних даних,Запрос на скачивание персональных данных,Запросы на скачивание персональных данных
+Pick List,Pick list,Pick lists,Лист відбору,Листи відбору,Лист отбора,Листы отбора
+Plant Floor,Plant floor,Plant floors,Виробничий цех,Виробничі цехи,Производственный цех,Производственные цеха
+Prepared Report,Prepared report,Prepared reports,Підготовлений звіт,Підготовлені звіти,Подготовленный отчёт,Подготовленные отчёты
+Price List,Price list,Price lists,Прайс-лист,Прайс-листи,Прайс-лист,Прайс-листы
+Pricing Rule,Pricing rule,Pricing rules,Правило ціноутворення,Правила ціноутворення,Правило ценообразования,Правила ценообразования
+Print Format,Print format,Print formats,Друкована форма,Друковані форми,Формат печати,Форматы печати
+Print Format Field Template,Print format field template,Print format field templates,Шаблон поля друкованої форми,Шаблони полів друкованої форми,Шаблон поля формата печати,Шаблоны полей формата печати
+Print Format Snippet,Print format snippet,Print format snippets,Фрагмент друкованої форми,Фрагменти друкованої форми,Фрагмент формата печати,Фрагменты формата печати
+Print Heading,Print heading,Print headings,Заголовок для друку,Заголовки для друку,Заголовок для печати,Заголовки для печати
+Print Style,Print style,Print styles,Стиль друку,Стилі друку,Стиль печати,Стили печати
+Process Deferred Accounting,Deferred accounting run,Deferred accounting runs,Операція обліку майбутніх періодів,Операції обліку майбутніх періодів,Операция отложенного учёта,Операции отложенного учёта
+Process Payment Reconciliation,Payment reconciliation run,Payment reconciliation runs,Звірка платежів,Звірки платежів,Сверка платежей,Сверки платежей
+Process Payment Reconciliation Log,Payment reconciliation log,Payment reconciliation logs,Журнал звірки платежів,Журнали звірки платежів,Журнал сверки платежей,Журналы сверки платежей
+Process Period Closing Voucher,Period closing run,Period closing runs,Процес закриття періоду,Процеси закриття періоду,Процесс закрытия периода,Процессы закрытия периода
+Process Statement Of Accounts,Account statement mailing,Account statement mailings,Розсилка виписок за рахунками,Розсилки виписок за рахунками,Рассылка выписок по счетам,Рассылки выписок по счетам
+Process Subscription,Subscription run,Subscription runs,Завдання обробки підписок,Завдання обробки підписок,Задание обработки подписок,Задания обработки подписок
+Product Bundle,Product bundle,Product bundles,Комплект товарів,Комплекти товарів,Комплект товаров,Комплекты товаров
+Production Plan,Production plan,Production plans,План виробництва,Плани виробництва,План производства,Планы производства
+Proforma Invoice,Proforma invoice,Proforma invoices,Рахунок-проформа,Рахунки-проформи,Счёт-проформа,Счета-проформы
+Project,Project,Projects,Проєкт,Проєкти,Проект,Проекты
+Project Template,Project template,Project templates,Шаблон проєкту,Шаблони проєктів,Шаблон проекта,Шаблоны проектов
+Project Type,Project type,Project types,Тип проєкту,Типи проєктів,Тип проекта,Типы проектов
+Project Update,Project update,Project updates,Оновлення проєкту,Оновлення проєктів,Обновление проекта,Обновления проектов
+Promotional Scheme,Promotional scheme,Promotional schemes,Акційна схема,Акційні схеми,Схема продвижения,Схемы продвижения
+Property Setter,Property setter,Property setters,Налаштування властивості,Налаштування властивостей,Настройка свойства,Настройки свойств
+Prospect,Prospect,Prospects,Потенційний клієнт,Потенційні клієнти,Потенциальный клиент,Потенциальные клиенты
+Purchase Invoice,Purchase invoice,Purchase invoices,Рахунок постачальника,Рахунки постачальників,Счёт поставщика,Счета поставщиков
+Purchase Order,Purchase order,Purchase orders,Замовлення постачальнику,Замовлення постачальникам,Заказ поставщику,Заказы поставщикам
+Purchase Receipt,Purchase receipt,Purchase receipts,Надходження товарів,Надходження товарів,Поступление товаров,Поступления товаров
+Purchase Taxes and Charges Template,Purchase taxes and charges template,Purchase taxes and charges templates,Шаблон податків і зборів із закупівель,Шаблони податків і зборів із закупівель,Шаблон налогов и сборов с закупок,Шаблоны налогов и сборов с закупок
+Putaway Rule,Putaway rule,Putaway rules,Правило розміщення,Правила розміщення,Правило размещения,Правила размещения
+Quality Action,Quality action,Quality actions,Захід із забезпечення якості,Заходи із забезпечення якості,Мероприятие по обеспечению качества,Мероприятия по обеспечению качества
+Quality Feedback,Quality feedback entry,Quality feedback entries,Відгук про якість,Відгуки про якість,Отзыв о качестве,Отзывы о качестве
+Quality Feedback Template,Quality feedback template,Quality feedback templates,Шаблон відгуку про якість,Шаблони відгуків про якість,Шаблон отзыва о качестве,Шаблоны отзывов о качестве
+Quality Goal,Quality goal,Quality goals,Ціль якості,Цілі якості,Цель качества,Цели качества
+Quality Inspection,Quality inspection,Quality inspections,Перевірка якості,Перевірки якості,Проверка качества,Проверки качества
+Quality Inspection Parameter,Quality inspection parameter,Quality inspection parameters,Параметр перевірки якості,Параметри перевірки якості,Параметр проверки качества,Параметры проверки качества
+Quality Inspection Parameter Group,Quality inspection parameter group,Quality inspection parameter groups,Група параметрів перевірки якості,Групи параметрів перевірки якості,Группа параметров проверки качества,Группы параметров проверки качества
+Quality Inspection Template,Quality inspection template,Quality inspection templates,Шаблон перевірки якості,Шаблони перевірки якості,Шаблон проверки качества,Шаблоны проверки качества
+Quality Meeting,Quality meeting,Quality meetings,Зустріч з питань якості,Зустрічі з питань якості,Встреча по вопросам качества,Встречи по вопросам качества
+Quality Procedure,Quality procedure,Quality procedures,Процедура якості,Процедури якості,Процедура качества,Процедуры качества
+Quality Review,Quality review,Quality reviews,Огляд якості,Огляди якості,Обзор качества,Обзоры качества
+Quotation,Quotation,Quotations,Комерційна пропозиція,Комерційні пропозиції,Коммерческое предложение,Коммерческие предложения
+Quotation Lost Reason,Quotation lost reason,Quotation lost reasons,Причина відхилення пропозиції,Причини відхилення пропозицій,Причина отклонения предложения,Причины отклонения предложений
+RQ Job,RQ job,RQ jobs,Завдання черги RQ,Завдання черги RQ,Задание очереди RQ,Задания очереди RQ
+RQ Worker,RQ worker,RQ workers,Обробник черги RQ,Обробники черги RQ,Обработчик очереди RQ,Обработчики очереди RQ
+Recorder,Profile recording,Profile recordings,Запис профілю,Записи профілю,Запись профиля,Записи профиля
+Reminder,Reminder,Reminders,Нагадування,Нагадування,Напоминание,Напоминания
+Report,Report,Reports,Звіт,Звіти,Отчёт,Отчёты
+Repost Accounting Ledger,Accounting ledger repost,Accounting ledger reposts,Перепроведення головної книги,Перепроведення головної книги,Перепроведение главной книги,Перепроведения главной книги
+Repost Item Valuation,Item valuation repost,Item valuation reposts,Перепроведення оцінки товарів,Перепроведення оцінки товарів,Перепроведение оценки товаров,Перепроведения оценки товаров
+Repost Payment Ledger,Payment ledger repost,Payment ledger reposts,Перепроведення регістру платежів,Перепроведення регістру платежів,Перепроведение регистра платежей,Перепроведения регистра платежей
+Request for Quotation,Request for quotation,Requests for quotation,Запит пропозицій,Запити пропозицій,Запрос предложений,Запросы предложений
+Return Intake,Return intake,Return intakes,Приймання повернення,Приймання повернень,Приём возврата,Приёмы возвратов
+Role,Role,Roles,Роль,Ролі,Роль,Роли
+Role Profile,Role profile,Role profiles,Профіль ролей,Профілі ролей,Профиль ролей,Профили ролей
+Route History,Route history entry,Route history entries,Запис історії переходів,Записи історії переходів,Запись истории переходов,Записи истории переходов
+Routing,Routing,Routings,Технологічний маршрут,Технологічні маршрути,Технологический маршрут,Технологические маршруты
+SMS Log,SMS log,SMS logs,Журнал SMS,Журнали SMS,Журнал SMS,Журналы SMS
+Sales Forecast,Sales forecast,Sales forecasts,Прогноз продажів,Прогнози продажів,Прогноз продаж,Прогнозы продаж
+Sales Invoice,Sales invoice,Sales invoices,Рахунок продажу,Рахунки продажу,Счёт клиенту,Счета клиентам
+Sales Order,Sales order,Sales orders,Замовлення клієнта,Замовлення клієнтів,Заказ клиента,Заказы клиентов
+Sales Partner,Sales partner,Sales partners,Торговий партнер,Торгові партнери,Партнёр по продажам,Партнёры по продажам
+Sales Partner Type,Sales partner type,Sales partner types,Тип торгового партнера,Типи торгових партнерів,Тип торгового партнёра,Типы торговых партнёров
+Sales Person,Salesperson,Salespeople,Продавець,Продавці,Продавец,Продавцы
+Sales Stage,Sales stage,Sales stages,Етап продажу,Етапи продажу,Этап продажи,Этапы продажи
+Sales Taxes and Charges Template,Sales taxes and charges template,Sales taxes and charges templates,Шаблон податків і зборів із продажів,Шаблони податків і зборів із продажів,Шаблон налогов и сборов с продаж,Шаблоны налогов и сборов с продаж
+Salutation,Salutation,Salutations,Звертання,Звертання,Обращение,Обращения
+Scheduled Job Log,Scheduled job log,Scheduled job logs,Журнал запланованих завдань,Журнали запланованих завдань,Журнал запланированных заданий,Журналы запланированных заданий
+Scheduled Job Type,Scheduled job type,Scheduled job types,Тип запланованого завдання,Типи запланованих завдань,Тип запланированного задания,Типы запланированных заданий
+Scheduler Event,Scheduler event,Scheduler events,Подія планувальника,Події планувальника,Событие планировщика,События планировщика
+Serial No,Serial number,Serial numbers,Серійний номер,Серійні номери,Серийный номер,Серийные номера
+Serial and Batch Bundle,Serial and batch bundle,Serial and batch bundles,Набір серійних номерів і партій,Набори серійних номерів і партій,Набор серийных номеров и партий,Наборы серийных номеров и партий
+Server Script,Server script,Server scripts,Серверний скрипт,Серверні скрипти,Серверный скрипт,Серверные скрипты
+Service Level Agreement,Service level agreement,Service level agreements,Угода про рівень обслуговування,Угоди про рівень обслуговування,Соглашение об уровне обслуживания,Соглашения об уровне обслуживания
+Share Transfer,Share transfer,Share transfers,Передача частки,Передачі часток,Передача акций,Передачи акций
+Share Type,Share type,Share types,Тип частки,Типи часток,Тип акций,Типы акций
+Shareholder,Shareholder,Shareholders,Учасник,Учасники,Акционер,Акционеры
+Shipment,Shipment,Shipments,Відправлення,Відправлення,Отгрузка,Отгрузки
+Shipment Parcel Template,Shipment parcel template,Shipment parcel templates,Шаблон посилки,Шаблони посилок,Шаблон посылки,Шаблоны посылок
+Shipping Rule,Shipping rule,Shipping rules,Правило доставки,Правила доставки,Правило доставки,Правила доставки
+Sidebar,Sidebar,Sidebars,Бічна панель,Бічні панелі,Боковая панель,Боковые панели
+Sidebar Item Group,Sidebar item group,Sidebar item groups,Група пунктів бічної панелі,Групи пунктів бічної панелі,Группа пунктов боковой панели,Группы пунктов боковой панели
+Sidebar Item Type,Sidebar item type,Sidebar item types,Тип пункту бічної панелі,Типи пунктів бічної панелі,Тип пункта боковой панели,Типы пунктов боковой панели
+Slack Webhook URL,Slack webhook URL,Slack webhook URLs,URL-адреса вебхука Slack,URL-адреси вебхуків Slack,URL-адрес вебхука Slack,URL-адреса вебхуков Slack
+Social Login Key,Social login key,Social login keys,Ключ входу через соцмережі,Ключі входу через соцмережі,Ключ входа через соцсети,Ключи входа через соцсети
+South Africa VAT Settings,South Africa VAT profile,South Africa VAT profiles,Профіль ПДВ ПАР,Профілі ПДВ ПАР,Профиль НДС ЮАР,Профили НДС ЮАР
+Stock Closing Balance,Stock closing balance,Stock closing balances,Кінцевий залишок запасів,Кінцеві залишки запасів,Конечный остаток запасов,Конечные остатки запасов
+Stock Closing Entry,Stock closing entry,Stock closing entries,Закриття складського періоду,Закриття складських періодів,Закрытие складского периода,Закрытия складских периодов
+Stock Entry,Stock entry,Stock entries,Складська операція,Складські операції,Складская операция,Складские операции
+Stock Entry Type,Stock entry type,Stock entry types,Тип складської операції,Типи складських операцій,Тип складской операции,Типы складских операций
+Stock Ledger Entry,Stock ledger entry,Stock ledger entries,Запис складського регістру,Записи складського регістру,Запись складского регистра,Записи складского регистра
+Stock Minimum,Stock minimum,Stock minimums,Мінімальний залишок,Мінімальні залишки,Минимальный остаток,Минимальные остатки
+Stock Reconciliation,Stock reconciliation,Stock reconciliations,Інвентаризація,Інвентаризації,Инвентаризация запасов,Инвентаризации запасов
+Stock Reservation Entry,Stock reservation entry,Stock reservation entries,Запис резервування запасів,Записи резервування запасів,Запись резервирования запасов,Записи резервирования запасов
+Studio App,Studio app,Studio apps,Застосунок Студії,Застосунки Студії,Приложение Studio,Приложения Studio
+Studio App File,Studio app file,Studio app files,Файл застосунку Студії,Файли застосунку Студії,Файл приложения Studio,Файлы приложения Studio
+Studio Component,Studio component,Studio components,Компонент Студії,Компоненти Студії,Компонент Studio,Компоненты Studio
+Studio Page,Studio page,Studio pages,Сторінка Студії,Сторінки Студії,Страница Studio,Страницы Studio
+Subcontracting BOM,Subcontracting BOM,Subcontracting BOMs,Специфікація субпідряду,Специфікації субпідряду,Спецификация субподряда,Спецификации субподряда
+Subcontracting Inward Order,Subcontracting inward order,Subcontracting inward orders,Вхідне замовлення на субпідряд,Вхідні замовлення на субпідряд,Входящий заказ на субподряд,Входящие заказы на субподряд
+Subcontracting Order,Subcontracting order,Subcontracting orders,Замовлення на субпідряд,Замовлення на субпідряд,Заказ на субподряд,Заказы на субподряд
+Subcontracting Receipt,Subcontracting receipt,Subcontracting receipts,Накладна субпідряду,Накладні субпідряду,Накладная субподряда,Накладные субподряда
+Submission Queue,Submission queue,Submission queues,Черга проведення,Черги проведення,Очередь проведения,Очереди проведения
+Subscription,Subscription,Subscriptions,Підписка,Підписки,Подписка,Подписки
+Subscription Plan,Subscription plan,Subscription plans,План підписки,Плани підписки,План подписки,Планы подписки
+Success Action,Success action,Success actions,Дія після успіху,Дії після успіху,Действие после успеха,Действия после успеха
+Supplier,Supplier,Suppliers,Постачальник,Постачальники,Поставщик,Поставщики
+Supplier Group,Supplier group,Supplier groups,Група постачальників,Групи постачальників,Группа поставщиков,Группы поставщиков
+Supplier Quotation,Supplier quotation,Supplier quotations,Пропозиція постачальника,Пропозиції постачальників,Предложение поставщика,Предложения поставщиков
+Supplier Scorecard,Supplier scorecard,Supplier scorecards,Картка оцінювання постачальника,Картки оцінювання постачальників,Оценочная карта поставщика,Оценочные карты поставщиков
+Supplier Scorecard Criteria,Supplier scorecard criterion,Supplier scorecard criteria,Критерій оцінювання постачальників,Критерії оцінювання постачальників,Критерий оценки поставщиков,Критерии оценки поставщиков
+Supplier Scorecard Period,Supplier scorecard period,Supplier scorecard periods,Період оцінювання постачальників,Періоди оцінювання постачальників,Период оценки поставщиков,Периоды оценки поставщиков
+Supplier Scorecard Standing,Supplier scorecard standing,Supplier scorecard standings,Рівень оцінки постачальників,Рівні оцінки постачальників,Уровень оценки поставщиков,Уровни оценки поставщиков
+Supplier Scorecard Variable,Supplier scorecard variable,Supplier scorecard variables,Змінна оцінювання постачальників,Змінні оцінювання постачальників,Переменная оценки поставщиков,Переменные оценки поставщиков
+Tag,Tag,Tags,Тег,Теги,Тег,Теги
+Tag Link,Tag link,Tag links,Посилання на тег,Посилання на теги,Ссылка на тег,Ссылки на теги
+Task,Task,Tasks,Завдання,Завдання,Задача,Задачи
+Task Type,Task type,Task types,Тип завдання,Типи завдань,Тип задачи,Типы задач
+Tax Category,Tax category,Tax categories,Податкова категорія,Податкові категорії,Налоговая категория,Налоговые категории
+Tax Rule,Tax rule,Tax rules,Податкове правило,Податкові правила,Налоговое правило,Налоговые правила
+Tax Withholding Category,Tax withholding category,Tax withholding categories,Категорія утримання податку,Категорії утримання податку,Категория удержания налога,Категории удержания налога
+Tax Withholding Group,Tax withholding group,Tax withholding groups,Група утримання податку,Групи утримання податку,Группа удержания налога,Группы удержания налога
+Telephony Call Type,Telephony call type,Telephony call types,Тип телефонного дзвінка,Типи телефонних дзвінків,Тип телефонного звонка,Типы телефонных звонков
+Terms and Conditions,Terms and conditions template,Terms and conditions templates,Набір умов,Набори умов,Набор условий,Наборы условий
+Territory,Territory,Territories,Територія,Території,Территория,Территории
+Timesheet,Timesheet,Timesheets,Табель робочого часу,Табелі робочого часу,Табель рабочего времени,Табели рабочего времени
+ToDo,To-do,To-dos,Завдання,Завдання,Задача,Задачи
+Token Cache,Token cache,Token caches,Кеш токенів,Кеші токенів,Кэш токенов,Кэши токенов
+Transaction Deletion Record,Transaction deletion record,Transaction deletion records,Запис видалення операцій,Записи видалення операцій,Запись об удалении операций,Записи об удалении операций
+Translation,Translation,Translations,Переклад,Переклади,Перевод,Переводы
+UAE VAT Settings,UAE VAT profile,UAE VAT profiles,Профіль ПДВ ОАЕ,Профілі ПДВ ОАЕ,Профиль НДС ОАЭ,Профили НДС ОАЭ
+UOM,Unit of measure,Units of measure,Одиниця виміру,Одиниці виміру,Единица измерения,Единицы измерения
+UOM Category,UOM category,UOM categories,Категорія одиниць виміру,Категорії одиниць виміру,Категория единиц измерения,Категории единиц измерения
+UOM Conversion Factor,UOM conversion factor,UOM conversion factors,Коефіцієнт перерахунку одиниць виміру,Коефіцієнти перерахунку одиниць виміру,Коэффициент пересчёта единиц измерения,Коэффициенты пересчёта единиц измерения
+UTM Campaign,UTM campaign,UTM campaigns,UTM-кампанія,UTM-кампанії,UTM-кампания,UTM-кампании
+UTM Medium,UTM channel,UTM channels,UTM-канал,UTM-канали,UTM-канал,UTM-каналы
+UTM Source,UTM source,UTM sources,UTM-джерело,UTM-джерела,Источник UTM,Источники UTM
+Unhandled Email,Unhandled email,Unhandled emails,Необроблений лист,Необроблені листи,Необработанное письмо,Необработанные письма
+Unreconcile Payment,Payment reconciliation reversal,Payment reconciliation reversals,Скасування звірки платежу,Скасування звірки платежів,Отмена сверки платежа,Отмены сверки платежей
+User,User,Users,Користувач,Користувачі,Пользователь,Пользователи
+User Group,User group,User groups,Група користувачів,Групи користувачів,Группа пользователей,Группы пользователей
+User Invitation,User invitation,User invitations,Запрошення користувача,Запрошення користувачів,Приглашение пользователя,Приглашения пользователей
+User Permission,User permission,User permissions,Дозвіл користувача,Дозволи користувачів,Разрешение пользователя,Разрешения пользователей
+User Type,User type,User types,Тип користувача,Типи користувачів,Тип пользователя,Типы пользователей
+Vector Message,Vector message,Vector messages,Повідомлення у Вектор ERP,Повідомлення у Вектор ERP,Сообщение Вектор ERP,Сообщения Вектор ERP
+Vectoria Feedback,Vectoria feedback message,Vectoria feedback messages,Звернення з Векторії,Звернення з Векторії,Обращение из Вектории,Обращения из Вектории
+Vehicle,Vehicle,Vehicles,Транспортний засіб,Транспортні засоби,Транспортное средство,Транспортные средства
+Version,Version,Versions,Версія,Версії,Версия,Версии
+Video,Video,Videos,Відео,Відео,Видео,Видео
+View Log,View log,View logs,Журнал переглядів,Журнали переглядів,Журнал просмотров,Журналы просмотров
+Voice Call Settings,Voice call profile,Voice call profiles,Профіль голосових дзвінків,Профілі голосових дзвінків,Профиль голосовых вызовов,Профили голосовых вызовов
+Warehouse,Warehouse,Warehouses,Склад,Склади,Склад,Склады
+Warehouse Operation Log,Warehouse operation log,Warehouse operation logs,Журнал складських операцій,Журнали складських операцій,Журнал складских операций,Журналы складских операций
+Warehouse Type,Warehouse type,Warehouse types,Тип складу,Типи складів,Тип склада,Типы складов
+Warranty Claim,Warranty claim,Warranty claims,Гарантійна претензія,Гарантійні претензії,Гарантийная претензия,Гарантийные претензии
+Web Form,Web form,Web forms,Вебформа,Вебформи,Веб-форма,Веб-формы
+Web Form Request,Web form request,Web form requests,Запит вебформи,Запити вебформ,Запрос веб-формы,Запросы веб-форм
+Web Page,Web page,Web pages,Вебсторінка,Вебсторінки,Веб-страница,Веб-страницы
+Web Page View,Web page view,Web page views,Перегляд вебсторінки,Перегляди вебсторінок,Просмотр веб-страницы,Просмотры веб-страниц
+Web Template,Web template,Web templates,Вебшаблон,Вебшаблони,Веб-шаблон,Веб-шаблоны
+Webhook,Webhook,Webhooks,Вебхук,Вебхуки,Вебхук,Вебхуки
+Webhook Request Log,Webhook request log,Webhook request logs,Журнал запитів вебхуків,Журнали запитів вебхуків,Журнал запросов вебхуков,Журналы запросов вебхуков
+Website Route Meta,Website route metadata entry,Website route metadata entries,Набір метаданих маршруту сайту,Набори метаданих маршрутів сайту,Набор метаданных маршрута сайта,Наборы метаданных маршрутов сайта
+Website Sidebar,Website sidebar,Website sidebars,Бічна панель сайту,Бічні панелі сайту,Боковая панель сайта,Боковые панели сайта
+Website Slideshow,Website slideshow,Website slideshows,Слайд-шоу сайту,Слайд-шоу сайту,Слайд-шоу сайта,Слайд-шоу сайта
+Website Theme,Website theme,Website themes,Тема сайту,Теми сайту,Тема сайта,Темы сайта
+Work Order,Work order,Work orders,Замовлення на виробництво,Замовлення на виробництво,Производственный заказ,Производственные заказы
+Workflow,Workflow,Workflows,Робочий процес,Робочі процеси,Рабочий процесс,Рабочие процессы
+Workflow Action,Workflow action,Workflow actions,Дія робочого процесу,Дії робочого процесу,Действие рабочего процесса,Действия рабочего процесса
+Workflow Action Master,Workflow action master,Workflow action masters,Довідник дій робочого процесу,Довідники дій робочого процесу,Справочник действий рабочего процесса,Справочники действий рабочего процесса
+Workflow State,Workflow state,Workflow states,Стан робочого процесу,Стани робочого процесу,Состояние рабочего процесса,Состояния рабочего процесса
+Workflow Transition Tasks,Workflow transition task,Workflow transition tasks,Завдання переходу робочого процесу,Завдання переходу робочого процесу,Задача перехода рабочего процесса,Задачи перехода рабочего процесса
+Workspace,Workspace,Workspaces,Робочий простір,Робочі простори,Рабочее пространство,Рабочие пространства
+Workspace Sidebar,Workspace sidebar,Workspace sidebars,Бічна панель робочого простору,Бічні панелі робочих просторів,Боковая панель рабочего пространства,Боковые панели рабочих пространств
+Workstation,Workstation,Workstations,Робочий центр,Робочі центри,Рабочее место,Рабочие места
+Workstation Operating Component,Workstation operating component,Workstation operating components,Складова експлуатації робочого центру,Складові експлуатації робочого центру,Компонент эксплуатации рабочего места,Компоненты эксплуатации рабочего места
+Workstation Type,Workstation type,Workstation types,Тип робочого центру,Типи робочих центрів,Тип рабочего места,Типы рабочих мест

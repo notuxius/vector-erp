@@ -14,7 +14,7 @@
 1 component,1 Компонент
 1 day early,1 день раніше
 1 day late,1 день запізнення
-1 filter applied,1 Фільтр застосовується
+1 filter applied,Застосовано один фільтр
 1 item,1 пункт
 1 print format,1 Формат друку
 1 raw material,1 Матеріал
@@ -22,7 +22,7 @@
 1 row will be inserted.,1 ст. буде введено.
 1 row will be updated.,1 ст. буде оновлено.
 1 task finished late,1 Задача закінчена пізно
-1 uploaded file is waiting for review.,1 завантажений файл чекає на перегляд.
+1 uploaded file is waiting for review.,Один завантажений файл очікує на перевірку.
 1 variant,1 варіант
 "100, 200, 300","100, 200, 300"
 3D Model,3D модель
@@ -109,32 +109,32 @@ Across 1 purchase order,1 замовлення на покупку
 Across {0} purchase orders,Протягом {0} Купівля замовлень
 "Action menu (a divider between groups, red for destructive)","Меню дії (розділ між групами, червоний для деструктивного)"
 Add 3D Model,Додати 3D модель
-Add Another Batch,Додайте ще один бач
-Add Back to BOM,Додати назад до бомби
+Add Another Batch,Додати ще одну партію
+Add Back to BOM,Повернути до специфікації
 Add Customer Specific Item,Додати конкретний товар для клієнта
-Add Email Account,Додати електронний рахунок
+Add Email Account,Додати обліковий запис електронної пошти
 Add Holidays,Додати відпустку
 Add Material,Додати матеріал
 Add Operation,Додати операцію
-Add Sub-Assembly BOM,Додайте під-асамблеї бомби
+Add Sub-Assembly BOM,Додати специфікацію вузла
 Add Supplier Specific Item,Додати конкретний товар постачальника
 Add Task,Додати завдання
 Add budget,Додати бюджет
 Add clicked,Додати клік
 Add filter,Додати фільтр
 Add manually,Додайте вручну
-Add many from a spreadsheet,Додайте багато з розширення
+Add many from a spreadsheet,Додати кілька записів з електронної таблиці
 Add material to {0},Додайте матеріал до {0}
 Add new page,Додати нову сторінку
 Add page,Додати сторінку
 Add raw material,Додайте сировину
-Add raw materials to the finished good.,Додайте сировину до готового доброго.
+Add raw materials to the finished good.,Додайте сировину до готового виробу.
 Add the items of each sub-assembly BOM under the sub-assembly.,Додайте елементи кожної під-засідання BOM під під-засіданням.
 Add to,Додати до
-Additional Discount per Stock Unit,Додаткові знижки на акціонерну одиницю
+Additional Discount per Stock Unit,Додаткова знижка на складську одиницю
 Address autocomplete failed,Адреса автокомплексу провалилася
 Adds a clear (×) button to Link fields when Combobox fields are off. Combobox fields always show it.,"Додає чіткий (×) кнопку до полів зв'язку, коли поля Combobox вимкнені."
-"Adjustment Entry can only be used by the system from the Stock Valuation Comparison report. Users can only select the purpose Opening Stock to add opening stock, or Stock Reconciliation to update stock quantity or valuation rate.","Користувачі можуть тільки вибрати мету Відкриття акцій для додавання відкритого акцій, або Акційна примирення для оновлення обсягу акцій або вартість оцінки."
+"Adjustment Entry can only be used by the system from the Stock Valuation Comparison report. Users can only select the purpose Opening Stock to add opening stock, or Stock Reconciliation to update stock quantity or valuation rate.","Система створює коригування лише зі звіту «Порівняння оцінки запасів». Виберіть «Початкові залишки», щоб внести залишки, або «Інвентаризація», щоб оновити кількість чи облікову вартість одиниці."
 Advances Paid,Прогрес оплачується
 "After this, only items in Customer Specific Items can be sold to this customer.",Після цього тільки товари в Клієнт-специфічних товарах можуть бути продані цьому клієнту.
 "After this, only items in Supplier Specific Items can be bought from this supplier.",Після цього можна придбати від цього постачальника тільки товари в Постачальнику Специфічні товари.
@@ -205,16 +205,16 @@ Attach a STEP file (.step or .stp) or a CSV file.,Додайте файл STEP (
 Attach at most {0} files per message.,Приєднуйтесь до більшості {0} Файли за повідомленням.
 Attachment Indexing Failed,Індекс приєднання не вдався
 Attachment Queue,Квітень Квітень
-Attachment Search Failed,Пошук приєднання провалився
+Attachment Search Failed,Не вдалося знайти вкладення
 Attachments must be a list of File names.,Додатки повинні бути списком імен файлів.
 "Auto theme (picked from the name, same name same color)","Автомобільна тема (забирається з імені, одне і те ж саме ім'я)"
-BOM Creator Material,Створення Material Creator
-BOM Creator Operation,Операція бом-креатора
-BOM Node,Бом-нод
-BOM Operations,Бом операції
-"BOM {0} is the BOM of an operation in {1}, which track semi-finished goods. Amend those BOMs to use the new BOM so their operation materials are fetched again.","бомба {0} Це бомба операції в {1}Змінюйте ці БОМ, щоб використовувати новий БОМ, щоб їхні операційні матеріали знову були запліднені."
-BOM {0} must be active and submitted.,бомба {0} Вона повинна бути активною і представленою.
-BOM {0} uses itself as a raw material.,бомба {0} Використовується як сировина.
+BOM Creator Material,Матеріал у конструкторі специфікацій
+BOM Creator Operation,Операція в конструкторі специфікацій
+BOM Node,Вузол специфікації
+BOM Operations,Операції специфікації
+"BOM {0} is the BOM of an operation in {1}, which track semi-finished goods. Amend those BOMs to use the new BOM so their operation materials are fetched again.","Специфікацію {0} використовують в операції у специфікаціях {1} з обліком напівфабрикатів. Внесіть до них зміни й укажіть нову специфікацію, щоб повторно завантажити матеріали операції."
+BOM {0} must be active and submitted.,Специфікація {0} має бути активною та проведеною.
+BOM {0} uses itself as a raw material.,Специфікація {0} посилається сама на себе в переліку сировини.
 BOMs are already created from this design. Cancel them to create them again.,"Боми вже створені з цього дизайну. скасуйте їх, щоб створити їх знову."
 Back to Profile,Повернення до профілю
 Back to the editor,Повернення до редактора
@@ -222,7 +222,7 @@ Back to top,Повернення до вершини
 Background image loaded from a web address,Зображення фону завантажено з веб-адреси
 Bank Account {0} does not belong to Company {1},банківський рахунок {0} Не належить до компанії {1}
 Bank Account {0} does not belong to {1} {2},банківський рахунок {0} Не належить до {1} {2}
-Bank Account {0} is missing or disabled,банківський рахунок {0} Відсутність або інвалідність
+Bank Account {0} is missing or disabled,Банківський рахунок {0} відсутній або вимкнений
 Bank Account {0} must be a company account belonging to {1},"банківський рахунок {0} має бути обліковий запис компанії, що належить до {1}"
 Base URL must be an absolute http(s) URL.,Базова URL повинна бути абсолютною URL-адресою http(s).
 Basic (active + completed states),Основні (активні + завершені стани)
@@ -266,7 +266,7 @@ Cache Write,Каше писати
 Call Schedule Row {0}: To time slot should always be ahead of From time slot. Split overnight slots by day.,Завантажити графік {0}: Для часу слот завжди повинен бути вперед від часу слот. Розділяти надночі слоти за днем.
 Call Type {0} is not submitted.,Тип дзвінка {0} не подається.
 Can Create,Можна створити
-"Cancel Asset Repair {0} instead, it cancels this Stock Entry",Відмінити ремонт активів {0} Замість цього він скасовує цей акціонер
+"Cancel Asset Repair {0} instead, it cancels this Stock Entry",Скасуйте ремонт основного засобу {0}. Це також скасує цю складську операцію.
 Cancel or delete the deferred revenue entries for Sales Invoice {0} before cancelling this credit note.,"Відмінити або видалити відкладені доходи за рахунок продажів {0} Перед тим, як скасувати цю кредитну ноту."
 Cancel task {0}?,Звільнення завдання {0}?
 Cancel the Process Period Closing Voucher document to stop processing,Відмінити процес Период закриття Документ Кубок для припинення обробки
@@ -276,8 +276,8 @@ Cannot Cancel Timesheet,Не можна скасувати часовий лис
 Cannot Combine Orders,Не можна поєднувати замовлення
 Cannot Read PDF,Не можна читати PDF
 Cannot Retry Deletion,Не можна відмовитися від видалення
-Cannot activate BOM {0} because sub-assembly BOMs {1} are not active,Не можна активувати бомбу {0} Підроздільні бомби {1} Не активні
-Cannot assign a disabled Department,Не може бути призначено інвалідний відділ
+Cannot activate BOM {0} because sub-assembly BOMs {1} are not active,"Неможливо активувати специфікацію {0}, бо специфікації вузлів {1} неактивні"
+Cannot assign a disabled Department,Не можна призначити вимкнений підрозділ
 Cannot cancel since the asset's depreciation schedule has changed or depreciation has been posted after this allocation was submitted,"Не можна скасувати, оскільки змінився графік депресії активу або депресія була опублікована після того, як ця розподіл був поданий."
 Cannot change Account Type for {0} after ledger entries exist,"Не можна змінювати тип облікового запису {0} Після того, як вхідні лінії існують"
 Cannot change Report Type of {0} from {1} to {2} because the account or its child accounts have ledger entries.,Не можна змінювати тип звіту {0} від {1} до {2} Тому що рахунок або його дитячі рахунки мають лідерські входи.
@@ -309,7 +309,7 @@ Cannot uniquely match exchange journals {0} to {1}. Review and cancel the matchi
 Cannot update items of Quotation {0} because it has expired.,Не можна оновлювати елементи цитування {0} Тому що вона закінчилася.
 Cannot update items of Quotation {0} because it is {1}.,Не можна оновлювати елементи цитування {0} Тому що це {1}.
 Cannot update items of Supplier Quotation {0} because it is {1}.,Не можна оновлювати елементи постачальників {0} Тому що це {1}.
-Change Existing BOM,Зміни існуючої бомби
+Change Existing BOM,Змінити наявну специфікацію
 Change photo,Зміни фото
 Change the Finished Good Quantity to make more.,"Змінюйте закінчену хорошу кількість, щоб зробити більше."
 Changes from {0},Зміни з {0}
@@ -321,11 +321,11 @@ Check from,Перевірте від
 "Check the link, or open one from the dashboard list.","Перевірте посилання, або відкрийте один з списку панелей."
 Cheque Print Format Requires Review,Формат перевірки вимагає перевірки
 Child table fields are not supported as content fields: {0},Поля дитячого столу не підтримуються як поля контенту: {0}
-Choose date,Вибір дати
+Choose date,Виберіть дату
 Choose date and time,Виберіть дату і час
-Choose dates,Вибір дати
-Choose field,Вибір поля
-Choose time,Вибір часу
+Choose dates,Виберіть дати
+Choose field,Виберіть поле
+Choose time,Виберіть час
 "Choose what happens when spending goes over, and where it is checked","Виберіть, що відбувається, коли витрати проходять, і де вони перевіряються"
 Choose your email provider,Виберіть провайдера електронної пошти
 Chunk Overlap must be smaller than Chunk Size.,"Чунк-оверлап повинен бути меншим, ніж Чунк-розмір."
@@ -333,8 +333,8 @@ Chunk Size must be at least 1.,Розмір кольору повинен бут
 Chunk settings changed. The {0} existing chunks for this source will be deleted and rebuilt with the new settings. Re-process now?,Зміни в системі - це {0} існуючі шматочки для цього джерела будуть видалені та відновлені з новими налаштуваннями.
 Circular reference found for account {0},Циркулярні посилання знайдені для рахунку {0}
 Clear all,Очистити все
-Clear grouping,Яскраве групування
-Clear search,Яскраве пошук
+Clear grouping,Скасувати групування
+Clear search,Очистити пошук
 Click on the model where {0} goes.,"Натисніть на модель, де {0} йде йде."
 Click to navigate,Клікніть для навігації
 Clickable avatars (click +4: the list rows click too),Клікні avatars (клікніть +4: списки рядів клікніть також)
@@ -342,7 +342,7 @@ Clicked {0},Клікні {0}
 Clients sign in with OAuth: they open this site's login and ask you to allow access. Configure this in {0}.,Клієнти зареєструються з OAuth: вони відкривають вхід на цей сайт і просять дозволити доступ. {0}.
 Closing Account {0} cannot be a group account,Закриття рахунку {0} не може бути груповим рахунком
 Closing Account {0} does not belong to Company {1},Закриття рахунку {0} Не належить до компанії {1}
-Closing Account {0} is disabled,Закриття рахунку {0} - є інвалідом
+Closing Account {0} is disabled,Рахунок закриття {0} вимкнено
 Closing balances can only be recorded for company bank accounts.,Закриті баланси можуть бути зареєстровані тільки для банківських рахунків компанії.
 Code has invalid Python syntax: {0},Код має недійсний Python Syntax: {0}
 Code is required for Script tools.,Код необхідний для інструментів скрипту.
@@ -386,7 +386,7 @@ Convert at Reporting Date Exchange Rate,Конвертація на обмінн
 Convert company currency amounts to account currency at the exchange rate on To Date,Конвертація валюти компанії суми рахувати валюту на обмінному курсі на До Дата
 Cost Center Allocation {0} for {1} is already valid from {2},Центр витрат розподілу {0} Для {1} Вона вже діє з {2}
 Cost Center {0} is a group cost center and cannot be used in an allocation,Центр витрат {0} - це груповий центр витрат і не може бути використаний в розподілі
-Cost Center {0} is disabled,Центр витрат {0} - є інвалідом
+Cost Center {0} is disabled,Центр витрат {0} вимкнено
 Cost by month,Вартість за місяць
 Cost by source,Вартість за джерелом
 Cost incurred,"витрати, що виникають"
@@ -406,7 +406,7 @@ Could not load tasks,Не можна завантажувати завдання
 Could not load the accounts,Не можна завантажувати рахунки
 Could not load the costing,Не можна нести витрати
 Could not load the overview. Project details are still on the other tabs.,Детальніше про проект залишається на інших клавішах.
-Could not load this list. Please refresh the page.,"Не можна завантажувати цей список, будь ласка, оновлюйте сторінку."
+Could not load this list. Please refresh the page.,Не вдалося завантажити список. Оновіть сторінку.
 Could not open My Settings. Please refresh the page.,"Не можна відкрити Мої налаштування, будь ласка, оновлюйте сторінку."
 Could not prepare the PDF for printing. Try Download PDF.,Ви не можете підготувати PDF для друку. спробуйте завантажити PDF.
 Could not read the uploaded file,Я не можу прочитати завантажений файл
@@ -417,17 +417,17 @@ Couldn't reach {0} from this server.,Не змогли досягти {0} з ц�
 Covers,покриття
 Covers every item in this group and its sub-groups.,Вона охоплює всі елементи цієї групи та її підгрупи.
 Covers every item of this brand.,Вона охоплює всі елементи цієї марки.
-"Create ""{0}""","Створення »{0}"""
-Create BOMs,Створення бомби
-Create Contact,Створення Контакт
+"Create ""{0}""",Створити «{0}»
+Create BOMs,Створити специфікації
+Create Contact,Створити контакт
 Create Items for Parts Without an Item,Створення елементів для частин без елемента
-Create Missing Items,Створення втрачених предметів
+Create Missing Items,Створити відсутні товари
 Create Visit,Створення Відвідування
-Create a new Customer,Створення нового клієнта
+Create a new Customer,Створити клієнта
 Create a record named after the file's value when the import runs.,"Створіть запис, названий за значенням файлу, коли імпорт працює."
-Create from PDFs or images,Створення з PDF або зображень
-Create invoice,Створення рахунків
-Create sales order,Створення продажних замовлень
+Create from PDFs or images,Створити з PDF або зображень
+Create invoice,Створити рахунок
+Create sales order,Створити замовлення клієнта
 "Create {0} {1} record(s):
 
 {2}","Створення {0} {1} Реєстрація (с ) :
@@ -466,15 +466,15 @@ Defaults to the form title.,Недоліки у формі заголовку.
 "Defined in code and owned by it: the Desk can enable or disable the agent and switch its model, nothing else.","Дефіцировано в коді і володіє ним: Деск може активувати або вимкнути агент і змінити його модель, нічого іншого."
 Defined in code and owned by it: the Desk can only enable or disable the tool.,Дефіцировано в коді і належить до нього: Деск може тільки включити або відключити інструмент.
 Delay,Затримка
-Delayed By,відкладено за
+Delayed By,Тривалість затримки
 "Delete Leads, Addresses and Contacts","Видалити адреси, адреси та контакти"
-Delete Page,Зняти сторінку
-Delete Page,Зняти сторінку,Title of confirmation dialog
+Delete Page,Видалити сторінку
+Delete Page,Видалити сторінку,Title of confirmation dialog
 Delete entire page with fields,Видалити всю сторінку з полями
 Delete entire page with fields,Видалити всю сторінку з полями,Button text
-Delete page,Зняти сторінку
-Delete page,Зняти сторінку,Button text
-Delete {0} {1}: {2},Зняти {0} {1}: {2}
+Delete page,Видалити сторінку
+Delete page,Видалити сторінку,Button text
+Delete {0} {1}: {2},Видалити {0} {1}: {2}
 Deleted custom fields related to the dimension {0},"Вилучені присвоєні поля, пов'язані з розміром {0}"
 Delivery Note {0} is cancelled,Доставка запису {0} відмінено
 Delivery Notes are already on another Delivery Trip: {0},Повідомлення про доставку вже на іншому поїздці: {0}
@@ -492,7 +492,7 @@ Design View,Дизайн погляд
 Design file: {0},Дизайн файлів: {0}
 Detached attachments are retained in {0} for review.,Використання відключених приладів зберігається в {0} для перегляду.
 Detailed,деталі
-Difference Account {0} cannot be a Stock account,Різниця в рахунках {0} не може бути акціонерним рахунком
+Difference Account {0} cannot be a Stock account,Рахунок різниці {0} не може бути рахунком обліку запасів.
 Disabled Agent,Дефіцит агента
 Disabled Item Tax Template,Дефіцитний шаблон податку
 Disabled Model,Недостатній модель
@@ -508,7 +508,7 @@ DocType of the document that fired the trigger.,"Документ, який ви
 DocType whose events fire this trigger.,DocType чиї події горять цей триггер.
 Document Settings,Документальні налаштування
 Document that fired the trigger.,"Документ, який викинув вибуховий двигун."
-Documents for Review,Документи для перегляду
+Documents for Review,Документи на перевірку
 Don't show again,Не показуйте знову
 "Dotted Python path to the <code>Tool</code> object, e.g. <code>frappe.flow.tools.builtins.search_doctypes</code>.",Пітонський шлях до <code>інструмент</code> об’єкт і т.д. <code>Про це йдеться в повідомленні frappe.flow.tools.builtins.search_doctypes</code>.
 Dotted path of a function Flow calls with this run once it ends; cleared once called.,"Визначений шлях функції потоку зателефонує з цим запуском, як тільки він закінчується; очищений, як тільки він зателефонує."
@@ -529,7 +529,7 @@ ERPNext and Frappe HR dashboards have new versions built with Insights.,"ERPNext
 Each operation makes an item that a later operation can use. The last operation makes the finished good.,"Кожна операція робить елемент, який може використовувати пізній операція."
 "Each operation produces its own output item and puts it in stock, for example Cut Sheet, then Painted Sheet, then the final Box.","Кожна операція виробляє свій власний вихідний елемент і ставить його в запас, наприклад, Cut Sheet, потім Painted Sheet, потім кінцевий ящик."
 Earlier Requests,Ранні вимоги
-Edit filter,Реєстрація filter
+Edit filter,Редагувати фільтр
 Edit in Full Page,Редагувати на повній сторінці
 "Edit the highlighted cells to fix them, or select rows to skip them during import.","Зверніть увагу на зазначені клітини, щоб виправити їх, або виберіть рядки, щоб перервати їх під час імпорту."
 Editing Studio code files is only allowed in developer mode.,Редагувати файли коду Studio дозволено тільки в режимі розробника.
@@ -549,13 +549,13 @@ Enable Combobox Fields (Beta),Використання комбобоксних 
 Enable MCP,Завантажити MCP
 Enable Upload First Workflow,Завантажити перший робочий потік
 "Endpoint for this model, e.g. a self-hosted Ollama (<code>http://localhost:11434</code>) or a proxy. Needed when no Provider is linked.","Наприклад, у випадку, якщо ви хочете, щоб у вас була самооцінка (<code>http://localhost:11434</code>) або проксі. потрібний, коли немає провайдера, пов'язаного."
-Enter a value.,Введіть цінність
+Enter a value.,Введіть значення.
 Enter an amount above zero.,Введіть суму вище нуля.
 Enter an amount for each of the {0} periods,Введіть суму за кожну з {0} періоди
 Enter the Incoming Rate (Costing) in the {0} Item table.,Введіть наступну ставку (костинг) в {0} Стаття таблиці.
 "Enter the server's address, starting with http:// or https://.","Введіть адресу сервера, починаючи з http:// або https://."
-Enter {0},Вхід {0}
-Enter {0} for {1} {2},Вхід {0} Для {1} {2}
+Enter {0},Введіть {0}
+Enter {0} for {1} {2},Введіть {0} для {1} {2}
 Estimate {0},Оцініть {0}
 Estimated Cost field on the Details tab,Оцінене поле Вартість в розділі Детальніше
 Estimated cost,Оцінені витрати
@@ -571,7 +571,7 @@ Exchange Rate Missing,Обмінні курси відсутні
 Exchange Rate Not Found,Обмінний курс не знайдено
 Exchange journal {0} could not be matched to reconciliation journal {1}.,Дневник обміну {0} Не можна дорівнювати до журналу примирення {1}.
 Exchange rate from {0} to {1} on {2} not found. Create a {3} record and run the report again.,обмінних курсів від {0} до {1} На {2} не знайдено. створіть {3} Зареєструйте і відновлюйте доповідь.
-Exclude from BOM,Виключення з бомби
+Exclude from BOM,Виключити зі специфікації
 "Existing chats call {0} by this name, so renaming it would break them.","Сучасні чати дзвінки {0} За цією назвою, так перейменувати, це буде їх розривати."
 Existing sessions keep the tools they started with. This applies to new sessions.,"Сучасні сеанси зберігають інструменти, з якими вони почалися."
 Expected end,Очікуваний кінець
@@ -599,7 +599,7 @@ File not found: {0},Файл не знайдено: {0}
 Files attached across all runs in this conversation.,"Файли, прикріплені в усіх раундах цієї розмови."
 Fill in a blank form,Завантажити в білому вигляді
 Filtered by,Фільтровано за
-Filters applied,Фільтри застосовуються
+Filters applied,Застосовано фільтри
 Filters must be a JSON object.,Фільтри повинні бути об'єктом JSON.
 Filters must be valid JSON.,Фільтри повинні бути дійсними JSON.
 Final assistant message when the run completes.,Останнє повідомлення допоміжника після завершення роботи.
@@ -617,15 +617,15 @@ Finished {0} days after plan,Завершено {0} День за планом
 Finished {0} days ahead of plan,Завершено {0} День перед планом
 Fiscal year,Фінансовий рік
 Fix Issues,Вирішити проблеми
-Fix These Before Creating BOMs,"Виправити це перед тим, як створити бомби"
+Fix These Before Creating BOMs,Виправте помилки перед створенням специфікацій
 Fix These Steps,Зробіть ці кроки
 Flow Agent to run when this trigger fires.,"Агент потоку, щоб запустити, коли це викликає вогонь."
 Flow Agent {0} already exists and is not owned by code.,Агент потоку {0} Вона існує і не володіє кодом.
 Flow Agent {0} is declared more than once.,Агент потоку {0} Зазначається більше ніж один раз.
-Flow Agent {0} is disabled.,Агент потоку {0} Він є інвалідом.
+Flow Agent {0} is disabled.,Агента Flow {0} вимкнено.
 Flow Model used to drive this agent.,Модель потоку використовувалася для керування цим агентом.
 "Flow Model used to embed chunks and queries. Its Model ID must be an embedding model, e.g. <code>openai/text-embedding-3-small</code>.","Модель потоку використовується для вбудованості шматочок і запитів. Його ідентифікатор моделі повинен бути вбудованою моделлю, наприклад. <code>Відкритий/текст-вбудований-3-маленький</code>."
-Flow Model {0} is disabled.,Модель потоку {0} Він є інвалідом.
+Flow Model {0} is disabled.,Модель Flow {0} вимкнено.
 Flow Skills this agent can load. Their names and descriptions are listed in its prompt; the agent loads one when a task matches.,"Їхні імена і описи перераховані в його поштовху; агент завантажує один, коли завдання відповідає."
 Flow Tools this agent can call.,Потік інструментів Цей агент може зателефонувати.
 "Flow Trigger that started this run, when source is Trigger.","Потік трейгера, який почав цей крок, коли джерелом є трейгера."
@@ -697,11 +697,11 @@ Import Path is required for Imported tools.,Для імпорту необхід
 Import Path must be a dotted Python path (e.g. <code>frappe.flow.tools.builtins.search</code>).,"Імпортний шлях повинен бути пітонним шляхом (наприклад, <code>відгуки.flow.tools.builtins.search</code>)."
 Import path {0} is not a Tool or callable.,Імпортний шлях {0} Це не інструмент або заклик.
 Imported tools must not define inline code.,Ввезені інструменти не повинні визначати вхідний код.
-Include Existing BOM,Включити існуючу бомбу
-Include Item in Manufacturing,Включити елемент у виробництво
+Include Existing BOM,Додати наявну специфікацію
+Include Item in Manufacturing,Використовувати товар у виробництві
 Include Items of Sub-Assemblies,Включити пункти підзасідання
 Income Account is required to collect dunning fees or interest.,Дохідний рахунок зобов'язаний збирати суми або процентні ставки.
-Incorrect Stock Entry,Неправильний акціонерний вхід
+Incorrect Stock Entry,Неправильна складська операція
 Increment must be greater than 0,Збільшення повинно перевищувати 0
 Indexing,Індекс
 Inline,Внутрішнє
@@ -713,85 +713,85 @@ Install Insights,Інсталяція вглядів
 Install it:,Встановіть клієнт:
 Interactive content (a filters panel),Інтерактивний контент (фільтр панелі)
 Intervals,Міжмісяць
-Invalid 3D Model,Недостатній 3D-модель
+Invalid 3D Model,Некоректна 3D-модель
 Invalid API,Недостатній вогонь
-Invalid Access,Недостатній доступ
-Invalid Accounts,Інвалідні рахунки
+Invalid Access,Некоректні параметри доступу
+Invalid Accounts,Некоректні рахунки
 Invalid Answers,Недійсні відповіді
-Invalid App,Інвалідність App
-Invalid Approval Mode,Недійсний режим затвердження
-Invalid Attachment,Інвалідність прив'язання
-Invalid Attachments,Недостатній пристрій
-Invalid BOM,Недостатня бомба
-Invalid Base URL,Заборонений URL
-Invalid Cashier,Інвалідний кашир
-Invalid Chunking,Інвалідний Чункінг
+Invalid App,Некоректний застосунок
+Invalid Approval Mode,Некоректний режим погодження
+Invalid Attachment,Некоректне вкладення
+Invalid Attachments,Некоректні вкладення
+Invalid BOM,Некоректна специфікація
+Invalid Base URL,Некоректна базова URL-адреса
+Invalid Cashier,Некоректно вказано касира
+Invalid Chunking,Некоректний поділ на фрагменти
 Invalid Clearance Date,Дата недійсності
 Invalid Code,Недійсний код
-Invalid Company,інвалідна компанія
-Invalid Component ID,Ідентифікація інвалідності
+Invalid Company,Некоректно вказано компанію
+Invalid Component ID,Некоректний ідентифікатор компонента
 Invalid Content Fields,Недійсні поля контенту
-Invalid Cron,Недостатній Крон
-Invalid Design File,Недостатній дизайн файлу
-Invalid Doc Event: {0},Докторський інвалідний досвід: {0}
-Invalid Expiry,Недостатній вихід
-Invalid Extra Params,Інвалідність додаткових парамів
+Invalid Cron,Некоректний розклад cron
+Invalid Design File,Некоректний файл проєкту
+Invalid Doc Event: {0},Некоректна подія документа: {0}
+Invalid Expiry,Некоректний строк дії
+Invalid Extra Params,Некоректні додаткові параметри
 Invalid File,Недійсний файл
-Invalid Filters,Фільтр інвалідності
-Invalid Function Name,Назва функції інвалідності
-Invalid Import Path,Недійсний імпортний шлях
-Invalid Instructions,Недійсні інструкції
-Invalid Item Selection,Вибір інвалідів
+Invalid Filters,Некоректні фільтри
+Invalid Function Name,Некоректна назва функції
+Invalid Import Path,Некоректний шлях імпорту
+Invalid Instructions,Некоректні інструкції
+Invalid Item Selection,Некоректно вибрано товар
 Invalid Jinja template: {0},Недостатній шаблон джинджи: {0}
-Invalid Knowledge Base,Інвалідна база знань
-Invalid Max Iterations,Інвалідність Max Iterations
+Invalid Knowledge Base,Некоректна база знань
+Invalid Max Iterations,Некоректна максимальна кількість ітерацій
 Invalid Message,Недійсне повідомлення
-Invalid Model,Недостатній модель
-Invalid Model ID,Ідентифікатор інвалідності
-Invalid Name,Ім'я інвалід
+Invalid Model,Некоректна модель
+Invalid Model ID,Некоректний ідентифікатор моделі
+Invalid Name,Некоректна назва
 Invalid Page Title,Заголовок сторінки Invalid
-Invalid Parent Node,Інвалідний родительський нод
-Invalid Party,Партія інвалідів
-Invalid Party Type,Інвалідний тип партії
-Invalid Path,Інвалідний шлях
-Invalid Project,Проект інвалідності
-Invalid Provider,Інвалідний постачальник
-Invalid Rating,Рейтинг інвалідів
-Invalid Reasoning Effort,Недостатній обґрунтований зусилля
-Invalid Route,Інвалідний маршрут
-Invalid Run,Інвалідний біг
-Invalid Run As,Інвалідність як
+Invalid Parent Node,Некоректний батьківський вузол
+Invalid Party,Некоректно вказано контрагента
+Invalid Party Type,Некоректний тип контрагента
+Invalid Path,Некоректний шлях
+Invalid Project,Некоректно вказано проєкт
+Invalid Provider,Некоректно вказано провайдера
+Invalid Rating,Некоректна оцінка
+Invalid Reasoning Effort,Некоректний рівень міркування
+Invalid Route,Некоректний маршрут
+Invalid Run,Некоректний запуск
+Invalid Run As,Некоректно вказано користувача для запуску
 Invalid Scope,Недостатній обсяг
 Invalid Screen,Недостатній екран
-Invalid Sender,Недостатній відправник
+Invalid Sender,Некоректно вказано відправника
 Invalid Session,Недійсна сесія
 Invalid Signature,Недійсний підпис
-Invalid Source,Інвалідний джерело
-Invalid Studio App.,Інвалідний студійний додаток.
-Invalid Studio Page.,Інвалідний студійний сайт.
-Invalid Sub-agent,Інвалідний суб-агент
-Invalid Supplier Group,Інвалідний постачальник
-Invalid Target,Мета інвалідності
-Invalid Tax Row,Недійсний податковий ринок
+Invalid Source,Некоректне джерело
+Invalid Studio App.,Некоректний застосунок Studio.
+Invalid Studio Page.,Некоректна сторінка Studio.
+Invalid Sub-agent,Некоректно вказано підагента
+Invalid Supplier Group,Некоректна група постачальників
+Invalid Target,Некоректна ціль
+Invalid Tax Row,Некоректний рядок податку
 Invalid Template,Недостатній шаблон
 Invalid Terms and Conditions query order,Недійсні умови та умови запиту замовлення
-Invalid Title,Недостатній заголовок
-Invalid Token,Інвалідний токен
-Invalid Token Budget,Бюджет інвалідів
-Invalid Tool,Інвалідні інструменти
-Invalid Transaction Type,Інвалідний тип транзакції
+Invalid Title,Некоректний заголовок
+Invalid Token,Недійсний токен
+Invalid Token Budget,Некоректний ліміт токенів
+Invalid Tool,Некоректний інструмент
+Invalid Transaction Type,Некоректний тип операції
 Invalid Trigger,Недостатній триггер
-Invalid Type,інвалідний тип
-Invalid User,Інвалідний користувач
-Invalid Voucher,Недостатній квиток
+Invalid Type,Некоректний тип
+Invalid User,Некоректно вказано користувача
+Invalid Voucher,Некоректний обліковий документ
 Invalid app name.,Недійсне ім'я пристрою
-Invalid company address filter,Інвалідний фірм-адреса фільтра
+Invalid company address filter,Некоректний фільтр адреси компанії
 Invalid component ID in copied content.,Ідентифікатор недійсного компоненту в копіюваному контенті.
 Invalid component definition in copied content.,Визначення недійсних компонентів в копіюваному контенті.
 Invalid component in copied content.,Недійсний компонент в копіюваному контенті.
 Invalid component inputs in copied content.,Недійсний компонент вводиться в копіювану контент.
 Invalid copied file.,Недійсний копійований файл.
-Invalid currency: {0},Інвалідна валюта: {0}
+Invalid currency: {0},Некоректна валюта: {0}
 Invalid data source copy.,Недійсна копія джерела даних.
 Invalid data source name in copied content.,Недійсне ім'я джерела даних в копійованому контенті.
 Invalid export path: {0},Недійсний маршрут експорту: {0}
@@ -803,12 +803,12 @@ Invalid page context JSON,Контекст недійсної сторінки J
 Invalid page copy.,Копія недійсної сторінки.
 Invalid page title in copied content.,Недійсний заголовок сторінки в копіюваному контенті.
 Invalid script in copied content.,Недійсний сценарій у копійованому контенті.
-Invalid skill {0}: {1},інвалідні навички {0}: {1}
+Invalid skill {0}: {1},Некоректна навичка {0}: {1}
 Invalid tab title in copied content.,Заголовок клавіатури в копійованому контенті.
 Invalid template data,Недійсні дані шаблону
 Invalid transaction date,Недійсний термін транзакції
 "Invalid variable name '{0}' — use letters, digits and underscores, starting with a letter.","Недійсний змінний ім'я{0}Використовуйте букви, цифри та підкори, починаючи з листа."
-Invalid {0} in copied content.,інвалідність {0} в копійованому контенті.
+Invalid {0} in copied content.,Некоректне значення {0} у скопійованому вмісті.
 Invoiced and paid each month,Заробітна плата і оплата щомісяця
 Invoices {0} of this POS session are not in this POS Closing Entry. Create the POS Closing Entry again to include them.,"рахунки {0} Цей сеанс POS не знаходиться в цьому POS Закритий Вхід. Створіть POS Закритий Вступ знову, щоб включити їх."
 Invoices · {0},Імпортні рахунки {0}
@@ -818,22 +818,22 @@ Island,Ісландія
 "Island ""{0}"" is not on this site.",Ісландія »{0}«Це не на цьому сайті.
 "Island ""{0}"" is not on this site. Build the app that ships it.","Ісландія »{0}""Не на цьому сайті. побудуйте додаток, який його судить."
 It tried to write.,Він намагався писати.
-Item Group for New Items,Група елементів для нових елементів
+Item Group for New Items,Група товарів для нових позицій
 Item Price cannot be created for the template item {0},Ціна елемента не може бути створена для шаблону {0}
 Item Search Index needs SQLite {0} or later. This server has SQLite {1}.,Індекс пошуку потрібен SQLite {0} Цей сервер має SQLite {1}.
 Item Tax Row {0}: Account {1} is a group account,Податковий ринок {0}· рахунок {1} Груповий рахунок
 Item Tax Template {0} does not belong to Company {1},Стаття Тарифний шаблон {0} Не належить до компанії {1}
-Item Tax Template {0} is disabled,Стаття Тарифний шаблон {0} - є інвалідом
+Item Tax Template {0} is disabled,Шаблон податків товару {0} вимкнено
 Item group of the items created from design parts.,"Група елементів елементів, створених з дизайнерських частин."
-Item image updated,Оновлено зображення
-Item this step makes,Цей крок робить
+Item image updated,Зображення товару оновлено
+Item this step makes,Виріб на цьому етапі
 Item {0} is already a component of Product Bundle {1}; nested bundles are not supported.,Предмет {0} Він вже є частиною продукту. {1}• Не підтримуються нігті.
 Item {0} is missing from this disassembly. Get the items again.,Предмет {0} Не вистачає цього розкладу.Знову отримуйте речі.
-Item {0} is not a batch or serial no item,Предмет {0} не є бачкою або серіалом не є елементом
-Item {0} is not a row of {1} {2}.,Предмет {0} Це не серія {1} {2}.
-Item {0} is not a stock item.,Предмет {0} Це не запасний елемент.
-Item {0} is not part of the BOM {1} and cannot be added to this disassembly.,Предмет {0} Це не частина бомби. {1} І не можна додати до цієї десантності.
-Item {0} must be a stock Item,Предмет {0} Вона повинна бути запасною
+Item {0} is not a batch or serial no item,Для товару {0} не ведеться облік за партіями чи серійними номерами
+Item {0} is not a row of {1} {2}.,У документі {1} {2} немає рядка з товаром {0}.
+Item {0} is not a stock item.,Товар {0} не є складським.
+Item {0} is not part of the BOM {1} and cannot be added to this disassembly.,"Товар {0} не входить до специфікації {1}, тому його не можна додати до цієї операції розбирання."
+Item {0} must be a stock Item,Товар {0} має бути складським
 Item {0} quantity ({1} in stock UOM) does not match the BOM quantity {2}.,Предмет {0} Кількість ({1} У складі УОМ) не відповідає обсягу БОМ {2}.
 "Item {0}: cannot return {1} to the store, Work Order {2} has only {3} of it left unconsumed.","Предмет {0}Не можна повертатися {1} До магазину, замовлення роботи {2} Є тільки {3} Від нього залишилося не спожито."
 Items bought most often from this supplier are listed first.,Найчастіше покупні товари від цього постачальника перераховані в першу чергу.
@@ -913,7 +913,7 @@ Loyalty Points ({0}): {1},Поняття лояльності ({0}): {1}
 Loyalty Points can be redeemed in a Payment Request only for Shopping Cart orders,Лояльні пункти можуть бути виплачені в заявці про оплату тільки для замовлень на торговельну картку
 Loyalty Points to redeem must be greater than 0.,"Точки лояльності для відшкодування повинні бути більшими, ніж 0."
 MCP Settings,MCP налаштування
-Made from Stock Valuation Comparison,Виготовляється з порівняння акцій
+Made from Stock Valuation Comparison,Створено зі звіту «Порівняння оцінки запасів»
 Mailbox connected,Mailbox підключений
 Mailbox reconnected,Mailbox відновлено
 Main action with more ways to do it,Основні дії з більше способів зробити це
@@ -963,9 +963,9 @@ Missing Party,Відсутні партії
 Missing User,Відсутній користувач
 Missing main(),Недостатня головна (
 Mode,Мода
-Mode of Payment {0} is disabled.,Спосіб оплати {0} Він є інвалідом.
+Mode of Payment {0} is disabled.,Спосіб оплати {0} вимкнено.
 Mode of Payment {0} is not allowed in POS Profile {1}.,Спосіб оплати {0} Профіль не дозволяється {1}.
-Model Disabled,Модель з інвалідністю
+Model Disabled,Модель вимкнено
 "Model ID must be in <code>provider/model</code> form (e.g. <code>anthropic/claude-sonnet-4-6</code>). Only lowercase provider names and alphanumerics, dashes, dots, colons or slashes in the model part are allowed. The model part may start with ~.","Ідентифікатор моделі повинен бути <code>Провайдер / модель</code> Форма (наприклад <code>Антропний / Claude-sonnet-4-6</code>Дозволяються тільки прізвища і алфаномеріки провайдера нижньої частини, стовпчики, точки, колони або стовпчики в частині моделі."
 Model Not Permitted,Модель не допускається
 Model is required.,Модель потрібна.
@@ -986,12 +986,12 @@ Net result,Неймовірний результат
 Never behind plan,Ніколи за планом
 New Asset Value cannot be negative,Нові активи не можуть бути негативними
 New Asset Value is the same as the current asset value,Нова вартість активів однакова теперішній вартістю активів
-New BOM {0} must be submitted and active,Нова бомба {0} Вона повинна бути активною і активною.
+New BOM {0} must be submitted and active,Нова специфікація {0} має бути проведеною та активною
 New Customer,Новий клієнт
-New Item,Новий предмет
-New Journal Entry,Новий журнал вхід
-New Payment Entry,Новий платіжний вхід
-New Revision,Нова перевірка
+New Item,Новий товар
+New Journal Entry,Нова бухгалтерська проводка
+New Payment Entry,Новий платіж
+New Revision,Нова редакція
 New filter,Новий фільтр
 New notifications will show up here.,Нові повідомлення з'явиться тут.
 Next Milestone,Наступна Мілан
@@ -1004,33 +1004,33 @@ No Expected Time to compare,Не очікується час для порівн
 No Knowledge Base,Немає баз знань
 No active Subcontracting BOM found for Finished Good {0}. Please select the Service Item manually for these rows.,"Немає активного субконтрактного БОМ знайдено для Finished Good {0}Будь ласка, виберіть пункт обслуговування вручну для цих рядків."
 No activity type,Немає типу діяльності
-No bills in this period,У цей період не буде рахунків
-No budget,Бюджет немає
-No budgets for this project,Бюджетів на цей проект немає
-No completed tasks,Не завершені завдання
-"No components match ""{0}""","«Ніяких компонентів не вистачає»{0}"""
+No bills in this period,За цей період немає рахунків постачальників
+No budget,Бюджету немає
+No budgets for this project,Для цього проєкту немає бюджетів
+No completed tasks,Немає завершених завдань
+"No components match ""{0}""",За запитом «{0}» компонентів не знайдено
 No content fields configured.,Конфігурированих полів контенту немає.
-No costs booked yet,Досі не забронюваних витрат
-No costs yet,Досі немає витрат
-No dashboard named {0},Названий без прізвища {0}
+No costs booked yet,Витрат ще не проведено
+No costs yet,Витрат ще немає
+No dashboard named {0},Панель «{0}» не знайдено
 No data,Немає даних
-No delay,Не запізнюйте
+No delay,Без затримки
 No editable memory {0} — check the id in <memory>.,Немає редагувальної пам'яті {0} Перевірте ідентифікатор в <memory>.
 No employee,Без працівника
 No estimated cost,Не оцінюється вартість
 No fields are available from {0}.,Поля не доступні з {0}.
-No file content received,Файлів не отримують
-No files are waiting for review.,Ніякі дані не чекають на перегляд.
+No file content received,Не отримано вміст файлу
+No files are waiting for review.,Немає файлів для перевірки.
 No filters applied,Фільтри не застосовано
 No invoices in this period,У цьому періоді немає рахунків
-No items,Немає предметів
-No ledger entries for this project in {0},У цьому проекті не входить жодного лідера. {0}
+No items,Немає товарів
+No ledger entries for this project in {0},У {0} немає бухгалтерських записів за цим проєктом
 No limits set. Every item can be bought from this supplier.,Ніяких обмежень не встановлюється. кожен товар можна придбати від цього постачальника.
 No limits set. Every item can be sold to this customer.,Ніяких обмежень не встановлюється.Кожен товар може бути проданий цьому клієнту.
 No messages yet.,Повідомлень ще немає.
-No of Rows,Ніяких рельсів
+No of Rows,Кількість рядків
 No open Sales Orders found for this Sales Forecast's items. Use {0} to see the forecasted demand.,Відкритих продажних замовлень не знайдено для цього Прогнозу продажів. {0} Побачити очікуваний попит.
-No open tasks,Без відкритих завдань
+No open tasks,Немає відкритих завдань
 No permission to delete {0} {1}.,Немає дозволу на видалення {0} {1}.
 No permission to email {0} {1},Немає дозволу на електронну пошту {0} {1}
 No permission to read Communication {0},Немає дозволу на читання повідомлень {0}
@@ -1040,19 +1040,19 @@ No permission to update {0} {1}.,Без дозволу на оновлення {
 No plan: {0} of {1} tasks have no Expected End Date,Ніякого плану: {0} від {1} Задачі не мають очікуваної дати закінчення
 No purchase orders from this supplier yet.,Наразі немає замовлень від цього постачальника.
 No raw materials,Немає сировини
-No read notifications,Не читати повідомлення
-No readable text found in this file.,"Немає читаючого тексту, що міститься в цьому файлі."
-No readable text found in {0}.,"Немає читаючого тексту, що знаходиться в {0}."
+No read notifications,Немає прочитаних сповіщень
+No readable text found in this file.,У файлі не знайдено тексту для зчитування.
+No readable text found in {0}.,У файлі {0} не знайдено тексту для зчитування.
 No reading vs zero,Читання проти нуля
 No results for {0},Немає результатів для {0}
 No results for {0} within the current filters,Немає результатів для {0} В межах поточних фільтрів
-"No row in this table has the ID ""{0}"".","Ніяка рядка в цій таблиці не має ідентифікатора ""{0}""."
+"No row in this table has the ID ""{0}"".",У цій таблиці немає рядка з ідентифікатором «{0}».
 No sales orders from this customer yet.,Наразі немає замовлень від цього клієнта.
 No search row (short lists),Немає пошукових рядків (короткі списки)
 No skill named {0}. Available: {1},Названі навички {0}Доступні для: {1}
 No such report,Такого звіту немає
 No tasks yet,Досі немає завдань
-No value,Немає цінності
+No value,Немає значення
 Node,НОД
 Node of the assembly this part goes into. 0 means the finished good.,У нігті з'єднання ця частина потрапляє. 0 означає завершене добро.
 Node of the design part. 0 means the finished good.,Нод частини дизайну. 0 означає завершене добро.
@@ -1061,7 +1061,7 @@ None due in the next {0} days,Ніяких причин у наступному 
 Not Allowed Purpose,Недозволена мета
 Not Assigned,Не присвоєно
 Not Enabled,Не допускається
-Not Enough Stock,Не достатньо акцій
+Not Enough Stock,Недостатньо запасів
 Not Mapped,Не мапи
 Not Paused,Не перерва
 Not a Text File,Не текстовий файл
@@ -1103,7 +1103,7 @@ On plan,На плані
 On time,В часі
 On track,На трасі
 One amount for all these years,Одна сума на всі ці роки
-One filter,1 Фільтр
+One filter,Один фільтр
 One line: extra values show as +N,1 лінія: додаткові значення показують як +N
 "One short, self-contained fact.","Короткий, самоконтентований факт."
 "Only CSS properties go here. Put rules with selectors in Print Settings, under Custom CSS.","Введіть правила з селекторами в Налаштування друку, в розділі Налаштування CSS."
@@ -1120,24 +1120,24 @@ Only an app can create a system-generated {0}.,Тільки одна прогр�
 "Only members of this site's Frappe Cloud team can connect a mailbox. Log in to Frappe Cloud in this browser, then try again.","Тільки члени команди Frappe Cloud на цьому сайті можуть підключити поштову скриньку.Зареєструйтесь в Frappe Cloud в цьому браузері, а потім спробуйте знову."
 "Only one step can be the Last Step, but it is ticked on steps {0}.","Тільки один крок може бути останнім кроком, але він закріплений на кроках. {0}."
 Only show and accept records allowed by the user's User Permissions.,"Виявляється і приймається тільки записи, дозволені Користувачами Дозвіл."
-Only stock items can be forecast: {0},Очікувати можна тільки акції: {0}
+Only stock items can be forecast: {0},Прогноз доступний лише для товарів зі складським обліком. Перевірте {0}.
 Only system users can fetch exchange rates from an external provider.,Тільки користувачі системи можуть отримати обмінні курси від зовнішнього постачальника.
 Only the owning company field may be used for {0},Використовується тільки власницька компанія для {0}
 Only {0} Loyalty Points of Customer {1} are free. The other points are used in open Shopping Cart orders.,Тільки {0} Лояльні пункти клієнта {1} Інші пункти використовуються в відкритих замовленнях торгової коробки.
 Only {0} {1} of {2} is pending to request in Job Card {3}.,Тільки {0} {1} від {2} Запрошуємо на роботу в карті {3}.
 Opacity,Опаситність
 Open Costing,Відкриті витрати
-Open Gmail settings,Завантажити Gmail
-Open Link ({0}),Відкритий зв'язок ({0})
+Open Gmail settings,Відкрити налаштування Gmail
+Open Link ({0}),Відкрити посилання ({0})
 Open Supplier Quotations,Відкриті пропозиції постачальника
 Open Task List,Відкритий список завдань
-Open Tasks by Assignee,Відкриті завдання від Assignee
+Open Tasks by Assignee,Відкриті завдання за виконавцями
 Open ToDos,Відкритий Тодос
 Open Transaction,Відкрита транзакція
-Open Yandex Mail settings,Завантажити Yandex Mail
+Open Yandex Mail settings,Відкрити налаштування Яндекс Пошти
 Open a design with a STEP file to place parts in the model.,Відкрийте дизайн з файлом STEP для розміщення частин в моделі.
-Open full form,Відкрита форма
-Open purchase orders + material requests,Відкриті замовлення + матеріали запитів
+Open full form,Відкрити повну форму
+Open purchase orders + material requests,Відкриті замовлення постачальникам і заявки на товари
 OpenRouter API key is not configured. Please set it in Studio Settings.,"Ключ API OpenRouter не налаштується. будь ласка, введіть його в Налаштування студії."
 Opening settings...,Відкриття налаштувань...
 "Opens in whichever sidebar is on screen instead of switching to its module's. For pages that act on a document from anywhere, such as Print.","Відкривається в будь-якій боковій смузі на екрані замість переходу на модуль. для сторінок, які діють на документі з будь-якого місця, наприклад, друкувати."
@@ -1160,7 +1160,7 @@ Original Quantity: {0},Оригінальна кількість: {0}
 Original user input that started the run.,"Оригінальний вхід користувача, який почав роботу."
 Outdated,Остаріння
 Output Item,Вихідний елемент
-Output Item BOM,Вихідний пункт бомби
+Output Item BOM,Специфікація готового виробу
 Output Item not set,Вихідний елемент не встановлюється
 Output Node,Вихідний нод
 Output Qty,Вихід Qty
@@ -1177,8 +1177,8 @@ Overdue {0} · {1}% of unpaid bills,перебільшення {0} · {1}% не�
 Overflow (hover +4 to see everyone),Завантажити (до 4 + для всіх)
 Overlapping Slabs,Перевищення слабкості
 Override the agent's default model for this conversation. Empty falls back to the agent's model.,Переверніть стандартну модель агента для цього розмови. Порожній повертається до моделі агента.
-Overview Dashboard,Завантажити Dashboard
-Own BOM,власні бомби
+Overview Dashboard,Оглядова панель
+Own BOM,Власна специфікація
 PDF Generator set to Chromium: {0},PDF Generator налаштується на Chromium: {0}
 PDF is password protected and cannot be read.,PDF захищений паролем і не може бути прочитаний.
 PDFs and images only.,PDF і тільки зображення.
@@ -1206,7 +1206,7 @@ Part {0} is inside its own assembly.,Частина {0} Вона знаходи�
 Part {0} was removed because its assembly is not in the new design file.,"Частина {0} було видалено, оскільки його збірка не знаходиться в новому проектному файлі."
 Particulars,Особливості
 Parts,Части
-Parts Not Used in Any BOM,"Деталі, які не використовуються в будь-якій бомбі"
+Parts Not Used in Any BOM,"Деталі, що не входять до жодної специфікації"
 Parts Without an Item,Части без предмета
 Parts from the submitted design file cannot be removed: {0},Части з поданого дизайнерського файлу не можуть бути видалені: {0}
 Parts used directly,"Части, що використовуються прямо"
@@ -1273,9 +1273,9 @@ PlutoPrint renderer unavailable,Генератор PlutoPrint недоступн
 Prefix and suffix (rich content per option),Префікс і суфікс (багатий вміст за варіантом)
 "Prefix, suffix and icon-only crumbs","Префікс, суфікс і іконні кримби"
 Preparing PDF...,Підготовка PDF...
-Previous Depreciation Schedule,Попередній графік депресії
+Previous Depreciation Schedule,Попередній графік амортизації
 Previous Quantity,Попередня кількість
-Previous Revision,Попередня перевірка
+Previous Revision,Попередня редакція
 Previous period is not closed. Close the period from {0} first.,Попередній період не закривається.Завершити період з {0} В першу чергу.
 Previous step,Попередній крок
 Price UOM,Ціна УМ
@@ -1290,7 +1290,7 @@ Print Format {0} is not a Jinja format,Друкована форма «{0}» н�
 Print Format {0} is not valid for {1},Друкована форма «{0}» не підходить для «{1}»
 Print Format {0} not available; using default,Друкована форма «{0}» недоступна. Використано форму за замовчуванням
 Print Preview,Попередній перегляд друку
-Print report,Звіт друку
+Print report,Друкувати звіт
 Print the PDF,Друкувати PDF
 Process,Процес
 Process Period Closing Voucher must be submitted before processing,Процес Период Закриття Кубок повинен бути поданий до обробки
@@ -1334,7 +1334,7 @@ Reading {0},Читання {0}
 Reasoning effort must be one of {0}.,Розумний настрій повинен бути одним з {0}.
 Reassign the maintenance tasks of {0} before removing them from the team.,"Перезавантажити завдання з обслуговування {0} Перед тим, як вивести їх з команди."
 Rebuild Bins,Відновлення бін
-Recalculate Valuation Rate is only allowed for a Purchase Receipt or a Purchase Invoice with Update Stock,Перерахункова вартість дозволена тільки для покупки або покупки з оновленою акцією.
+Recalculate Valuation Rate is only allowed for a Purchase Receipt or a Purchase Invoice with Update Stock,Перерахувати облікову вартість одиниці можна лише для надходження товарів або рахунку постачальника з увімкненим оновленням запасів.
 Receipt 58 mm,Чек 58 мм
 Receipt 80 mm,Чек 80 мм
 Received late,Запізнювався
@@ -1346,10 +1346,10 @@ Record Output,Рекордний вихід
 Recovered before cancelling,Відновлення до скасування
 Relevant excerpts from the attached files:,Додаткові витяги з прикріплених файлів:
 Remote file exceeds the size limit.,Віддалені файли перевищують межу розмірів.
-Remove Existing BOM,Зняти існуючу бомбу
+Remove Existing BOM,Вилучити наявну специфікацію
 Remove Operation,Зняти операцію
-Remove filter,Видалення фільтра
-Remove from BOM,Зняти з бомби
+Remove filter,Видалити фільтр
+Remove from BOM,Вилучити зі специфікації
 Remove page,Зняти сторінку
 Remove {0} from {1}?,Зняти {0} від {1}?
 Removed {0} from {1},Усунути {0} від {1}
@@ -1370,20 +1370,20 @@ Revision,Рецензія
 Revisions,Рецензії
 Revisiting a finished flow (factual completion),Перевірка завершеного потоку (фактуальне завершення)
 Rewind target must be a whole number.,Мета ревізії повинна бути цілою кількістю.
-"Rich rows: avatar, description, badge, disabled","Багаті рядки: аватар, опис, значок, інвалідність"
+"Rich rows: avatar, description, badge, disabled","Рядки з аватаром, описом, позначкою та неактивним станом"
 Right-click here,Правий клік тут
 Right-click this task card,Натисніть правою кнопкою на цю картку
 Role Allowed to Close Books & Make Changes to Closed Periods,Роль дозволено закривати книги і робити зміни до закритих періодів
 Rotate,Ротація
 Route Not Allowed,Шлях не дозволено
 Route {0} is already used by another Sales Partner. Please choose another route.,"Шлях {0} Використовується вже іншим партнером з продажу. будь ласка, виберіть інший маршрут."
-Routing {0} is disabled,маршрутизація {0} - є інвалідом
+Routing {0} is disabled,Маршрут {0} вимкнено
 "Row # {0}: Cannot return {1}, only {2} {3} of its component {4} is left to return",Роу # {0}Не можна повертатися {1}Тільки {2} {3} від його компонентів {4} Залишилося повертатися
 Row #{0}: A Product Bundle cannot contain its own parent Item {1}.,Роу #{0}: Продуктний пакет не може містити власну материнську продукцію {1}.
-Row #{0}: Account {1} is disabled.,Роу #{0}· рахунок {1} Він є інвалідом.
+Row #{0}: Account {1} is disabled.,Рядок №{0}. Рахунок {1} вимкнено.
 Row #{0}: Account {1} must be an Expense ledger account of company {2},Роу #{0}· рахунок {1} Витрати повинні бути рахунком компанії. {2}
 Row #{0}: Asset {1} is already added in another row,Роу #{0}Активи {1} Додано вже в іншу чергу
-"Row #{0}: BOM {1} is not an active, submitted BOM of item {2}.","Роу #{0}• бомба {1} не є активним, представленим БОМ предмета {2}."
+"Row #{0}: BOM {1} is not an active, submitted BOM of item {2}.",Рядок №{0}. Специфікація {1} не є активною проведеною специфікацією товару {2}.
 Row #{0}: Cannot set quantity less than delivered and reserved quantity. Unreserve stock before reducing the quantity.,"Роу #{0}: Не можна встановити кількість менше, ніж доставляється і зарезервована кількість."
 Row #{0}: Commission Rate must be between 0 and 100,Роу #{0}• Комісія повинна бути від 0 до 100
 Row #{0}: Company {1} already has an expense account,Роу #{0}· Компанія {1} У вас вже є рахунок витрат
@@ -1392,7 +1392,7 @@ Row #{0}: Consumed Asset {1} is added more than once,Роу #{0}• спожит
 Row #{0}: Contact {1} does not belong to Customer {2},Роу #{0}• Контакт {1} Не належить до клієнта {2}
 Row #{0}: Contribution (%) must be between 0 and 100,Роу #{0}Допомога (%) повинна бути від 0 до 100
 Row #{0}: Customer {1} of POS Invoice {2} is not in Customer Group {3},Роу #{0}· Клієнт {1} Податковий рахунок {2} Не в клієнтській групі {3}
-Row #{0}: Default Inventory Account {1} must be a Stock account that is not a group.,"Роу #{0}Дефіцит інвентарного рахунку {1} Це має бути акціонерний рахунок, який не є групою."
+Row #{0}: Default Inventory Account {1} must be a Stock account that is not a group.,Рядок №{0}. Типовий рахунок обліку запасів {1} має бути негруповим рахунком типу «Запаси».
 Row #{0}: Delivery Date {1} cannot be before From Date {2},Роу #{0}Дата доставки {1} не може бути до дати {2}
 Row #{0}: Delivery Note Item does not belong to Delivery Note {1},Роу #{0}Довідка про доставку не належить до доставки про доставку {1}
 Row #{0}: Demand Qty is mandatory,Роу #{0}Запит Qty є обов'язковим
@@ -1446,14 +1446,14 @@ Row {0} does not belong to this Sales Order,Роу {0} не належить д�
 Row {0} has no value in the code column {1},Роу {0} Немає значення в колонці коду {1}
 "Row {0} in {1} and row {2} in {3} apply to the same quantity and amount. Change the ranges, set a different {4}, or enable {5} on both rows.","Роу {0} в {1} і роу {2} в {3} Використовується для однієї і тієї ж кількості і кількості. змінюйте діапазони, встановіть інший {4}або дозволяє {5} На обох рядках."
 Row {0}: A target already exists for this fiscal year and item group.,Роу {0}: Мета вже існує для цього фінансового року і групи пунктів.
-Row {0}: Account {1} is disabled,Роу {0}· рахунок {1} - є інвалідом
-Row {0}: Account {1} is disabled.,Роу {0}· рахунок {1} Він є інвалідом.
+Row {0}: Account {1} is disabled,Рядок {0}. Рахунок {1} вимкнено
+Row {0}: Account {1} is disabled.,Рядок {0}. Рахунок {1} вимкнено.
 "Row {0}: Account {1} must be a ledger account of type Bank, Cash or Receivable.","Роу {0}· рахунок {1} Слід мати лідерський рахунок типу Банку, готівки або приймаючого."
 Row {0}: Applicable Charges for Item {1} cannot be positive,"Роу {0}Додатки, що застосовуються до предмета {1} Не можна бути позитивним"
 Row {0}: Employee {1} is already working at this time on another Job Card,Роу {0}· працівник {1} В даний час працює на іншій робочій карті.
 Row {0}: Employee {1} is already working from {2} to {3} on Job Card {4},Роу {0}· працівник {1} Він вже працює з {2} до {3} на робочу картку {4}
 Row {0}: Item {1} is not the Finished Good of Purchase Order {2}.,Роу {0}• об'єкт {1} Не є завершеним товаром замовлення купівлі {2}.
-Row {0}: Landed Cost Voucher can only be made against a Manufacture or Repack Stock Entry. Stock Entry {1} is a {2}.,Роу {0}: Посадкова вартість кошика може бути зроблена тільки проти виробничого або відновлювального входу в акції. {1} І є А {2}.
+Row {0}: Landed Cost Voucher can only be made against a Manufacture or Repack Stock Entry. Stock Entry {1} is a {2}.,Рядок {0}. Документ додаткових витрат можна створити лише для виробництва або перепакування. Складська операція {1} має тип «{2}».
 Row {0}: Please enter Account Name,"Роу {0}Будь ласка, введіть ім'я облікового запису"
 Row {0}: Please select an active and submitted BOM for Item {1}.,"Роу {0}: Будь ласка, виберіть активний і поданий BOM для елементу {1}."
 Row {0}: Pricing Rule {1} no longer applies to item {2} and has been removed,Роу {0}Правила ціноутворення {1} більше не застосовується до пункту {2} і було видалено
@@ -1468,7 +1468,7 @@ Row {0}: Voucher is not eligible for clearance with the selected filters.,Роу
 Row {0}: level {1} does not follow the level of the row above.,Роу {0}• рівень {1} Не дотримується рівня вищезазначеного ряду.
 Row {0}: {1} cannot be {2} when {3} is {4},Роу {0}: {1} Не можна бути {2} Коли {3} І є {4}
 Row {0}: {1} is not a valid Party Type,Роу {0}: {1} не є дійсним партійним типом
-"Rows {0}: the items already have stock transactions in these warehouses, use the purpose Stock Reconciliation instead of Opening Stock","РОЗ {0}: товари, які вже мають фондові транзакції в цих складах, використовуйте ціль Акціонерне примирення замість Відкриття Акції"
+"Rows {0}: the items already have stock transactions in these warehouses, use the purpose Stock Reconciliation instead of Opening Stock",Рядки {0}. За цими товарами вже є операції на вказаних складах. Замість початкових залишків виберіть інвентаризацію.
 "Run ""{0}"" on {1}",«Відправляти»{0}«На {1}
 Run '{0}' on {1} {2}: {3},«Бур»{0}«На {1} {2}: {3}
 Run As must be an enabled user.,"Використовуйте як користувач, який має бути вмовленим."
@@ -1499,10 +1499,10 @@ Sales invoice,Продажі рахунків
 Sales order,Замовлення продажу
 Sales orders · {0},Замовлення на продаж; {0}
 Same id updates in place,Оновлення на місці
-Save and Submit,Зберегти і подати
-Save as Draft,Зберегти як проект
+Save and Submit,Зберегти й провести
+Save as Draft,Зберегти як чернетку
 Save the Production Plan before creating Material Requests,"Зберегти план виробництва перед тим, як створити матеріали"
-Save the design before creating BOMs.,Зберегти дизайн перед створенням бомб.
+Save the design before creating BOMs.,Збережіть проєкт перед створенням специфікацій.
 Save the document before testing the connection.,"Зберегти документ, перш ніж перевірити зв'язок."
 Saved Flow Agent driving this conversation.,Агент «Спасти потоки» керує цим розмовою.
 Scorecard,Скарботи
@@ -1510,7 +1510,7 @@ Script tools must not specify an Import Path.,Скриптові інструм�
 Search 143 items...,Пошук 143 пунктів.
 Search 412 accounts...,Пошук 412 облікових записів
 Search customers...,Пошук клієнтів...
-Search fields...,Поля пошуку...
+Search fields...,Пошук полів…
 Search is turned off for you,Пошук вимкнений для вас
 Search users,Пошук користувачів
 Search users...,Пошук користувачів...
@@ -1521,23 +1521,23 @@ Select a Company field for DocType {0},Виберіть поле компані�
 "Select a Finance Book, as Asset {0} has named finance books","Виберіть фінансову книжку, як актив {0} Названі фінансові книги"
 Select a file to preview it,"Виберіть файл, щоб переглянути його"
 Select a valid Sales Order row for Item {0}.,Виберіть діючу рядку замовлення продажів для товару {0}.
-Select account,Вибір рахунку
-Select company,Вибір компанії
-Select customer,Вибір клієнта
-Select date range,Виберіть дату діапазону
+Select account,Виберіть рахунок
+Select company,Виберіть компанію
+Select customer,Виберіть клієнта
+Select date range,Виберіть діапазон дат
 "Select either Items or Item Groups, not both","Виберіть або елементи або групи елементів, а не обидва."
-Select field,Вибір поля
-Select item,Вибір предмета
-Select period,Вибір періоду
-Select priority,Вибір пріоритету
-Select roles,Вибір ролей
-Select status,Вибір статусу
+Select field,Виберіть поле
+Select item,Виберіть товар
+Select period,Виберіть період
+Select priority,Виберіть пріоритет
+Select roles,Виберіть ролі
+Select status,Виберіть статус
 Select the parts to map and set their items.,Виберіть частини для мапи і встановити їх елементи.
-Select the stock Account to compare with the stock value,Виберіть акціонерний рахунок для порівняння з вартістю акцій
-Select time,Вибір часу
-Select user,Вибір користувача
+Select the stock Account to compare with the stock value,Виберіть рахунок обліку запасів для порівняння з вартістю залишків.
+Select time,Виберіть час
+Select user,Виберіть користувача
 Selected,Вибрані
-Selected Qty Does Not Match Picked Qty,Вибраний Qty не відповідає вибраному Qty
+Selected Qty Does Not Match Picked Qty,Вибрана кількість не збігається з відібраною
 "Selected row, descriptions and links","Вибраний ряд, описи та посилання"
 Semi-Finished,Половина завершена
 Send materials for Job Card {0} to the supplier from its Subcontracting Order.,Надіслати матеріали для робочої картки {0} до постачальника від його підзамовника.
@@ -1565,17 +1565,17 @@ Server tools have no code here; the flow server provides them.,Інструме�
 Service Item Not Set,Сервіс не встановлюється
 Session is required.,Засідання є необхідним.
 Session or agent is required.,Потрібна сесія або агент.
-Set Item Image,Створення Item Image
+Set Item Image,Установити зображення товару
 Set an Item Price for item {0} before removing or replacing its Rate pricing rule.,Налаштування ціни на елемент {0} до видалення або заміни її правила ціноутворення.
 Set an embedding model in Flow Knowledge Settings before adding knowledge bases or sources.,"Налаштуйте вбудований модель в налаштуваннях потоку знань, перш ніж додати бази знань або джерела."
 Set an embedding model in Flow Knowledge Settings first.,"Перш за все, встановити вбудований модель в Flow Knowledge Settings."
 Set as Default Format,Вибрати як форму за замовчуванням
-Set estimate,Стіна оцінки
-Set the Design Name or the Finished Good.,Введіть назву дизайну або завершене добро.
-Set up a Fiscal Year for {0} first,Розпорядження податкової року для {0} Перший
+Set estimate,Задати оцінку
+Set the Design Name or the Finished Good.,Укажіть назву проєкту або готовий виріб.
+Set up a Fiscal Year for {0} first,Спочатку налаштуйте фінансовий рік для {0}
 Set up manually,Налаштування вручну
-Set {0} in Item {1} or disable {2} in {3},Стіл {0} В предметі {1} або невід'ємно {2} в {3}
-Set {0} to search,Стіл {0} Щоб шукати
+Set {0} in Item {1} or disable {2} in {3},Укажіть {0} у картці товару {1} або вимкніть {2} у {3}
+Set {0} to search,Для пошуку заповніть поле «{0}»
 Settings - {0},Налаштування - {0}
 Shapes,Форми
 Share balances can only be changed through Share Transfer,Баланси поділу можна змінювати тільки за допомогою передачі поділу
@@ -1584,18 +1584,18 @@ Shared with everyone,Поділитися з усіма
 Shift Factor must be greater than zero.,"Фактор переміщення повинен бути більшим, ніж нуль."
 "Shipped by an app: the Desk can switch it on or off, nothing else.","Надіслано додатком: настільний стіл може переключати його або вимкнути, нічого іншого."
 Short label for this conversation. The flow server titles it from the first message if left blank.,"Коротка етикетка для цього розмови.Сервер потоку називає його з першого повідомлення, якщо він залишився вільним."
-Show Image in Link Fields,Показати зображення в Link Fields
+Show Image in Link Fields,Показувати зображення в полях посилань
 Show Incorrect Entries,Показати неправильні записи
 Show all filters,Показати всі фільтри
 "Show all records, not only the ones the user created.","Показати всі записи, а не тільки ті, які створив користувач."
-Show custom icon,Показати ікону
+Show custom icon,Показувати власну піктограму
 Show message,Показати повідомлення
 Show message with link,Показати повідомлення з посиланням
 Show progress,Покажіть прогрес
 Show respondents a list of their responses.,Показати респондентам список відповідей.
 Show the Image Field as an avatar in Link field dropdowns.,Показати поле зображення як аватар у полях Link dropdowns.
-Show toast,Показати тост
-Show totals,Показати цілі
+Show toast,Показати сповіщення
+Show totals,Показати підсумки
 Show unsafe HTML,Показати небезпечний HTML
 Show with Undo,Показати з Undo
 Show with description,Показати з описом
@@ -1608,7 +1608,7 @@ Sides,Сторінки
 Sign in to this site:,Увійдіть на цей сайт:
 Sign-in took too long. Please try again.,"Зареєструватися займе занадто довго, будь ласка, спробуйте знову."
 Sign-in was cancelled.,Підпис був скасований.
-"Since the stock reconciliation exists for future dates, cancel it first. For Serial/Batch, if you want to make a backdated transaction, avoid using stock reconciliation. For more details about the transaction, please refer to the list below.","Оскільки погодження на акції існує на майбутні дати, скасуйте його спочатку. для Serial/Batch, якщо ви хочете здійснити операцію з датою, уникайте використання погодження на акціях. для отримання додаткової інформації про операцію, будь ласка, зверніться до списку нижче."
+"Since the stock reconciliation exists for future dates, cancel it first. For Serial/Batch, if you want to make a backdated transaction, avoid using stock reconciliation. For more details about the transaction, please refer to the list below.",Спочатку скасуйте інвентаризацію за пізніші дати. Для операцій із серійними номерами чи партіями заднім числом не використовуйте інвентаризацію. Подробиці наведено в списку нижче.
 Size in bytes.,Розмір у байтах.
 Sizes,Розмір
 "Sizes, with icons (sm is the default)","Розміри, з іконами (SM є стандартним)"
@@ -1622,8 +1622,8 @@ Skip row {0},Скіп Роу {0}
 Slow,повільно
 Snake-cased name the LLM sees. Used as the unique identifier.,"Ім'я зловмисника, яке бачить LLM, використовується як унікальний ідентифікатор."
 Some sections could not be calculated. The error is in the Error Log.,Деякі розділи не можуть бути розраховані. помилка знаходиться в лог помилок.
-Sort,Сорт
-Sort by,Сорт за
+Sort,Сортування
+Sort by,Сортувати за
 Source File,Джерело файлу
 Spend against budget,Витрати проти бюджету
 Spend by account,Витрати за рахунком
@@ -1641,9 +1641,9 @@ Step {0} ({1}),Крок {0} ({1})
 Step {0} Output,Крок {0} Вихід
 Steps inside one sheet (push shows Back; Escape goes back first),Крок всередині однієї листівки (поштовх показує назад; Втеча йде назад першим)
 Still Open,Все ще відкрито
-Stock Closing Entry Failed,Закриття акцій не вдалося
-Stock Reservation Entry {0} is already used by Work Order {1}. Close the Work Order to release the unused stock.,"Зареєстрація акцій вхід {0} Використовується вже за робочим наказом. {1}Закрийте робочий замовлення, щоб звільнити невикористані запаси."
-Stock cannot exist for Item {0} since it has variants,Акції не можуть існувати для предмета {0} Оскільки у нього є варіанти
+Stock Closing Entry Failed,Не вдалося провести закриття складського періоду
+Stock Reservation Entry {0} is already used by Work Order {1}. Close the Work Order to release the unused stock.,"Запис резервування запасів {0} вже використовується у виробничому замовленні {1}. Закрийте замовлення, щоб вивільнити невикористані запаси."
+Stock cannot exist for Item {0} since it has variants,Товар {0} має варіанти. Залишки можна обліковувати лише за варіантами.
 Stop it,зупиніть його
 Stops on expenses,Затримка витрат
 Stops on orders,Заборона на замовлення
@@ -1651,8 +1651,8 @@ Stops on requests,Затримка запитів
 Stops on total spend,Затримка загальних витрат
 Studio App {0} is not exported to {1}.,Студія App {0} не експортується до {1}.
 Sub-Assembly,Підзасідання
-Sub-Assembly BOM,Підрозділ бомби
-"Sub-agent {0} runs on Flow Model {1}, which is disabled.","Підагент {0} Використання моделі Flow {1}, що є інвалідом"
+Sub-Assembly BOM,Специфікація вузла
+"Sub-agent {0} runs on Flow Model {1}, which is disabled.",Підагент {0} використовує вимкнену модель Flow {1}.
 Sub-assembly item,Підрозділ підрозділу
 Subcontracted Job Card,Підвищена робоча картка
 Subcontracted Qty,Підрозділ Qty
@@ -1660,7 +1660,7 @@ Submenus,Підменю
 Submission,Підписання
 Submit Job Card {0} before making its Manufacture entry,"Підписання робочої картки {0} Перед тим, як вступити в виробництво"
 Submit Subcontracting Receipt {0} before making a Purchase Receipt,"Підписання субконтрактного прийому {0} Перед тим, як здійснити закупівлю"
-Submit this design before creating BOMs.,"Підписуйте цей дизайн, перш ніж створити бомби."
+Submit this design before creating BOMs.,Проведіть проєкт перед створенням специфікацій.
 Submit this design before making a new revision.,"Підписуйте цей дизайн, перш ніж зробити новий огляд."
 Submitted purchase orders that include this item,"Замовлення на закупівлю, що включає в себе цей товар"
 Submitted sales orders that include this item,"Замовлення на продаж, що включають цей пункт"
@@ -1684,11 +1684,11 @@ Task {0} has child tasks in another project. Move them out of this group first.,
 Tasks Delivered,Доставлені завдання
 Tasks by Outcome,Завдання за результатами
 Tasks by Status,Завдання за статусом
-Tasks cannot be sorted by {0} {1},Задачі не можуть бути розділені на {0} {1}
+Tasks cannot be sorted by {0} {1},Не вдалося відсортувати завдання за {0} {1}
 Tasks still open on this cancelled project,"Про це йдеться в повідомленні, оприлюдненому на цьому скасованому проекті."
 Tasks still open on this completed project,Досі відкриті завдання щодо завершеного проекту
 Tavily,Тавілі
-"Tax-exclusive additional discount carried from a source document, per stock unit.","Податкова-виключна додаткова знижка, що несеться з джерельного документа, за акційну одиницю."
+"Tax-exclusive additional discount carried from a source document, per stock unit.",Додаткова знижка без податків із вихідного документа на складську одиницю.
 Tell AI agents what this site is for and how your team uses it. Agents receive this text when they connect.,"Дізнайтеся агентам з інтелектуальної інтелекту, для чого це сайт і як його використовує ваша команда."
 Template Type,Тип шаблону
 Templates cannot be merged,Шаблони не можна поєднувати
@@ -1697,15 +1697,15 @@ Terminal sequence is required.,Потрібна термінова послід�
 Terms and Conditions queries require dictionary filters,Терміни та умови запитів вимагають словник фільтри
 Terms and Conditions {0} could not be rendered due to missing permissions.,Терміни та умови {0} Її не можна було віддати через відсутність дозволів.
 Terms and Conditions {0} could not be rendered: {1},Терміни та умови {0} Не можна віддати: {1}
-Terms and Conditions {0} is disabled,Терміни та умови {0} - є інвалідом
+Terms and Conditions {0} is disabled,Умови {0} вимкнено
 Terms and Conditions {0} is not applicable to {1},Терміни та умови {0} не застосовується до {1}
 Testing connection…,Тестування зв'язку ...
-"Text to match, % as wildcard","Текст до відповідності, % як вільна картка"
+"Text to match, % as wildcard",Текст для пошуку (% замінює будь-яку кількість символів)
 The 3D file could not be loaded.,3D-файл не може бути завантажений.
 The 3D viewer files are missing. Run yarn install for ERPNext.,Файли 3D-переглядача відсутні. Run yarn install for ERPNext.
 The BOM of the finished good gets its operations from this routing.,Бом готового добра отримує свої операції з цього маршруту.
 The BOM of the finished good is made for this quantity. Part quantities are for one finished good.,Для цієї кількості зроблено бом готового блага; для однієї готової блага є частинні кількості.
-The BOMs are being created. The status changes when they are ready.,"Бомби створюються. статус змінюється, коли вони готові."
+The BOMs are being created. The status changes when they are ready.,"Триває створення специфікацій. Коли вони будуть готові, статус зміниться."
 The BOMs could not be created. See the Error Log in the Details tab.,БОМ не можна було створити. переглянути запис помилок в розділі Детальніше.
 The BOMs of this design are being created. Wait until the status changes.,"Бувають створені боми цього дизайну. чекайте, поки статус не зміниться."
 The Blank Template contains just the account type and root type required to build the Chart of Accounts. Please enter the account names and add more rows as per your requirement.,"Шаблон Blank містить тільки тип облікового запису і тип коріння, необхідний для створення Графіку облікових записів. будь ласка, введіть імена облікового запису та додайте більше рядків за вашим вимогою."
@@ -1754,9 +1754,9 @@ The item image could not be uploaded.,Зображення предмета не
 The items ordered most often from this supplier.,Найчастіше замовлені товари від цього постачальника.
 The items this customer orders most often.,Найчастіше замовчуються товари цього клієнта.
 The licence expiry date cannot precede its issuing date.,Дата виходу ліцензії не може передувати даті її видачі.
-The materials come from BOM {0}.,"Матеріали, що виходять з бомби {0}."
+The materials come from BOM {0}.,Матеріали взято зі специфікації {0}.
 The parent account {0} does not exist in the uploaded template,Батьківський рахунок {0} не існує в завантаженому шаблоні
-The parts under {0} will be removed from the BOM.,Частини під {0} Вони будуть зняті з бомби.
+The parts under {0} will be removed from the BOM.,Вкладені деталі {0} буде вилучено зі специфікації.
 "The periods add up to {0}, but the budget is {1}",Терміни додаються до {0}Однак бюджет є {1}
 The project runs past the last fiscal year set up,"Проекти розпочалися за останній фінансовий рік, встановлений"
 The reference document {0} can not be an Inventory Dimension.,Референтний документ {0} Це не може бути інвентарний розмір.
@@ -1764,14 +1764,14 @@ The reference document {0} can not be child table.,Референтний док
 The rest of the form is saved.,Остання форма була збережена.
 The run (turn) this file was sent with.,У зв'язку з цим з'явився цей файл.
 "The same order can appear under Pending Receipt, Pending Billing and Overdue Deliveries.","Такий же замовлення може з'явитися під Подовженням прийому, Подовженням рахунків і Подовженням доставки."
-The session's agent is disabled.,Агент сесії є інвалідом.
-The session's owner is disabled.,Власник сесії є інвалідом.
+The session's agent is disabled.,Агента цього сеансу вимкнено.
+The session's owner is disabled.,Обліковий запис власника сеансу вимкнено.
 The target page does not belong to the selected app.,Цільова сторінка не належить до вибраної програми.
 The tool did not run: it waited too long for a background worker.,Інструмент не працював: він чекав занадто довго для працівника фону.
 The total Work Order quantity {0} in Material Request {1} cannot be greater than allowed requested quantity {2} for Item {3},Загальна кількість замовлень на роботу {0} За матеріальним запитом {1} не може перевищувати дозволену кількість; {2} для предмета {3}
 The type of transaction of Serial and Batch Bundle {0} is {1} but as per the Actual Qty {2} for the item {3} in the {4} {5} the type of transaction should be {6},Тип транзакції Serial і Batch Bundle {0} І є {1} Як і в реальному Qty {2} Для пункту {3} У тому {4} {5} Тип транзакції має бути {6}
 The uploaded genericode file has no {0} element.,Завантажений генеракодний файл не має {0} І елемент.
-The user can not change value of the field {0} because stock transactions exists against the dimension {1}.,Користувач не може змінювати значення поля {0} - торгівля акціями існує проти розміру {1}.
+The user can not change value of the field {0} because stock transactions exists against the dimension {1}.,"Значення поля {0} не можна змінити, оскільки за аналітикою {1} вже є складські операції."
 "The user entered nothing, so nothing was saved.","Користувач нічого не ввійшов, тому нічого не було врятовано."
 "The web form skips these pages, because they have no visible fields: {0}","Веб-форму переглядає ці сторінки, оскільки у них немає видимих полів: {0}"
 The {0} # {1} does not exist,І те {0} # {1} не існує
@@ -1795,14 +1795,14 @@ This condition could not be evaluated,Цей стан не може бути о�
 This design has a newer revision. Create BOMs from the latest revision.,Цей дизайн має нову перегляд. Створіть боми з останньої перегляду.
 This design has no previous revision.,Цей дизайн не має попередньої перегляду.
 This field is mandatory and is blank.,Це поле є обов'язковим і білим.
-This file cannot be previewed,Цей файл не може бути переглянутий
+This file cannot be previewed,Попередній перегляд цього файлу недоступний
 This format cannot use the PlutoPrint renderer: {0},Цей формат не може використовувати платопринт-редератор: {0}
-This item comes from BOM {0} and cannot be changed.,Цей матеріал походить від бомби {0} І не можна змінювати.
+This item comes from BOM {0} and cannot be changed.,Цей товар узято зі специфікації {0}. Змінити його неможливо.
 This mailbox can't send email from other apps. Please use a work mailbox.,"Цей поштовий ящик не може відправляти електронні листи з інших додатків. будь ласка, використовуйте робочий поштовий ящик."
 This mailbox is already connected.,Ця поштова скринька вже підключена.
 This mailbox needs reconnecting,Поштовий ящик повинен бути повністю підключений
 This mailbox was signed out. Reconnect it to sign in again.,"Цей поштовий ящик був підписаний. знову підключити його, щоб підписатися знову."
-This makes a Stock Entry that puts {0} made in this Job Card into {1}.,"Це означає, що вхід на акції, який {0} Зроблено в цій робочій картці {1}."
+This makes a Stock Entry that puts {0} made in this Job Card into {1}.,Буде створено складську операцію надходження {0} за цією робочою карткою на склад {1}.
 This page has not been built,Ця сторінка не створена
 This page was changed outside the editor. Refresh to load the latest version before editing.,"Ця сторінка була змінена за межами редактора. Оновлюйте, щоб завантажити найновішу версію перед редагуванням."
 This password box is no longer waiting.,Цей пароль більше не чекає.
@@ -1868,7 +1868,7 @@ Unable to save email attachment {0},Неможливість зберегти д
 Unbilled,Невідомі
 Unexpected Code,Неочікуваний код
 Unexpected Import Path,Несподівана дорога імпорту
-Unit of Measure {0} is disabled.,Одиниця вимірювання {0} Він є інвалідом.
+Unit of Measure {0} is disabled.,Одиницю виміру {0} вимкнено.
 Unknown File,Невідомий файл
 Unknown Memory,Невідома пам'ять
 Unknown Skill,Невідомі навички
@@ -1886,7 +1886,7 @@ Unsupported Format,Непідтримлений формат
 Unsupported copied file: {0},Непідтримлені копіювані файли: {0}
 Unsupported file format: .{0},"Формат файлів, що не підтримуються:{0}"
 Unsupported file type: .{0},Тип файлу не підтримується:{0}
-Unsupported filter operator {0},Непідтримлений оператор фільтра {0}
+Unsupported filter operator {0},Непідтримуваний оператор фільтра {0}
 Unsupported source type: {0},Непідтримлений тип джерела: {0}
 Unsupported target document type,Непідтримлений тип цільового документа
 Until {0},До того часу {0}
@@ -1896,11 +1896,11 @@ Unvalued Output,Неоцінений вихід
 {3}","Оновлення {0} {1} ({2}):
 
 {3}"
-Upload Item Image,Завантажити Item Image
+Upload Item Image,Завантажити зображення товару
 Upload files for {0},Завантажити файли для {0}
 Upload {0},Завантажити {0}
-Uploaded,Завантажити
-Uploaded By,Завантажено за
+Uploaded,Завантажено
+Uploaded By,Хто завантажив
 Use Classic Charts,Використовуйте класичні таблиці
 Use the item as a raw material without its own BOM.,Використовуйте товар як сировину без власного бому.
 "Use the new Combobox for Link, Autocomplete and MultiSelect fields.","Використовуйте новий Combobox для полів Link, Autocomplete та MultiSelect."
@@ -1912,12 +1912,12 @@ User {0} is disabled. Only a user who can edit Users can enable it.,"Корис�
 User {0} is not in Applicable for Users of POS Profile {1},Користувач {0} не застосовується до користувачів профілю {1}
 User-scoped memories must have a user.,Пам'ятки користувача повинні мати користувача.
 Users can upload a file first and write a document of this DocType from it.,Користувачі можуть спочатку завантажити файл і написати з нього документ цього DocType.
-Uses existing BOM {0},Використання існуючої бомби {0}
+Uses existing BOM {0},Використовує наявну специфікацію {0}
 Value + caption,Створення + caption
 Value Adjustment Amount,Адаптація суми
 Value must be greater than zero.,"Вартість повинна бути більшою, ніж нуль."
 Value {0} for Attribute {1} must be a number for Item {2},вартість {0} Для атрибутів {1} - має бути номер для предмета; {2}
-"Values, comma separated","Ціни, відрізані кома"
+"Values, comma separated",Значення через кому
 Vector,Вектор
 Vector width of the embedding model. Detected automatically when the embedding model is saved.,"Векторна ширина вбудованого моделі. автоматично виявляється, коли вбудований модель зберігається."
 Vertical,Вертикальна
@@ -2038,7 +2038,7 @@ tomorrow,Завтра
 user,Користувач
 "{0} As the full stock is reserved for other transactions, you're not allowed to consume the stock.","{0} Оскільки повний запас зберігається для інших транзакцій, вам не дозволяється споживати запас."
 "{0} As {1} units are reserved for other sales orders, you are allowed to consume only {2} units.","{0} Як {1} Об'єкти зарезервовані для інших продажних замовлень, вам дозволяється споживати тільки {2} Університет"
-{0} BOMs will be created,{0} Будуть створені бомби
+{0} BOMs will be created,Буде створено специфікацій: {0}
 "{0} added, {1} skipped, save to apply","{0} Додано, {1} Заборонено, за винятком застосування"
 "{0} added, {1} updated, {2} skipped, save to apply","{0} Додано, {1} Актуальні дані, {2} Заборонено, за винятком застосування"
 {0} already answers to /skill:{1}. Choose a different name.,{0} Попередня статтяКто чего не знає /skill:{1}Виберіть інше ім'я
@@ -2046,7 +2046,7 @@ user,Користувач
 {0} already exists with different content. Rename it before pasting.,{0} Існує вже з різними контентами. перейменувати його перед пастирством.
 {0} already exists.,{0} І вже існує.
 {0} already has a {1} file. Keep only one script file.,{0} У нас вже є {1} Зберігайте тільки один скрипт-файл.
-{0} and {1} are mapped to item {2}. Only one BOM can be made for an item.,{0} і {1} Застосовується на елементі {2}Тільки одна бомба може бути зроблена для одного предмета.
+{0} and {1} are mapped to item {2}. Only one BOM can be made for an item.,Позиції {0} і {1} відповідають товару {2}. Для одного товару можна створити лише одну специфікацію.
 {0} and {1} are required,{0} і {1} Потрібні
 {0} are mandatory in POS Settings,{0} Потрібні в POS Settings
 {0} billed,{0} Розрахунок
@@ -2071,7 +2071,7 @@ user,Користувач
 {0} draft {1} documents already exist for this Pick List: {2}. Do you still want to create a new one?,{0} Проект {1} Документи вже існують для цього списку: {2}Ви ще хочете створити новий?
 {0} due in the next {1} days,{0} В результаті наступного {1} День
 {0} expiring this week,{0} Протягом цього тижня
-{0} filters applied,{0} Фільтри використовуються
+{0} filters applied,Застосовано фільтрів: {0}
 {0} h have no costing rate,{0} H не має витрат
 {0} h logged,{0} H в логіці
 {0} has already produced {1} {2}.,{0} Вже виробляється {1} {2}.
@@ -2141,7 +2141,7 @@ user,Користувач
 {0} pts behind,{0} ПТЗ за спиною
 {0} queued for {1},{0} Квітень для {1}
 {0} raw materials,{0} сировина
-{0} removed from BOM,{0} Витягнуто з бомби
+{0} removed from BOM,{0} вилучено зі специфікації
 {0} rows will be inserted and {1} updated.,{0} Увімкнути будуть і {1} Актуальні
 {0} rows will be inserted.,{0} Введуть рядки.
 {0} rows will be updated.,{0} Різновиди будуть оновлені.
@@ -2160,7 +2160,7 @@ user,Користувач
 "{0} tried to write, so it is not a read. Nothing was saved.","{0} Він намагався писати, так що це не читання. нічого не врятували."
 {0} under the estimate,{0} За оцінкою
 "{0} updated, {1} skipped, save to apply","{0} Актуальні дані, {1} Заборонено, за винятком застосування"
-{0} uploaded files are waiting for review.,{0} Завантажені файли чекають на перегляд.
+{0} uploaded files are waiting for review.,На перевірку очікують завантажені файли: {0}.
 {0} variants,{0} варіанти
 {0} wasn't connected with one-click sign-in,{0} не підключено до одноклікального підпису
 {0} without Completed On use their last change,{0} без завершення на використання їх останньої зміни
@@ -2178,13 +2178,13 @@ user,Користувач
 {0}/h average,{0}Середній час
 {0}: Clearance date cannot be before cheque date.,{0}Дата очищення не може бути до дати перевірки.
 {0}: Clearance date cannot be before posting date.,{0}: Дата очищення не може бути до дати публікації.
-{0}: Invalid company field,{0}· Інвалідність підприємства
+{0}: Invalid company field,{0}: некоректне поле компанії
 {0}: Only submitted vouchers can be cleared.,{0}: Тільки подані кошти можна видалити.
 {0}: Unreconcile the voucher from its Bank Transaction before changing the clearance date.,{0}: Не перерахуйте ваучер з його банківської транзакції до зміни дати розрахунку.
 {0}: add raw materials or operations.,{0}Додайте сировину або операції.
 {0}: an operation can use only the output of an earlier operation.,{0}Операція може використовувати тільки результат попередньої операції.
 {0}: an operation output can be used only when each operation produces an item.,"{0}Вихід операції може бути використаний тільки тоді, коли кожна операція виробляє елемент."
-{0}: choose an earlier operation of this BOM.,{0}Виберіть попередню операцію цієї бомби.
+{0}: choose an earlier operation of this BOM.,{0}: виберіть попередню операцію цієї специфікації.
 "{0}: choose one design part, one item or one earlier operation output.","{0}Виберіть одну частину дизайну, один елемент або один попередній вихід операції."
 "{0}: choose the Output Item, that is the item this step makes.","{0}Виберіть пункт виходу, який є пунктом цього кроку робить."
 {0}: choose the item this step makes.,"{0}Виберіть пункт, який зробить цей крок."
@@ -2194,9 +2194,9 @@ user,Користувач
 {0}: placement {1} of {2},{0}• Положення {1} від {2}
 {0}: set the Workstation Type.,{0}Визначте тип робочої станції.
 {0}: set the operation time.,{0}Визначте час операції.
-{0}: the operation is not part of this BOM.,{0}Операція не є частиною цієї бомби.
+{0}: the operation is not part of this BOM.,{0}: операція не входить до цієї специфікації.
 "{0}: this is the Last Step, so its Output Item must be {1}.","{0}: це останній крок, тому його вихідний елемент повинен бути {1}."
-{0}: {1} has an invalid {2},{0}: {1} має інвалідність {2}
+{0}: {1} has an invalid {2},{0}: для {1} некоректно вказано {2}
 {0}: {1} moved out of {2},{0}: {1} Переміщено з {2}
 (opens in new tab),(відкриється в новій вкладці)
 (required),(обов’язково)

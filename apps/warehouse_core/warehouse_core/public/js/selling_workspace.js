@@ -17,7 +17,7 @@ frappe.vector_daily_workspace("Selling", __("Selling"), ({find, path}) => {
         ],
         hint: __("Order number or customer"),
         selects: [{key: "status", label: __("Order Status"), symbol: "list-filter", css: "vs-state",
-            options: [[__("All statuses"), ""], ...states.map(state => [__(state), state])]}],
+            options: [[__("All statuses"), ""], [__("Fulfilled"), "Fulfilled"], ...states.map(state => [state === "Completed" ? __("Відвантажено та виставлено рахунки") : __(state), state])]}],
         columns: [[null, __("Order No")], ["sales:customer", __("Customer")], ["sales:status", __("Status")],
             ["sales:delivery_date", __("Delivery Date")], ["sales:total", __("Grand Total")]],
         empty: __("No orders found."),
@@ -28,8 +28,9 @@ frappe.vector_daily_workspace("Selling", __("Selling"), ({find, path}) => {
                 method: "frappe.desk.reportview.get_list", type: "GET", quiet: true,
                 args: {
                     doctype: "Sales Order", fields: ["name", "customer_name", "customer", "status",
-                        "delivery_date", "grand_total", "currency"],
-                    filters: status ? [["status", "=", status]] : [],
+                        "delivery_date", "grand_total", "currency", "custom_order_process", "custom_completed_by"],
+                    filters: status === "Fulfilled" ? [["docstatus", "=", 1], ["custom_completed_by", "is", "set"],
+                        ["status", "not in", ["Closed", "On Hold"]]] : status ? [["status", "=", status]] : [],
                     or_filters: query ? ["name", "customer_name", "customer"].map(field => [field, "like", pattern]) : [],
                     order_by: "modified desc, name desc", start, page_length: limit + 1, save_user_settings: false,
                 },
@@ -42,7 +43,11 @@ frappe.vector_daily_workspace("Selling", __("Selling"), ({find, path}) => {
         render(row, [order, customer, status, date, total]) {
             $("<a>").attr("href", frappe.utils.get_form_link("Sales Order", row.name)).text(row.name).appendTo(order);
             customer.text(row.customer_name || row.customer);
-            status.text(__(row.status));
+            if (["Draft", "Closed", "Cancelled", "On Hold"].includes(row.status)) status.text(__(row.status));
+            else if (row.custom_completed_by) status.text(__("Fulfilled"));
+            else if (row.custom_order_process === "Pending") status.text(__("Awaiting payment request"));
+            else if (row.status === "Completed") status.text(__("Відвантажено та виставлено рахунки"));
+            else status.text(__(row.status));
             date.text(row.delivery_date ? frappe.datetime.str_to_user(row.delivery_date) : "—");
             total.text(row.grand_total == null ? "—" : format_currency(row.grand_total, row.currency));
         },

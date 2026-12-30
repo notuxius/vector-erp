@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {resolve} = require("node:path");
 const {chromium} = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -18,16 +18,10 @@ const base = "http://localhost:" + httpPort;
         page.setDefaultTimeout(18000);
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
-        const language = lang => page.evaluate(value =>
-            frappe.db.set_value("User", "Administrator", "language", value), lang);
-        await page.goto(base + "/desk/buying/customs-shipment");
-        await page.waitForFunction(() => window.frappe?.db?.set_value);
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
         try {
             for (const lang of ["uk", "en"]) {
                 const uk = lang === "uk";
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 await page.goto(base + "/desk/buying/customs-shipment");
                 await page.waitForFunction(() => window.cur_list?.doctype === "Customs Shipment");
                 assert.equal(await page.locator("html").getAttribute("lang"), lang);
@@ -85,7 +79,7 @@ const base = "http://localhost:" + httpPort;
             assert.deepEqual(errors, []);
             console.log("PASS: Buying, spindle shipment, clearance and per-part costs in UK and EN.");
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
     } finally {
         await browser.close();

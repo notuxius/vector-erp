@@ -2,12 +2,14 @@
 (() => {
     const orderType = "Purchase Order";
     const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 9});
+    const quantity = (value, uom) => frappe.vector_quantity_html(value, uom, number.format);
     const date = d => d ? frappe.datetime.str_to_user(d) : "—";
     const progress = {
         payment: {waiting: __("Awaiting payment"), partial: __("Partially paid"), paid: __("Paid"),
             deferred: __("Deferred payment"), review: __("Check settlement")},
         receipt: {waiting: __("Awaiting delivery"), partial: __("Partially received"), received: __("Received"),
             issue: __("Discrepancy reported")},
+        accounting: {documents: __("Awaiting documents"), billing: __("Awaiting posting"), posted: __("Posted")},
         state: {draft: __("Draft"), open: __("In progress"), done: __("Fulfilled"), hold: __("On Hold"),
             cancelled: __("Cancelled"), closed: __("Closed")},
     };
@@ -98,7 +100,175 @@
         }
     }
     const canReceiveDirectly = row => row.can_receive && !row.shipments?.length;
-    frappe.vector_purchase = {progress, receive, shipment, canReceiveDirectly};
+    const duplicateWarning = __("Possible duplicate invoice. Check the supplier, number and file before paying.");
+    async function pay(order) {
+        const {message: row} = await frappe.call({method: "warehouse_core.purchasing.progress",
+            type: "GET", args: {order}, freeze: true});
+        if (!row.advance && !row.invoice) return frappe.msgprint(__("Refresh the order and check the payment status."));
+        const open = async () => {
+            const {message} = await frappe.call({
+                method: "erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry",
+                args: {dt: row.invoice ? "Purchase Invoice" : orderType, dn: row.invoice || order}, freeze: true,
+            });
+            frappe.model.sync(message);
+            frappe.set_route("Form", message.doctype, message.name);
+        };
+        if (!row.duplicate) return open();
+        const warning = frappe.confirm(duplicateWarning, open);
+        frappe.ui.button.dress(warning.get_primary_btn(), {label: __("Continue"), icon: "wallet"});
+    }
+
+    async function bill(row) {
+        const {message} = await frappe.call({
+            method: "erpnext.buying.doctype.purchase_order.purchase_order.make_purchase_invoice",
+            args: {source_name: row.name}, freeze: true,
+        });
+        if (row.number) message.bill_no = row.number;
+        if (row.due) message.due_date = row.due;
+        // The accountant reviews allocations in the native invoice before posting.
+        message.allocate_advances_automatically = 1;
+        message.only_include_allocated_payments = 1;
+        frappe.model.sync(message);
+        frappe.set_route("Form", message.doctype, message.name);
+    }
+
+    function paymentActions(row, container) {
+        const info = text => $("<small>").text(text).appendTo(container);
+        if (row.number) info(row.number);
+        if (row.details) info(row.details);
+        if (row.duplicate) info(duplicateWarning).attr("data-state", "review");
+        if (row.bill) {
+            $("<a target='_blank' rel='noopener noreferrer'>").attr("href", row.bill)
+                .text(__("View supplier invoice")).appendTo(container);
+        }
+        const actions = $('<div class="vb-actions">').appendTo(container);
+        if (row.can_bill) frappe.ui.button({label: __("Prepare supplier invoice"), icon: "file-plus",
+            variant: "subtle", onclick: () => bill(row)}).appendTo(actions);
+        if (row.can_pay) {
+            frappe.ui.button({label: __("Record payment"), icon: "wallet", variant: "subtle",
+                onclick: () => pay(row.name)}).appendTo(actions);
+        }
+    }
+    frappe.vector_purchase = {progress, receive, shipment, canReceiveDirectly, pay, bill, duplicateWarning};
+
+    async function compare(row) {
+        const {message: vendors} = await frappe.call({method: "warehouse_core.purchasing.suppliers",
+            type: "GET", args: {item: row.item_code, company: row.company}, freeze: true});
+        const dialog = new frappe.ui.Dialog({title: __("Compare suppliers"),
+            fields: [{fieldtype: "HTML", fieldname: "vendors"}]});
+        const wrap = dialog.fields_dict.vendors.$wrapper;
+        $("<strong>").text(row.item_code + " · " + row.item_name).appendTo(wrap);
+        if (row.region) $("<p>").text(__("Sourcing region") + " · " + row.region).appendTo(wrap);
+        if (!vendors.length) $("<p>").text(__("No supplier history. Select the actual supplier on the order.")).appendTo(wrap);
+        for (const v of vendors) {
+            const block = $('<div class="border-top py-3 text-break">').appendTo(wrap);
+            $("<a>").attr("href", frappe.utils.get_form_link("Supplier", v.name)).text(v.title).appendTo(block);
+            if (v.preferred) $("<strong>").text(" · " + __("Preferred supplier")).appendTo(block);
+            $("<div>").text([__(v.country || ""), v.email, v.phone].filter(Boolean).join(" · ")).appendTo(block);
+            if (v.last) $("<a>").attr("href", frappe.utils.get_form_link(orderType, v.last.order))
+                .text([__("Last purchase"), date(v.last.date), number.format(v.last.price) + " " +
+                    v.last.currency + " / " + __(row.uom)].join(" · ")).appendTo(block);
+            if (v.days != null) $("<div>").text(__("Median days to first delivery") + " · " + number.format(v.days)).appendTo(block);
+            frappe.ui.button({label: __("Choose supplier"), icon: "shopping-cart", variant: "subtle",
+                onclick: () => { dialog.hide(); createOrder(new Map([[row.name, row]]), v.name); }}).appendTo(block);
+        }
+        dialog.show();
+    }
+
+    function supplierQuery(rows) {
+        const regions = rows.map(r => r.region).filter(Boolean);
+        return {filters: {disabled: 0, ...(regions.length ? {name: ["not in", regions]} : {})}};
+    }
+
+    function fromInvoice(rows, drafts) {
+        const picker = $('<input type="file" accept=".pdf,.xlsx,.png,.jpg,.jpeg">');
+        picker.on("change", async () => {
+            const file = picker[0].files[0];
+            if (!file) return;
+            if (file.size > 5242880) return frappe.msgprint(__("Choose a PDF, XLSX, PNG or JPEG up to 5 MB."));
+            const content = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(",")[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+            const read = async use_ai => (await frappe.call({method: "warehouse_core.purchase_invoice_input.read_invoice",
+                args: {content, use_ai}, freeze: true})).message;
+            const data = await read(0);
+            const label = __("Save draft with invoice");
+            const fields = [
+                {fieldtype: "HTML", fieldname: "notice"},
+                {fieldtype: "Link", options: "Supplier", fieldname: "supplier", label: __("Supplier"), reqd: 1,
+                    get_query: () => supplierQuery(rows)},
+                {fieldtype: "Data", fieldname: "number", label: __("Supplier invoice number"), reqd: 1},
+                {fieldtype: "Link", options: "Currency", fieldname: "currency", label: __("Currency"), reqd: 1},
+                {fieldtype: "Column Break"},
+                {fieldtype: "Date", fieldname: "delivery", label: __("Expected delivery date"), reqd: 1,
+                    default: frappe.datetime.get_today()},
+                {fieldtype: "Date", fieldname: "due", label: __("Payment due date")},
+                {fieldtype: "Small Text", fieldname: "details", label: __("Invoice payment details")},
+            ];
+            for (const [i, row] of rows.entries()) fields.push(
+                {fieldtype: "Section Break", label: frappe.utils.escape_html([row.item_code, row.item_name,
+                    __(row.warehouse, null, "Warehouse")].join(" · "))},
+                {fieldtype: "Float", fieldname: "qty_" + i, label: __("Quantity") + " · " + __(row.uom), reqd: 1},
+                {fieldtype: "Column Break"},
+                {fieldtype: "Float", fieldname: "rate_" + i, label: __("Rate"), reqd: 1});
+            const dialog = new frappe.ui.Dialog({title: __("Review supplier invoice"), fields, size: "large",
+                primary_action_label: label, async primary_action(values) {
+                    const lines = rows.map((r, i) => ({code: r.item_code, warehouse: r.warehouse,
+                        qty: values["qty_" + i], rate: values["rate_" + i]}));
+                    dialog.disable_primary_action();
+                    try {
+                        const {message} = await frappe.call({method: "warehouse_core.purchase_invoice_input.save_draft",
+                            args: {content, supplier: values.supplier, delivery: values.delivery, number: values.number,
+                                currency: values.currency, due: values.due || "", details: values.details || "", lines,
+                                selections: Object.fromEntries(rows.map(r => [r.name, r.need])), reviewed_drafts: drafts},
+                            freeze: true});
+                        dialog.hide();
+                        frappe.set_route("Form", orderType, message);
+                    } finally { dialog.enable_primary_action(); }
+                }});
+            const notice = dialog.fields_dict.notice.$wrapper;
+            $("<strong>").text(file.name).appendTo(notice);
+            $("<p>").text(__("Verify all values against the original. Only selected items are included. Enter missing values manually.")).appendTo(notice);
+            const source = $("<p>").appendTo(notice);
+            const fill = async values => {
+                source.text([values.supplier, values.items.map(r => r.code).join(", ")].filter(Boolean).join(" · "));
+                for (const key of ["number", "due", "details", "currency"]) await dialog.set_value(key, values[key] || "");
+                const match = rows[0].suppliers.find(s => s === values.supplier && !rows.some(r => r.region === s));
+                await dialog.set_value("supplier", match || "");
+                for (const [i, r] of rows.entries()) {
+                    const found = values.items.filter(item => item.code === r.item_code);
+                    const item = found.length === 1 && rows.filter(other => other.item_code === r.item_code).length === 1 ? found[0] : null;
+                    await dialog.set_value("qty_" + i, item?.qty || r.need);
+                    await dialog.set_value("rate_" + i, item?.rate || "");
+                }
+            };
+            if (frappe.boot.vector_ai_chat && /\.(pdf|xlsx)$/i.test(file.name)) {
+                frappe.ui.button({label: __("Read with Vectoria"), icon: "sparkles", variant: "subtle",
+                    onclick: () => {
+                        const confirm = frappe.confirm(__("Send invoice text to the AI provider and replace suggestions?"),
+                            async () => fill(await read(1)));
+                        frappe.ui.button.dress(confirm.get_primary_btn(), {label: __("Read with Vectoria"), icon: "sparkles"});
+                    }}).appendTo(notice);
+            }
+            frappe.ui.button.dress(dialog.get_primary_btn(), {label, icon: "save"});
+            dialog.show();
+            await fill(data);
+        });
+        picker[0].click();
+    }
+
+    function reviewDrafts(selected, action) {
+        const rows = Array.from(selected.values());
+        if (!rows.length) return frappe.msgprint(__("Select the items to order first."));
+        const drafts = [...new Set(rows.flatMap(r => r.drafts.map(d => d.order)))];
+        if (!drafts.length) return action(rows, drafts);
+        const dialog = frappe.confirm(__("These items are already in draft orders. Prepare another order?") +
+            "<br>" + frappe.utils.escape_html(drafts.join(", ")), () => action(rows, drafts));
+        frappe.ui.button.dress(dialog.get_primary_btn(), {label: __("Continue"), icon: "arrow-right"});
+    }
 
     function requestQuotes(selected) {
         const rows = Array.from(selected.values());
@@ -120,15 +290,18 @@
     }
 
     function createOrder(selected, supplier) {
-        if (!selected.size) return;
-        const rows = Array.from(selected.values());
-        const common = rows[0].suppliers.filter(s => rows.every(r => r.suppliers.includes(s)));
+        reviewDrafts(selected, (rows, reviewed_drafts) => orderDialog(rows, supplier, reviewed_drafts));
+    }
+
+    function orderDialog(rows, supplier, reviewed_drafts) {
+        const common = rows[0].suppliers.filter(s => rows.every(r => r.suppliers.includes(s) && r.region !== s));
+        if (rows.some(r => r.region === supplier)) supplier = "";
         const dialog = new frappe.ui.Dialog({
             title: __("Create Purchase Order"),
             fields: [
                 {fieldtype: "Link", options: "Supplier", fieldname: "supplier", label: __("Supplier"), reqd: 1,
                     default: supplier || (common.length === 1 ? common[0] : ""),
-                    get_query: () => ({filters: {disabled: 0}})},
+                    get_query: () => supplierQuery(rows)},
                 {fieldtype: "Date", fieldname: "delivery", label: __("Expected delivery date"), reqd: 1,
                     default: frappe.datetime.get_today()},
                 {fieldtype: "HTML", fieldname: "summary"},
@@ -137,7 +310,7 @@
             async primary_action(values) {
                 const selections = Object.fromEntries(rows.map(r => [r.name, r.need]));
                 const {message} = await frappe.call({method: "warehouse_core.purchasing.prepare_order",
-                    args: {...values, selections}, freeze: true});
+                    args: {...values, selections, reviewed_drafts}, freeze: true});
                 dialog.hide();
                 frappe.model.sync(message);
                 frappe.set_route("Form", orderType, message.name);
@@ -145,8 +318,8 @@
         });
         const summary = dialog.fields_dict.summary.$wrapper;
         for (const row of rows) {
-            $("<div>").text(row.item_name + " · " + __(row.warehouse, null, "Warehouse") + " · " + number.format(row.need) + " " + __(row.uom))
-                .appendTo(summary);
+            $("<div>").text(row.item_name + " · " + __(row.warehouse, null, "Warehouse") + " · ")
+                .append(quantity(row.need, row.uom)).appendTo(summary);
         }
         frappe.ui.button.dress(dialog.get_primary_btn(), {label: __("Prepare draft"), icon: "file-plus"});
         dialog.show();
@@ -159,7 +332,7 @@
         const warehouse = frappe.model.can_create("Purchase Receipt");
         const tabs = {
             needs: buyer && [__("Replenishment"), "package-search"],
-            orders: [__("Purchase orders"), "clipboard-list"],
+            orders: [__("Order status"), "clipboard-list"],
             receipts: [__("Expected receipts"), "package-plus"],
             payments: accounts && [__("Payment queue"), "wallet"],
         };
@@ -242,6 +415,7 @@
                         action(__("Request for Quotation"), "mail-plus", () => requestQuotes(selected));
                     }
                     if (frappe.model.can_create(orderType)) {
+                        action(__("Upload invoice"), "upload", () => reviewDrafts(selected, fromInvoice));
                         create = action(__("Create Purchase Order"), "shopping-cart",
                             () => createOrder(selected, fields.supplier.val()), true);
                     }
@@ -269,7 +443,10 @@
                     const options = key === "receipts" ? {...progress.receipt, late: __("Late deliveries")} :
                         key === "payments" ? {...progress.payment, overdue: __("Overdue payments")} :
                         {...progress.state, late: __("Late deliveries")};
-                    if (key === "payments") delete options.paid;
+                    if (key === "payments") {
+                        delete options.paid;
+                        options.billing = __("Awaiting posting");
+                    }
                     if (key === "receipts") delete options.received;
                     field("status", __("Status"), "list-filter", [["", __("All statuses")], ...Object.entries(options)]);
                 }
@@ -285,12 +462,13 @@
                 const columns = needs ? [
                     [null, __("Item")], ["actual", __("On Hand")], ["reserved", __("Committed quantity")],
                     ["free", __("Available")], ["minimum", __("Minimum")], ["incoming", __("Incoming quantity")],
-                    ["need", __("To purchase")],
+                    ["need", __("To purchase")], ["drafts", __("In preparation")],
                 ] : [
                     [null, __("Order No")], key === "payments" ? ["due", __("Payment due date")] :
                         ["delivery", __("Expected delivery date")],
-                    ["payment", __("Payment")], ["receipt", __("Receipt status")], ["state", __("Order Status")],
+                    ["payment", __("Payment")], ["receipt", __("Receipt status")], ["state", __("Order Status")], ["accounting", __("Accounting")],
                 ];
+                if (key === "payments") columns.push(["balance", __("Amount due")]);
                 if (key === "receipts") columns.push(["pending", __("Remaining items")]);
                 makeCells = setupColumns(results, columns.map(([id, label]) => [id && `buy:${key}:${id}`, label]));
                 load(0, presetKey);
@@ -311,32 +489,53 @@
                             }).appendTo(first);
                     }
                     link("Item", row.item_code, row.item_name);
-                    $("<small>").text([row.item_code, warehouseLabel, ...row.suppliers].join(" · ")).appendTo(first);
-                    ["actual", "reserved", "free", "minimum", "incoming", "need"].forEach((key, i) =>
-                        cells[i].text(number.format(row[key])));
-                    cells[2].toggleClass("vb-deficit", row.free < 0);
-                    if (!row.implicit) {
-                        cells[3].empty().append($("<a>").attr("href", frappe.utils.get_form_link("Stock Minimum", row.name))
-                            .text(number.format(row.minimum)));
+                    $("<small>").text([row.item_code, warehouseLabel, ...row.suppliers.filter(s => s !== row.region)].join(" · ")).appendTo(first);
+                    if (row.region) $("<small>").text(__("Sourcing region") + " · " + row.region).appendTo(first);
+                    if (create && row.need > 0) frappe.ui.button({label: __("Compare suppliers"), icon: "users",
+                        variant: "ghost", onclick: () => compare(row)}).appendTo(first);
+                    if (!row.drafts.length) cells[6].text("—");
+                    for (const draft of row.drafts) {
+                        $("<a>").attr("href", frappe.utils.get_form_link(orderType, draft.order))
+                            .text(draft.order).appendTo(cells[6]);
+                        $("<small>").html(quantity(draft.qty, row.uom))
+                            .append(document.createTextNode(" · " + draft.buyer)).appendTo(cells[6]);
                     }
-                    cells[5].toggleClass("vb-need", row.need > 0).append($("<small>").text(__(row.uom)));
+                    ["actual", "reserved", "free", "minimum", "incoming", "need"].forEach((key, i) => {
+                        cells[i].html(quantity(row[key], row.uom));
+                    });
+                    cells[2].toggleClass("vb-deficit", row.free < 0);
+                    cells[5].toggleClass("vb-need", row.need > 0);
                 } else {
                     link(orderType, row.name, row.name);
                     $("<small>").text(row.supplier).appendTo(first);
                     if (row.sent && view !== "payments") $("<small>").text(__("Sent to accounting")).appendTo(first);
                     const paying = view === "payments";
                     if (paying && !row.sent) $("<small>").text(__("No invoice handoff")).appendTo(first);
+                    if (row.awaiting_completion) $("<small>").text(__("Awaiting warehouse confirmation")).appendTo(first);
                     if (view === "receipts") shipment(row, first);
                     cells[0].text(date(paying ? row.due : row.delivery)).toggleClass("vb-late", paying ? row.overdue : row.late);
-                    for (const [i, group] of ["payment", "receipt", "state"].entries()) {
+                    for (const [i, group] of ["payment", "receipt", "state", "accounting"].entries()) {
                         const value = row[group];
                         cells[i + 1].text(progress[group][value]).attr("data-state", value);
                     }
+                    if (paying) {
+                        $("<small>").text([row.buyer, row.terms, row.deferred ? __("Deferred payment") : ""].filter(Boolean).join(" · ")).appendTo(first);
+                        paymentActions(row, first);
+                        cells[5].text(number.format(row.balance) + " " + row.balance_currency);
+                        $("<small>").text(__("Total") + " · " + number.format(row.total) + " " + row.currency).appendTo(cells[5]);
+                    }
                     if (view === "receipts") {
-                        for (const part of row.pending) $("<small>").text(part.item + " · " + number.format(part.qty) +
-                            " " + __(part.uom) + " · " + __(part.warehouse || "", null, "Warehouse") + " · " + date(part.due)).appendTo(cells[4]);
+                        for (const part of row.pending) $("<small>").text(part.item + " · " + part.title + " · ")
+                            .append(quantity(part.qty, part.uom), document.createTextNode(" · " +
+                                __(part.warehouse || "", null, "Warehouse") + " · " + date(part.due))).appendTo(cells[5]);
+                        if (row.can_complete) frappe.ui.button({label: __("Complete purchase"), icon: "package-check",
+                            variant: "subtle", onclick: async () => {
+                                await frappe.call({method: "warehouse_core.order_workflow.complete", freeze: true,
+                                    args: {doctype: orderType, order: row.name}});
+                                await load();
+                            }}).appendTo(cells[5]);
                         if (canReceiveDirectly(row)) frappe.ui.button({label: __("Receive goods"), icon: "package-plus",
-                            variant: "subtle", onclick: () => receive(row.name)}).appendTo(cells[4]);
+                            variant: "subtle", onclick: () => receive(row.name)}).appendTo(cells[5]);
                     }
                 }
             }

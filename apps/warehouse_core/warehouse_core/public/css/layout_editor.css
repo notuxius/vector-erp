@@ -311,7 +311,7 @@ th[data-vector-layout-required] .vector-layout-tools::before,
 }
 :is(.vo-panel-heading h3, .vo-chart figcaption strong) > .vector-layout-inline { order: 1; }
 
-.vector-activity-toggle {
+.vector-footer-toggle {
     display: inline-flex;
     align-items: center;
     gap: var(--margin-xs);
@@ -322,9 +322,19 @@ th[data-vector-layout-required] .vector-layout-tools::before,
     font: inherit;
     cursor: pointer;
 }
-.new-timeline:has(.vector-activity-toggle[aria-expanded="false"])::before,
-.new-timeline:has(.vector-activity-toggle[aria-expanded="false"]) > :not(.activity-title),
-.activity-title:has(.vector-activity-toggle[aria-expanded="false"]) > :not(h4) {
+.comment-box .comment-input-header:has(.vector-footer-toggle[aria-expanded="false"]) {
+    margin-bottom: 0;
+}
+.comment-box:has(.vector-footer-toggle[aria-expanded="false"]) + .new-timeline {
+    --activity-header-height: 44px;
+    padding-top: 0;
+    & > .activity-title, & .timeline-actions { min-height: var(--activity-header-height); }
+    &::before { top: calc(var(--activity-header-height) + var(--margin-sm)); }
+}
+.comment-input-header:has(.vector-footer-toggle[aria-expanded="false"]) ~ *,
+.new-timeline:has(.vector-footer-toggle[aria-expanded="false"])::before,
+.new-timeline:has(.vector-footer-toggle[aria-expanded="false"]) > :not(.activity-title),
+.activity-title:has(.vector-footer-toggle[aria-expanded="false"]) > :not(h4) {
     display: none !important;
 }
 

@@ -9,8 +9,8 @@ class NovaPoshtaShipment(Document):
         from warehouse_core.nova_poshta import authorize, phone
         delivery = authorize(self.delivery_note)
         if self.is_new():
-            if delivery.docstatus != 1 or delivery.is_return or delivery.custom_nova_poshta_ttn:
-                frappe.throw(frappe._("Виберіть проведене відвантаження без ТТН, яке не є поверненням."))
+            if delivery.docstatus == 2 or delivery.is_return or delivery.custom_nova_poshta_ttn:
+                frappe.throw(frappe._("Select a saved delivery without a waybill. Returns and cancellations are excluded."))
             self.company = delivery.company
             if self.state != "Draft" or any(self.get(key) for key in MANAGED if key != "state"):
                 frappe.throw(frappe._("Стан і ТТН заповнює інтеграція."))

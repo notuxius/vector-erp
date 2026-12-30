@@ -1,7 +1,7 @@
 // Exercise the real user settings store, cleaning up only this test's presets.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -74,8 +74,6 @@ const base = "http://localhost:" + httpPort;
             await dialog.waitFor({state: "hidden"});
         };
         await visit("stock");
-        const lang = await page.getAttribute("html", "lang");
-        const language = value => page.evaluate(code => frappe.db.set_value("User", "Administrator", "language", code), value);
         const listSettings = await page.evaluate(async () => (await frappe.model.user_settings.get("Item")).List || {});
         const keys = ["vector-stock", "vector-list:Item", "vector-report:Daily Dispatch List"];
         const original = await page.evaluate(async keys => {
@@ -94,7 +92,7 @@ const base = "http://localhost:" + httpPort;
                 if (Object.keys(overrides).length) await frappe.xcall("frappe.model.utils.user_settings.save",
                     {doctype: "List Filter", user_settings: overrides});
             }, original);
-            await language("uk");
+            await setDeskLanguage(page, "uk");
             await visit("stock");
             assert.equal(await button.getAttribute("aria-label"), "Збережені фільтри");
             const state = page.locator(".vs-state");
@@ -143,7 +141,24 @@ const base = "http://localhost:" + httpPort;
             await pin();
             await page.setViewportSize({ width: 1440, height: 900 });
 
-            await language("en");
+            const quick = page.locator(".standard-filter-section [data-fieldname=name].frappe-control");
+            for (const [locale, expected, inList, hint] of [
+                ["uk", "Містить", "Є в списку", "Значення через кому"],
+                ["ru", "Содержит", "Входит в список", "Значения через запятую"],
+                ["en", "Contains", "Is one of", "Values, comma separated"],
+            ]) {
+                await visit("item?_lang=" + locale);
+                await quick.locator(".match-type-dropdown-btn").click();
+                assert.equal(await quick.locator('[data-match-type="like"]').innerText(), expected);
+                const operators = await page.evaluate(() => {
+                    const filter = Object.create(frappe.ui.Filter.prototype);
+                    filter.set_conditions();
+                    return [filter.get_condition_label("like"), filter.get_condition_label("in"),
+                        filter.get_placeholder({fieldtype: "Data"}, "in")];
+                });
+                assert.deepEqual(operators, [expected, inList, hint]);
+            }
+            await setDeskLanguage(page, "en");
             await visit("item");
             assert.equal(await button.getAttribute("aria-label"), "Saved Filters");
             const conditions = [["Item", "name", "=", "ITEM-001"], ["Item", "disabled", "=", 0]];
@@ -169,8 +184,8 @@ const base = "http://localhost:" + httpPort;
             await submit.click();
             await dialog.locator(".alert:visible").filter({hasText: /This name is taken/}).waitFor();
             await page.keyboard.press("Escape");
-            const quick = page.locator(".standard-filter-section [data-fieldname=name].frappe-control");
             await quick.locator(".match-type-dropdown-btn").click();
+            assert.equal(await quick.locator('[data-match-type="like"]').innerText(), "Contains");
             await quick.locator('[data-match-type="like"]').click();
             await quick.locator("input").fill("ITEM-00");
             await quick.locator("input").press("Tab");
@@ -229,7 +244,7 @@ const base = "http://localhost:" + httpPort;
             assert.equal(await row.count(), 0);
             await page.keyboard.press("Escape");
             assert.deepEqual(errors, []);
-            console.log("PASS: personal filter presets, per-page defaults, filtered links, cached reports, list operators and mobile stock in UK/EN.");
+            console.log("PASS: personal filter presets, per-page defaults, filtered links, cached reports, mobile stock in UK/EN and list operators in UK/RU/EN.");
         } finally {
             await page.evaluate(async ({name, alternate, original, listSettings}) => {
                 const settings = await frappe.model.user_settings.get("List Filter");
@@ -248,7 +263,7 @@ const base = "http://localhost:" + httpPort;
                 }
                 await save("Item", {List: listSettings});
             }, {name, alternate, original, listSettings});
-            await language(lang);
+            await setDeskLanguage(page);
         }
     } finally {
         await browser.close();

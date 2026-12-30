@@ -17,6 +17,115 @@
         pages.set(name, {title, url, ...page});
     };
 
+    // The Accounts and Setup sidebars land on Accounting and Home respectively.
+    const modules = {
+        Stock: ["Purchase Receipt", "Stock Entry", "Delivery Note"],
+        Selling: ["Customer", "Quotation", "Delivery Note", "Sales Invoice"],
+        Buying: ["Supplier", "Material Request", "Purchase Receipt", "Purchase Invoice"],
+        Accounts: ["Sales Invoice", "Purchase Invoice", "Payment Entry", "Journal Entry"],
+        Manufacturing: ["Production Plan", "Work Order", "Job Card", "BOM"],
+        CRM: ["Lead", "Opportunity", "Customer"],
+        Projects: ["Project", "Task", "Timesheet"],
+        Quality: ["Quality Inspection", "Quality Goal", "Quality Procedure", "Non Conformance"],
+        Assets: ["Asset", "Asset Movement", "Asset Repair"],
+        Support: ["Issue", "Maintenance Visit", "Warranty Claim"],
+        Setup: ["Company", "User", "Role", "User Permission"],
+    };
+    // Only submittable documents have a meaningful Draft/Submitted/Cancelled state.
+    const transactions = {
+        "Purchase Receipt": "supplier_name", "Stock Entry": null, "Delivery Note": "customer_name",
+        "Purchase Invoice": "supplier_name", "Sales Invoice": "customer_name", Quotation: "customer_name",
+        "Payment Entry": "party_name", "Material Request": "title", "Journal Entry": "title",
+        "Production Plan": null, "Work Order": "production_item", "Job Card": "operation", BOM: "item",
+        Timesheet: "employee_name", "Quality Inspection": "item_code", Asset: "asset_name",
+        "Asset Movement": null, "Asset Repair": "asset_name", "Maintenance Visit": "customer_name",
+    };
+    const titles = {
+        Lead: "title", Opportunity: "title", Customer: "customer_name", Supplier: "supplier_name",
+        Project: "project_name", Task: "subject", "Non Conformance": "subject", Issue: "subject",
+        "Warranty Claim": "customer_name", User: "full_name", "User Permission": "user",
+    };
+    const transfer = {stock_entry_type: "Material Transfer", purpose: "Material Transfer"};
+
+    function recentRecords(grid, module, row) {
+        const type = row.link_to;
+        const moving = type === "Stock Entry";
+        const title = moving ? __("Transfers", null, "Warehouse")
+            : module === "Stock" && type === "Delivery Note" ? __("Dispatch") : __(row.label || type);
+        const filters = moving ? {stock_entry_type: transfer.stock_entry_type} : {};
+        const link = moving ? {...row, route_options: JSON.stringify(filters)} : row;
+        const path = frappe.ui.sidebar_item.get_route(link, false, module);
+        const block = $('<section class="vm-recent">').attr("data-home-key", type).appendTo(grid);
+        const head = $('<div class="vm-heading">').appendTo(block);
+        const heading = $("<h3>").appendTo(head);
+        $("<a>").attr("href", path).append(frappe.utils.icon(row.icon || "list", "sm"),
+            $("<span>").text(title), frappe.utils.icon("chevron-right", "xs")).appendTo(heading);
+        if (frappe.model.can_create(type)) {
+            const label = moving ? __("Transfer stock") : __("New {0}", [__(type)]);
+            const add = frappe.ui.button({icon: "plus", variant: "ghost", attrs: {"aria-label": label},
+                onclick: () => frappe.new_doc(type, moving ? {...transfer} : {}),
+            }).appendTo(head);
+            frappe.vector_tooltip(add[0], label);
+        }
+        const list = $('<div class="vm-records" role="status">').appendTo(block);
+        const transaction = Object.hasOwn(transactions, type);
+        const field = transaction ? transactions[type] : titles[type];
+        let request = 0;
+        async function load() {
+            const id = ++request;
+            list.attr("aria-busy", "true").text(__("Loading…"));
+            try {
+                const {message} = await frappe.call({
+                    method: "frappe.desk.reportview.get_list", type: "GET", quiet: true,
+                    args: {doctype: type, fields: ["name", "modified", "docstatus", field].filter(Boolean),
+                        filters, order_by: "modified desc, name desc", page_length: 3, save_user_settings: false},
+                });
+                if (request !== id) return;
+                list.empty();
+                if (!message.length) list.text(__("No records found."));
+                for (const doc of message) {
+                    const record = $("<a>").attr("href", frappe.utils.get_form_link(type, doc.name)).appendTo(list);
+                    const info = $("<span>").appendTo(record);
+                    $("<strong>").text(doc.name).appendTo(info);
+                    const date = frappe.datetime.str_to_user(doc.modified.slice(0, 10));
+                    const description = field && doc[field] !== doc.name && doc[field];
+                    if (description || transaction) $("<small>").text(description || date).appendTo(info);
+                    const state = $("<small>").appendTo(record);
+                    if (transaction) state.attr("data-state", doc.docstatus)
+                        .text([__("Draft"), __("Submitted"), __("Cancelled")][doc.docstatus]);
+                    else state.text(date);
+                }
+            } catch {
+                if (request !== id) return;
+                list.text(__("Failed to load data."));
+                frappe.ui.button({label: __("Retry"), icon: "refresh-cw", variant: "ghost", onclick: load}).appendTo(list);
+            } finally {
+                if (request === id) list.attr("aria-busy", "false");
+            }
+        }
+        return load;
+    }
+
+    function makeHome(body, module) {
+        const items = frappe.boot.module_sidebars?.[module]?.items;
+        if (!items || !modules[module]) return;
+        const grid = $('<div class="vm-home">').attr("data-module", module);
+        const loaders = [];
+        for (const type of modules[module]) {
+            const row = items.find(item => item.link_type === "DocType" && item.link_to === type
+                && !item.filters && !item.route_options);
+            if (row && frappe.model.can_read(type)) loaders.push(recentRecords(grid, module, row));
+        }
+        if (!loaders.length) return;
+        grid.prependTo(body);
+        let timer;
+        return {grid, refresh() {
+            clearTimeout(timer);
+            timer = setTimeout(() => loaders.forEach(load => load()), 0);
+        }};
+    }
+
+
     // Build rows from the original definitions even after the user moves the headings.
     function setupColumns(results, columns) {
         const header = results.find("thead tr").empty();
@@ -137,26 +246,40 @@
         }};
     }
 
-    // The first column stays fixed when users rearrange the other columns.
-    document.addEventListener("click", event => {
-        const row = event.target.closest('.vs-results tbody tr, [data-layout-table="assemblies"] tbody tr');
-        if (!row || event.defaultPrevented || event.button !== 0 || !window.getSelection().isCollapsed ||
-            event.target.closest("a, button, input, label, select, textarea, [contenteditable], [role=button]")) return;
-        const link = row.cells[0]?.querySelector("a[href]");
-        link?.dispatchEvent(new MouseEvent("click", event));
-    });
-
     // Desk otherwise keeps the current query when both links share a pathname.
     document.addEventListener("click", event => {
         const page = pages.get(frappe.get_route()?.[1]);
         if (page && location.pathname === page.url && reports()
             && event.target.closest('a[href="' + page.url + '"]')) event.stopPropagation();
     }, true);
+    // CRM opens a dashboard. Its page-content is rebuilt on every visit.
+    let crm;
+    $(document).on("page-change.vectorHome", () => {
+        const [view, name] = frappe.get_route();
+        if (view !== "dashboard-view") return;
+        crm?.grid.prop("hidden", name !== "CRM");
+        if (name !== "CRM") return;
+        const content = $(frappe.container.page).find(".page-content");
+        crm ||= makeHome(content.parent(), "CRM");
+        crm?.grid.insertBefore(content);
+        crm?.refresh();
+    });
+
+    const homes = new Map();
     const workspace = frappe.views.Workspace.prototype;
     const show = workspace.show;
     workspace.show = function () {
         const [view, name] = frappe.get_route();
         const page = view === "Workspaces" && !reports() && pages.get(name);
+        const module = {Accounting: "Accounts", Home: "Setup"}[name] || name;
+        this.moduleHome?.grid.prop("hidden", true);
+        this.moduleHome = null;
+        if (view === "Workspaces" && !reports() && Object.hasOwn(modules, module)) {
+            if (!homes.has(module)) homes.set(module, makeHome(this.body, module));
+            this.moduleHome = homes.get(module);
+            this.moduleHome?.grid.prop("hidden", false);
+            this.moduleHome?.refresh();
+        }
         if (!page && !this.dailyLookup) return show.call(this);
         this.body.toggleClass("vs-active", !!page);
         this.$page.toggle(!page);
@@ -173,6 +296,9 @@
         this.page.set_breadcrumbs([{label: page.title}]);
         page.lookup ||= page.mount ? page.mount(this.body, setupColumns) : makeLookup(this.body, page);
         this.dailyLookup = page.lookup;
+        if (this.moduleHome && !page.lookup.panel.parent().is(this.moduleHome.grid)) {
+            page.lookup.panel.attr("data-home-key", "lookup").appendTo(this.moduleHome.grid);
+        }
         this.dailyLookup.panel.prop("hidden", false);
         this.dailyLookup.refresh();
     };

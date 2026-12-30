@@ -83,15 +83,15 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 .vs-results td { border-top: 1px solid var(--border-color); }
 .vs-results td:is([data-column="stock:free_qty"], [data-column="sales:total"]) { font-weight: 600; }
 .vector-stock .vs-results td[data-column="stock:free_qty"]:not([data-empty]) { color: var(--ink-green-8); }
-.vs-results td:is([data-column="stock:warehouse"], [data-column="sales:customer"]), .vs-results small, .vs-results td span {
+.vector-quantity { white-space: nowrap; font-variant-numeric: tabular-nums; }
+:is(.vector-stock, .vector-buying[data-view="needs"]) .vs-results { overflow-x: auto; }
+.vs-results td:is([data-column="stock:warehouse"], [data-column="sales:customer"]), .vs-results small, .vs-results td span:not(.vector-quantity) {
     font-size: 13px;
     font-weight: 400;
     color: var(--text-muted);
 }
 .vs-results small { display: block; margin-top: 3px; }
 .vs-results a { font-weight: 500; color: var(--text-color); }
-.vs-results tbody tr, [data-layout-table="assemblies"] tbody tr { cursor: pointer; }
-.vs-results tr:hover, [data-layout-table="assemblies"] tbody tr:hover { background: var(--subtle-fg); }
 .vs-status:not(:empty) { padding: 40px 16px; color: var(--text-muted); text-align: center; }
 .vs-status a { display: block; margin-top: 8px; text-decoration: underline; }
 .vs-footer { text-align: center; margin: 16px auto; }
@@ -101,6 +101,7 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
     .vs-results :is([data-column="stock:warehouse"], [data-column="sales:customer"]) { width: 22%; }
 }
 @container (width > 670px) {
+    :is(.vector-stock, .vector-buying[data-view="needs"]) .vs-results table { table-layout: auto; }
     .vector-selling .vs-results :is(th,td):first-child { width: 22%; }
     .vector-selling .vs-results [data-column="sales:status"] { width: 23%; text-align: left; }
     .vector-selling .vs-results [data-column="sales:total"] { width: 18%; }
@@ -124,7 +125,7 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
     }
     .vs-results tr {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(min-content, 1fr));
         padding: 14px;
         gap: 6px 10px;
     }
@@ -198,6 +199,7 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 }
 .vector-buying .vs-filters label:nth-child(n) { flex: 1 1 180px; }
 .vector-buying .vs-filters label:first-child { flex-basis: 260px; }
+.vector-buying .vs-status:not(:empty) { padding-block: 16px; }
 .vector-buying .vs-results input[type="checkbox"] {
     vertical-align: middle;
     margin: 0 10px 3px 0;
@@ -215,7 +217,10 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 :is(.vector-buying,.vb-progress) :is([data-state="paid"],[data-state="received"],[data-state="done"]) {
     color: var(--ink-green-8);
 }
-.vector-buying[data-view="receipts"] .vs-results td button { margin-top: 8px; max-width: 100%; }
+.vector-buying .vs-results td button { margin-top: 6px; max-width: 100%; height: auto; white-space: normal; }
+.vector-buying .vs-results td button .es-button__label { white-space: normal; overflow-wrap: anywhere; }
+.vector-buying .vs-results td > small + a { display: block; margin-top: 6px; text-decoration: underline; }
+.vector-buying .vs-results [data-state="posted"] { color: var(--ink-green-8); }
 .vb-progress {
     padding: 14px;
     border: 1px solid var(--border-color);
@@ -246,7 +251,83 @@ body:not(.full-width) .page-container .page-content > .layout-main:has(.vs-activ
 @container (max-width: 670px) {
     .vector-buying .vs-filters label:nth-child(n) { flex-basis: 100%; }
     .vector-buying .vs-results tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vector-buying[data-view="needs"] .vs-results tr { grid-template-columns: repeat(2, minmax(min-content, 1fr)); }
     .vector-buying .vs-results [data-column="buy:receipts:pending"] { grid-column: 1 / -1; }
     .vector-buying .vb-tabs button { flex: 1 1 45%; height: auto; min-height: 42px; white-space: normal; }
     .vector-buying .vs-actions button { white-space: normal; height: auto; }
+}
+
+/* Module home. The main stock, sales or buying table always gets a full row. */
+.vm-home:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    container-type: inline-size;
+    gap: 14px;
+    margin-block: 20px;
+    color: var(--text-color);
+}
+.vm-home > .vector-lookup { flex: 1 1 100%; min-width: 0; padding: 10px 0 0; }
+.vm-recent {
+    flex: 1 1 calc(25% - 14px);
+    min-width: 0;
+    padding: 0 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--card-bg);
+}
+.vm-heading, .vm-heading a, .vm-edit, .vm-records a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.vm-heading { min-height: 46px; }
+.vm-heading h3 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.vm-heading a, .vm-records a { color: var(--text-color); }
+.vm-heading h3 a { justify-content: flex-start; }
+.vm-heading a svg { flex: none; margin: 0; }
+.vm-heading a svg:last-child { color: var(--text-muted); margin-inline-start: auto; }
+.vm-records {
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 13px;
+    padding-block: 4px;
+}
+.vm-records:not(:has(a)) { padding-block: 20px; text-align: center; }
+.vm-records a {
+    justify-content: space-between;
+    min-height: 48px;
+    margin-inline: -8px;
+    padding: 5px 8px;
+    border-radius: 6px;
+}
+.vm-records a:hover { background: var(--subtle-fg); text-decoration: none; }
+.vm-records span { min-width: 0; }
+.vm-records strong, .vm-records small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vm-records strong { font-weight: 500; white-space: normal; overflow-wrap: anywhere; }
+.vm-records small { font-size: 12px; color: var(--text-muted); }
+.vm-records a > small { flex: none; font-variant-numeric: tabular-nums; }
+.vm-records [data-state="1"] { color: var(--ink-green-8); }
+.vm-records [data-state="2"] { color: var(--ink-red-7); }
+.vm-edit { margin-bottom: 8px; }
+.vm-heading:has(.vector-layout-grip) { flex-wrap: wrap; padding-block: 6px; }
+.vm-heading:has(.vector-layout-grip) h3 { flex-basis: calc(100% - 40px); }
+.vm-heading > .vector-layout-tools { margin-left: auto; }
+
+.vm-home[data-module="CRM"] { margin: 16px 16px 0; }
+@container (max-width: 950px) {
+    .vm-home:has(> .vm-recent:nth-of-type(4)) > .vm-recent { flex-basis: calc(50% - 14px); }
+}
+@container (max-width: 710px) {
+    .vm-home > .vm-recent { flex-basis: calc(50% - 14px); }
+}
+@container (max-width: 500px) {
+    .vm-home > .vm-recent { min-width: 100%; }
 }

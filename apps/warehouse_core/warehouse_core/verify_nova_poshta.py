@@ -50,7 +50,18 @@ def run():
             # Invalid inputs fail before the provider and before durable intent.
             for value in (0, -1, "nan", "inf", "nonsense"):
                 rejected(lambda: np.positive(value, "Вага"))
-            rejected(lambda: np.positive(1.5, "Місця", True))
+            for lang, expected in (
+                ("uk", "У полі «Кількість місць» укажіть додатне ціле число."),
+                ("en", "Number of packages must be a positive whole number."),
+                ("ru", "В поле «Количество мест» укажите положительное целое число."),
+            ):
+                with patch.object(frappe.local, "lang", lang), patch.object(shipment, "seats", 1.5):
+                    try:
+                        np.payload(shipment, settings)
+                    except frappe.ValidationError as exc:
+                        assert str(exc) == expected, (lang, str(exc))
+                    else:
+                        raise AssertionError("Fractional package count accepted")
             rejected(lambda: np.phone("+48123456789"))
             assert np.phone("(050) 123-45-67") == "380501234567"
             checks.append("weight, seat count, phone validation")
@@ -141,6 +152,28 @@ def run():
             assert request["allow_redirects"] is False and request["timeout"] == (5, 30)
             checks.append("creation saves carrier result and links native Delivery Note")
 
+            from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
+            from warehouse_core.demo import CUSTOMER, MAIN, ITEM
+            from warehouse_core.order_workflow import issue_request
+            order = frappe.get_doc(dict(doctype="Sales Order", company=COMPANY, customer=CUSTOMER,
+                delivery_date=nowdate(), items=[dict(item_code=ITEM, qty=1, warehouse=MAIN, rate=100)])).insert().submit()
+            issue_request(order.name, "Cash on delivery")
+            draft = make_delivery_note(order.name).insert()
+            parcel = frappe.get_doc(dict(doctype="Nova Poshta Shipment", delivery_note=draft.name,
+                shipment_date=nowdate(), first_name="Тест", last_name="Перевірка", recipient_phone="0501234567",
+                recipient_city=REF, recipient_warehouse=REF, weight=2, seats=1, declared_value=1000,
+                description="Тестова посилка"))
+            parcel.insert()
+            calls = post.call_count
+            rejected(lambda: np.create_waybill(parcel.name))
+            assert post.call_count == calls
+            issue_request(order.name, "Deferred payment")
+            post.side_effect = [response([{"Ref": REF, "ContactPerson": {"data": [{"Ref": REF}]}}]),
+                                response([{"Ref": REF, "IntDocNumber": "20400000000999"}])]
+            assert np.create_waybill(parcel.name)["waybill"] == "20400000000999"
+            assert draft.reload().docstatus == 0 and draft.custom_nova_poshta_ttn == "20400000000999"
+            draft.submit()
+            checks.append("COD requires a manual waybill. Saved draft gets the carrier number before posting")
             post.side_effect = None
             post.return_value = response(success=False, errors=["secret-key private-person"])
             try:

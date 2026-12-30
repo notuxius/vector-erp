@@ -1,4 +1,5 @@
 """Repeatable configuration for the client's manufacturing and service workflows."""
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -129,6 +130,14 @@ def install_print_formats():
                 "Print Format", name, ["default_print_language", "pdf_generator"], as_dict=True
             )
             updates = {}
+            if name == "Vector Payment Request":
+                # Upgrade only the two unmodified bundled templates, never a customer edit.
+                html = frappe.db.get_value("Print Format", name, "html") or ""
+                if sha256(html.replace("\r\n", "\n").strip().encode()).hexdigest() in {
+                    "d67abea7a18f34d1704650ee4fad811cc1d1600667174a56a61949bbdc2d1b66",
+                    "fd9cff65b057859c968c05fe2393537110201580ac9d5521f7162c50ad0b8eb6",
+                }:
+                    updates["html"] = (root / filename).read_text(encoding="utf-8")
             if not current.default_print_language:
                 updates["default_print_language"] = "uk"
             # Upgrade only the legacy renderer; preserve templates and explicit

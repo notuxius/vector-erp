@@ -106,6 +106,8 @@ def _delivery(item, waybill):
                             "delivery_date": nowdate(),
                             "items": [{"item_code": item, "qty": 1, "warehouse": MAIN, "rate": 100}]})
     order.insert().submit()
+    from warehouse_core.order_workflow import issue_request
+    issue_request(order.name, "Cash on delivery", pickup=0)
     delivery = make_delivery_note(order.name)
     delivery.custom_nova_poshta_ttn = waybill
     delivery.insert().submit()

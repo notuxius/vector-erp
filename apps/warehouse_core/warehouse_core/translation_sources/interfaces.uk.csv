@@ -840,7 +840,7 @@ Order Accepted,Замовлення прийнято
 Review Reason,Причина розгляду
 Processed By,Опрацював
 Order Source Data,Вихідні дані замовлення
-Source Work Order,Вихідне виробниче замовлення
+Source Work Order,Початкове виробниче замовлення
 Import Orders from CSV,Імпортувати замовлення з CSV
 CSV Order Data,Дані замовлень у форматі CSV
 Use the Vector CSV template and paste up to 500 item rows.,Скористайтеся шаблоном CSV Вектор ERP і вставте до 500 рядків товарів.
@@ -1143,7 +1143,7 @@ Reopen Scans,Відновити сканування
 Discard the draft and reopen scans? The scan history will be kept.,Видалити чернетку й відновити сканування? Історія сканування збережеться.
 Sales Order invoice found. Review its credit manually.,Знайдено рахунок із замовлення на продаж. Перевірте кредит за цим рахунком вручну.
 Refund or Allocation Pending,Очікується повернення коштів або залік
-Credit Settled,Розрахунки за кредитом завершено
+Credit Settled,Розрахунки за кредит-нотою завершено
 Credit Settlement,Розрахунки за кредитом
 Open Linked Invoice,Відкрити пов’язаний рахунок
 Total received for {0} is {1} {2}.,Усього прийнято для {0} — {1} {2}.

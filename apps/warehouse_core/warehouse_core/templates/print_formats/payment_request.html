@@ -18,6 +18,9 @@
 <div class="vector-meta"><strong>{{ _("Покупець:") | e }}</strong> {{ doc.customer_name | e }}
 {% if doc.tax_id %}<br>{{ _("ЄДРПОУ / РНОКПП:") | e }} {{ doc.tax_id | e }}{% endif %}</div>
 <p>{{ _("Валюта:") | e }} {{ doc.currency | e }}</p>
+{% if doc.get("custom_order_process") in ("Prepayment", "Cash on delivery", "Deferred payment") %}
+<p>{{ _("Payment Terms") | e }} · {{ _(doc.custom_order_process) | e }}</p>
+{% endif %}
 <table class="vector-items"><thead><tr><th>№</th><th>{{ _("Товар / послуга") | e }}</th><th>{{ _("Кількість") | e }}</th><th>{{ _("Од.") | e }}</th><th>{{ _("Ціна") | e }}</th><th>{{ _("Сума") | e }}</th></tr></thead><tbody>
 {% for row in doc.items %}<tr><td>{{ loop.index }}</td><td>{{ row.item_name | e }}<br><small>{{ row.item_code | e }}</small></td>
 <td class="vector-number">{{ row.get_formatted("qty", doc) | e }}</td><td>{{ _(row.uom) | e }}</td>

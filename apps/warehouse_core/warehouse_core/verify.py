@@ -1,6 +1,7 @@
 """Real ERPNext integration checks, rolled back and restricted to the demo site."""
 import os
 import uuid
+from unittest import TestCase
 from unittest.mock import patch
 
 import frappe
@@ -9,6 +10,49 @@ from frappe.utils.change_log import add_message_to_redis, has_app_update_notific
 
 from warehouse_core.demo import COMPANY, MAIN, SECONDARY, CUSTOMER, SUPPLIER
 from warehouse_core.install import ROLE_PROFILES
+
+
+def check_money_words(purchase):
+    from frappe.utils import money_in_words
+
+    original = frappe.local.lang
+    try:
+        for lang, expected, hryvnias in (
+            ("uk", "Чотири тисячі шістсот вісімдесят доларів США 00 центів.",
+             "Двадцять дві українські гривні 01 копійка."),
+            ("ru", "Четыре тысячи шестьсот восемьдесят долларов США 00 центов.",
+             "Двадцать две украинские гривны 01 копейка."),
+            ("en", "Four thousand, six hundred and eighty US dollars and 00 cents.",
+             "Twenty-two Ukrainian hryvnias and 01 kopiyka."),
+        ):
+            frappe.local.lang = lang
+            assert money_in_words(4680, "USD") == expected
+            assert money_in_words("22.01", "UAH") == hryvnias
+            assert money_in_words("4679.995", "USD") == expected
+            for currency in frappe.get_all("Currency", pluck="name"):
+                text = money_in_words("2.4", currency)
+                assert text.endswith(".") and not text.startswith(("Лише ", "Только ", currency + " ")), text
+
+            doc = frappe.get_doc("Purchase Order", purchase.name)
+            doc.in_words = doc.base_in_words = "Old words"
+            doc.run_method("onload")
+            assert doc.in_words == money_in_words(1000, doc.currency)
+            doc.base_in_words = "Old words"
+            doc.run_method("before_print", frappe._dict())
+            assert doc.base_in_words == money_in_words(1000, doc.company_currency)
+            doc.load_doc_before_save()
+            doc.run_method("before_update_after_submit")
+            assert (doc.in_words, doc.base_in_words) == (purchase.in_words, purchase.base_in_words)
+            doc.validate_update_after_submit()
+        assert money_in_words(0, "EUR") == "Zero euros and 00 cents."
+        assert money_in_words("1.007", "KWD") == "One Kuwaiti dinar and 007 fils."
+        assert money_in_words(1, "JPY") == "One Japanese yen."
+        assert money_in_words("1.40", "MGA").endswith(" 2 iraimbilanja.")
+        frappe.local.lang = "uk"
+        assert money_in_words("1.12", "USD") == "Один долар США 12 центів."
+        assert money_in_words("2.02", "EUR") == "Два євро 02 центи."
+    finally:
+        frappe.local.lang = original
 
 
 def run():
@@ -113,9 +157,11 @@ def run():
             raise AssertionError("Duplicate source ID was accepted")
         checks.append("Migration source IDs are unique and are not copied")
 
-        purchase = submit(frappe.get_doc({"doctype": "Purchase Order", "supplier": SUPPLIER,
+        purchase = submit(frappe.get_doc({"doctype": "Purchase Order", "custom_deferred": 1, "custom_payment_due": nowdate(), "supplier": SUPPLIER,
             "company": COMPANY, "schedule_date": nowdate(), "buying_price_list": "Standard Buying",
             "items": [{"item_code": code, "qty": 10, "rate": 100, "warehouse": MAIN}]}))
+        check_money_words(purchase)
+        checks.append("Localized transaction and company totals on load and print in UK, EN and RU")
         receipt = submit(make_purchase_receipt(purchase.name))
         assert quantity(MAIN) == 10, "Purchase receipt did not add 10 units"
         purchase_invoice = submit(make_purchase_invoice(receipt.name))
@@ -126,6 +172,8 @@ def run():
         sale = submit(frappe.get_doc({"doctype": "Sales Order", "customer": CUSTOMER,
             "company": COMPANY, "delivery_date": nowdate(), "selling_price_list": "Standard Selling",
             "items": [{"item_code": code, "qty": 4, "rate": 150, "warehouse": MAIN}]}))
+        from warehouse_core.order_workflow import issue_request
+        issue_request(sale.name, "Deferred payment", pickup=1)
         delivery = submit(make_delivery_note(sale.name))
         assert quantity(MAIN) == 6, "Delivery did not deduct 4 units"
         invoice = submit(make_sales_invoice(delivery.name))
@@ -162,7 +210,19 @@ def run():
         assert (quantity(MAIN), quantity(SECONDARY)) == (5, 2)
         checks.append("Warehouse transfer and partial sales return update balances")
 
-        submit(frappe.get_doc({"doctype": "Stock Reconciliation", "company": COMPANY,
+        accountant = frappe.get_doc({"doctype": "User", "email": f"verify-accounts-{suffix}@example.test",
+            "first_name": "Verification", "enabled": 1, "send_welcome_email": 0, "user_type": "System User",
+            "roles": [{"role": "Accounts User"}]}).insert().name
+
+        def approve(doc):
+            doc.insert()
+            frappe.set_user(accountant)
+            try:
+                frappe.get_doc(doc.doctype, doc.name).submit()
+            finally:
+                frappe.set_user("Administrator")
+
+        approve(frappe.get_doc({"doctype": "Stock Reconciliation", "company": COMPANY,
             "purpose": "Stock Reconciliation", "items": [{"item_code": code,
                 "warehouse": MAIN, "qty": 7, "valuation_rate": 100}]}))
         assert quantity(MAIN) == 7
@@ -180,7 +240,7 @@ def run():
                 raise AssertionError(f"{document.doctype} allowed negative stock")
         frappe.db.savepoint("negative_stock")
         try:
-            submit(frappe.get_doc({"doctype": "Stock Entry", "stock_entry_type": "Material Issue",
+            approve(frappe.get_doc({"doctype": "Stock Entry", "stock_entry_type": "Material Issue",
                 "company": COMPANY, "items": [{"item_code": code, "qty": 99999,
                     "s_warehouse": MAIN}]}))
         except NegativeStockError:
@@ -189,19 +249,37 @@ def run():
             raise AssertionError("Stock issue allowed negative inventory")
         checks.append("Insufficient-stock issue is rejected")
 
-        for profile, expected_doc in [("Warehouse Sales", "Sales Order"),
-                                      ("Warehouse Purchasing", "Purchase Order"),
-                                      ("Warehouse Staff", "Stock Entry")]:
+        actions = {"Sales Order", "Purchase Order", "Purchase Receipt", "Delivery Note", "Stock Entry",
+                   "Stock Reconciliation", "Payment Entry", "Work Order", "Maintenance Visit"}
+        for profile, allowed in {
+            "Warehouse Sales": {"Sales Order"},
+            "Warehouse Purchasing": {"Purchase Order"},
+            "Warehouse Staff": {"Stock Entry", "Purchase Receipt", "Delivery Note"},
+            "Warehouse Manufacturing": {"Stock Entry", "Purchase Receipt", "Delivery Note", "Work Order"},
+            "Warehouse Operations Manager": {"Sales Order", "Purchase Order", "Purchase Receipt", "Delivery Note", "Stock Entry"},
+            "Warehouse Service": {"Maintenance Visit"},
+            "Warehouse Accounting": {"Payment Entry", "Stock Entry", "Stock Reconciliation"},
+        }.items():
             email = f"verify-{profile.split()[-1].lower()}-{suffix}@example.test"
             user = frappe.get_doc({"doctype": "User", "email": email, "first_name": "Verification",
                 "enabled": 1, "send_welcome_email": 0, "user_type": "System User",
-                "role_profile_name": profile,
                 "roles": [{"role": role} for role in ROLE_PROFILES[profile]]}).insert()
             frappe.set_user(user.name)
-            assert frappe.has_permission(expected_doc, "create"), f"{profile} cannot create its document"
+            actual = {dt for dt in actions if frappe.has_permission(dt, "submit")}
+            assert actual == allowed, (profile, actual, allowed)
+            for dt in allowed - {"Stock Entry", "Stock Reconciliation"}:
+                assert frappe.has_permission(dt, "create"), (profile, dt)
+            for purpose, permitted in {
+                "Material Issue": profile == "Warehouse Accounting",
+                "Manufacture": profile == "Warehouse Manufacturing",
+                "Material Transfer": "Stock Entry" in allowed and profile != "Warehouse Accounting",
+            }.items():
+                entry = frappe.get_doc(dict(doctype="Stock Entry", purpose=purpose))
+                for action in ("submit", "cancel"):
+                    assert entry.has_permission(action) == permitted, (profile, purpose, action)
+            assert not frappe.has_permission("Item", "delete")
             assert not frappe.has_permission("User", "create"), f"{profile} can create users"
             assert not frappe.has_permission("User", "write", doc="Administrator"), f"{profile} can administer other users"
-            assert not frappe.has_permission("Payment Entry", "submit"), f"{profile} can submit payments"
             with (
                 patch.object(frappe.cache, "sismember", return_value=True),
                 patch.object(frappe.cache, "get_value", wraps=frappe.cache.get_value) as read_cache,
@@ -210,7 +288,23 @@ def run():
                 show_update_popup()
                 assert all(call.args != ("changelog-update-info",) for call in read_cache.call_args_list), profile
             frappe.set_user("Administrator")
-        checks.append("Sales, purchasing and warehouse roles work without user administration or payment submission")
+        checks.append("Seven role profiles enforce orders, physical movements, manufacturing and accounting boundaries")
+        unused = frappe.get_doc(dict(doctype="Item", item_code=code + "-UNUSED", item_group="Products",
+                                    stock_uom="Nos", is_stock_item=1)).insert()
+        for role in ("Item Manager", "System Manager"):
+            actor = frappe.get_doc(dict(doctype="User", email=f"verify-{role.split()[0]}-{suffix}@example.test",
+                first_name="Verification", enabled=1, send_welcome_email=0, user_type="System User",
+                roles=[dict(role=role)])).insert()
+            frappe.set_user(actor.name)
+            if role == "Item Manager":
+                with TestCase().assertRaises(frappe.PermissionError):
+                    unused.delete()
+                assert frappe.db.exists("Item", unused.name)
+            else:
+                unused.delete()
+                assert not frappe.db.exists("Item", unused.name)
+            frappe.set_user("Administrator")
+        checks.append("Only system administration can delete an unused item")
     finally:
         frappe.set_user(original_user)
         frappe.db.rollback()

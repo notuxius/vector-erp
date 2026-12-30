@@ -15,7 +15,8 @@ frappe.ui.form.on("Return Intake", {
                     <thead><tr><th>${escape(__("Item"))}</th><th>${escape(__("Available to Return"))}</th>
                     <th>${escape(__("Received Quantity"))}</th></tr></thead>
                     <tbody>${state.lines.map(row => `<tr><th scope="row">${escape(row.item)}</th>
-                        <td>${escape(row.available)}</td><td>${escape(row.received)} ${escape(__(row.uom))}</td></tr>`).join("")}</tbody>
+                        <td>${frappe.vector_quantity_html(row.available, row.uom)}</td>
+                        <td>${frappe.vector_quantity_html(row.received, row.uom)}</td></tr>`).join("")}</tbody>
                 </table>
             </div>${state.invoice_state ? `<p>${escape(state.invoice_state)}</p>` : ""}
             ${state.credit_settlement ? `<p>${escape(state.credit_settlement)}</p>` : ""}`);

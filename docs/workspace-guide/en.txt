@@ -1,7 +1,7 @@
 Contents
 Choose a section. Use the Contents link on any page to return here.
 # Sidebar
-The sidebar in Vector ERP | Click the button just left of the page title to collapse the sidebar. Click it again to restore the list of icons and names.
+The sidebar in Vector ERP | Use the button to the left of the page title to collapse or expand the sidebar. On the supplier list, both the sidebar and the heading say Suppliers. Open a record to see Supplier followed by the company name. Click Supplier to return to the list.
 Choose a collapse mode | Open Appearance in the upper right. Under Collapsed sidebar, choose Icons only to keep shortcuts visible or Hide completely to give the page more room.
 Keep only the icons | Choose Appearance → Icons only. Click an icon to open that page. To see names again, use the button beside the page title.
 Hide the sidebar completely | Choose Appearance → Hide completely. The sidebar disappears, but the toggle remains beside the page title. Click it to bring the sidebar back.
@@ -10,17 +10,17 @@ Open additional links | In Icons only mode, click the three dots. The sidebar ex
 Set the sidebar width | Expand the sidebar, click the module name at the bottom and choose Edit Sidebar. Drag the slider or enter 100–400 pixels. Disable automatic text fitting to keep a fixed width.
 # Page layout
 Start editing a page | Open the page you want to change. Choose Appearance → Edit page layout. A blue label next to the title tells you the editor is active.
-Use the editing controls | Drag the six dots to move an item. A crossed-out pin hides it and a pin brings it back. The star makes it required. A lock marks an item that must stay visible.
+Use the editing controls | Drag the six dots to move an item. A crossed-out pin hides it and a pin brings it back. The star keeps a column visible in your layout. A lock marks an item you cannot hide.
 Move a link to More | While editing, expand the sidebar. Click the crossed-out pin next to Receipts. To bring the link back, open More and click its pin. Save the layout to apply it throughout the module.
 Reorder columns | Drag the six dots beside the reserved quantity to move it before the available quantity. With the handle focused, you can also press Alt + Left or Alt + Right.
 Hide or restore a column | Click the crossed-out pin next to a column and save the layout. To restore it, reopen the editor and click the pin in the dashed outline. Required columns stay visible.
 Find unpinned actions | Hide the action group on the Stock page and save. Open the three-dot menu at the upper right to use an action. Click its pin to put it on the toolbar.
-Finish editing | Save layout keeps the changes for this account in this browser. Cancel returns to the last saved layout. Reset previews the original arrangement until you save or cancel.
+Finish editing | Save layout keeps your view in this browser. Cancel discards edits. Reset previews the original layout and keeps the saved field requirements for everyone.
 # Form layout
 Open the form editor | Open an item and choose Appearance → Edit page layout. The saved arrangement applies to other forms of this type in the same browser.
 Hide or restore a field | On Details, click the crossed-out pin by Item Name and save the layout. To restore the field, reopen the editor and click its pin. Hiding a field keeps its value.
-Make a field required | Click the star beside Item Name and save the layout. A red asterisk marks a required field. Use the circled minus to remove your own rule. System requirements stay in place.
-Require a checkbox | Click the star beside a checkbox and save the layout. You must now select that box to save the document. Use the circled minus in the editor to remove this requirement.
+Make a field required | Only administrators can change field requirements for everyone. Click the star beside Item Name and choose Save layout. To remove the rule, click the circled minus and save again. System requirements are locked.
+Require a checkbox | If an administrator clicks the star beside Allow Sales and saves the layout, everyone must select that checkbox to save an item. Only an administrator can remove this requirement.
 Move a tab | Drag Tax by its six-dot handle to the left of UOM. You can also focus the tab and use Alt + Left or Alt + Right. The fields move with their tab.
 Move a section | In Details, drag Item Attributes above the main fields or focus its handle and press Alt + Up. All fields in the section move together. The tab needs at least two sections.
 Hide a tab or section | Click the crossed-out pin by the heading. A dashed outline shows what will disappear when you save. Click the pin again to restore it. Required elements cannot be hidden.
@@ -29,7 +29,7 @@ Check the saved form | Choose Save layout and reopen the item. Check the order o
 Manage the sidebar | Expand the sidebar, click the module name at the bottom and choose Edit Sidebar. Keep the scope personal. Edit Entries on the left, check Preview on the right and save.
 Reorder links | Drag Transfers by the six dots above Receipts. Check the new order in Preview and click Save. To undo an unsaved move, drag the row back.
 Hide a menu entry | Click the eye next to Dispatch. The entry disappears from Preview. Click the eye again to show it. Save when the preview matches the menu you want.
-Rename a link | Click the pencil beside Stock on hand. Change Label, click Done and check Preview. Save the sidebar to keep the new caption. The link still opens the same page.
+Rename a link | Click the pencil beside Receipts. Change Label, click Done and check Preview. Save the sidebar to keep the new caption. The link still opens the same page.
 Add a section or link | Click Add above Entries. Choose the kind of entry. For a link, select its destination and enter a label. For a section, enter a heading. Confirm, check Preview and save.
 # Saved filters
 Save a search | On Stock, type TRAIN and select the free stock condition. Open Saved Filters, name the preset and click Save Filters. Click its name later to reapply those conditions.
@@ -43,7 +43,7 @@ Organize the dashboard | Open Dashboard and select a pinned link. Drag links wit
 # Quick actions
 Pin an action to the toolbar | Open the three-dot menu on a sales order. Click the pin next to Print or Print Format. Reopen the menu to unpin it. Each document type, list and report has its own toolbar.
 # Tables
-Choose visible columns | Right-click a column heading or hover over it and click the three dots. Clear a checkbox to hide a column. Use another heading to turn it back on. Required columns stay visible.
+Choose visible columns | Right-click a heading or click its three dots. Clear a checkbox to hide a column. Use another heading to restore it. Required columns stay visible. In Stock and Replenishment, each quantity includes its unit, even when the quantity is zero.
 # Appearance
 Choose a theme | Open Appearance → Theme. Choose Light or Dark for a fixed theme. Automatic follows your system settings and changes when your device switches themes.
 Compact or full width | Open Appearance → Layout. Compact keeps the content centered. Full Width gives wide tables more room. Switch back from the same menu.
@@ -56,3 +56,18 @@ Switch modules with a swipe | Swipe right from the very left edge. Tap a module 
 # Restore settings
 Restore the original layout | Choose Appearance → Edit page layout → Reset. Check the columns and toolbar. Choose Save layout to keep the defaults or Cancel to return to your previous layout.
 What follows your account | Modules, start page, theme and saved filters follow your account. Layouts, column order, quick actions, sidebar width, collapse mode and dashboard pins stay in this browser. To restore links, open Edit Sidebar and use Reset to Standard for your personal sidebar.
+# Module home pages
+Work from a module home page | Home is always first in each module’s sidebar. In Stock, it shows balances and up to three recently updated records per section. Click a heading for the list, a record for its form or + to create one if permitted. Dispatch shows delivery notes. The Dispatch button opens the daily queue.
+Arrange your sections | Choose Appearance → Edit page layout. Drag a section by the six dots or focus the handle and press Alt + an arrow key. Use the pin to hide or restore a section. Keep at least one visible. Save layout applies to this module in this browser.
+# Buying
+Avoid duplicate orders | Click the item name to open its details. Click a draft number under In preparation to review it. Drafts do not reduce the quantity to buy. Choose Compare suppliers below the item name to see contacts, last prices and delivery times.
+Save an order with an invoice | Select items and choose Upload invoice. Check the supplier, number, currency, prices, quantities and payment details. Fill in missing values from scans manually. Save the draft, submit the order and choose Send for payment.
+Payment and accounting | Check the file, amount, due date and duplicate warnings. Once payment is available, choose Record payment. After receipt, prepare the supplier invoice, check the advance allocation and submit the invoice. For deferred payment, link the payment to the posted invoice.
+Receive a delivery | Warehouse staff check the goods, warehouse and waybill, choose Receive goods and post the actual quantity. The remainder stays in the queue. Once the new order is fully paid and received with no discrepancies, open the order and choose Complete purchase.
+Check order status | In Buying, choose Home → Order status to check payments, receipts and accounting. For the same orders with more filters, click Full list or choose Purchase orders in the sidebar.
+Edit a quantity in the table | Click Accepted Quantity in the receipt and type the amount you received. Press Enter to update the row. Press Esc while typing to cancel, or immediately after Enter to restore the previous value. Once you leave the cell, Esc no longer undoes that edit. Save the receipt separately.
+Set a stock minimum for each warehouse | Open the item and choose Purchasing → Stock minimums. Click Edit for a warehouse or Add to choose another one. Enter the quantity in the stock unit and click Save. Zero means no extra stock is needed. Saving the minimum leaves other item edits unsaved.
+Send an invoice to accounting | The buyer attaches the invoice and chooses Send for payment. The accountant records payment. To receive goods before payment, select Deferred payment and set a due date before submitting the order. Unposted invoices stay in the accounting queue after warehouse staff complete the purchase.
+# Selling
+Issue a payment request | In a new submitted sales order, the accountant opens Order fulfillment below the items and chooses Issue payment request. After full shipment and payment, the accountant checks returns and chooses Confirm payment and complete.
+Payment terms and dispatch | The accountant chooses payment terms and selects Customer pickup if needed. Prepayment requires full payment before dispatch. Cash on delivery and deferred payment allow earlier dispatch. Enter the waybill before posting unless the customer collects the goods. Create COD waybills in the carrier portal.

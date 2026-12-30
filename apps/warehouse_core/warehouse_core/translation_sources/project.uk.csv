@@ -10,11 +10,11 @@ ERP відхилила звернення.,ERP відхилила звернен
 Enter — надіслати,Enter — надіслати
 Interface animations,Анімації інтерфейсу
 No records found,Не знайдено жодних записів
-Order Item,Замовлення предмета
+Order Item,Позиція замовлення
 PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та повертають статтю до чернетки. Перевірте текст перед публікацією. Скановані зображення не розпізнаються.,PDF/DOCX/XLSX/TXT додають витягнутий текст сюди та повертають статтю до чернетки. Перевірте текст перед публікацією. Скановані зображення не розпізнаються.
 Prom.ua,Пром.ua
 Records shown: {0},Показано записів: {0}
-Request Key,Запрошуємо ключ
+Request Key,Ключ запиту
 SBR16UU,SBR16UU
 SERVO-1,SERVO-1
 SHA-256,SHA-256
@@ -30,7 +30,6 @@ Viber,Viber
 {0} · {1} · Редакція {2} · {3},{0} · {1} · Редакція {2} · {3}
 {0} · редакція {1},{0} · редакція {1}
 {0} місяців,{0} місяців
-{0}: вкажіть додатне {1}число.,{0}: вкажіть додатне {1}число.
 · Дані в межах вашого доступу,· Дані в межах вашого доступу
 · Результатів на сторінці:,· Результатів на сторінці:
 Є аванс; рахунок не виставлено,Є аванс; рахунок не виставлено
@@ -957,7 +956,12 @@ Partially paid,Частково оплачено
 Partially received,Частково отримано
 Pay supplier invoice,Оплатити рахунок постачальника
 Payment due date,Строк оплати
-Payment queue,Черга на оплату
+Payment queue,Черга оплат
+Material requests,Заявки на товари
+Requests for quotation,Запити пропозицій
+Supplier quotations,Пропозиції постачальників
+Purchase receipts,Надходження товарів
+Order status,Стан замовлень
 Prepare draft,Підготувати чернетку
 Purchase orders,Замовлення постачальникам
 Purchase progress,Виконання замовлення
@@ -1105,3 +1109,108 @@ Check the purchase order and order item on each receipt line.,Перевірте
 This order has waybills. Choose the parcel in Expected receipts or enter its waybill on the receipt.,У замовленні є ТТН. Виберіть посилку в розділі «Очікувані надходження» або вкажіть її ТТН у надходженні.
 All quantities have been received but some waybills are open. Check the receipts and waybills before making corrections.,"Увесь товар уже прийнято, але деякі ТТН досі відкриті. Звірте надходження з ТТН перед внесенням змін."
 Goods are still expected. Add the next waybill or correct the previous receipt.,Очікується ще товар. Додайте наступну ТТН або виправте попереднє надходження.
+Does not contain,Не містить
+Only an accountant can submit or cancel write-offs and inventory adjustments.,Лише бухгалтер може проводити й скасовувати списання та інвентаризацію.
+Your role cannot submit or cancel this document.,Ваша роль не дозволяє проводити чи скасовувати цей документ.
+Check the stock entry type and purpose.,Перевірте тип і призначення складської операції.
+Accounting can only review existing write-offs here.,Тут бухгалтерія може працювати лише зі збереженими списаннями.
+Only a system administrator can delete an item.,Видаляти картки товарів може лише системний адміністратор.
+Only production staff can submit or cancel this operation.,Лише працівники виробництва можуть проводити й скасовувати цю операцію.
+Make {0} required for everyone,Зробити «{0}» обов’язковим для всіх
+Make {0} optional for everyone,Зробити «{0}» необов’язковим для всіх
+Field requirements saved for everyone.,Вимоги до полів збережено для всіх.
+Field requirements have changed. Reload the page and try again.,Вимоги до полів змінилися. Оновіть сторінку й повторіть спробу.
+Only editable optional fields can be made required for everyone.,"Для всіх можна зробити обов’язковими лише необов’язкові поля, доступні для редагування."
+Keep at least one section visible.,Залиште видимим хоча б один розділ.
+Field status,Стан поля
+Is not one of,Немає в списку
+Is one of,Є в списку
+Last Month,Минулий місяць
+Last Quarter,Минулий квартал
+Last Week,Минулий тиждень
+Last Year,Минулий рік
+Nova Poshta returned an incomplete response. Check the result in the carrier portal.,Нова пошта повернула неповну відповідь. Звірте результат у кабінеті перевізника.
+Opening Stock,Початкові залишки
+"Request started. If no result appears, check the carrier portal.","Запит розпочато. Якщо результат не з’явиться, перевірте його в кабінеті перевізника."
+Sales Orders,Замовлення клієнтів
+Select {0},Виберіть {0}
+Support Tickets,Звернення в підтримку
+Timespan,Період
+{0} must be a positive number.,У полі «{0}» укажіть додатне число.
+{0} must be a positive whole number.,У полі «{0}» укажіть додатне ціле число.
+Замовлення до відправлення,Замовлення до відправлення
+Внесіть існуючу ТТН або створіть її через меню «Нова пошта».,Внесіть існуючу ТТН або створіть її через меню «Нова пошта».
+Для верстатів серійний облік обов’язковий. Не позначайте звичайні запчастини.,Для верстатів серійний облік обов’язковий. Не позначайте звичайні запчастини.
+"Назва отримувача, код ЄДРПОУ/РНОКПП, IBAN та банк — за реквізитами компанії.","Назва отримувача, код ЄДРПОУ/РНОКПП, IBAN та банк — за реквізитами компанії."
+Номер на табличці виробу або рами. Може збігатися; системні серійні номери залишаються унікальними.,Номер на табличці виробу або рами. Може збігатися; системні серійні номери залишаються унікальними.
+"Окремо виготовлений серійний вузол або рама, які встановлюються у верстат.","Окремо виготовлений серійний вузол або рама, які встановлюються у верстат."
+In,Надходження,Valuation Rate Breakdown
+Item,Товар,Workspace Sidebar
+Not Set,Не заповнено,Field value is not set
+Set,Заповнено,Field value is set
+{0} only.,{0}.,Money in words
+Supplier invoice number,Номер рахунку постачальника
+Invoice payment details,Реквізити з рахунку
+Another draft exists. Refresh and review orders in progress.,Уже є інша чернетка. Оновіть список і перевірте замовлення в роботі.
+"Choose a PDF, XLSX, PNG or JPEG up to 5 MB.","Виберіть PDF, XLSX, PNG або JPEG розміром до 5 МБ."
+Vectoria could not read this invoice. Use local extraction or enter the values manually.,Векторія не змогла прочитати рахунок. Скористайтеся локальним розпізнаванням або введіть дані вручну.
+"Check the invoice number, currency and items against the order.","Звірте номер рахунку, валюту й товари із замовленням."
+"Possible duplicate invoice. Check the supplier, number and file before paying.","Можливий повторний рахунок. До оплати перевірте постачальника, номер і файл."
+Refresh the order and check the payment status.,Оновіть замовлення й перевірте стан оплати.
+View supplier invoice,Переглянути рахунок постачальника
+Prepare supplier invoice,Підготувати рахунок постачальника
+Record payment,Провести оплату
+Compare suppliers,Порівняти постачальників
+Sourcing region,Регіон закупівлі
+No supplier history. Select the actual supplier on the order.,Немає даних про постачальників. Виберіть фактичного постачальника в замовленні.
+Preferred supplier,Основний постачальник
+Last purchase,Остання закупівля
+Median days to first delivery,Днів до першої поставки (медіана)
+Choose supplier,Вибрати постачальника
+Save draft with invoice,Зберегти чернетку з рахунком
+Review supplier invoice,Перевірити рахунок постачальника
+Verify all values against the original. Only selected items are included. Enter missing values manually.,Звірте дані з оригіналом. До замовлення ввійдуть лише позначені товари. Заповніть пропуски вручну.
+Read with Vectoria,Розпізнати за допомогою Векторії
+Send invoice text to the AI provider and replace suggestions?,Надіслати текст рахунку постачальнику ШІ й замінити запропоновані дані?
+Select the items to order first.,Спочатку позначте товари для замовлення.
+These items are already in draft orders. Prepare another order?,Ці товари вже є в чернетках. Підготувати ще одне замовлення?
+Awaiting documents,Очікує документів
+Awaiting posting,Очікує проведення
+Posted,Проведено
+Upload invoice,Завантажити рахунок
+In preparation,У роботі
+Amount due,До сплати
+Choose the actual supplier instead of the sourcing region.,Виберіть фактичного постачальника замість регіону закупівлі.
+Order workflow,Виконання замовлення
+Customer pickup,Самовивіз
+Use the order actions to change payment terms or completion.,Змінюйте умови оплати та завершуйте замовлення кнопками у формі замовлення.
+Choose deferred payment before submitting the order.,Виберіть відстрочку оплати до проведення замовлення.
+Your role cannot perform this order action.,Ваша роль не дозволяє виконати цю дію із замовленням.
+Select an active order.,Виберіть активне замовлення.
+Prepayment,Передоплата
+Cash on delivery,Післяплата
+Check payment terms before dispatch.,Перевірте умови оплати до відвантаження.
+Payment request issued,Рахунок на оплату виставлено
+Delivery with waybill,Доставка з ТТН
+Awaiting payment request,Бухгалтер має виставити рахунок
+Ready for pickup,Можна видати зі складу
+Ready for dispatch,Можна відвантажити
+Awaiting accountant confirmation,Очікує підтвердження бухгалтера
+Review returns before completion.,Перевірте повернення перед завершенням.
+"Refresh the order and check payment, goods and returns.","Оновіть замовлення й перевірте оплату, рух товару та повернення."
+Payment confirmed and sale completed,"Оплату підтверджено, продаж виконано"
+Receipt confirmed and purchase completed,"Приймання підтверджено, закупівлю виконано"
+Post stock through a delivery note or purchase receipt for this order.,Для цього замовлення проведіть рух товару видатковою накладною або документом надходження.
+Ask accounting to issue the payment request first.,Спочатку бухгалтер має виставити рахунок на оплату.
+Full prepayment is required before dispatch.,Відвантаження можливе після повної передоплати.
+Enter the waybill number before dispatch.,Перед відвантаженням укажіть номер ТТН.
+Send the supplier invoice to accounting and pay in full before receipt.,До приймання передайте рахунок постачальника бухгалтеру й дочекайтеся повної оплати.
+Send the supplier invoice to accounting before payment.,Перед оплатою передайте рахунок постачальника бухгалтеру.
+Issue payment request,Виставити рахунок на оплату
+Reissue payment request,Виставити рахунок повторно
+Confirm payment and complete,Підтвердити оплату й завершити
+Awaiting warehouse confirmation,Очікує підтвердження комірника
+Complete purchase,Завершити закупівлю
+Select a saved delivery without a waybill. Returns and cancellations are excluded.,Виберіть збережену видаткову накладну без ТТН. Повернення й скасовані документи не підходять.
+Create a COD waybill in the carrier portal and enter its number here.,Створіть ТТН із післяплатою в кабінеті перевізника й укажіть тут її номер.
+Save the delivery note before preparing a waybill.,Перед підготовкою ТТН збережіть видаткову накладну.

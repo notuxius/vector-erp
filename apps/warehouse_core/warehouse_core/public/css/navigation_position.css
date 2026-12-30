@@ -1,7 +1,7 @@
 .body-sidebar .vector-pinnable-row { position: relative; }
 .body-sidebar-container.expanded .vector-pinnable-row .item-anchor { padding-right: 32px; }
 .body-sidebar-container:not(.expanded) :is(.vector-overview-pin, .vector-sidebar-pin),
-.body-sidebar .vector-pinnable-row:has(.vector-sidebar-pin) > .vector-overview-pin { display: none; }
+body:has(.vector-layout-toolbar) .body-sidebar .vector-overview-pin { display: none; }
 .body-sidebar :is(.vector-overview-pin, .vector-sidebar-pin) {
     position: absolute;
     right: 4px;

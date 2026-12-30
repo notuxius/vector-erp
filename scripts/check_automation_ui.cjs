@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
-const { httpPort, adminLogin } = require("./local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("./local_demo.cjs");
 const base = `http://localhost:${httpPort}`;
 
 (async () => {
@@ -68,16 +68,12 @@ const base = `http://localhost:${httpPort}`;
             assert.equal(reply.status(), 200);
             await page.waitForFunction(() => typeof window.frappe?.db?.set_value === "function");
         };
-        await overview();
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
         try {
             for (const [language, labels] of Object.entries({
                 en: ["Manufacturing Material Planning", "Enable Commerce", "Enable Agent Access", "Enable Customer Messaging", "Enable Payment Verification", "Enable COD Reconciliation", "Enable Return Intake"],
                 uk: ["Планування матеріалів для виробництва", "Увімкнути канали продажів", "Увімкнути доступ для агентів", "Увімкнути повідомлення клієнтів", "Увімкнути перевірку оплат", "Увімкнути звірку післяплати", "Увімкнути приймання повернень"],
             })) {
-                await overview();
-                await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), language);
+                await setDeskLanguage(page, language);
                 await overview();
                 await page.evaluate(() => frappe.set_route("Form", "Automation Settings"));
                 for (const label of labels) await page.getByText(label, { exact: true }).first().waitFor();
@@ -134,6 +130,9 @@ const base = `http://localhost:${httpPort}`;
                 await page.setViewportSize({width: 1280, height: 720});
                 await lookup.getByRole("button", {name: uk ? "Прийняти повернення" : "Receive Return", exact: true}).click();
                 await page.getByRole("table", {name: uk ? "Хід приймання повернення" : "Return Progress"}).waitFor();
+                const unit = uk ? "шт." : "Nos";
+                assert.deepEqual(await page.locator('[data-layout-table="returns"] .vector-quantity').allTextContents(),
+                    [1, 0].map(value => value + "\u00a0" + unit));
                 await page.getByRole("button", {name: returnScanner, exact: true}).click();
                 const incoming = page.getByRole("dialog", {name: returnScanner});
                 await incoming.getByLabel(barcode, {exact: true}).fill("RETURN-BARCODE");
@@ -164,6 +163,8 @@ const base = `http://localhost:${httpPort}`;
                 packed = 0;
                 await page.evaluate(name => frappe.set_route("Form", "Packing Session", name), packingName);
                 await page.getByRole("table", {name: language === "uk" ? "Хід пакування" : "Packing Progress"}).waitFor();
+                assert.deepEqual(await page.locator('[data-layout-table="packing"] .vector-quantity').allTextContents(),
+                    [1, 0, 1].map(value => value + "\u00a0" + unit));
                 const scanButton = page.getByRole("button", {name: scan, exact: true});
                 await scanButton.click();
                 const scanner = page.getByRole("dialog", {name: scan});
@@ -174,8 +175,7 @@ const base = `http://localhost:${httpPort}`;
                 assert.equal(packed, 1);
             }
         } finally {
-            await overview();
-            await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), original);
+            await setDeskLanguage(page);
         }
         assert.equal(imported, 2);
         assert.deepEqual(errors, []);

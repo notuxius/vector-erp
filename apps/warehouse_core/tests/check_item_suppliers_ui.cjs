@@ -1,7 +1,7 @@
 // Exercise the real Supplier link search. All Item changes stay in the unsaved form.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -16,19 +16,13 @@ const base = "http://localhost:" + httpPort;
         page.setDefaultTimeout(12500);
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
-        await page.goto(base + "/desk/stock");
-        await page.waitForFunction(() => window.frappe?.db?.set_value);
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-        const language = lang => page.evaluate(value =>
-            frappe.db.set_value("User", "Administrator", "language", value), lang);
         const picker = page.locator(".vector-item-suppliers");
         const panel = page.locator('.es-combobox__panel[data-state="open"]');
         const rows = () => page.evaluate(() => (cur_frm.doc.supplier_items || [])
             .map(row => [row.supplier, row.supplier_part_no || ""]));
         try {
             for (const lang of ["uk", "en"]) {
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 await page.goto(base + "/desk/item/ITEM-001");
                 await page.locator("#item-purchasing_tab-tab").click();
                 await picker.waitFor();
@@ -70,7 +64,7 @@ const base = "http://localhost:" + httpPort;
             assert.deepEqual(errors, []);
             console.log("PASS: Item supplier multi-select, search, part numbers, manual rows and read-only mode in UK and EN.");
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
     } finally {
         await browser.close();

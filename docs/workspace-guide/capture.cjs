@@ -18,7 +18,7 @@ async function capture(browser, lang, out, from) {
     });
     assert.equal((await c.request.post(base + "/api/method/login", { form: adminLogin })).status(), 200);
     const p = await c.newPage();
-    p.setDefaultTimeout(12000);
+    p.setDefaultTimeout(30000);
     const toggle = p.locator(".sidebar-toggle-btn:visible"),
         appears = p.locator(".vector-appearance-button:visible"),
         menu = p.locator('.es-menu[data-state="open"]'),
@@ -88,9 +88,12 @@ async function capture(browser, lang, out, from) {
         await p.locator(".vector-sidebar-editor:visible").waitFor();
     };
     if (from <= 2) {
+        await visit("buying/supplier");
+        await expand();
+        await p.locator(".list-row-head:visible").first().waitFor();
+        await shot(2, null, { clip: { x: 0, y: 0, width: 1280, height: 212 } });
         await visit("stock");
         await expand();
-        await shot(2, toggle);
         await appears.click();
         await shot(3, menu.getByText(await tr("Icons only"), { exact: true }), { w: 920, h: 645 });
         await choose("Hide completely");
@@ -197,10 +200,10 @@ async function capture(browser, lang, out, from) {
             eyes = modal.locator(".ws-item-eye"),
             pens = modal.locator(".ws-item-edit");
         await shot(24, p.locator(".vector-sidebar-fit-text"), { w: 1250, h: 545 });
-        await shot(25, eyes.nth(2).locator(".."), { w: 1230, h: 570 });
-        await eyes.nth(3).click();
-        await shot(26, eyes.nth(3), { w: 1180, h: 560 });
-        await eyes.nth(3).click();
+        await shot(25, eyes.nth(1).locator(".."), { w: 1230, h: 570 });
+        await eyes.nth(2).click();
+        await shot(26, eyes.nth(2), { w: 1180, h: 560 });
+        await eyes.nth(2).click();
         await pens.first().click();
         await shot(27, p.locator("input:focus"));
         await p.getByRole("button", { name: await tr("Done"), exact: true }).click();
@@ -331,6 +334,94 @@ async function capture(browser, lang, out, from) {
         await p.setViewportSize({ width: 1280, height: 780 });
         await visit("stock");
         await shot(44, null, { clip: { x: 0, y: 0, width: 1280, height: 570 } });
+    }
+    if (from <= 45) {
+        await visit("stock");
+        await expand();
+        const home = p.locator('.vm-home[data-module="Stock"]');
+        await home.locator('.vm-records[aria-busy="false"]').first().waitFor();
+        await shot(45, null, { clip: { x: 0, y: 0, width: 1280, height: 590 } });
+        await edit();
+        const grip = home.locator('[data-home-key="Stock Entry"] .vector-layout-grip');
+        await grip.press("Alt+ArrowLeft");
+        await shot(46, grip, { w: 1260, h: 510 });
+        await act(1);
+    }
+    if (from <= 51) {
+        await p.setViewportSize({width: 1600, height: 1350});
+        await visit("buying");
+        const buying = p.locator(".vector-buying:visible");
+        const search = async (text) => {
+            await buying.locator("input[type=search]").fill(text);
+            await p.waitForTimeout(450);
+            await buying.locator('.vs-results[aria-busy="false"]').waitFor();
+            await settle();
+        };
+        const buyingShot = async (n, focus) => {
+            await settle();
+            await focus.evaluate(el => el.setAttribute("data-manual-focus", ""));
+            const style = await p.addStyleTag({content:
+                "[data-manual-focus]{outline:3px solid #0074d9!important;outline-offset:2px!important;border-radius:5px!important}"});
+            await buying.screenshot({path:path.join(dir, n + ".png")});
+            await focus.evaluate(el => el.removeAttribute("data-manual-focus"));
+            await style.evaluate(el => el.remove());
+        };
+        await search("TRAIN-BUY-BEARING");
+        const sample = buying.locator("tbody tr").filter({hasText:"TRAIN-BUY-BEARING"}).first();
+        await sample.locator("input").check();
+        await sample.locator("td:first-child > a").hover();
+        await buyingShot(47, sample.getByRole("button", {name: await tr("Compare suppliers")}));
+        await buying.locator("h2").hover();
+        await buyingShot(48, buying.getByRole("button", {name: await tr("Upload invoice")}));
+        for (const [key, n] of [["payments", 49], ["receipts", 50]]) {
+            const tab = buying.locator('.vb-tabs button[data-view="' + key + '"]');
+            await tab.click();
+            await search(key === "payments" ? "ТЕСТ VET" : "TRAIN-PO-SPINDLES");
+            await buyingShot(n, tab);
+        }
+        await expand();
+        const orders = buying.locator('.vb-tabs button[data-view="orders"]');
+        await orders.click();
+        await search("PO-001");
+        await buyingShot(51, orders);
+    }
+    if (from <= 52) {
+        await p.setViewportSize({width: 1920, height: 1080});
+        await visit("buying/purchase-order/TRAIN-PO-SPINDLES");
+        await p.locator(".vb-progress:visible").getByRole("button", {
+            name: await tr("Receive goods"), exact: true,
+        }).click();
+        const items = p.locator('.frappe-control[data-fieldname="items"]:visible .grid-field');
+        const qty = items.locator('.grid-body .grid-static-col[data-fieldname="qty"]').first();
+        await qty.waitFor();
+        await settle();
+        await qty.click();
+        await qty.locator("input").evaluate(el => el.style.outline = "3px solid #0074d9");
+        await items.screenshot({path: path.join(dir, "52.png")});
+    }
+    if (from <= 53) {
+        await p.setViewportSize({width: 1440, height: 900});
+        await visit("item/TRAIN-BUY-BEARING");
+        await p.locator("#item-purchasing_tab-tab").click();
+        const section = p.locator('.form-section[data-fieldname="custom_stock_minimums_section"]');
+        await section.locator("td button").first().waitFor();
+        await settle();
+        await section.screenshot({path: path.join(dir, "53.png")});
+    }
+    if (from <= 56) {
+        await p.setViewportSize({width:1450,height:1000});
+        await visit("buying/purchase-order/TRAIN-BUY-INVOICE");
+        const buying = p.locator(".vb-progress:visible");
+        await buying.getByRole("button", {name:await tr("Send for payment"), exact:true}).waitFor();
+        await buying.screenshot({path:path.join(dir, "54.png")});
+        await visit("selling/sales-order/TRAIN-SALE-TERMS");
+        const sales = p.locator('[data-fieldname="custom_completion_check"] .alert:visible');
+        const issue = sales.getByRole("button", {name:await tr("Issue payment request"), exact:true});
+        await issue.waitFor();
+        await sales.screenshot({path:path.join(dir, "55.png")});
+        await issue.click();
+        await settle();
+        await p.locator(".modal-content:visible").first().screenshot({path:path.join(dir, "56.png")});
     }
     await c.close();
 }

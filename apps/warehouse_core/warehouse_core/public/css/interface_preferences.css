@@ -88,6 +88,10 @@ body:not(.full-width) [data-page-route="Workspaces"] .layout-main { max-width: n
     .datatable .dt-scrollable > .dt-row { height: auto; }
 }
 
+.list-view .frappe-list .list-row {
+    cursor: default;
+}
+
 /* Give the header and every row the same available width. */
 .layout-main-section-wrapper.list-view:not(.disable-scrolling) .frappe-list .result-container .result {
     display: block;

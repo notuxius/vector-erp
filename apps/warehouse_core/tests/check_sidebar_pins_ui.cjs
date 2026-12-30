@@ -38,9 +38,9 @@ const base = "http://localhost:" + httpPort;
         };
         const href = 'a[href="/desk/stock/purchase-receipt"]';
         for (const [lang, more, unpin, restore, title, status] of [
-            ["uk", "Ще", "Відкріпити «Надходження» і перемістити в «Ще»", "Закріпити «Надходження» на бічній панелі", "Надходження товарів", "Статус"],
-            ["ru", "Ещё", "Открепить «Поступления» и переместить в «Ещё»", "Закрепить «Поступления» на боковой панели", "Квитанция о покупке", "Статус"],
-            ["en", "More", "Unpin Receipts and move it to More", "Pin Receipts in the sidebar", "Purchase Receipt", "Status"],
+            ["uk", "Ще", "Відкріпити «Надходження» і перемістити в «Ще»", "Закріпити «Надходження» на бічній панелі", "Надходження", "Статус"],
+            ["ru", "Ещё", "Открепить «Поступления» и переместить в «Ещё»", "Закрепить «Поступления» на боковой панели", "Поступления", "Статус"],
+            ["en", "More", "Unpin Receipts and move it to More", "Pin Receipts in the sidebar", "Receipts", "Status"],
         ]) {
             await visit("stock", lang);
             await edit();
@@ -90,9 +90,9 @@ const base = "http://localhost:" + httpPort;
             await action(2);
             const overviewPin = heading.locator(".vector-overview-pin");
             const [module, pinLabel, unpinLabel, itemName, column] = {
-                uk: ["Склад", "Закріпити «Ще» в огляді", "Відкріпити «Ще» з огляду", "Товар", "Назва товару"],
-                ru: ["Склад", "Закрепить «Ещё» в обзоре", "Открепить «Ещё» от обзора", "Продукт", "Название продукта"],
-                en: ["Stock", "Pin More to Overview", "Unpin More from Overview", "Item", "Item Name"],
+                uk: ["Склад", "Закріпити «Ще» в огляді", "Відкріпити «Ще» з огляду", "Товари", "Назва товару"],
+                ru: ["Склад", "Закрепить «Ещё» в обзоре", "Открепить «Ещё» от обзора", "Товары", "Название товара"],
+                en: ["Stock", "Pin More to Overview", "Unpin More from Overview", "Items", "Item Name"],
             }[lang];
             assert.equal(await overviewPin.getAttribute("aria-label"), pinLabel);
             const count = await group(more).locator("a[href]").count();
@@ -107,8 +107,8 @@ const base = "http://localhost:" + httpPort;
             const saved = group(name);
             assert.equal(await saved.locator("a[href]").count(), count);
             const shipment = saved.locator('a[href$="/nova-poshta-shipment"] .sidebar-item-label');
-            assert.equal(await shipment.textContent(), {en: "Nova Poshta Shipment",
-                uk: "Відправлення Нової пошти", ru: "Отправление Новой почты"}[lang]);
+            assert.equal(await shipment.textContent(), {en: "Nova Poshta shipments",
+                uk: "Відправлення Нової пошти", ru: "Отправления Новой почты"}[lang]);
             const savedToggle = saved.locator(".drop-icon");
             if (await savedToggle.getAttribute("data-state") === "closed") await savedToggle.click();
             await saved.locator('a[href="/desk/operations-overview/item"]').click();
@@ -133,7 +133,8 @@ const base = "http://localhost:" + httpPort;
         await auto.press("Enter");
         await page.reload();
         await side.locator(href).press("Enter");
-        await page.waitForURL("**/purchase-receipt");
+        // Language overrides and saved list filters can both add query parameters.
+        await page.waitForURL(url => url.pathname === "/desk/stock/purchase-receipt");
         await iconsOnly();
         await appearance.click();
         assert.equal(await auto.getAttribute("aria-checked"), "true");
@@ -143,7 +144,7 @@ const base = "http://localhost:" + httpPort;
         await page.locator(".vector-stock tbody tr").first().waitFor();
         assert(await page.evaluate(() => frappe.app.sidebar.sidebar_expanded));
 
-        // The sidebar link omits _lang. Restore the test language for the next reload.
+        // Restore the test language for the next reload.
         await visit("stock");
         await edit();
         const dropdown = group("More").locator(".drop-icon");

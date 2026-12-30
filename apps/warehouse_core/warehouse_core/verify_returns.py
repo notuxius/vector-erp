@@ -103,6 +103,8 @@ def _ship(item, qty, waybill=None, serial=None):
     order = frappe.get_doc({"doctype": "Sales Order", "company": COMPANY, "customer": CUSTOMER,
                             "delivery_date": nowdate(), "reserve_stock": 0,
                             "items": [{"item_code": item, "qty": qty, "warehouse": MAIN, "rate": 100}]}).insert().submit()
+    from warehouse_core.order_workflow import issue_request
+    issue_request(order.name, "Cash on delivery", pickup=int(not waybill))
     delivery = make_delivery_note(order.name)
     delivery.custom_nova_poshta_ttn = waybill
     if serial:

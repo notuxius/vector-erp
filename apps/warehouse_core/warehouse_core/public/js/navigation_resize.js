@@ -312,6 +312,7 @@
             async read() {
                 // Frappe also records the revision stamps and allowed item types here.
                 const rows = await super.read_items();
+                this.homeKey = frappe.vector_home_key(this.shell);
                 this.omitted = [];
                 this.entries = new Map();
                 this.originalLabels = new Map();
@@ -324,6 +325,7 @@
                         ? this.live.get(row.key) : frappe.vector_sidebar_label(this.shell, row);
                     const source = row.source_label ?? row.label;
                     const entry = {...row, label};
+                    if (row.key === this.homeKey) Object.assign(entry, {child: 0, hidden: 0, icon: "house"});
                     if (label !== source) this.originalLabels.set(entry, {label, source});
                     this.entries.set(row.key, entry);
                 });
@@ -346,7 +348,16 @@
                 return rows;
             }
 
+            list_item(key) {
+                const item = super.list_item(key);
+                if (key === this.homeKey) item.find(".ws-item-handle, .ws-item-edit, .ws-item-eye, .ws-item-remove").remove();
+                return item;
+            }
+
             render_panes() {
+                // Dropping another link above Home must leave the preview and saved order identical.
+                const index = this.order.indexOf(this.homeKey);
+                if (index > 0) this.order.unshift(...this.order.splice(index, 1));
                 // Use the panel's nesting and skip headings without visible children.
                 const copy = {sidebar_items: super.selection.map(key => ({...this.entries.get(key)}))};
                 frappe.ui.Sidebar.prototype.nest_section_items.call(copy);
@@ -383,7 +394,7 @@
                 if (!updated) return window.location.reload();
                 const current = frappe.boot.module_sidebars;
                 updated.items = updated.items.filter(allowed);
-                for (const row of updated.items) row.label = frappe.vector_sidebar_label(this.shell, row);
+                frappe.vector_prepare_sidebar(this.shell, updated.items);
                 updated.label = current[this.shell].label;
                 super.apply({...payload, module_sidebars: {...current, [this.shell]: updated}});
             }

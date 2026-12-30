@@ -168,5 +168,6 @@ jobs:
           docker compose exec -T backend bench --site frontend clear-cache
           docker compose restart backend
           curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
+          docker compose exec -T backend bench --site frontend execute warehouse_core.demo.seed_order_examples
           for script in "${flow[@]}"; do run_check "$script"; done
           exit "$failed"

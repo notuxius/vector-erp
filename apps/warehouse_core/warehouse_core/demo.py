@@ -155,8 +155,10 @@ def seed_client_examples():
         sale = frappe.get_doc({"doctype": "Sales Order", "customer": CUSTOMER, "company": COMPANY,
             "delivery_date": nowdate(), "selling_price_list": "Standard Selling",
             "items": [{"item_code": ITEM, "qty": 2, "rate": 150, "warehouse": MAIN}]})
+        from warehouse_core.order_workflow import issue_request
         sale.insert(set_name="DISPATCH-SO-001")
         sale.submit()
+        issue_request(sale.name, "Cash on delivery")
     if not frappe.db.exists("Delivery Note", "DISPATCH-DN-001"):
         from erpnext.selling.doctype.sales_order.sales_order import make_delivery_note
         delivery = make_delivery_note("DISPATCH-SO-001")
@@ -189,3 +191,15 @@ def seed_client_examples():
                           ("Sales Order", "DISPATCH-SO-001"), ("Delivery Note", "DISPATCH-DN-001")):
         if frappe.get_meta(doctype).has_field("language"):
             frappe.db.set_value(doctype, name, "language", "uk")
+
+def seed_order_examples():
+    """Create new, unpaid training orders only on the opted-in demo."""
+    if not frappe.conf.get("warehouse_demo") or not frappe.db.exists("Company", COMPANY):
+        frappe.throw("Order examples require the demo company")
+    for dt, name, values in (
+        ("Sales Order", "TRAIN-SALE-TERMS", dict(customer=CUSTOMER, delivery_date=nowdate())),
+        ("Purchase Order", "TRAIN-BUY-INVOICE", dict(supplier=SUPPLIER, schedule_date=nowdate())),
+    ):
+        if not frappe.db.exists(dt, name):
+            ensure(dt, name, company=COMPANY, **values,
+                   items=[dict(item_code=ITEM, qty=1, rate=150, warehouse=MAIN)]).submit()

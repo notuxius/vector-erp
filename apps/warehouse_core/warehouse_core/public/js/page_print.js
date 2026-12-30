@@ -110,7 +110,7 @@
             if (report?.page !== page || !report.data?.length) return;
             return report.menu_items?.find(item => item.label === __("Print"))?.action;
         }
-        const lookup = page.main.find(".vector-lookup:not([hidden])");
+        const lookup = page.main.find(".vector-lookup:not([hidden], [data-vector-layout-hidden])");
         if (lookup.length && (!frappe.model.can_print(lookup.hasClass("vector-stock") ? "Stock Ledger Entry" :
             lookup.hasClass("vector-buying") ? lookup.attr("data-print-doctype") : "Sales Order")
             || !lookup.find('.vs-results[aria-busy="false"] tbody tr').length)) return;

@@ -10,6 +10,7 @@
     // Translate only configuration labels; never change doc.name, filter values,
     // checkbox identities, routes, or editable controls' underlying values.
     const configurationFields = {
+        Account: ["name", "parent_account"],
         Warehouse: ["name", "warehouse_name", "parent_warehouse"],
         Domain: ["name", "domain"],
         Department: ["name", "department_name", "parent_department"],

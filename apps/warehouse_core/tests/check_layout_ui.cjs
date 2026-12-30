@@ -1,7 +1,8 @@
-// Headless laptop check. All layout changes stay in this disposable browser context.
+// Headless laptop check. Keep the shared rule write isolated from real System Settings.
+// The server-side permission and persistence checks run separately in verify_field_rules.
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -297,10 +298,8 @@ const base = "http://localhost:" + httpPort;
         const country = page.locator(".std-form-layout .frappe-control[data-fieldname=country]");
         const saved = () => page.evaluate(() => localStorage.getItem("vector-layout:Administrator"));
         await visit("system-settings", "#system-settings-__details-tab");
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
         const language = async lang => {
-            await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), lang);
+            await setDeskLanguage(page, lang);
             await visit("system-settings", "#system-settings-__details-tab");
             assert.equal(await page.locator("html").getAttribute("lang"), lang);
         };
@@ -463,11 +462,11 @@ const base = "http://localhost:" + httpPort;
                 .getAttribute("aria-disabled"), "true");
             await toggle(country).click();
             assert.equal(await toggle(country).getAttribute("aria-label"), "Закріпити й показати «Країна»");
-            assert.equal(await requirement(country).getAttribute("aria-label"), "Зробити «Країна» обов’язковим");
+            assert.equal(await requirement(country).getAttribute("aria-label"), "Зробити «Країна» обов’язковим для всіх");
             await requirement(country).click();
             assert(await toggle(country).isDisabled());
             assert(await country.locator("label.reqd").isVisible());
-            assert.equal(await requirement(country).getAttribute("aria-label"), "Зробити «Країна» необов’язковим");
+            assert.equal(await requirement(country).getAttribute("aria-label"), "Зробити «Країна» необов’язковим для всіх");
             await tab("security_tab").locator(".nav-link").press("Alt+ArrowLeft");
             assert.equal((await tabs())[0], "security_tab");
             await action(1);
@@ -493,6 +492,13 @@ const base = "http://localhost:" + httpPort;
                     return frappe.ui.form.check_mandatory(frm);
                 } finally { frm.doc.currency_precision = original; }
             }, value);
+            const requests = [];
+            await page.route("**/api/method/warehouse_core.field_rules.save*", async route => {
+                const body = new URLSearchParams(route.request().postData());
+                const fields = JSON.parse(body.get("fields"));
+                requests.push([body.get("doctype"), JSON.parse(body.get("previous")), fields]);
+                await route.fulfill({json: {message: fields}});
+            });
             await edit();
             assert(await requirement(languageField).isHidden());
             await toggle(precision).click();
@@ -500,7 +506,14 @@ const base = "http://localhost:" + httpPort;
             assert(await toggle(precision).isDisabled());
             assert(await validate(""), "draft does not affect document saves");
             await action(2);
-            await page.reload();
+            await toolbar.waitFor({state: "detached"});
+            assert.deepEqual(requests, [["System Settings", [], ["currency_precision"]]]);
+            assert.deepEqual(JSON.parse(await saved()), {});
+            await edit();
+            await action(0);
+            assert(await toggle(precision).isDisabled(), "reset preserves the shared requirement");
+            await action(2);
+            assert.equal(requests.length, 1);
             await precision.locator("label.reqd").waitFor();
             assert.deepEqual(await marker(precision), await marker(languageField));
             assert.equal(await precision.locator("select").getAttribute("aria-required"), "true");
@@ -518,6 +531,8 @@ const base = "http://localhost:" + httpPort;
             await edit();
             await requirement(precision).click();
             await action(2);
+            await toolbar.waitFor({state: "detached"});
+            assert.deepEqual(requests[1], ["System Settings", ["currency_precision"], []]);
             assert(await validate(""));
             assert.equal(await precision.locator("label.reqd, [aria-required=true]").count(), 0);
             assert.equal(await languageField.locator("label.reqd").count(), 1);
@@ -565,11 +580,12 @@ const base = "http://localhost:" + httpPort;
             assert.match(await grip(second).getAttribute("aria-label"), /^Move /);
             assert((await grip(second).boundingBox()).width >= 30);
             assert.equal(await toggle(country).getAttribute("aria-label"), "Pin and show Country");
-            assert.equal(await requirement(country).getAttribute("aria-label"), "Make Country required");
+            assert.equal(await requirement(country).getAttribute("aria-label"), "Make Country required for everyone");
             assert(await toolbar.evaluate(el => el.getBoundingClientRect().right <= innerWidth));
             await requirement(country).click();
-            assert.equal(await requirement(country).getAttribute("aria-label"), "Make Country optional");
+            assert.equal(await requirement(country).getAttribute("aria-label"), "Make Country optional for everyone");
             await action(2);
+            await toolbar.waitFor({state: "detached"});
             assert(await country.isVisible());
             await page.setViewportSize({ width: 1440, height: 900 });
             await edit();
@@ -578,6 +594,11 @@ const base = "http://localhost:" + httpPort;
             assert.deepEqual(await tabs(), before);
             assert.deepEqual(await modules(), dock);
             assert.deepEqual(await sections(), originalSections);
+            assert.equal(await country.locator("label.reqd").count(), 1);
+            await edit();
+            await requirement(country).click();
+            await action(2);
+            await toolbar.waitFor({state: "detached"});
             assert.equal(await country.locator("label.reqd").count(), 0);
 
             await edit();
@@ -625,6 +646,11 @@ const base = "http://localhost:" + httpPort;
                 assert(await list.locator(".result-container").evaluate(el => el.scrollWidth <= el.clientWidth + 1));
                 if (width === 390) {
                     // A scrolled phone page used to leave an extra scrollbar on desktop.
+                    // The first grouped row can appear before the list releases its desktop height.
+                    await page.waitForFunction(() => {
+                        const main = document.querySelector(".main-section");
+                        return main.scrollHeight > main.clientHeight;
+                    });
                     assert(await main.evaluate(el => {
                         // Scroll without triggering infinite loading, which changes the header count.
                         el.scrollTop = 100;
@@ -782,9 +808,9 @@ const base = "http://localhost:" + httpPort;
             assert.equal(await badge.count(), 0);
             await card.waitFor({ state: "hidden" });
             assert.deepEqual(errors, []);
-            console.log("PASS: layout pins, personal and system requirements, save validation, section and tab order, restore, persistence, column checkboxes and reordering in reports, lists and stock, responsive list columns, widgets, UK/EN and mobile.");
+            console.log("PASS: layout pins, shared and system requirements, save validation, section and tab order, restore, persistence, column checkboxes and reordering in reports, lists and stock, responsive list columns, widgets, UK/EN and mobile.");
         } finally {
-            await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), original);
+            await setDeskLanguage(page);
         }
     } finally {
         await browser.close();

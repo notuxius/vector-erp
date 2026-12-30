@@ -17,7 +17,7 @@ frappe.ui.form.on("Packing Session", {
                     });
                 });
             }
-            if (frm.doc.status === "Dispatched" && frappe.model.can_create("Nova Poshta Shipment")) {
+            if (["Delivery Draft", "Dispatched"].includes(frm.doc.status) && frappe.model.can_create("Nova Poshta Shipment")) {
                 frappe.vector_add_inner_button(frm, __("Prepare Nova Poshta Draft"), "file-plus", async () => {
                     const result = await packing_call("prepare_waybill", {name}, "GET");
                     if (result.name) return frappe.set_route("Form", "Nova Poshta Shipment", result.name);
@@ -50,7 +50,7 @@ async function packing_call(action, args, type = "POST", freeze = true) {
 
 function show_packing_progress(frm, rows) {
     const escape = value => frappe.utils.escape_html(String(value ?? ""));
-    const qty = value => frappe.vector_format_qty(value);
+    const qty = (value, uom) => frappe.vector_quantity_html(value, uom, frappe.vector_format_qty);
     const headings = ["Item", "Stock UOM", "Planned Quantity", "Packed Quantity", "Quantity Left to Pack"];
     frm.fields_dict.packing_progress.$wrapper.html(`
         <div class="table-responsive">
@@ -58,8 +58,8 @@ function show_packing_progress(frm, rows) {
                 <thead><tr>${headings.map(label => `<th scope="col">${escape(__(label))}</th>`).join("")}</tr></thead>
                 <tbody>${rows.map(row => `<tr>
                     <th scope="row">${escape(row.item_code)}${row.serialized ? ` <span class="text-muted">· ${escape(__("Scan Serial Number"))}</span>` : ""}</th>
-                    <td>${escape(__(row.uom))}</td><td>${escape(qty(row.stock_qty))}</td>
-                    <td>${escape(qty(row.packed_qty))}</td><td>${escape(qty(row.stock_qty - row.packed_qty))}</td>
+                    <td>${escape(__(row.uom))}</td><td>${qty(row.stock_qty, row.uom)}</td>
+                    <td>${qty(row.packed_qty, row.uom)}</td><td>${qty(row.stock_qty - row.packed_qty, row.uom)}</td>
                 </tr>`).join("")}</tbody>
             </table>
         </div>`);

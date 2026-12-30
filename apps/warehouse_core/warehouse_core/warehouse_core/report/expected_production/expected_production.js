@@ -11,4 +11,8 @@ frappe.query_reports["Expected Production"] = {
     onload(report) {
         frappe.vector_add_inner_button(report.page, __("Виробничі замовлення"), "factory", () => frappe.set_route("List", "Work Order"));
     },
+    formatter(value, row, column, data, default_formatter) {
+        if (column.fieldname === "stock_uom" && value) return frappe.utils.escape_html(__(value));
+        return default_formatter(value, row, column, data);
+    },
 };

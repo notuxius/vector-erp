@@ -1,7 +1,7 @@
 // The browser only prepares drafts. Posted vouchers are exercised by verify_purchasing.
 const assert = require("node:assert/strict");
 const {chromium} = require("playwright");
-const {httpPort, adminLogin} = require("../../../scripts/local_demo.cjs");
+const {httpPort, adminLogin, setDeskLanguage} = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -15,12 +15,6 @@ const base = "http://localhost:" + httpPort;
         page.on("pageerror", error => errors.push(error.message));
         page.setDefaultTimeout(18000);
         const go = route => page.goto(base + "/desk/buying" + route);
-        await go("");
-        await page.waitForFunction(() => window.frappe?.db?.set_value);
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-        const language = lang => page.evaluate(value =>
-            frappe.db.set_value("User", "Administrator", "language", value), lang);
         const panel = page.locator(".vector-buying:visible");
         const ready = () => panel.locator('.vs-results[aria-busy="false"]').waitFor();
         const tab = async view => {
@@ -50,7 +44,7 @@ const base = "http://localhost:" + httpPort;
             await headers.nth(1).dragTo(headers.first());
             assert.deepEqual(await order(), before);
             await edit();
-            for (const [name, count] of [["orders", 4], ["receipts", 5], ["payments", 4], ["needs", 6]]) {
+            for (const [name, count] of [["orders", 5], ["receipts", 6], ["payments", 6], ["needs", 7]]) {
                 await tab(name);
                 const grips = headers.locator(".vector-layout-grip:visible");
                 await grips.nth(count - 1).waitFor();
@@ -106,11 +100,21 @@ const base = "http://localhost:" + httpPort;
                 ["ru", "Закупки", "Потребность в закупке", "Обязательства", "Доступно", "Отрицательная доступность", "Нулевая доступность", "К закупке"],
                 ["en", "Buying", "Replenishment", "Committed quantity", "Available", "Negative availability", "Zero availability", "To purchase"],
             ]) {
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 await page.goto(base + "/desk/stock");
                 await page.locator("#desk-dock").getByRole("button", {name: module, exact: true}).click();
                 await ready();
                 assert.equal(await panel.locator("h2").innerText(), heading);
+                const [orderStatus, ...lists] = {
+                    uk: ["Стан замовлень", "Постачальники", "Заявки на товари", "Запити пропозицій",
+                        "Пропозиції постачальників", "Замовлення постачальникам", "Надходження товарів"],
+                    ru: ["Статус заказов", "Поставщики", "Заявки на товары", "Запросы предложений",
+                        "Предложения поставщиков", "Заказы поставщикам", "Поступления товаров"],
+                    en: ["Order status", "Suppliers", "Material requests", "Requests for quotation",
+                        "Supplier quotations", "Purchase orders", "Purchase receipts"],
+                }[lang];
+                const sidebar = page.locator(".body-sidebar .sidebar-items");
+                assert.deepEqual((await sidebar.locator(".sidebar-item-label").allTextContents()).slice(2, 8), lists);
                 await page.evaluate(() => document.fonts.ready);
                 const tabBounds = () => panel.locator(".vb-tabs").evaluate(nav => {
                     const origin = nav.getBoundingClientRect();
@@ -122,6 +126,7 @@ const base = "http://localhost:" + httpPort;
                 const bounds = await tabBounds();
                 for (const view of ["orders", "receipts", "payments", "needs"]) {
                     await tab(view);
+                    if (view === "orders") assert.equal(await panel.locator("h2").innerText(), orderStatus);
                     assert.deepEqual(await tabBounds(), bounds, `${lang}: tabs moved on ${view}`);
                 }
                 const filter = panel.locator('[data-filter="available"]');
@@ -137,12 +142,26 @@ const base = "http://localhost:" + httpPort;
                     assert.equal(await cell(key).getAttribute("data-label"), label);
                 }
                 assert.equal(await cell("minimum").locator("a").count(), 0);
-                assert.equal(await cell("free").innerText(), "-1");
-                assert.match(await cell("need").innerText(), /^1\b/);
+                const buyingUrl = page.url();
+                await cell("free").click();
+                assert.equal(page.url(), buyingUrl);
+                const unit = lang === "en" ? "Nos" : "шт.";
+                const checkQuantities = async () => {
+                    for (const key of ["actual", "reserved", "free", "minimum", "incoming", "need"]) {
+                        const amount = cell(key).locator(".vector-quantity");
+                        assert.equal(await amount.evaluate(el => el.getClientRects().length), 1);
+                        assert((await amount.innerText()).endsWith("\u00a0" + unit));
+                    }
+                };
+                await checkQuantities();
+                assert.equal(await cell("free").innerText(), "-1\u00a0" + unit);
+                assert.equal(await cell("minimum").innerText(), "0\u00a0" + unit);
+                assert.equal(await cell("need").innerText(), "1\u00a0" + unit);
                 assert(await cell("free").evaluate(el => el.classList.contains("vb-deficit")
                     && getComputedStyle(el).color !== getComputedStyle(el.parentElement).color));
                 await page.setViewportSize({width: 390, height: 845});
                 assert(await cell("free").isVisible());
+                await checkQuantities();
                 assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1));
                 await page.setViewportSize({width: 1440, height: 920});
                 await filter.selectOption("zero");
@@ -150,6 +169,15 @@ const base = "http://localhost:" + httpPort;
                 assert.equal(await row.count(), 0);
                 const [add, quote, greeting, invoice, attach] = supplierMail[lang];
                 const actions = panel.locator(".vs-actions");
+                const [compare, upload] = {uk: ["Порівняти постачальників", "Завантажити рахунок"],
+                    en: ["Compare suppliers", "Upload invoice"], ru: ["Сравнить поставщиков", "Загрузить счёт"]}[lang];
+                assert.equal(await actions.getByRole("button", {name: upload, exact: true}).locator("svg").count(), 1);
+                await filter.selectOption("negative");
+                await ready();
+                await row.locator("td:first-child").getByRole("button", {name: compare, exact: true}).click();
+                const comparison = page.locator(".modal:visible").filter({hasText: "TRAIN-CONTROL"});
+                await comparison.locator(".btn-modal-close").click();
+                await comparison.waitFor({state:"hidden"});
                 const supplier = actions.getByRole("button", {name: add, exact: true});
                 assert.equal(await supplier.locator("svg").count(), 1);
                 await supplier.click();
@@ -232,11 +260,40 @@ const base = "http://localhost:" + httpPort;
                 assert.equal(await parcels.locator("button").count(), 0);
                 assert.equal(await page.locator(".vb-progress:visible").getByRole("button", {name: receive}).count(), 0);
                 await page.unroute(progressUrl);
+                const [advance, bank, creditors] = {
+                    uk: ["Оформити передоплату", "Банк", "Кредитори"],
+                    ru: ["Оформить предоплату", "Банк", "Кредиторы"],
+                    en: ["Record advance", "Bank", "Creditors"],
+                }[lang];
+                await page.locator(".vb-progress:visible").getByRole("button", {name: advance, exact: true}).click();
+                await page.waitForFunction(() => window.cur_frm?.doctype === "Payment Entry" && cur_frm.is_new()
+                    && cur_frm.fields_dict.paid_to?.$input?.is(":visible") && cur_frm.fields_dict.paid_from?.$input?.val());
+                assert.deepEqual(await page.evaluate(() => ["paid_from", "paid_to"].map(key => {
+                    const field = cur_frm.fields_dict[key];
+                    return [field.$input.val(), field.get_input_value(), cur_frm.doc[key]];
+                })), [
+                    [bank + " - MTech", "Bank - MTech", "Bank - MTech"],
+                    [creditors + " - MTech", "Creditors - MTech", "Creditors - MTech"],
+                ]);
+                await go("");
+                await ready();
+                await tab("orders");
+                const listLink = sidebar.locator('a[href="/desk/buying/purchase-order"]');
+                assert.equal(await listLink.getAttribute("aria-label"), lists[4]);
+                await panel.locator(".vs-actions").getByRole("button", {
+                    name: {uk: "Повний список", ru: "Полный список", en: "Full list"}[lang], exact: true,
+                }).click();
+                await page.waitForFunction(() => window.cur_list?.doctype === "Purchase Order" && cur_list.data?.length);
+                assert.equal(new URL(page.url()).pathname, await listLink.getAttribute("href"));
+                assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
+                await sidebar.locator('a[href="/desk/buying"]').click();
+                await ready();
+                assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
             }
             console.log("PASS: UK/RU/EN buying navigation, availability, mobile rows, supplier entry, RFQ and invoice picker.");
             for (const lang of ["uk", "en"]) {
                 const uk = lang === "uk";
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 await go("");
                 await ready();
                 assert.equal(await panel.locator("h2").innerText(), uk ? "Потреба в закупівлі" : "Replenishment");
@@ -266,10 +323,14 @@ const base = "http://localhost:" + httpPort;
                     {filters: {item_code: "TRAIN-BUY-BEARING"}})).length);
                 if (stock) {
                     await sample.waitFor();
+                    assert.equal(await sample.locator('[data-column="buy:needs:minimum"] a').count(), 0);
                     const checkbox = sample.locator("input[type=checkbox]");
                     if (await checkbox.count()) {
                         await checkbox.check();
                         await panel.locator(".vs-actions button").last().click();
+                        if (await sample.locator('[data-column="buy:needs:drafts"] a').count()) {
+                            await page.locator(".modal:visible:has(.frappe-confirm-message) .btn-modal-primary").click();
+                        }
                         const dialog = page.locator(".modal:visible").filter({hasText: uk ? "Підготувати чернетку" : "Prepare draft"});
                         await dialog.locator("button.btn-modal-primary").click();
                         await page.waitForFunction(() => window.cur_frm?.doctype === "Purchase Order" && cur_frm.is_new()
@@ -284,7 +345,7 @@ const base = "http://localhost:" + httpPort;
                 await panel.locator('a').filter({hasText: /^PO-001$/}).click();
                 const progress = page.locator(".vb-progress:visible");
                 await progress.waitFor();
-                assert.equal(await progress.locator("dd").count(), 3);
+                assert.equal(await progress.locator("dd").count(), 4);
                 assert.equal(await progress.locator("dd").first().innerText(), uk ? "Чернетка" : "Draft");
                 assert.equal(await progress.getByRole("button", {name: uk ? "Передати на оплату" : "Send for payment"})
                     .locator("svg").count(), 1);
@@ -308,7 +369,7 @@ const base = "http://localhost:" + httpPort;
                 await go("");
                 await ready();
                 await tab("payments");
-                assert.equal(await panel.locator("h2").innerText(), uk ? "Черга на оплату" : "Payment queue");
+                assert.equal(await panel.locator("h2").innerText(), uk ? "Черга оплат" : "Payment queue");
                 await tab("receipts");
                 assert.equal(await panel.locator("h2").innerText(), uk ? "Очікувані надходження" : "Expected receipts");
                 await page.setViewportSize({width: 390, height: 845});
@@ -320,7 +381,7 @@ const base = "http://localhost:" + httpPort;
             }
             assert.deepEqual(errors, []);
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
         console.log("PASS: UK/EN buying workspace, filters, order progress, payment queue and mobile views.");
     } finally {

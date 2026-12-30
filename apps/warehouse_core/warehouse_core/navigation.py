@@ -77,6 +77,31 @@ def install_daily_sidebars():
     _apply_sidebar("Selling", ())
 
 
+def restore_module_homes():
+    """Restore only the native Home reference in pre-existing sidebar layouts."""
+    from frappe.desk.doctype.sidebar.sidebar import item_key
+
+    modules = ("Stock", "Selling", "Buying", "Accounts", "Manufacturing", "CRM", "Projects",
+               "Quality", "Assets", "Support", "Setup")
+    for layer in frappe.get_all("Custom Sidebar", filters={"module": ["in", modules]},
+                                fields=["name", "sidebar", "module"]):
+        if layer.sidebar and layer.sidebar != layer.module:
+            continue
+        sidebar = frappe.get_doc("Custom Sidebar", layer.name)
+        target = {"Accounts": "Accounting", "Setup": "Home"}.get(layer.module, layer.module)
+        kind = "Dashboard" if layer.module == "CRM" else "Workspace"
+        for row in sidebar.sidebar_items:
+            if row.added or item_key(row) != f"Link|{kind}|{target}||":
+                continue
+            old = {"Stock": "Stock on hand", "Selling": "Orders"}.get(layer.module)
+            if row.hidden or (old and row.label == old):
+                row.hidden = 0
+                if old and row.label == old:
+                    row.update(dict(label="Home", icon="house"))
+                sidebar.save(ignore_permissions=True)
+            break
+
+
 def _compact_daily(sidebar):
     from frappe.desk.doctype.sidebar.sidebar import item_key
 
@@ -118,7 +143,7 @@ def _compact_daily(sidebar):
         primary.append(row)
 
     if sidebar.module == "Stock":
-        promote("Workspace", "Stock", "Stock on hand", "package-search")
+        promote("Workspace", "Stock", "Home", "house")
         promote("DocType", "Purchase Receipt", "Receipts", "package-plus")
         # Filters are part of Frappe's key, so Transfers and the full Stock Entry list
         # remain independently movable, hideable and routable.
@@ -129,7 +154,7 @@ def _compact_daily(sidebar):
         frequent = ["Delivery Note", "Stock Reconciliation", "Packing Session", "Return Intake Queue",
                     "Nova Poshta Shipment", "Item", "Warehouse", "Stock Entry", "Serial No"]
     else:
-        promote("Workspace", "Selling", "Orders", "shopping-cart")
+        promote("Workspace", "Selling", "Home", "house")
         promote("DocType", "Customer", "Customers", "users")
         promote("DocType", "Quotation", "Quotations", "file-text")
         promote("DocType", "Delivery Note", "Delivery Notes", "truck")
@@ -245,6 +270,7 @@ def verify():
         modules = ("Stock", "Selling", "Setup", "Buying")
         first = {module: get_customization(module, None).as_dict() for module in modules}
         install_daily_sidebars()
+        restore_module_homes()
         apply()
         second_by_module = {module: get_customization(module, None).as_dict() for module in modules}
         second = second_by_module["Stock"]
@@ -256,8 +282,11 @@ def verify():
         admin_links = [row.link_to for row in second_by_module["Setup"].sidebar_items]
         assert admin_links.index("support-tickets") == admin_links.index("knowledge-base") + 1
         visible = [row for row in second.sidebar_items if not row.hidden]
+        for module in ("Stock", "Selling"):
+            home = second_by_module[module].sidebar_items[0]
+            assert (home.link_to, home.label, home.icon, home.hidden) == (module, "Home", "house", 0)
         assert [row.label for row in visible[:6]] == [
-            "Stock on hand", "Receipts", "Transfers", "Dispatch", "More", "Reports and charts"]
+            "Home", "Receipts", "Transfers", "Dispatch", "More", "Reports and charts"]
         assert all(row.child for row in visible[5:])
         assert len([row for row in visible if row.link_to == "Stock Entry"]) == 2
         sidebars = get_module_sidebars()

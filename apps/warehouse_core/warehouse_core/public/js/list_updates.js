@@ -1,5 +1,6 @@
 (() => {
     const list = frappe.views.ListView.prototype;
+    const setupListClick = list.setup_list_click;
     const setup = list.setup_realtime_updates;
     const setupPaging = list.setup_paging_area;
     const getCount = list.get_count_str;
@@ -8,6 +9,20 @@
     const fitsOnePage = view => view.total_count === view.data.length && view.total_count <= 20
         && view.total_count !== view.count_upper_bound;
     let subscribedList;
+
+    // Links and controls handle their own clicks. Keep Ctrl/Command row selection.
+    list.setup_list_click = function () {
+        if (this.view_name !== "List") return setupListClick.apply(this, arguments);
+        this.$result.on("click", ".list-row", event => {
+            if (!(event.ctrlKey || event.metaKey) || event.target.closest("a, button, input, select, textarea, label")) return;
+            const checkbox = $(event.currentTarget).find(".list-row-checkbox");
+            if (!checkbox.length) return;
+            event.preventDefault();
+            checkbox.prop("checked", !checkbox.prop("checked"));
+            this.sync_checked_docname(checkbox);
+            this.on_row_checked();
+        });
+    };
 
     // Phone cards change at 576px, but the row renderer moves fields into mobile
     // groups below 768px. Redraw once even when a resize crosses both thresholds.

@@ -59,7 +59,9 @@
                 const key = route(item);
                 if (!key || (!group && !state.pins.includes(key))) continue;
                 const href = overviewURL(key);
-                const link = { type: "Link", link_type: item.link_type, link_to: item.link_to, label: item.label,
+                // A pinned Home needs its module name outside its own sidebar.
+                const label = item.vectorHome ? __(sidebar.title || sidebar.label || name) : item.label;
+                const link = { type: "Link", link_type: item.link_type, link_to: item.link_to, label,
                     icon: item.icon || "list", url: key,
                     overview_href: href || key,
                     overview_key: key, overview_pin: key, overview_external: !href };

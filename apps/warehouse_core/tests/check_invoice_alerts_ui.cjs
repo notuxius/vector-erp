@@ -1,7 +1,7 @@
 // Navigate from Buying and inspect a new rule without saving credentials or sending anything.
 const assert = require("node:assert/strict");
 const {chromium} = require("playwright");
-const {httpPort, adminLogin} = require("../../../scripts/local_demo.cjs");
+const {httpPort, adminLogin, setDeskLanguage} = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -15,12 +15,6 @@ const base = "http://localhost:" + httpPort;
         page.on("pageerror", error => errors.push(error.message));
         page.setDefaultTimeout(16000);
         const go = () => page.goto(base + "/desk/buying");
-        await go();
-        await page.waitForFunction(() => window.frappe?.db?.set_value);
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-        const language = lang => page.evaluate(value =>
-            frappe.db.set_value("User", "Administrator", "language", value), lang);
         try {
             for (const [lang, settings, log, email, notify, token, status] of [
                 ["uk", "Сповіщення про рахунки", "Журнал сповіщень", "Сповіщати електронною поштою",
@@ -30,7 +24,7 @@ const base = "http://localhost:" + httpPort;
                 ["en", "Invoice alerts", "Alert log", "Notify by email",
                     "Notify", "WhatsApp access token", "Accepted by provider"],
             ]) {
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 for (const [label, dt] of [[log, "Invoice Alert"], [settings, "Invoice Alert Rule"]]) {
                     await go();
                     const panel = page.locator(".vector-buying:visible");
@@ -59,7 +53,7 @@ const base = "http://localhost:" + httpPort;
             }
             assert.deepEqual(errors, []);
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
         console.log("PASS: Buying → Payment queue → invoice alert rules and log in UK/RU/EN.");
     } finally {

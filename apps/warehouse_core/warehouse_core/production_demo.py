@@ -57,7 +57,15 @@ def authorize():
 def submit(doctype, name, **values):
     doc = frappe.get_doc({"doctype": doctype, **values})
     doc.insert(set_name=name)
-    doc.submit()
+    if name == "TRAIN-SERVICE-ISSUE":
+        # Only this in-memory fixture from the demo-only CLI may use the training identity.
+        frappe.flags.training_issue = doc
+        try:
+            doc.submit()
+        finally:
+            frappe.flags.pop("training_issue", None)
+    else:
+        doc.submit()
     return doc
 
 
@@ -193,6 +201,7 @@ def _seed():
         purposes=[{"item_code": "TRAIN-CNC-1325", "serial_no": MACHINE, "service_person": person,
                    "work_done": f"{NOTE} Заміна {OLD_SPINDLE} на {CURRENT_SPINDLE}; перевірено обертання та пробне фрезерування. Знятий вузол повернуто на огляд, запасний {SPARE_SPINDLE} залишився на складі."}])
     submit("Purchase Order", "TRAIN-PO-SPINDLES", company=COMPANY, supplier=SUPPLIER,
+        custom_deferred=1, custom_payment_due=add_days(nowdate(), 15),
         transaction_date=nowdate(), schedule_date=add_days(nowdate(), 5), currency="UAH", buying_price_list="Standard Buying",
         terms=NOTE, items=[{"item_code": "TRAIN-SPINDLE", "qty": 2, "rate": 16500,
                            "warehouse": PRODUCTION, "schedule_date": add_days(nowdate(), 5)}])

@@ -72,11 +72,11 @@ frappe.vector_daily_workspace("Stock", __("Stock"), ({find, path}) => {
             $("<a>").attr("href", frappe.utils.get_form_link("Item", row.item_code)).text(name).appendTo(item);
             if (name !== row.item_code) $("<small>").text(row.item_code).appendTo(item);
             warehouse.text(__(row.warehouse, null, "Warehouse"));
-            actual.text(number.format(row.actual_qty));
-            reserved.text(number.format(row.reserved_stock));
-            free.text(number.format(row.free_qty));
+            const qty = value => frappe.vector_quantity_html(value, row.stock_uom, number.format);
+            actual.html(qty(row.actual_qty));
+            reserved.html(qty(row.reserved_stock));
+            free.html(qty(row.free_qty));
             if (!row.free_qty) free.attr("data-empty", "");
-            $("<span>").text(" " + __(row.stock_uom)).appendTo(free);
         },
     };
 });

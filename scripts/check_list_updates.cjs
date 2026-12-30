@@ -34,6 +34,9 @@ const base = `http://localhost:${process.env.HTTP_PORT || httpPort}`;
             const row = page.locator(".frappe-list:visible .list-row-container").filter({ hasText: label });
             try {
                 await row.waitFor({ timeout: 10000 });
+                const url = page.url();
+                await row.locator(".list-row").dispatchEvent("click");
+                assert.equal(page.url(), url);
                 console.log(`PASS ${doctype} appeared after quick entry`);
                 if (doctype === "Customer") {
                     const customerType = doc.customer_type === "Company" ? "Individual" : "Company";

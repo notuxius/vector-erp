@@ -32,10 +32,16 @@ frappe.ui.form.on("Purchase Order", {
         const panel = $('<section class="vb-progress">').appendTo(wrap.empty());
         const info = $("<dl>").appendTo(panel);
         for (const [group, label] of [["state", __("Order Status")], ["payment", __("Payment")],
-            ["receipt", __("Receipt status")]]) {
+            ["receipt", __("Receipt status")], ["accounting", __("Accounting")]]) {
             const block = $("<div>").appendTo(info);
             $("<dt>").text(label).appendTo(block);
             $("<dd>").text(progress[group][row[group]]).attr("data-state", row[group]).appendTo(block);
+        }
+        if (row.awaiting_payment) $("<p>").text(__("Send the supplier invoice to accounting and pay in full before receipt.")).appendTo(panel);
+        if (row.awaiting_completion) $("<p>").text(__("Awaiting warehouse confirmation")).appendTo(panel);
+        if (row.state === "done") frm.page.set_indicator(__("Fulfilled"), "green");
+        else if (frm.doc.docstatus === 1 && frm.doc.custom_order_process && frm.doc.status === "Completed") {
+            frm.page.set_indicator(progress.state[row.state], "blue");
         }
         if (frm.doc.custom_receipt_issue) $("<p>").text(frm.doc.custom_receipt_issue).appendTo(panel);
         frappe.vector_purchase.shipment(row, panel, frm);
@@ -84,24 +90,25 @@ frappe.ui.form.on("Purchase Order", {
                 dialog.show();
             });
         }
-        if (["draft", "open"].includes(row.state) && !row.sent && row.payment !== "paid" && frm.has_perm("write")) {
+        if (["draft", "open"].includes(row.state) && !row.sent && (row.payment !== "paid" || row.awaiting_payment) && frm.has_perm("write")
+            && (!frm.doc.custom_order_process || frappe.user.has_role(["Purchase User", "Purchase Manager"]))) {
             button(__("Send for payment"), "send", () => run("send_to_accounts"));
         }
         if (row.sent && row.state === "draft") {
             $("<p>").text(__("Accounting can review this draft. Submit the order before payment.")).appendTo(panel);
         }
+        if (row.can_complete) button(__("Complete purchase"), "package-check", async () => {
+            await frappe.call({method: "warehouse_core.order_workflow.complete",
+                args: {doctype: "Purchase Order", order}, freeze: true});
+            await frm.reload_doc();
+        });
         if (frappe.vector_purchase.canReceiveDirectly(row)) button(__("Receive goods"), "package-plus", () => receive(order));
         if (row.advance || row.invoice) {
-            button(row.invoice ? __("Pay supplier invoice") : __("Record advance"), "wallet", async () => {
-                const {message} = await frappe.call({
-                    method: "erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry",
-                    args: {dt: row.invoice ? "Purchase Invoice" : "Purchase Order", dn: row.invoice || order},
-                    freeze: true,
-                });
-                frappe.model.sync(message);
-                frappe.set_route("Form", message.doctype, message.name);
-            });
+            button(row.invoice ? __("Pay supplier invoice") : __("Record advance"), "wallet",
+                () => frappe.vector_purchase.pay(order));
         }
+        if (row.can_bill) button(__("Prepare supplier invoice"), "file-plus", () => frappe.vector_purchase.bill(row));
+        if (row.duplicate) $("<p>").attr("data-state", "review").text(frappe.vector_purchase.duplicateWarning).appendTo(panel);
         if (row.state === "open" && (frappe.model.can_create("Purchase Receipt") || frm.has_perm("write"))) {
             const resolve = Boolean(frm.doc.custom_receipt_issue);
             const label = resolve ? __("Resolve discrepancy") : __("Report discrepancy");

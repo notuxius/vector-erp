@@ -1,15 +1,19 @@
 """Real buying, payments and stock movements on the demo, rolled back at the end."""
+import base64
+from io import BytesIO
 from unittest import TestCase
+from pypdf import PdfWriter
 from unittest.mock import patch
 from uuid import uuid4
 
 import frappe
 from frappe.utils import add_days, nowdate
 from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
-from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
+from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt, make_purchase_invoice as bill_order
 from erpnext.stock.doctype.purchase_receipt.purchase_receipt import make_purchase_invoice
 
-from warehouse_core import incoming, purchasing as buying
+from warehouse_core.order_workflow import complete
+from warehouse_core import incoming, purchasing as buying, purchase_invoice_input as intake
 from warehouse_core import purchase_followup as followup
 from warehouse_core.demo import COMPANY, CUSTOMER, MAIN, SECONDARY
 from warehouse_core.verify_packing import _enable_test_reservations
@@ -72,22 +76,59 @@ def run():
         assert buying.replenishment({**filters, "stock": "zero"})["rows"][0]["need"] == 10
         assert not buying.replenishment({**filters, "stock": "positive"})["rows"]
         assert not buying.replenishment({**filters, "warehouse": SECONDARY})["rows"]
+        sample = f"Invoice {suffix}\nSupplier: {supplier}\nDue date: 2027-01-15\nCurrency: UAH\n{code} 10 100 1000"
+        assert intake._local(sample)["items"][0]["rate"] == "100"
+        assert not intake._local("035180 5 100 900")["items"]
+        assert intake._local("Валюта: UAH Сплатити до: 2027-01-15")["due"] == "2027-01-15"
+        assert intake._local("Валюта: UAH Оплатить до: 15.01.2027")["due"] == "15.01.2027"
+        writer = PdfWriter()
+        writer.add_blank_page(width=300, height=500)
+        writer.add_metadata({"/Title": suffix})
+        stream = BytesIO()
+        writer.write(stream)
+        content = base64.b64encode(stream.getvalue()).decode()
+        with patch.object(intake.knowledge_extraction, "extract", return_value={"text": sample}):
+            suggestion = intake.read_invoice(content)
+            assert suggestion["items"] == [dict(code=code, qty=10, rate=100)]
+            assert suggestion["number"] == suffix and suggestion["due"] == "2027-01-15"
+            with patch.object(intake.ai_chat, "require_vectoria_user", return_value=buyer), \
+                    patch.object(intake.ai_chat, "allowance"), patch.object(intake.ai, "generate_text",
+                    return_value='{"items":[{"code":"001","qty":2,"rate":5}]}') as model:
+                assert intake.read_invoice(content, 1)["items"][0]["code"] == "001"
+                assert sample.splitlines()[0] in model.call_args.args[0]
+        with check.assertRaises(frappe.ValidationError):
+            intake.read_invoice("broken")
+        frappe.db.savepoint("invoice_draft")
+        draft = intake.save_draft(content, supplier, today, {limit.name: 10}, [],
+            [dict(code=code, warehouse=MAIN, qty=10, rate=100)], suffix, "UAH")
+        uploaded = frappe.get_doc("Purchase Order", draft)
+        assert uploaded.docstatus == 0 and buying._private_bill(uploaded) and uploaded.grand_total == 1000
+        frappe.db.rollback(save_point="invoice_draft")
         order = buying.prepare_order(supplier, {limit.name: 10}, today)
         assert order.is_new() and order.items[0].qty == 10 and order.items[0].warehouse == MAIN
         order.items[0].rate = 100
         order.insert()
         name = order.name
+        draft_info = buying.replenishment(filters)["rows"][0]
+        assert draft_info["need"] == 10 and draft_info["drafts"] == [dict(order=name, buyer=buyer, qty=10)]
+        with check.assertRaises(frappe.ValidationError):
+            buying.prepare_order(supplier, {limit.name: 10}, today)
+        assert buying.prepare_order(supplier, {limit.name: 10}, today, [name]).is_new()
+        assert buying.suppliers(code, COMPANY)[0]["name"] == supplier
         with check.assertRaises(frappe.ValidationError):
             buying.send_to_accounts(name)
         bill = frappe.get_doc(dict(doctype="File", file_name=suffix + ".txt", attached_to_doctype="Purchase Order",
             attached_to_name=name, attached_to_field="custom_supplier_bill", content=suffix, is_private=1)).insert()
+        order.custom_invoice_number = suffix
         order.custom_supplier_bill = bill.file_url
         order.save()
         buying.send_to_accounts(name)
         buying.send_to_accounts(name)
         assert buying.progress(name)["sent"]
         frappe.set_user(accountant)
-        assert buying.orders("payments", name)["rows"][0]["state"] == "draft"
+        review = buying.orders("payments", name)["rows"][0]
+        assert review["state"] == "draft" and review["balance"] == 1000 and review["bill"] == bill.file_url
+        assert not review["duplicate"] and review["buyer"] == buyer
         assert not buying.progress(name).get("advance")
         assert not frappe.has_permission("Purchase Order", "write", doc=name)
         frappe.set_user(buyer)
@@ -103,7 +144,12 @@ def run():
         frappe.set_user(accountant)
         assert buying.progress(name)["advance"]
         pay(order, 300)
-        assert buying.orders("payments", name, "partial")["total"] == 1
+        frappe.set_user(clerk)
+        assert not buying.progress(name)["can_receive"]
+        with check.assertRaises(frappe.ValidationError):
+            submit(make_purchase_receipt(name))
+        frappe.set_user(accountant)
+        assert buying.orders("payments", name, "partial")["rows"][0]["balance"] == 700
         pay(order.reload())
         assert buying.progress(name)["payment"] == "paid"
         assert not buying.orders("payments", name)["rows"]
@@ -261,8 +307,26 @@ def run():
         replacement = submit(parcel_receipt(first, 4))
         assert buying.orders("receipts", name, "issue")["total"] == 1
         buying.record_issue(name, "Replacement received", resolve=1)
+        assert buying.progress(name)["state"] == "open"
+        assert buying.orders("receipts", name)["rows"][0]["can_complete"]
+        frappe.set_user(accountant)
+        with check.assertRaises(frappe.PermissionError):
+            complete("Purchase Order", name)
+        frappe.set_user(clerk)
+        complete("Purchase Order", name)
         assert buying.progress(name)["state"] == "done"
         assert not buying.orders("receipts", name)["rows"]
+        frappe.set_user(accountant)
+        pending = buying.orders("payments", name, "billing")["rows"][0]
+        assert pending["can_bill"] and pending["accounting"] == "billing" and pending["balance"] == 0
+        invoice = bill_order(name)
+        invoice.allocate_advances_automatically = invoice.only_include_allocated_payments = 1
+        invoice.bill_no = suffix
+        submit(invoice)
+        assert invoice.reload().outstanding_amount == 0 and invoice.total_advance == 1000
+        assert buying.progress(name)["accounting"] == "posted" and buying.progress(name)["state"] == "done"
+        assert not buying.orders("payments", name)["rows"]
+        frappe.set_user(clerk)
         # Reproduce old inconsistent postings without adding any stock.
         for change in ({"custom_inbound_partial": 1}, {"custom_inbound_waybill": None}):
             frappe.db.savepoint("old_receipt")
@@ -274,8 +338,10 @@ def run():
         assert buying.progress(name)["state"] == "done"
         frappe.set_user(buyer)
         assert not buying.replenishment(filters)["rows"]
+        history = buying.suppliers(code, COMPANY)[0]
+        assert history["last"]["price"] == 100 and history["days"] == 0
         postpaid = submit(frappe.get_doc(dict(doctype="Purchase Order", company=COMPANY, supplier=supplier,
-            schedule_date=today, custom_deferred=1, custom_payment_due=add_days(today, -1),
+            schedule_date=today, custom_invoice_number=suffix, custom_deferred=1, custom_payment_due=add_days(today, -1),
             items=[dict(item_code=code, qty=2, rate=150, warehouse=MAIN, schedule_date=today)])))
         frappe.set_user(clerk)
         receipt = submit(make_purchase_receipt(postpaid.name))
@@ -283,7 +349,7 @@ def run():
         assert (result["receipt"], result["payment"], result["state"]) == ("received", "deferred", "open")
         frappe.set_user(accountant)
         queued = buying.orders("payments", postpaid.name, "deferred")["rows"][0]
-        assert not queued["sent"] and queued["receipt"] == "received"
+        assert not queued["sent"] and queued["receipt"] == "received" and queued["duplicate"]
         invoice = submit(make_purchase_invoice(receipt.name))
         assert buying.orders("payments", postpaid.name)["total"] == 1
         frappe.set_user("Administrator")
@@ -293,7 +359,11 @@ def run():
         frappe.set_user(accountant)
         assert buying.progress(postpaid.name)["invoice"] == invoice.name
         payment = pay(invoice)
+        assert buying.progress(postpaid.name)["state"] == "open"
+        frappe.set_user(clerk)
+        complete("Purchase Order", postpaid.name)
         assert buying.progress(postpaid.name)["state"] == "done"
+        frappe.set_user(accountant)
         assert not buying.orders("payments", postpaid.name)["total"]
         frappe.set_user("Administrator")
         frappe.db.delete("Notification Log", {"for_user": accountant, "document_name": postpaid.name})
@@ -309,9 +379,11 @@ def run():
         assert not buying.orders("orders", name)["rows"]
         with check.assertRaises(frappe.PermissionError):
             buying.progress(name)
-        return {"ok": True, "checks": ["Warehouse minimum, supplier, stock filters and stale needs",
+        return {"ok": True, "checks": ["Reviewed invoice imports, draft conflicts, supplier history and posted billing",
+            "Warehouse minimum, supplier, stock filters and stale needs",
             "Purchase request alerts, incoming tracking, automatic payment queue and overdue reminders",
             "Independent waybills, out-of-order deliveries, partial parcel, cancellation and stale guards",
+            "Payment gate and manual warehouse completion including deferred payment",
             "Tracked standard receipts, final quantities, stale drafts and historical discrepancies",
             "Signed availability, partial reservations, pending receipts and shortages without a minimum",
             "Private handoff and three role profiles", "Partial advances and split deliveries",

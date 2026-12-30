@@ -90,6 +90,8 @@ def apply():
     from warehouse_core.purchasing import install as install_purchasing
 
     migrate_legacy_names()
+    from warehouse_core import order_workflow
+    order_workflow.install()
     install_purchasing()
     apply_knowledge()
     install_loyalty_fields()

@@ -1,4 +1,4 @@
-// Personal layout and save checks. Never change DocFields, document values or permissions.
+// Personal layout stays in the browser. Form requirements come only from the site.
 (() => {
     const storageKey = "vector-layout:" + (frappe.session.user || frappe.boot.user.name);
     const hiddenAttr = "data-vector-layout-hidden";
@@ -9,14 +9,22 @@
     let draft, page, scope, toolbar, statusBadge, frame, columnMenu;
     const sortables = new Map();
 
+    const rules = frappe.boot.vector_field_rules || {};
+    const isField = key => typeof key === "string" && /^(field|picker):/.test(key);
+    let editableFields, originalFields, saving = false;
+
     function read() {
         let saved;
         try { saved = JSON.parse(localStorage.getItem(storageKey)); }
         catch (error) { if (!(error instanceof SyntaxError)) throw error; }
         return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
     }
-    function layoutOptions(value) {
-        const required = new Set(Array.isArray(value?.required) ? value.required : []);
+    function layoutOptions(value, key) {
+        // Ignore legacy personal field requirements. Never promote them to site rules.
+        const required = new Set(Array.isArray(value?.required) ? value.required.filter(k => !isField(k)) : []);
+        if (key?.startsWith('["Form",')) {
+            for (const name of rules[JSON.parse(key)[1]] || []) required.add("field:" + name);
+        }
         const hidden = new Set(Array.isArray(value?.hidden) ? value.hidden : []);
         for (const key of required) hidden.delete(key);
         return {
@@ -25,7 +33,9 @@
         };
     }
     function preferences(key) {
-        try { return layoutOptions(read()[key]); } catch (_) { return layoutOptions(); }
+        let saved;
+        try { saved = read()[key]; } catch (_) { /* Browser storage may be disabled. */ }
+        return layoutOptions(saved, key);
     }
     const currentLayout = () => draft?.[scope] || preferences(scope);
     function ordered(items, prefs, key) {
@@ -48,7 +58,9 @@
 
     function decorate(element, key, label, prefs, locked = "", title = null, fixed = false) {
         const required = prefs.required.has(key);
-        if (required && draft && !fixed) locked = __("Make {0} optional before hiding it", [label]);
+        const shared = isField(key);
+        if (required && shared) locked = __("Required fields must stay visible");
+        else if (required && draft && !fixed) locked = __("Make {0} optional before hiding it", [label]);
         element.toggleAttribute("data-vector-layout-required", required);
         const hidden = !locked && prefs.hidden.has(key);
         element.toggleAttribute(hiddenAttr, hidden && !draft);
@@ -68,7 +80,7 @@
                 event.preventDefault();
                 event.stopPropagation();
                 const button = event.target.closest("button");
-                if (!button || button.getAttribute("aria-disabled") === "true") return;
+                if (saving || !button || button.getAttribute("aria-disabled") === "true") return;
                 const setting = button === tools.firstElementChild ? "hidden" : "required";
                 if (!prefs[setting].delete(key)) prefs[setting].add(key);
                 if (prefs.required.has(key)) prefs.hidden.delete(key);
@@ -95,6 +107,11 @@
         updateButton(pin, locked || (hidden ? __("Pin and show {0}", [label]) : __("Unpin and hide {0}", [label])),
             locked ? "lock-keyhole" : hidden ? "pin" : "pin-off", !!locked);
         requirement.hidden = fixed;
+        if (shared) {
+            updateButton(requirement, required ? __("Make {0} optional for everyone", [label])
+                : __("Make {0} required for everyone", [label]), required ? "circle-minus" : "asterisk", fixed);
+            return;
+        }
         updateButton(requirement, required ? __("Make {0} optional", [label]) : __("Make {0} required", [label]),
             required ? "circle-minus" : "asterisk", fixed);
     }
@@ -105,7 +122,8 @@
         const sections = kind === "section";
         const columns = kind === "column";
         const attr = "data-layout-" + kind;
-        const handle = kind === "tab" ? null : sections ? ".form-section > .vector-layout-grip" : ".vector-layout-grip";
+        const handle = kind === "tab" ? null : sections ? ".form-section > .vector-layout-grip"
+            : kind === "block" ? ":is(.vm-heading, .vm-edit) > .vector-layout-grip" : ".vector-layout-grip";
         const remember = () => {
             // Include empty and conditional sections so a redraw doesn't move the focused grip again.
             const keys = sections ? [...list.querySelectorAll(":scope > .form-section")].map(sectionKey)
@@ -220,7 +238,8 @@
         const main = [], pinned = [], more = [];
         for (const source of rows) {
             const row = { ...source, parent: null };
-            if (row.type === "Link" && prefs.hidden.has(linkKey(row))) {
+            if (row.vectorHome) main.unshift(row);
+            else if (row.type === "Link" && prefs.hidden.has(linkKey(row))) {
                 row.child = 1;
                 more.push(row);
             } else if (row.type === "Link" && prefs.order.includes(linkKey(row))) {
@@ -271,7 +290,7 @@
         for (const { item, wrapper } of this.items.flatMap(row => [row, ...(row.items || [])])) {
             const key = linkKey(item);
             const group = item.type === "Section Break" && (item.collapsible || item.show_arrow);
-            if (!wrapper || !key || (!group && item.type !== "Link")) continue;
+            if (!wrapper || !key || item.vectorHome || (!group && item.type !== "Link")) continue;
             // Keep the dropdown intact, including More itself. The editor always shows it for restoration.
             const pinned = group ? !prefs.hidden.has(key) : !isMore(item.parent);
             if (group && !pinned) wrapper.addClass(editing ? "vector-layout-muted" : "hidden");
@@ -338,11 +357,11 @@
     frappe.ui.form.check_mandatory = function (frm) {
         if (!checkMandatory.call(this, frm)) return false;
         if (frm.doc.docstatus == 2 || !frm.layout) return true;
-        const { required } = preferences(JSON.stringify(["Form", frm.doctype]));
-        if (!required.size) return true;
+        const fields = rules[frm.doctype];
+        if (!fields?.length) return true;
         const missing = frm.layout.fields_list.filter(field => {
             const name = field.df.fieldname;
-            return (required.has("field:" + name) || required.has("picker:" + name)) &&
+            return fields.includes(name) &&
                 field.wrapper?.matches?.(".frappe-control") && canRequireValue(field) && empty(field);
         });
         if (!missing.length) return true;
@@ -392,14 +411,18 @@
         }
     }
 
-    $(document).on("form-refresh.vectorActivity", (_, frm) => {
-        const heading = frm.timeline?.wrapper.find(".activity-title h4")[0];
-        if (!heading) return;
-        let button = heading.querySelector(".vector-activity-toggle");
+    $(document).on("form-refresh.vectorFooter", (_, frm) => {
+        for (const heading of frm.footer?.wrapper.find(".comment-title, .activity-title h4") || []) {
+            setupFooterToggle(heading, frm.docname);
+        }
+    });
+
+    function setupFooterToggle(heading, docname) {
+        let button = heading.querySelector(".vector-footer-toggle");
         if (!button) {
             button = document.createElement("button");
             button.type = "button";
-            button.className = "vector-activity-toggle";
+            button.className = "vector-footer-toggle";
             button.innerHTML = frappe.utils.icon("chevron-right", "sm");
             button.append(heading.firstChild);
             heading.prepend(button);
@@ -410,11 +433,11 @@
             button.querySelector("use").setAttribute("href", open ? "#icon-chevron-down" : "#icon-chevron-right");
         }
         // Desk reuses the same form when switching records.
-        if (button.dataset.docname !== frm.docname) {
-            button.dataset.docname = frm.docname;
+        if (button.dataset.docname !== docname) {
+            button.dataset.docname = docname;
             expand(false);
         }
-    });
+    }
 
     function formLayout(frm, prefs) {
         const required = new Set();
@@ -426,7 +449,8 @@
             const locked = !!(df.reqd || df.mandatory_depends_on);
             const key = "field:" + df.fieldname;
             const pickerKey = "picker:" + df.fieldname;
-            if ((locked || prefs.required.has(key) || prefs.required.has(pickerKey)) && !el.closest(".hide-control")) {
+            const shared = prefs.required.has(key);
+            if ((locked || shared) && !el.closest(".hide-control")) {
                 required.add(el.closest(".tab-pane"));
                 required.add(el.closest(".form-section"));
             }
@@ -435,8 +459,8 @@
             const picker = el.querySelector(":scope > .vector-item-suppliers");
             if (picker) {
                 const title = picker.querySelector(".control-label");
-                title.classList.toggle("reqd", prefs.required.has(pickerKey) && canRequireValue(field));
-                decorate(picker, pickerKey, title.textContent, prefs, "", title);
+                title.classList.toggle("reqd", shared && canRequireValue(field));
+                decorate(picker, pickerKey, title.textContent, prefs, locked || shared ? reason : "", title, true);
             }
             const grid = el.querySelector(":scope > .grid-field");
             const title = field.label_area?.closest?.("label") || grid?.querySelector(".control-label") ||
@@ -444,7 +468,8 @@
             markField(field, field.label_area || title, prefs.required.has(key) && canRequireValue(field));
             // Button fields hide the separate label. Keep the pin next to the button itself.
             decorate(picker && grid ? grid : el, key, draft && __(df.label, null, frm.doctype),
-                prefs, locked ? reason : "", df.fieldtype === "Button" ? null : title, locked);
+                prefs, locked ? reason : "", df.fieldtype === "Button" ? null : title,
+                locked || !editableFields || (!shared && (!editableFields.has(df.fieldname) || !canRequireValue(field))));
         }
         orderSections(frm.layout, prefs, !!draft);
         for (const section of frm.layout.sections) {
@@ -798,8 +823,37 @@
         }
     }
 
+    function homeLayout(grid, prefs) {
+        const blocks = [...grid.children].map(block => [block, "home:" + block.dataset.homeKey]);
+        orderCells(blocks, prefs);
+        const visible = blocks.filter(([, key]) => !prefs.hidden.has(key));
+        if (!visible.length) {
+            prefs.hidden.delete(blocks[0][1]);
+            visible.push(blocks[0]);
+        }
+        for (const [block, key] of blocks) {
+            const label = block.classList.contains("vector-buying") ? __("Buying")
+                : block.querySelector("h3 a span, h2").textContent;
+            let head = block.querySelector(":scope > .vm-heading, :scope > .vm-edit");
+            if (draft && !head) {
+                head = document.createElement("div");
+                head.className = "vm-edit";
+                head.textContent = label;
+                block.prepend(head);
+            }
+            const locked = visible.length === 1 && visible[0][0] === block ? __("Keep at least one section visible.") : "";
+            decorate(block, key, label, prefs, locked, head);
+            if (!draft || blocks.length < 2 || block.dataset.layoutBlock) continue;
+            block.dataset.layoutBlock = key;
+            addGrip(head, label, true);
+        }
+        if (draft && blocks.length > 1) arrange(grid, prefs, "block");
+    }
+
     function pageElements(prefs) {
         const [view, name, mode] = frappe.get_route();
+        const home = page.querySelector(".vm-home:not([hidden])");
+        if (home) homeLayout(home, prefs);
         const lookup = page.querySelector(".vs-active .vector-lookup:not([hidden])");
         if (lookup) return lookupLayout(lookup, prefs);
         if (view === "Form" && page.frm?.doctype === name && page.contains(page.frm?.layout?.wrapper?.[0])) {
@@ -883,6 +937,8 @@
         observer.disconnect();
         for (const destroy of sortables.values()) destroy();
         page.querySelectorAll(".vector-layout-tools, .vector-layout-grip").forEach(node => node.remove());
+        page.querySelectorAll(".vm-edit").forEach(node => node.remove());
+        page.querySelectorAll("[data-layout-block]").forEach(row => delete row.dataset.layoutBlock);
         page.querySelectorAll("[data-layout-section]").forEach(row => delete row.dataset.layoutSection);
         page.querySelectorAll("[data-layout-column]").forEach(cell => delete cell.dataset.layoutColumn);
         page.querySelectorAll(".vector-layout-muted").forEach(node => node.classList.remove("vector-layout-muted"));
@@ -912,7 +968,8 @@
         try {
             const next = read();
             for (const [key, {hidden, required, order}] of Object.entries(changes)) {
-                if (hidden.size || required.size || order.length) next[key] = { hidden: [...hidden], required: [...required], order };
+                const personal = [...required].filter(k => !isField(k));
+                if (hidden.size || personal.length || order.length) next[key] = { hidden: [...hidden], required: personal, order };
                 else delete next[key];
             }
             localStorage.setItem(storageKey, JSON.stringify(next));
@@ -922,14 +979,37 @@
             return false;
         }
     }
-    function save() {
-        if (!persist(draft)) return;
+    async function save() {
+        if (saving) return;
+        const changes = draft;
+        const fields = [...draft[scope].required].filter(isField).map(key => key.slice(6)).sort();
+        const changed = editableFields && JSON.stringify(fields) !== JSON.stringify(originalFields);
+        if (changed) {
+            const doctype = page.frm.doctype;
+            saving = true;
+            toolbar.inert = true;
+            try {
+                rules[doctype] = await frappe.xcall("warehouse_core.field_rules.save",
+                    { doctype, previous: originalFields, fields });
+            } catch (_) {
+                // Frappe displays the server error. Leave the draft open for correction.
+                return;
+            } finally {
+                saving = false;
+                if (changes === draft) toolbar.inert = false;
+            }
+            if (changes !== draft) return;
+            originalFields = rules[doctype];
+            frappe.ui.toast({ message: __("Field requirements saved for everyone."), type: "success" });
+        }
+        if (!persist(changes)) return;
         finish();
-        frappe.ui.toast({ message: __("Layout saved in this browser."), type: "success" });
+        if (!changed) frappe.ui.toast({ message: __("Layout saved in this browser."), type: "success" });
     }
     function reset() {
         clean();
-        for (const key of Object.keys(draft)) draft[key] = layoutOptions();
+        for (const key of Object.keys(draft)) draft[key] = layoutOptions(null, key);
+        if (editableFields) originalFields = rules[page.frm.doctype] || [];
         dock()?.render_entries();
         refreshSidebar();
         render();
@@ -958,12 +1038,22 @@
             const owner = dock();
             const current = frappe.container?.page;
             return frappe.get_route()?.[0] !== "desktop" && current?.querySelector(".page-head .standard-items-section") &&
-                (current.querySelector(".std-form-layout, .ce-block .widget, .page-form > .frappe-control, .list-row-head, .dt-row-header, table[data-layout-table], .vo-panel, .vs-active .vector-lookup:not([hidden])") ||
+                (current.querySelector(".vm-home:not([hidden]), .std-form-layout, .ce-block .widget, .page-form > .frappe-control, .list-row-head, .dt-row-header, table[data-layout-table], .vo-panel, .vs-active .vector-lookup:not([hidden])") ||
                     frappe.app.sidebar?.$items_container?.find("a.item-anchor[href]").length ||
                     (owner?.enabled && owner.sidebar.collect_dock_entries(owner.app).length > 1));
         },
-        edit() {
+        async edit() {
+            if (saving) return;
             activate();
+            editableFields = null;
+            if (frappe.get_route()[0] === "Form" && page.frm && frappe.user.has_role("System Manager")) {
+                const current = page;
+                const doctype = page.frm.doctype;
+                const names = await frappe.xcall("warehouse_core.field_rules.options", { doctype });
+                if (current !== page || page !== frappe.container.page || draft) return;
+                editableFields = new Set(names);
+                originalFields = rules[doctype] || [];
+            }
             const owner = dock();
             draft = { [scope]: preferences(scope) };
             if (owner?.enabled) draft[dockKey(owner)] = preferences(dockKey(owner));
@@ -993,6 +1083,12 @@
             requestAnimationFrame(() => toolbar.querySelector("button")?.focus({ preventScroll: true }));
         },
     };
+    $(document).on("app_ready.vectorLayout", () => {
+        frappe.realtime.on("vector_field_rules", ({ doctype, fields }) => {
+            rules[doctype] = fields;
+            if (!draft && page?.frm?.doctype === doctype) render(true);
+        });
+    });
     $(document).on("app_ready.vectorLayout page-change.vectorLayout", activate);
     if (dock()?.$items) dock().render_entries();
     if (frappe.container?.page) activate();

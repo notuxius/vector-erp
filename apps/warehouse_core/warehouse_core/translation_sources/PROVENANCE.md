@@ -109,6 +109,12 @@ removes the localized amount suffix from Sales Order Trends chart captions.
 Only display captions change; report dates, item codes and amounts are preserved.
 The Selling dashboard's Item-wise Annual Sales heading is included in the catalog.
 
+For each standard, non-child DocType with a list, add one row to
+`navigation_names.csv`. The `Record name` and `List name` contexts supply the
+singular form caption and plural list caption in all three languages. Keep
+the DocType identifier unchanged. The upgrade check compares these rows
+with the installed Frappe, ERPNext and Warehouse Core modules.
+
 Regenerate explicitly in the matching ERP image:
 ```powershell
 docker compose --project-name vector-erp exec -T backend bench --site frontend execute warehouse_core.localization.build

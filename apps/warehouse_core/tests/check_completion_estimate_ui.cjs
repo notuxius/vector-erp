@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {resolve} = require("node:path");
 const {chromium} = require("playwright");
-const { httpPort, adminLogin } = require("../../../scripts/local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("../../../scripts/local_demo.cjs");
 const base = "http://localhost:" + httpPort;
 
 (async () => {
@@ -18,19 +18,13 @@ const base = "http://localhost:" + httpPort;
         page.setDefaultTimeout(15000);
         const errors = [];
         page.on("pageerror", e => errors.push(e.message));
-        await page.goto(base + "/desk/stock");
-        await page.waitForFunction(() => window.frappe?.db?.set_value);
-        const original = await page.evaluate(async () =>
-            (await frappe.db.get_value("User", "Administrator", "language")).message.language);
-        const language = lang => page.evaluate(value =>
-            frappe.db.set_value("User", "Administrator", "language", value), lang);
         const dialog = page.locator(".modal:visible").last();
         const field = name => dialog.locator('[data-fieldname="' + name + '"] input').first();
         const forecast = dialog.locator('[data-fieldname="forecast"]');
         try {
             for (const lang of ["uk", "en"]) {
                 const uk = lang === "uk";
-                await language(lang);
+                await setDeskLanguage(page, lang);
                 const open = async route => {
                     await page.goto(base + "/desk/" + route);
                     const button = page.getByRole("button", {name: uk ? "Оцінити строк виконання" : "Estimate completion", exact: true});
@@ -43,6 +37,7 @@ const base = "http://localhost:" + httpPort;
                 await dialog.getByText(uk ? "Оцінка часу складання" : "Assembly time estimate", {exact: true}).waitFor();
                 assert.match(await forecast.innerText(), uk ? /людино-годин/ : /person-hours/);
                 assert.equal(await dialog.locator("tbody tr").count(), 2);
+                assert.equal(await dialog.locator("tbody .vector-quantity").count(), 6);
                 await field("labor").fill("24");
                 await field("people").fill("0");
                 assert.match(await forecast.innerText(), uk ? /працівників/ : /workers/);
@@ -61,7 +56,7 @@ const base = "http://localhost:" + httpPort;
                 assert.equal(await page.evaluate(() => cur_frm.is_dirty()), false);
                 await open("sales-order/DISPATCH-SO-001");
                 assert.match(await forecast.innerText(), uk ? /Можна відправити/ : /Ready to dispatch/);
-                assert.equal(await dialog.locator("tbody tr td").nth(1).innerText(), "1");
+                assert.equal(await dialog.locator("tbody tr td").nth(1).innerText(), uk ? "1\u00a0шт." : "1\u00a0Nos");
                 await field("labor").fill("1,5");
                 assert.match(await forecast.innerText(), /1[.,]5/);
                 await page.keyboard.press("Escape");
@@ -71,7 +66,7 @@ const base = "http://localhost:" + httpPort;
             assert.deepEqual(errors, []);
             console.log("PASS: UK/EN estimates, crew capacity, weekend, invalid input, partial dispatch and clean forms.");
         } finally {
-            await language(original);
+            await setDeskLanguage(page);
         }
     } finally {
         await browser.close();

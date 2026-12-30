@@ -44,6 +44,8 @@ COPY infra/patch_session_metadata.py /tmp/patch_session_metadata.py
 RUN env/bin/python /tmp/patch_session_metadata.py
 COPY infra/patch_quantity_display.py /tmp/patch_quantity_display.py
 RUN env/bin/python /tmp/patch_quantity_display.py
+COPY infra/patch_money_words.py /tmp/patch_money_words.py
+RUN env/bin/python /tmp/patch_money_words.py
 # The base image points sites/assets outside the shared sites volume. Include
 # the app asset link in every service image, including the Nginx frontend.
 RUN ln -s /home/frappe/frappe-bench/apps/warehouse_core/warehouse_core/public /home/frappe/frappe-bench/assets/warehouse_core

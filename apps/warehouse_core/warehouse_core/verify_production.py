@@ -123,7 +123,7 @@ def run():
         checks.append("Draft/submitted/cancelled/stopped/restarted work orders; grouped and detail totals; partial manufacture consumes stock once")
         checks.append("Production component demand is reserved on submit, reduced by output and released on cancellation/stop")
 
-        po = submit(frappe.get_doc({"doctype": "Purchase Order", "company": COMPANY, "supplier": SUPPLIER,
+        po = submit(frappe.get_doc({"doctype": "Purchase Order", "custom_deferred": 1, "custom_payment_due": nowdate(), "company": COMPANY, "supplier": SUPPLIER,
             "transaction_date": nowdate(), "schedule_date": nowdate(),
             "items": [{"item_code": assembly_item.name, "qty": 4, "rate": 20, "warehouse": MAIN,
                        "schedule_date": nowdate()}]}))

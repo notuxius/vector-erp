@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 
-const { httpPort, adminLogin } = require("./local_demo.cjs");
+const { httpPort, adminLogin, setDeskLanguage } = require("./local_demo.cjs");
 const base = `http://localhost:${httpPort}`;
 
 (async () => {
@@ -27,7 +27,19 @@ const base = `http://localhost:${httpPort}`;
             await page.goto(base + desk);
             await page.waitForFunction(() => typeof window.frappe?.db?.set_value === "function");
         };
-        const setDeskLanguage = async language => {
+        // Exercise real persistence on the disposable CI site only.
+        const shared = process.env.GITHUB_ACTIONS !== "true";
+        let selected;
+        if (shared) {
+            await page.route("**/api/method/frappe.client.set_value*", async route => {
+                const args = new URLSearchParams(route.request().postData());
+                if (args.get("doctype") !== "User" || args.get("fieldname") !== "language") return route.continue();
+                selected = args.get("value");
+                await setDeskLanguage(page, selected);
+                await route.fulfill({json: {message: {language: selected}}});
+            });
+        }
+        const changeLanguage = async language => {
             await page.evaluate(async () => {
                 await frappe.require("user_settings_dialog.bundle.js");
                 await frappe.ui.show_user_settings("preferences");
@@ -61,7 +73,7 @@ const base = `http://localhost:${httpPort}`;
                         "No stock records match these filters."]],
                 ru: [["Требует внимания", "Продажи", "Бухгалтерия", "Закупки", "Склад", "Быстрый доступ"],
                     "Заказы к отгрузке", "Продажи по месяцам", "Период графиков: 6 месяцев",
-                    ["Заказы", "Потребность в закупке", "Баланс запасов"],
+                    ["Заказы", "Потребность в закупке", "Остатки на складе"],
                     ["Заказов не найдено.", "Товары не найдены. Проверьте фильтры или задайте минимальные остатки.",
                         "По этому запросу остатков не найдено."]],
             }[lang];
@@ -85,20 +97,39 @@ const base = `http://localhost:${httpPort}`;
                     `${lang} ${key}: an empty workspace should fit without scrolling`);
                 await panel.locator('input[type="search"]').clear();
                 const row = panel.locator("tbody tr").first();
-                const name = await row.locator("td:first-child a").evaluate(link =>
-                    decodeURIComponent(link.pathname.split("/").pop()));
+                const record = row.locator("td:first-child > a").first();
+                const name = await record.evaluate(link => decodeURIComponent(link.pathname.split("/").pop()));
+                const listUrl = page.url();
                 await row.locator("td[data-column]:visible").first().click({position: {x: 4, y: 4}});
+                assert.equal(page.url(), listUrl);
+                await record.click();
                 await page.waitForFunction(name => window.cur_frm?.doc?.name === name, name);
                 assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
                 const timeline = page.locator(".form-footer .new-timeline:visible");
                 const activity = {uk: "Активність", en: "Activity", ru: "Активность"}[lang];
                 const toggle = timeline.getByRole("button", {name: activity, exact: true});
                 const items = timeline.locator(":scope > .timeline-items");
+                const comments = page.locator(".form-footer .comment-box:visible");
+                const title = {uk: "Коментарі", en: "Comments", ru: "Комментарии"}[lang];
+                const compose = comments.getByRole("button", {name: title, exact: true});
+                const editor = comments.locator(".ql-editor");
+                assert.equal(await compose.getAttribute("aria-expanded"), "false");
+                assert(await editor.isHidden());
+                // Measure both positions in the same frame while the form finishes loading.
+                const gap = await compose.or(toggle).evaluateAll(([comments, activity]) =>
+                    activity.getBoundingClientRect().top - comments.getBoundingClientRect().bottom);
+                assert(gap >= 0 && gap <= 16, `Comments to Activity gap: ${gap}px`);
+                await compose.click();
+                assert.equal(await compose.getAttribute("aria-expanded"), "true");
+                await editor.waitFor();
                 assert.equal(await toggle.getAttribute("aria-expanded"), "false");
                 assert(await items.isHidden());
                 await toggle.click();
                 assert.equal(await toggle.getAttribute("aria-expanded"), "true");
                 await items.locator(".timeline-item").first().waitFor();
+                await compose.press("Enter");
+                assert(await editor.isHidden());
+                assert(await items.isVisible());
                 await toggle.press("Enter");
                 assert(await items.isHidden());
             }
@@ -108,7 +139,7 @@ const base = `http://localhost:${httpPort}`;
                 uk: ["Залишки товарів", "Налаштувати друк за замовчуванням", "Друкована форма за замовчуванням",
                     "Зберегти", "Зведення залишків за складами", "Кількість і вартість товарів",
                     "Що показує звіт і на які запитання він відповідає"],
-                ru: ["Баланс запасов", "Настроить печать по умолчанию", "Формат печати по умолчанию",
+                ru: ["Остатки на складе", "Настроить печать по умолчанию", "Формат печати по умолчанию",
                     "Сохранить", "Сводка остатков по складам", "Количество и стоимость товаров",
                     "Что показывает отчёт и на какие вопросы он отвечает"],
                 en: ["Stock Balance", "Set Print Defaults", "Default Print Format", "Save", "Warehouse Stock Summary",
@@ -158,8 +189,15 @@ const base = `http://localhost:${httpPort}`;
         };
 
         await openDesk();
+        const defaultLanguage = await page.locator("html").getAttribute("lang");
         const originalLanguage = await page.evaluate(async () =>
             (await frappe.db.get_value("User", "Administrator", "language")).message.language);
+        const receipts = shared && await context.newPage();
+        if (shared) {
+            await receipts.goto(base + "/desk/stock");
+            await receipts.locator('.body-sidebar a[href="/desk/stock/purchase-receipt"]').click();
+            await receipts.locator(".list-row-head:visible").first().waitFor();
+        }
         try {
             for (const [lang, createApp, heading, search, openFlow, composer, paused, empty, name, submit, validation, settings, steps] of [
                 ["en", "New App", "Studio", "Search", "Open Flow", /^Ask .+…$/, "Vectoria is paused.",
@@ -170,10 +208,18 @@ const base = `http://localhost:${httpPort}`;
                     "Приложения по запросу не найдены", "Название приложения", "Создать", /Название приложения должно быть в нижнем регистре/, /^Настройки/, "Показывать каждый шаг отдельно"],
             ]) {
                 await openDesk();
-                await setDeskLanguage(lang);
+                await changeLanguage(lang);
+                if (shared) {
+                    assert.equal(selected, lang);
+                    await receipts.reload();
+                    await receipts.locator(".list-row-head:visible").first().waitFor();
+                    assert.equal(await receipts.evaluate(() => frappe.boot.lang), defaultLanguage);
+                    assert.equal(await page.evaluate(async () =>
+                        (await frappe.db.get_value("User", "Administrator", "language")).message.language), originalLanguage);
+                }
                 await verifyDashboard(lang);
                 if (lang === "en") {
-                    // Ukrainian tab with an English account and a warm English boot cache.
+                    // An explicit Ukrainian URL takes precedence over the English default.
                     await visit(desk, "uk");
                     await verifyDashboard("uk");
                     await openDesk();
@@ -189,6 +235,8 @@ const base = `http://localhost:${httpPort}`;
                 await page.getByText(bomPrompt, { exact: true }).waitFor();
                 await visit("/desk/valuation-rate-breakdown", lang);
                 await page.getByText(valuationPrompt, { exact: true }).waitFor();
+                // Studio sends validation requests outside Desk's AJAX prefilter.
+                if (shared) await page.setExtraHTTPHeaders({"X-Vector-Desk-Language": lang});
                 await visit("/studio", lang);
                 await page.getByRole("heading", { name: heading, exact: true }).waitFor();
                 const studioSearch = page.getByPlaceholder(search, { exact: true });
@@ -200,6 +248,7 @@ const base = `http://localhost:${httpPort}`;
                 await dialog.getByLabel(name, { exact: true }).fill("Invalid App Name!");
                 await dialog.getByRole("button", { name: submit, exact: true }).click();
                 await dialog.getByText(validation).waitFor();
+                if (shared) await page.setExtraHTTPHeaders({});
                 await visit(desk, lang);
                 await verifyFlowPanel(openFlow, composer);
                 const legacy = await context.request.get(`${base}/api/method/warehouse_core.ai_chat.status?_lang=${lang}`);
@@ -216,7 +265,7 @@ const base = `http://localhost:${httpPort}`;
             }
 
             await openDesk();
-            await setDeskLanguage("uk");
+            await changeLanguage("uk");
             await visit("/desk/build", "uk");
             await page.locator("#desk-dock").getByRole("button", { name: "Студія", exact: true }).waitFor();
             for (const width of [1816, 390]) {
@@ -224,8 +273,10 @@ const base = `http://localhost:${httpPort}`;
                 await verifyFlowPanel("Відкрити Потік", /^Запитайте .+…$/, true);
             }
         } finally {
-            await openDesk();
-            await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), originalLanguage);
+            if (!shared) {
+                await openDesk();
+                await page.evaluate(value => frappe.db.set_value("User", "Administrator", "language", value), originalLanguage);
+            }
         }
 
         assert.deepEqual(errors.filter(message => message !== "/api/method/frappe.client.insert ValidationError"), []);

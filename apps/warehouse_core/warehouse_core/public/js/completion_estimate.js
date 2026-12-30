@@ -10,12 +10,13 @@
     function materials(parts) {
         if (!parts.length) return escape(__("All required parts have been issued."));
         const labels = [__("Item"), __("Required Qty"), __("Available"), __("Shortage"), __("Ready by")];
+        const qty = (value, uom) => frappe.vector_quantity_html(value, uom, number);
         return `<div class="table-responsive"><table class="table table-sm">
             <thead><tr>${labels.map(label => `<th scope="col">${escape(label)}</th>`).join("")}</tr></thead>
             <tbody>${parts.map(p => `<tr>
-                <td>${escape(p.item)} · ${escape(__(p.uom))}<br><small class="text-muted">${escape(p.warehouse)}</small></td>
-                <td>${number(p.required)}</td><td>${number(p.available)}</td>
-                <td class="${p.shortage ? "text-warning" : ""}">${number(p.shortage)}</td>
+                <td>${escape(p.item)}<br><small class="text-muted">${escape(p.warehouse)}</small></td>
+                <td>${qty(p.required, p.uom)}</td><td>${qty(p.available, p.uom)}</td>
+                <td class="${p.shortage ? "text-warning" : ""}">${qty(p.shortage, p.uom)}</td>
                 <td${p.shortage && !p.ready ? ' class="undated"' : ""}>${escape(!p.shortage ? __("In stock") : p.ready ? date(p.ready) : __("Date needed"))}</td>
             </tr>`).join("")}</tbody></table></div>`;
     }

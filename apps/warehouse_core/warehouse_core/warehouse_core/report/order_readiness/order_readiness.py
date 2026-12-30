@@ -184,7 +184,7 @@ def execute(filters=None):
         data.append(row)
     def count(predicate):
         return len({row["sales_order"] for row in data if predicate(row)})
-    summary = [dict(label=label, value=count(predicate), indicator=color, datatype="Int") for label, color, predicate in (
+    summary = [dict(label=frappe._(label), value=count(predicate), indicator=color, datatype="Int") for label, color, predicate in (
         ("Замовлення до відправлення", "Blue", lambda row: True),
         ("На сьогодні", "Orange", lambda row: row["due_status"] == "На сьогодні"),
         ("Прострочені", "Red", lambda row: row["due_status"] == "Прострочено"),

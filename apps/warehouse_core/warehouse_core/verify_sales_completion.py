@@ -1,5 +1,7 @@
 """Rollback-only acceptance checks for the confirmed sales rules."""
 import uuid
+from unittest import TestCase
+from warehouse_core.order_workflow import issue_request, complete
 
 import frappe
 from frappe.utils import flt, nowdate
@@ -56,12 +58,46 @@ def run():
         assert state(sale)["conclusion"] == "Чернетка — замовлення не проведено"
         sale.submit()
         assert flt(frappe.db.get_value("Bin", {"item_code": prefix, "warehouse": MAIN}, "reserved_qty")) == 4
+        check = TestCase()
+        assert sale.custom_order_process == "Pending"
+        forged = order(1)
+        forged.custom_order_process, forged.custom_completed_by = "Cash on delivery", "Administrator"
+        forged.insert()
+        assert forged.custom_order_process == "Pending" and not forged.custom_completed_by
+        forged.custom_completed_by = "Administrator"
+        with check.assertRaises(frappe.ValidationError):
+            forged.save()
+        frappe.db.set_value("Sales Order", forged.name, "custom_order_process", None)
+        forged.reload().submit()
+        assert "stage" not in state(forged)
+        submit(make_delivery_note(forged.name))
+        checks.append("Protected workflow fields and unchanged legacy shipment rules")
+        with check.assertRaises(frappe.ValidationError):
+            submit(make_delivery_note(sale.name))
+        accountant = frappe.get_doc(dict(doctype="User", email=prefix.lower() + "-accounting@example.test",
+            first_name="Accounting", enabled=1, send_welcome_email=0,
+            roles=[dict(role="Accounts User")])).insert().name
+        clerk = frappe.get_doc(dict(doctype="User", email=prefix.lower() + "-stock@example.test",
+            first_name="Stock", enabled=1, send_welcome_email=0, roles=[dict(role="Stock User")])).insert().name
+        frappe.set_user(clerk)
+        with check.assertRaises(frappe.PermissionError):
+            issue_request(sale.name, "Cash on delivery")
+        frappe.set_user(accountant)
+        issue_request(sale.name, "Cash on delivery")
+        frappe.set_user(clerk)
+        with check.assertRaises(frappe.ValidationError):
+            submit(make_delivery_note(sale.name))
         delivery = make_delivery_note(sale.name)
+        delivery.custom_nova_poshta_ttn = "20400000012345"
         delivery.items[0].qty = 1
         submit(delivery)
         assert state(sale)["shipment"] == "Відвантажено частково"
         assert flt(frappe.db.get_value("Bin", {"item_code": prefix, "warehouse": MAIN}, "reserved_qty")) == 3
-        submit(make_delivery_note(sale.name))
+        rest = make_delivery_note(sale.name)
+        rest.custom_nova_poshta_ttn = "20400000012346"
+        submit(rest)
+        frappe.set_user("Administrator")
+        frappe.local.lang = "uk"
         invoice = submit(make_sales_invoice(sale.name))
         sale.reload()
         assert sale.status == "Completed", "Fixture must reproduce native billed/shipped completion"
@@ -69,6 +105,8 @@ def run():
         assert state(sale)["conclusion"] == "Не завершено: є неврегульовані розрахунки"
         checks.append("Draft, submission reservation, partial shipment, native Completed with unpaid invoice")
 
+        with check.assertRaises(frappe.ValidationError):
+            complete("Sales Order", sale.name)
         pay("Sales Invoice", invoice.name, 100)
         assert state(sale)["payment"] == "Очікується оплата"
         pay("Sales Invoice", invoice.name)
@@ -76,12 +114,22 @@ def run():
         assert state(sale)["conclusion"] == "Перевірте оплату та інші умови завершення"
         checks.append("Partial/full payment distinct from billing; no unsupported automatic completion")
 
+        frappe.set_user(clerk)
+        with check.assertRaises(frappe.PermissionError):
+            complete("Sales Order", sale.name)
+        frappe.set_user(accountant)
+        complete("Sales Order", sale.name)
+        assert state(sale)["done"]
+        frappe.set_user("Administrator")
+        frappe.local.lang = "uk"
+        checks.append("Accountant issues COD request, warehouse supplies TTNs and only accounting completes")
         returned = make_sales_return(delivery.name)
         returned.items[0].qty = -1
         # Preserve only return_against to exercise historical imports without SO links.
         returned.items[0].against_sales_order = None
         returned.items[0].so_detail = None
         returned.insert()
+        assert not state(sale)["done"]
         assert state(sale)["conclusion"] == "Завершення потребує перевірки повернень"
         returned.submit()
         assert state(sale)["returns"] == "Є повернення — перевірте товар і кошти"
@@ -101,6 +149,16 @@ def run():
         pay("Sales Order", advance_sale.name, 50)
         assert state(advance_sale)["payment"] == "Є аванс; рахунок не виставлено"
         assert state(advance_sale)["shipment"] == "Не відвантажено"
+        issue_request(advance_sale.name, "Prepayment", pickup=1)
+        with check.assertRaises(frappe.ValidationError):
+            submit(make_delivery_note(advance_sale.name))
+        payment = pay("Sales Order", advance_sale.name, 150)
+        submit(make_delivery_note(advance_sale.name))
+        complete("Sales Order", advance_sale.name)
+        assert state(advance_sale)["done"]
+        payment.cancel()
+        assert not state(advance_sale)["done"] and not advance_sale.reload().custom_completed_by
+        checks.append("Partial prepayment blocks pickup, full payment permits it and cancellation reopens the sale")
         cancelled = submit(order(1))
         reserved = flt(frappe.db.get_value("Bin", {"item_code": prefix, "warehouse": MAIN}, "reserved_qty"))
         cancelled.cancel()
