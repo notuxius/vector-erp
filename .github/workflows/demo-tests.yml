@@ -169,5 +169,20 @@ jobs:
           docker compose restart backend
           curl --retry 10 --retry-all-errors -fsS http://127.0.0.1:8080/login -o /dev/null
           docker compose exec -T backend bench --site frontend execute warehouse_core.demo.seed_order_examples
+          # The v0.39.5 laptop package includes the original browser test. Both the source
+          # order and the receipt display two units. Wait for the mapped form before
+          # checking its cells. Keep every assertion, without changing the release inputs.
+          python - <<'PY'
+          from pathlib import Path
+          test = Path('apps/warehouse_core/tests/check_grid_edit_ui.cjs')
+          source = test.read_text()
+          ready = 'await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));'
+          wait = '''await page.waitForFunction(() => window.cur_frm?.doctype === "Purchase Receipt"
+                          && cur_frm.is_new() && cur_frm.doc.items?.[0]?.purchase_order === "TRAIN-PO-SPINDLES"
+                          && !frappe.request.ajax_count);'''
+          if wait not in source:
+              assert source.count(ready) == 1
+              test.write_text(source.replace(ready, wait))
+          PY
           for script in "${flow[@]}"; do run_check "$script"; done
           exit "$failed"
