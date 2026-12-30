@@ -20,6 +20,15 @@ ROLE_PROFILES = {
     "Warehouse Manufacturing": ["Manufacturing User", "Stock User"],
     "Warehouse Service": ["Maintenance User"],
 }
+PROFILE_TITLES = {
+    "Warehouse Sales": "Sales Specialist",
+    "Warehouse Purchasing": "Purchasing Manager",
+    "Warehouse Staff": "Warehouse Clerk",
+    "Warehouse Accounting": "Accountant",
+    "Warehouse Operations Manager": "Operations Manager",
+    "Warehouse Manufacturing": "Production Manager",
+    "Warehouse Service": "Service Engineer",
+}
 CARDS = [
     ("Довідники", [
         ("Товари", "Item"), ("Групи товарів", "Item Group"),
@@ -99,6 +108,15 @@ def apply():
         frappe.get_doc({"doctype": "Role", "role_name": "Vector Agent"}).insert(ignore_permissions=True)
     create_custom_fields({doctype: moysklad_fields(doctype) for doctype in SOURCE_DOCTYPES})
     create_custom_fields({"Material Request": [{
+        "fieldname": "custom_source_issue_request", "label": "Source issue request",
+        "fieldtype": "Link", "options": "Material Request", "search_index": 1,
+        "read_only": 1, "no_copy": 1, "print_hide": 1, "insert_after": "schedule_date",
+        "depends_on": "eval:doc.custom_source_issue_request",
+    }, {
+        "fieldname": "custom_production_issue_purpose", "label": "Purpose of issue",
+        "fieldtype": "Data", "read_only": 1, "no_copy": 1, "insert_after": "schedule_date",
+        "depends_on": "eval:doc.custom_production_issue_purpose",
+    }, {
         "fieldname": "custom_automation_work_order", "label": "Source Work Order",
         "fieldtype": "Link", "options": "Work Order", "unique": 0, "search_index": 1, "no_copy": 1,
         "read_only": 1, "print_hide": 1, "insert_after": "schedule_date",
@@ -116,6 +134,11 @@ def apply():
                 profile.insert()
             finally:
                 frappe.flags.in_install = previous_install
+        # Keep link IDs, custom titles and assignments. Saving a Role Profile resyncs every user.
+        title = PROFILE_TITLES[name]
+        if (frappe.db.get_value("Role Profile", name, "role_profile") == name
+                and not frappe.db.exists("Role Profile", {"role_profile": title})):
+            frappe.db.set_value("Role Profile", name, "role_profile", title)
     # Preserve user edits to the workspace and existing role profiles on upgrades.
     if not frappe.db.exists("Workspace", "Warehouse Core"):
         content = [{"id": "warehouse-heading", "type": "header", "data": {
@@ -195,6 +218,8 @@ def migrate_legacy_names():
             if frappe.db.exists("Role Profile", new):
                 frappe.throw(f"Both {old} and {new} exist; resolve the naming conflict before migrating")
             frappe.rename_doc("Role Profile", old, new, force=True)
+        if frappe.db.get_value("Role Profile", new, "role_profile") == old:
+            frappe.db.set_value("Role Profile", new, "role_profile", new)
     if frappe.db.exists("Workspace", "Sklad Core"):
         if frappe.db.exists("Workspace", "Warehouse Core"):
             frappe.throw("Both old and new workspace names exist; refusing to overwrite either")

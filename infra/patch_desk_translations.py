@@ -35,6 +35,9 @@ replace("desk.py", "\treturn context", """\tfrom warehouse_core.desk_translation
 
 \tprepare(context)
 \treturn context""")
+replace("desk.html", """\t\t{% for include in app_include_css -%}
+\t\t{{ include_style(include) }}
+\t\t{%- endfor -%}""", '\t\t{% include "templates/includes/desk_styles.html" %}')
 replace("desk.html", 'frappe._messages = frappe.boot["__messages"];',
         'frappe._messages = frappe.boot["__messages"] || {};')
 replace("desk.html", "\t\t{%- for path in app_include_icons -%}", """\t\t{% if desk_translation_url %}

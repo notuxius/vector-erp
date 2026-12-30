@@ -34,6 +34,9 @@ const base = "http://localhost:" + httpPort;
             await setDeskLanguage(page, lang);
             await page.goto(base + "/desk/buying/purchase-order/TRAIN-PO-SPINDLES");
             await page.locator(".vb-progress:visible").getByRole("button", {name: receive, exact: true}).click();
+            // The order has the same quantity cell while the mapped receipt is loading.
+            await page.waitForFunction(() => window.cur_frm?.doctype === "Purchase Receipt" && cur_frm.is_new()
+                && cur_frm.doc.items[0]?.purchase_order === "TRAIN-PO-SPINDLES");
             await cell.waitFor();
             await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
             assert.equal(await page.evaluate(() => frappe.boot.lang), lang);

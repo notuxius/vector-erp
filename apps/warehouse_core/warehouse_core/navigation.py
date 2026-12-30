@@ -75,6 +75,41 @@ def install_daily_sidebars():
     """Seed once on installation or upgrade. Subsequent migrations respect sidebar edits."""
     _apply_sidebar("Stock", SECTIONS)
     _apply_sidebar("Selling", ())
+    install_production_issue()
+    install_production_requests()
+
+
+def install_production_requests():
+    """Keep the issue register beside Work Orders, including on existing sites."""
+    _apply_sidebar("Manufacturing", ())
+    for layer in frappe.get_all("Custom Sidebar", filters={"module": "Manufacturing"}, fields=["name", "sidebar"]):
+        if layer.sidebar and layer.sidebar != "Manufacturing":
+            continue
+        sidebar = frappe.get_doc("Custom Sidebar", layer.name)
+        rows = sidebar.sidebar_items
+        if not rows or any(row.link_to == "production-requests" for row in rows):
+            continue
+        index = next((i + 1 for i, row in enumerate(rows) if row.link_to == "Work Order" and not row.child), 0)
+        if not index:
+            index = next((i for i, row in enumerate(rows) if row.type == "Section Break"), len(rows))
+        sidebar.append("sidebar_items", dict(type="Link", label="Issue requests", icon="clipboard-list",
+                       link_type="Page", link_to="production-requests", added=1), position=index)
+        sidebar.save(ignore_permissions=True)
+
+
+def install_production_issue():
+    """Add one shortcut without rebuilding personal or shared Stock layouts."""
+    for layer in frappe.get_all("Custom Sidebar", filters={"module": "Stock"}, fields=["name", "sidebar"]):
+        if layer.sidebar and layer.sidebar != "Stock":
+            continue
+        sidebar = frappe.get_doc("Custom Sidebar", layer.name)
+        rows = sidebar.sidebar_items
+        if not rows or any(row.link_type == "Page" and row.link_to == "production-issue" for row in rows):
+            continue
+        index = next((i for i, row in enumerate(rows) if row.type == "Section Break" and not row.hidden), len(rows))
+        sidebar.append("sidebar_items", dict(type="Link", label="Issue to production", icon="package-check",
+                       link_type="Page", link_to="production-issue", added=1), position=index)
+        sidebar.save(ignore_permissions=True)
 
 
 def restore_module_homes():
@@ -267,7 +302,7 @@ def verify():
         frappe.set_user("Administrator")
         before = snapshot()
         apply()
-        modules = ("Stock", "Selling", "Setup", "Buying")
+        modules = ("Stock", "Selling", "Setup", "Buying", "Manufacturing")
         first = {module: get_customization(module, None).as_dict() for module in modules}
         install_daily_sidebars()
         restore_module_homes()
@@ -285,14 +320,15 @@ def verify():
         for module in ("Stock", "Selling"):
             home = second_by_module[module].sidebar_items[0]
             assert (home.link_to, home.label, home.icon, home.hidden) == (module, "Home", "house", 0)
-        assert [row.label for row in visible[:6]] == [
-            "Home", "Receipts", "Transfers", "Dispatch", "More", "Reports and charts"]
-        assert all(row.child for row in visible[5:])
+        assert [row.label for row in visible[:7]] == [
+            "Home", "Receipts", "Transfers", "Dispatch", "Issue to production", "More", "Reports and charts"]
+        assert all(row.child for row in visible[6:])
         assert len([row for row in visible if row.link_to == "Stock Entry"]) == 2
         sidebars = get_module_sidebars()
         assert "Warehouse Core" not in sidebars, "Separate operations shell is still visible"
         assert sidebars["Stock"]["app"] == "erpnext"
         canonical, _ = build_canonical_shells(sidebars, build_entity_module_map(sidebars), DeskViews())
+        assert canonical["Page"]["production-requests"] == "Manufacturing"
         assert canonical["DocType"]["Customs Shipment"] == "Buying"
         for _, kind, entries in SECTIONS:
             for _, target in entries:

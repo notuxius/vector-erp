@@ -1,4 +1,4 @@
-"""Set the guest login template and Desk splash image before rendering."""
+"""Prepare the login template, Desk stylesheet fallback and splash image."""
 import re
 from urllib.parse import unquote
 
@@ -77,6 +77,13 @@ def update_website_context(context):
     if context.get("template") == "www/login.html":
         context["template"] = "templates/login_theme.html"
         return
+
+    if context.get("template") == "www/desk.html" and frappe.form_dict.get("_vector_inline_css") == "1":
+        # Only read the installed bundle selected by the server's asset manifest.
+        from frappe.utils import get_assets_json
+
+        key = "rtl_desk.bundle.css" if context["layout_direction"] == "rtl" else "desk.bundle.css"
+        context["inline_desk_css"] = frappe.read_file(get_assets_json()[key].lstrip("/"), raise_not_found=True)
 
     boot = context.get("boot")
     # Background/CLI print rendering has a boot context without an HTTP request.

@@ -1031,6 +1031,9 @@
     }
     frappe.vector_layout = {
         addColumnMenus,
+        editingSidebar(owner) {
+            return !!draft?.[sidebarKey(owner)];
+        },
         sidebarRows(module, rows) {
             return sidebarRows(rows, preferences("sidebar:" + module));
         },

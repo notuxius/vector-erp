@@ -158,7 +158,6 @@
             fields: [{fieldtype: "HTML", fieldname: "vendors"}]});
         const wrap = dialog.fields_dict.vendors.$wrapper;
         $("<strong>").text(row.item_code + " · " + row.item_name).appendTo(wrap);
-        if (row.region) $("<p>").text(__("Sourcing region") + " · " + row.region).appendTo(wrap);
         if (!vendors.length) $("<p>").text(__("No supplier history. Select the actual supplier on the order.")).appendTo(wrap);
         for (const v of vendors) {
             const block = $('<div class="border-top py-3 text-break">').appendTo(wrap);
@@ -173,11 +172,6 @@
                 onclick: () => { dialog.hide(); createOrder(new Map([[row.name, row]]), v.name); }}).appendTo(block);
         }
         dialog.show();
-    }
-
-    function supplierQuery(rows) {
-        const regions = rows.map(r => r.region).filter(Boolean);
-        return {filters: {disabled: 0, ...(regions.length ? {name: ["not in", regions]} : {})}};
     }
 
     function fromInvoice(rows, drafts) {
@@ -199,7 +193,7 @@
             const fields = [
                 {fieldtype: "HTML", fieldname: "notice"},
                 {fieldtype: "Link", options: "Supplier", fieldname: "supplier", label: __("Supplier"), reqd: 1,
-                    get_query: () => supplierQuery(rows)},
+                    get_query: () => ({filters: {disabled: 0}})},
                 {fieldtype: "Data", fieldname: "number", label: __("Supplier invoice number"), reqd: 1},
                 {fieldtype: "Link", options: "Currency", fieldname: "currency", label: __("Currency"), reqd: 1},
                 {fieldtype: "Column Break"},
@@ -236,7 +230,7 @@
             const fill = async values => {
                 source.text([values.supplier, values.items.map(r => r.code).join(", ")].filter(Boolean).join(" · "));
                 for (const key of ["number", "due", "details", "currency"]) await dialog.set_value(key, values[key] || "");
-                const match = rows[0].suppliers.find(s => s === values.supplier && !rows.some(r => r.region === s));
+                const match = rows[0].suppliers.find(s => s === values.supplier);
                 await dialog.set_value("supplier", match || "");
                 for (const [i, r] of rows.entries()) {
                     const found = values.items.filter(item => item.code === r.item_code);
@@ -294,14 +288,13 @@
     }
 
     function orderDialog(rows, supplier, reviewed_drafts) {
-        const common = rows[0].suppliers.filter(s => rows.every(r => r.suppliers.includes(s) && r.region !== s));
-        if (rows.some(r => r.region === supplier)) supplier = "";
+        const common = rows[0].suppliers.filter(s => rows.every(r => r.suppliers.includes(s)));
         const dialog = new frappe.ui.Dialog({
             title: __("Create Purchase Order"),
             fields: [
                 {fieldtype: "Link", options: "Supplier", fieldname: "supplier", label: __("Supplier"), reqd: 1,
                     default: supplier || (common.length === 1 ? common[0] : ""),
-                    get_query: () => supplierQuery(rows)},
+                    get_query: () => ({filters: {disabled: 0}})},
                 {fieldtype: "Date", fieldname: "delivery", label: __("Expected delivery date"), reqd: 1,
                     default: frappe.datetime.get_today()},
                 {fieldtype: "HTML", fieldname: "summary"},
@@ -383,6 +376,7 @@
             const read = () => Object.fromEntries(Object.entries(fields).map(([key, el]) => [key, el.val()?.trim() || ""]));
             const defaults = () => Object.fromEntries(Object.keys(fields).map(key => [key, key === "available" ? "below" : ""]));
             function apply(values) {
+                if (values && fields.supplier_group) values = {supplier_group: "", ...values};
                 if (!values || Object.keys(fields).some(key => typeof values[key] !== "string"
                     || values[key].length > 140 || fields[key].is("select") &&
                         ![...fields[key][0].options].some(o => o.value === values[key]))) return false;
@@ -422,7 +416,8 @@
                     field("query", __("Item name or code"), "search");
                     for (const [id, title, icon] of [
                         ["warehouse", __("All Warehouses", null, "Warehouse"), "warehouse"],
-                        ["supplier", __("All Suppliers"), "truck"], ["country", __("Supplier country"), "globe"],
+                        ["supplier", __("All Suppliers"), "truck"],
+                        ["supplier_group", __("Supplier category"), "tags"], ["country", __("Supplier country"), "globe"],
                         ["item_group", __("Item Group"), "layers"],
                     ]) field(id, title, icon, [["", title]]);
                     field("stock", __("On Hand"), "package", [["", __("Any stock")], ["positive", __("In stock")],
@@ -461,7 +456,8 @@
                 iconButton("chart-no-axes-column", __("Reports and charts"), () => location.assign("/desk/buying?reports=1"));
                 const columns = needs ? [
                     [null, __("Item")], ["actual", __("On Hand")], ["reserved", __("Committed quantity")],
-                    ["free", __("Available")], ["minimum", __("Minimum")], ["incoming", __("Incoming quantity")],
+                    ["free", __("Available")], ["minimum", __("Minimum")],
+                    ["recommended", __("Recommended stock")], ["incoming", __("Incoming quantity")],
                     ["need", __("To purchase")], ["drafts", __("In preparation")],
                 ] : [
                     [null, __("Order No")], key === "payments" ? ["due", __("Payment due date")] :
@@ -479,7 +475,8 @@
                 const link = (type, name, label) => $("<a>").attr("href", frappe.utils.get_form_link(type, name))
                     .text(label).appendTo(first);
                 if (view === "needs") {
-                    const warehouseLabel = __(row.warehouse, null, "Warehouse");
+                    const warehouseLabel = row.aggregate ? __("All Warehouses", null, "Warehouse") + " · " + row.company
+                        : __(row.warehouse, null, "Warehouse");
                     if (create && row.need > 0) {
                         $('<input type="checkbox">').attr("aria-label", row.item_code + " · " + warehouseLabel)
                             .on("change", function () {
@@ -489,22 +486,21 @@
                             }).appendTo(first);
                     }
                     link("Item", row.item_code, row.item_name);
-                    $("<small>").text([row.item_code, warehouseLabel, ...row.suppliers.filter(s => s !== row.region)].join(" · ")).appendTo(first);
-                    if (row.region) $("<small>").text(__("Sourcing region") + " · " + row.region).appendTo(first);
+                    $("<small>").text([row.item_code, warehouseLabel, ...row.suppliers].join(" · ")).appendTo(first);
                     if (create && row.need > 0) frappe.ui.button({label: __("Compare suppliers"), icon: "users",
                         variant: "ghost", onclick: () => compare(row)}).appendTo(first);
-                    if (!row.drafts.length) cells[6].text("—");
+                    if (!row.drafts.length) cells[7].text("—");
                     for (const draft of row.drafts) {
                         $("<a>").attr("href", frappe.utils.get_form_link(orderType, draft.order))
-                            .text(draft.order).appendTo(cells[6]);
+                            .text(draft.order).appendTo(cells[7]);
                         $("<small>").html(quantity(draft.qty, row.uom))
-                            .append(document.createTextNode(" · " + draft.buyer)).appendTo(cells[6]);
+                            .append(document.createTextNode(" · " + draft.buyer)).appendTo(cells[7]);
                     }
-                    ["actual", "reserved", "free", "minimum", "incoming", "need"].forEach((key, i) => {
+                    ["actual", "reserved", "free", "minimum", "recommended", "incoming", "need"].forEach((key, i) => {
                         cells[i].html(quantity(row[key], row.uom));
                     });
                     cells[2].toggleClass("vb-deficit", row.free < 0);
-                    cells[5].toggleClass("vb-need", row.need > 0);
+                    cells[6].toggleClass("vb-need", row.need > 0);
                 } else {
                     link(orderType, row.name, row.name);
                     $("<small>").text(row.supplier).appendTo(first);
@@ -570,7 +566,7 @@
                         const el = fields[key];
                         el.find("option:not(:first)").remove();
                         for (const value of options) el.append(new Option(key === "warehouse" ? __(value, null, "Warehouse")
-                            : ["country", "item_group"].includes(key) ? __(value) : value, value));
+                            : ["country", "item_group", "supplier_group"].includes(key) ? __(value) : value, value));
                         el.val(values[key]);
                     }
                     if (preset && apply(preset)) {

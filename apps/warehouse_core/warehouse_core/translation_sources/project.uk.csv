@@ -1214,3 +1214,182 @@ Complete purchase,Завершити закупівлю
 Select a saved delivery without a waybill. Returns and cancellations are excluded.,Виберіть збережену видаткову накладну без ТТН. Повернення й скасовані документи не підходять.
 Create a COD waybill in the carrier portal and enter its number here.,Створіть ТТН із післяплатою в кабінеті перевізника й укажіть тут її номер.
 Save the delivery note before preparing a waybill.,Перед підготовкою ТТН збережіть видаткову накладну.
+Minimum scope,Як застосовувати мінімум
+Specific warehouse,Окремий склад
+Same for each warehouse,Однаково для кожного складу
+Total across warehouses,Сумарно для всіх складів
+Set recommended stock manually,Задати рекомендований залишок вручну
+Recommended stock,Рекомендований залишок
+Supplier category,Категорія постачальника
+Automatic status,Автоматичний статус
+Edit the existing shared minimum for this item.,Відредагуйте наявний загальний мінімум для цього товару.
+Recommended stock cannot be below the minimum.,Рекомендований залишок не може бути меншим за мінімальний.
+The shared total replaces individual minimums until you change the scope.,"Поки діє спільний мінімум, окремі значення для складів не враховуються."
+Estimate from history,Оцінити за історією
+90-day usage: {0} · Median delivery: {1} days · Suggested stock: {2},"Відвантажено за 90 днів: {0} · Медіанний строк поставки, днів: {1} · Пропонований залишок: {2}"
+Not enough usage or delivery history.,Недостатньо даних про відвантаження або поставки.
+Issue to production,Видача у виробництво
+"Search by request, work order or part","Пошук за заявкою, замовленням або деталлю"
+No matching requests.,За цим запитом заявок не знайдено.
+Already issued,Видано
+Left to issue,Залишилось видати
+Issue now,Видати зараз
+Fill remaining quantities,Заповнити залишок
+Issue parts,Видати запчастини
+Confirm issue,Підтвердьте видачу
+Parts issued · {0},Запчастини видано · {0}
+No open requests. Submit a material transfer request from a work order to see it here.,Відкритих заявок немає. Створіть із замовлення на виробництво заявку на переміщення товарів і проведіть її.
+Could not load requests. Refresh to try again.,Не вдалося завантажити заявки. Натисніть «Оновити».
+This request has changed. Refresh the list before issuing parts.,Заявка змінилася. Перед видачею оновіть список.
+Enter a quantity for at least one part.,Вкажіть кількість хоча б для однієї деталі.
+Issue a positive quantity up to the remaining amount.,Вкажіть додатну кількість у межах залишку за заявкою.
+Check the quantity and unit of measure.,Перевірте кількість і одиницю виміру.
+Issue requests,Заявки на видачу
+New issue request,Нова заявка на видачу
+Awaiting issue,Очікує видачі
+Partially issued,Видано частково
+Fully issued,Видано повністю
+Unrequested quantity,Ще не замовлено
+Request quantity,До заявки
+No issue requests yet.,Заявок на видачу ще немає.
+No open work orders need additional parts. Check that material transfer is enabled for the work order.,"Немає відкритих замовлень, для яких ще потрібні деталі. Перевірте, чи ввімкнено передавання матеріалів за замовленням."
+Send to warehouse,Надіслати на склад
+Request sent to warehouse · {0},Заявку надіслано на склад · {0}
+Select a work order,Виберіть замовлення на виробництво
+Adjust the quantities or enter zero to skip a part. Sending submits the request to Stock.,"Перевірте кількість. Щоб пропустити деталь, введіть 0. Після надсилання система проведе заявку й комірник побачить її на складі."
+Material demand has changed. Select the work order again.,Потреба в матеріалах змінилася. Виберіть замовлення ще раз.
+The requested quantity cannot exceed the outstanding demand.,Вкажіть кількість від нуля до залишку потреби.
+Choose the product in the first row. Check the code against the document.,Виберіть товар у першому рядку. Звірте код із документом.
+Enter the actual quantity in this row. Repeat for the other products.,Введіть фактичну кількість у цьому рядку. Повторіть для решти товарів.
+Check every row and save the draft. Resolve any validation errors before continuing.,Перевірте всі рядки й збережіть чернетку. Виправте помилки перед наступним кроком.
+Submit only after review. Confirm in the dialog if authorized. Posting changes real records.,"Після перевірки проведіть документ і підтвердьте дію у вікні, якщо маєте право. Це змінить реальні дані."
+Where are transfers?,Де знайти переміщення?
+Open Transfers on Stock → Home or in the sidebar. The heading opens the list. The plus sign creates a transfer.,"На сторінці Склад → Головна або на бічній панелі натисніть «Переміщення». Заголовок відкриває список, а плюс створює переміщення."
+"Check the Material Transfer filter and open a document by number. For parts requested by production, use Issue to production instead.",Перевірте фільтр «Переміщення товарів» і відкрийте документ за номером. Для запчастин за заявкою виберіть «Видача у виробництво».
+Transfer between warehouses,Переміщення між складами
+Select Transfer stock on Stock → Home. The type is set to Material Transfer.,На сторінці Склад → Головна натисніть «Перемістити». Тип «Переміщення товарів» заповниться автоматично.
+"In the first row, choose the warehouse the goods leave.","У першому рядку виберіть склад, з якого забираєте товар."
+Choose a different destination warehouse in the same row.,У цьому ж рядку виберіть інший склад для отримання товару.
+Create a product,Створення товару
+"Search by code or name first. If there is no match, click Add Item.","Спочатку перевірте код або назву в пошуку. Якщо товару немає, натисніть «Додати товар»."
+Enter a unique product code from your catalogue.,Введіть унікальний код товару з каталогу.
+Enter a descriptive name including the model or size.,Вкажіть зрозумілу назву з моделлю чи розміром.
+Bearing 6204,Підшипник 6204
+Choose the product group from the suggestions.,Виберіть групу товарів зі списку підказок.
+Spare parts,Запчастини
+Confirm the stock unit. Keep stock tracking enabled for physical goods.,Перевірте складську одиницю виміру. Для матеріальних товарів залиште облік запасів увімкненим.
+"Check the code, name and unit, then save the product once.","Звірте код, назву й одиницю виміру та збережіть товар один раз."
+Create a sales order,Створення замовлення клієнта
+Click Add Sales Order to open a blank order.,"Натисніть «Додати замовлення клієнта», щоб відкрити нове замовлення."
+Choose the customer. Verify the company before entering products.,"Виберіть клієнта. Перевірте компанію, перш ніж додавати товари."
+Choose the promised delivery date from the calendar.,Виберіть у календарі погоджену дату доставки.
+"Check the unit price, currency and order total. Add any other rows.","Звірте ціну за одиницю, валюту й суму замовлення. Додайте решту рядків."
+Receive goods against an order,Приймання товару за замовленням
+"In Buying, open Expected receipts. Check the supplier, order and waybill.","У закупівлях відкрийте «Очікувані надходження». Звірте постачальника, замовлення й ТТН."
+"Choose Receive goods for the matching order. For a parcel, enter the quantities received and prepare the receipt.",Натисніть «Прийняти» у потрібному замовленні. Для посилки вкажіть отримані кількості й підготуйте надходження.
+Check the product and receiving warehouse. Use the order or waybill to verify each line.,Звірте товар і склад отримання в кожному рядку із замовленням або ТТН.
+Enter only the quantity accepted. A partial receipt leaves the rest outstanding. Record discrepancies on the order.,Введіть лише прийняту кількість. Решта залишиться до отримання. Розбіжності зафіксуйте в замовленні.
+Purchasing manager · from demand to payment,Менеджер закупівель (МЗ) · від потреби до оплати
+Open Replenishment in Buying. Ask warehouse staff to create any missing product.,"У закупівлях відкрийте «Потреба в закупівлі». Якщо товару немає в довіднику, попросіть комірника створити його."
+"Choose any stock and availability below minimum. Filter by supplier category or country, for example Ukraine. Check incoming goods and drafts.","Виберіть будь-який залишок і доступність нижче мінімуму. Відфільтруйте за категорією чи країною постачальника, наприклад Україною. Звірте очікувані надходження й чернетки."
+"Tick the products to order. Check the suggested quantities. If none are available, review your filters and minimums.","Позначте потрібні товари. Перевірте кількість до закупівлі. Якщо вибирати нічого, перевірте фільтри й мінімальні залишки."
+"Compare suppliers for the selected item. Check contacts, prices and lead times, agree terms and obtain an invoice. Close the comparison.","Порівняйте постачальників вибраного товару. Перевірте контакти, ціни й строки, узгодьте умови та отримайте рахунок. Закрийте вікно порівняння."
+"Click Upload invoice, check for existing drafts and choose the supplier’s file.","Натисніть «Завантажити рахунок», перевірте наявні чернетки й виберіть файл постачальника."
+Choose the supplier on the original invoice.,Виберіть постачальника з оригіналу рахунку.
+Enter the invoice number exactly as printed. Check the currency and payment details.,Введіть номер рахунку як в оригіналі. Перевірте валюту й платіжні реквізити.
+"Check delivery and payment dates, quantities and prices against the invoice. Fill in missing values and save the draft with the invoice.","Звірте дати поставки й оплати, кількості та ціни з рахунком. Доповніть відсутні дані й збережіть чернетку з рахунком."
+"Review the attached file. For receipt before payment, set deferred payment and the due date. Save changes and submit the order.",Перевірте вкладення. Для приймання до оплати вкажіть відстрочку й дату оплати. Збережіть зміни та проведіть замовлення.
+Select Send for payment once. Deferred orders enter the payment queue automatically on submission. Track progress in Buying → Order status.,Один раз натисніть «Передати на оплату». За відстрочки проведене замовлення автоматично потрапляє до черги оплат. Перевіряйте стан у розділі Закупівлі → Стан замовлень.
+"Check payment, receipts and accounting here. With automatic status, full payment, receipt and resolution of discrepancies complete the order. Otherwise the stockkeeper completes it.","Перевірте оплату, надходження й облік. За автоматичного статусу повна оплата, приймання й усунення розбіжностей завершують замовлення. Інакше його завершує комірник."
+Accounting · record supplier payment,Бухгалтерія · оплата постачальнику
+"Open Payment queue. Match the invoice and order, check the due date, balance and duplicate warnings.","Відкрийте «Черга оплат». Звірте рахунок із замовленням, перевірте строк, залишок до сплати й попередження про дублікати."
+"After the bank transfer, choose Record payment for the correct order. For deferred payment, first post the supplier invoice after receipt.",Після переказу в банку зареєструйте оплату потрібного замовлення. За відстрочки спершу проведіть рахунок постачальника після приймання.
+"Check the bank account, paid amount, reference and date. Verify allocation to the order or posted invoice and attach proof of payment.","Перевірте рахунок банку, суму, номер і дату платежу. Звірте прив’язку до замовлення або проведеного рахунку й додайте підтвердження оплати."
+Pack and dispatch an order,Пакування й відправлення замовлення
+Click Dispatch on Stock → Home to open the daily queue.,"На сторінці Склад → Головна натисніть «Відправлення», щоб відкрити щоденну чергу."
+"Check the date and warehouse. In the packing column, open the session for the correct order. Scroll right if necessary.",Звірте дату й склад. У стовпці пакування відкрийте сеанс потрібного замовлення. За потреби прокрутіть праворуч.
+Scan each barcode or serial number. Check packed quantities and the remaining balance before preparing the delivery draft.,Скануйте штрихкоди чи серійні номери. Перед підготовкою чернетки видаткової накладної звірте запаковану кількість і залишок.
+Prepare the delivery draft or open the existing delivery note. Check VAT with accounting.,Підготуйте чернетку або відкрийте наявну видаткову накладну. Звірте ПДВ із бухгалтером.
+"Check the quantities and payment terms. Wait for full prepayment if required. Enter the waybill unless this is customer pickup, then save.","Звірте кількість та умови оплати. За передоплати дочекайтеся повної суми. Введіть ТТН, крім самовивозу, і збережіть."
+Production · request parts,Виробництво · заявка на запчастини
+"In Manufacturing → Issue requests, check existing requests and select New issue request.",У розділі Виробництво → Заявки на видачу перевірте наявні заявки й створіть нову.
+"Choose an open work order with unrequested parts. If the list is empty, check the order and material transfer settings.","Виберіть відкрите замовлення на виробництво з незаявленими деталями. Якщо список порожній, перевірте замовлення й налаштування переміщення."
+"Verify both warehouses. Enter the quantities needed now, up to the unrequested balance. Use zero to skip a part.",Звірте обидва склади. Введіть потрібні кількості в межах незаявленого залишку. Для пропуску деталі введіть нуль.
+"Send to warehouse submits the request immediately. Check the register for quantities requested, issued and still outstanding.","«Надіслати на склад» одразу проводить заявку. У списку звірте, скільки замовлено, видано й залишилося видати."
+Warehouse · issue parts to production,Склад · видача запчастин у виробництво
+"Search by request, work order or part. Check the source and production warehouses. Only outstanding requests appear.","Знайдіть заявку за номером, замовленням або деталлю. Звірте склад видачі й виробничий склад. Тут лише невиконані заявки."
+"Enter what you are issuing now. For example, issuing 6 of 10 leaves 4. Leave unused lines blank or fill all remaining quantities.","Введіть фактичну кількість. Якщо видати 6 із 10, залишиться 4. Інші рядки залиште порожніми або натисніть «Заповнити залишок»."
+Click Issue parts on that request. Check the quantities in the confirmation window.,Натисніть «Видати запчастини» в цій заявці. Звірте кількості у вікні підтвердження.
+Confirm only when handing over the parts. This moves real stock. Completed requests leave the queue.,Підтверджуйте лише під час передачі деталей. Це перемістить реальні запаси. Виконані заявки зникнуть із черги.
+Interactive tutorials,Інтерактивні інструкції
+Guide me on this page,Підказки для цієї сторінки
+Practice with examples,Тренування на прикладах
+Guide me in the ERP,Підказки у Вектор ERP
+Pause tutorial,Призупинити інструкцію
+Exit tutorial,Вийти з інструкції
+Finish tutorial,Завершити інструкцію
+Resume tutorial,Продовжити інструкцію
+Rehearse with sample values here. Nothing is sent or saved.,Тренуйтеся тут на прикладах. Дані не надсилаються й не зберігаються.
+Follow the highlights on real pages. You control all edits and confirmations.,Виконуйте підказки на робочих сторінках. Ви самі змінюєте дані й підтверджуєте дії.
+No tutorials are available for your permissions here.,Для ваших прав доступу тут немає інструкцій.
+Enable this module in My Settings → Modules first.,Спочатку увімкніть цей модуль у розділі Мої налаштування → Модулі.
+Type the example,Введіть зразок
+"Check the page, filters and permissions. If the control is hidden, restore it or skip this step.","Перевірте сторінку, фільтри й права. Якщо елемент приховано, відновіть його або пропустіть крок."
+Purpose of issue,Мета видачі
+By work order,За замовленням
+Without a work order,Без замовлення
+Add part,Додати запчастину
+Remove part,Видалити запчастину
+"Search by request, order, purpose or part","Пошук за заявкою, замовленням, метою або деталлю"
+No open requests. Create one in Manufacturing → Issue requests.,Відкритих заявок немає. Створіть заявку в розділі «Виробництво» → «Заявки на видачу».
+Create requests without a work order in Manufacturing → Issue requests.,Створюйте заявки без замовлення в розділі «Виробництво» → «Заявки на видачу».
+Enter the purpose of issue in up to 140 characters.,Вкажіть мету видачі (до 140 символів).
+Choose different source and destination warehouses.,Виберіть різні склади відправлення й отримання.
+Choose two active warehouses in the same company.,Виберіть два активні склади однієї компанії.
+Choose a stock item for each line.,У кожному рядку виберіть товар зі складським обліком.
+Enter each part only once.,Додайте кожну запчастину лише один раз.
+Enter a positive quantity for each part.,Вкажіть кількість більшу за нуль для кожної запчастини.
+Choose an open work order or select Without a work order and enter the purpose of issue.,Виберіть відкрите замовлення або натисніть «Без замовлення» й укажіть мету видачі.
+"Check both warehouses and enter quantities. Without a work order, select each part. For a work order, use zero to skip a part.","Перевірте склади й укажіть кількості. Без замовлення виберіть кожну запчастину. У заявці за замовленням поставте 0, щоб пропустити позицію."
+Parts issued. The email notification was not sent because outgoing email is not configured.,"Запчастини видано. Сповіщення не надіслано, бо вихідну пошту не налаштовано."
+Request parts for a work order,Запчастини за замовленням на виробництво
+"Choose By work order and select an open order. For repairs, use the separate tutorial without a work order.",Виберіть «За замовленням» і вкажіть відкрите замовлення. Для ремонту є окрема інструкція без замовлення.
+Check both warehouses. Enter the quantities needed now. Use zero to leave a part out.,"Звірте обидва склади. Введіть потрібну кількість кожної деталі. Залиште нуль, щоб пропустити деталь."
+Request parts without a work order,Запчастини без замовлення на виробництво
+Select Without a work order for a repair or a one-off issue.,Для ремонту або разової видачі виберіть «Без замовлення».
+Describe what needs repairing so the stockkeeper can identify the request.,"Опишіть, що потрібно відремонтувати, щоб комірник міг знайти заявку."
+Machine repair,Ремонт верстата
+Choose the warehouse that holds the parts.,"Виберіть склад, де зберігаються запчастини."
+Choose a different warehouse to receive the parts.,Для отримання запчастин виберіть інший склад.
+Select the first part by code or name.,Знайдіть першу запчастину за кодом або назвою й виберіть її.
+Enter a positive quantity. Use Add part for other items. Check each item appears only once.,"Введіть кількість більшу за нуль. Для інших позицій натисніть «Додати запчастину». Перевірте, чи немає повторів."
+Open the guide on page {0} in a new tab,Відкрити сторінку {0} посібника в новій вкладці
+Tutorial step {0} of {1},Крок {0} із {1}
+"The request is for 10 parts. Try issuing 6, then change the quantity to see how many remain.","У заявці 10 деталей. Спробуйте видати 6, потім змініть кількість і перевірте залишок."
+Issued {0} of 10. Remaining quantity is {1}.,Видано {0} із 10. Залишилось видати {1}.
+Enter a whole number from 1 to 10.,Введіть ціле число від 1 до 10.
+Correct. You can continue.,Правильно. Перейдіть далі.
+Check the example above the field.,Звірте значення зі зразком над полем.
+On hand at source,На складі
+Stock balance unavailable,Залишок недоступний
+Shortfall,Не вистачає
+Fill from available stock,Заповнити за наявністю
+No stock is available for this request.,Для цієї заявки немає вільного залишку.
+Some stock balances are unavailable. Check the blank lines before issuing parts.,Деякі залишки недоступні. Перед видачею перевірте незаповнені рядки.
+Use Fill from available stock or enter quantities manually. Check the amounts before confirming. Issuing 6 of 10 leaves 4.,Натисніть «Заповнити за наявністю» або введіть кількості вручну. Звірте їх перед підтвердженням. Після видачі 6 із 10 залишиться 4.
+Update ready,Оновлення готове
+Refreshing this page will discard your unsaved changes.,Після оновлення сторінки незбережені зміни буде втрачено.
+Refresh anyway,Усе одно оновити
+Source issue request,Заявка на видачу
+Create purchase request,Створити заявку на закупівлю
+Purchase request,Заявка на закупівлю
+Receiving warehouse,Склад отримання
+Send to purchasing,Надіслати в закупівлі
+Purchase request sent · {0},Заявку на закупівлю надіслано · {0}
+Quantities account for available stock and outstanding linked purchase requests.,У кількостях враховано доступні запаси й очікувані надходження за пов’язаними заявками на закупівлю.
+Sending submits the request for review by the purchasing team.,Після надсилання заявку буде проведено й передано на розгляд відділу закупівель.
+No additional purchase is needed for this request.,За цією заявкою додаткова закупівля не потрібна.
+Excluded because purchasing is disabled for these items,"Пропущено товари, для яких закупівлю вимкнено"
+Purchase needs have changed. Review the shortages again.,Потреба в закупівлі змінилася. Перевірте нестачу ще раз.
+"Find the request and check both warehouses. For missing parts, select Create purchase request and review the quantities before sending.","Знайдіть заявку й звірте склади. Якщо запчастин бракує, натисніть «Створити заявку на закупівлю» й перевірте кількості перед надсиланням."
+Save and refresh,Зберегти й оновити

@@ -95,6 +95,7 @@ def deploy(source, version):
     run(bench + ["execute", "warehouse_core.verify_field_rules.run"])
     run(bench + ["execute", "warehouse_core.verify_availability.run"])
     run(bench + ["execute", "warehouse_core.verify_automation.run"])
+    run(bench + ["execute", "warehouse_core.verify_production_issues.run"])
     run(bench + ["execute", "warehouse_core.verify_completion_estimate.run"])
     run(bench + ["execute", "warehouse_core.verify_customs.run"])
     run(bench + ["execute", "warehouse_core.verify_purchasing.run"])

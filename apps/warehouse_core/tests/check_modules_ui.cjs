@@ -101,8 +101,8 @@ const base = "http://localhost:" + httpPort;
             assert.equal(await page.locator(".ce-block, svg.frappe-chart").count(), 0);
             const sidebar = page.locator(".body-sidebar .sidebar-items");
             assert.deepEqual(await collapsedLabels(sidebar), uk
-                ? ["Головна", "Надходження", "Переміщення", "Відправлення", "Ще"]
-                : ["Home", "Receipts", "Transfers", "Dispatch", "More"]);
+                ? ["Головна", "Надходження", "Переміщення", "Відправлення", "Видача у виробництво", "Ще"]
+                : ["Home", "Receipts", "Transfers", "Dispatch", "Issue to production", "More"]);
             const more = sidebar.locator("button.drop-icon").first();
             const checkArrow = async () => {
                 assert(await more.evaluate(button => {
@@ -361,8 +361,9 @@ const base = "http://localhost:" + httpPort;
             }
             await configure(["Stock", "Operations Overview"], "uk");
             await visit("/desk/stock");
-            const row = page.locator(".body-sidebar .vector-pinnable-row:visible").first();
-            await row.locator(".vector-overview-pin").waitFor();
+            const row = page.locator(".body-sidebar .sidebar-items .standard-sidebar-item:visible").first();
+            await row.waitFor();
+            assert.equal(await row.locator(".vector-overview-pin").count(), 0);
             await page.locator(".vector-appearance-button:visible").click();
             await page.getByRole("menuitemradio", {name: "Лише значки"}).click();
             await sidebarWidth(56);

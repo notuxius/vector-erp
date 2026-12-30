@@ -13,7 +13,7 @@ MINIMUM = "Stock Minimum"
 PAGE_SIZE = 40
 ORDER_FIELDS = ["name", "supplier", "supplier_name", "docstatus", "status", "per_received", "per_billed",
                 "schedule_date", "custom_deferred", "custom_payment_due", "custom_sent_to_accounts",
-                "custom_receipt_issue", "custom_order_process", "custom_completed_by", "currency", "party_account_currency", "rounded_total", "grand_total",
+                "custom_receipt_issue", "custom_automatic_status", "custom_order_process", "custom_completed_by", "currency", "party_account_currency", "rounded_total", "grand_total",
                 "base_rounded_total", "base_grand_total", "owner", "company", "custom_supplier_bill",
                 "custom_invoice_number", "custom_payment_details", "payment_terms_template"]
 DEMAND_FIELDS = ("reserved_qty", "reserved_qty_for_production", "reserved_qty_for_production_plan",
@@ -26,6 +26,8 @@ def install():
     fields = [
         dict(fieldname="custom_purchase_section", fieldtype="Section Break"),
         dict(fieldname="custom_purchase_progress", label="Purchase progress", fieldtype="HTML"),
+        dict(fieldname="custom_automatic_status", fieldtype="Check", label="Automatic status",
+             default="1", allow_on_submit=1, depends_on="eval:doc.__islocal || doc.custom_order_process"),
         dict(fieldname="custom_purchase_column", fieldtype="Column Break"),
         dict(fieldname="custom_supplier_bill", label="Supplier invoice file", fieldtype="Attach",
              depends_on="eval:!doc.__islocal", allow_on_submit=1),
@@ -86,6 +88,10 @@ def check_upload(doc, method=None):
 def validate_order(doc, method=None):
     previous = doc.get_doc_before_save()
     incoming.validate_waybills(doc, previous)
+    if doc.is_new() and doc.get("custom_automatic_status") is None:
+        doc.custom_automatic_status = 1
+    if previous and cint(previous.custom_automatic_status) != cint(doc.custom_automatic_status):
+        doc.custom_completed_by = None
     for field in ("custom_sent_to_accounts", "custom_receipt_issue"):
         if str(doc.get(field) or "") != str((previous and previous.get(field)) or ""):
             frappe.throw(_("Use the purchasing actions to update this order."))
@@ -168,86 +174,106 @@ def _commitments(stock):
     return max(demand, availability.qty(stock.reserved_stock))
 
 
-def _targets(scope, selected):
-    """A shortage without a configured minimum uses zero, without creating a record."""
-    limits = {"warehouse": ["in", scope]}
-    if selected:
-        limits["name"] = ["in", selected]
-    minima = _list(MINIMUM, ["name", "item_code", "warehouse", "minimum_qty"], limits,
-                   order_by="item_code asc, warehouse asc")
-    pairs = {(m.item_code, m.warehouse) for m in minima}
-    codes = list({m.item_code for m in minima})
-    conditions = [["item_code", "in", codes]] if codes else []
-    if selected:
-        names = [key[4:] for key in selected if key.startswith("bin:")]
-        if names:
-            conditions.append(["name", "in", names])
-    else:
-        conditions.extend([[field, ">", 0] for field in (*DEMAND_FIELDS, "reserved_stock")])
-        conditions.append(["actual_qty", "<", 0])
-    if not conditions:
-        return [], {}
-    bins = {}
-    deficits = []
-    check_permission = frappe.get_hooks("has_permission", {}).get("Bin")
-    for b in _list("Bin", availability.BIN_FIELDS, {"warehouse": ["in", scope]},
-                   or_filters=conditions, order_by="item_code asc, warehouse asc"):
-        pair = b.item_code, b.warehouse
-        if check_permission and not availability.readable("Bin", b):
-            continue
-        bins[pair] = b
-        if pair not in pairs and (not selected or "bin:" + b.name in selected):
-            if availability.qty(b.actual_qty) < _commitments(b):
-                deficits.append(b)
-
-    # A hidden balance is not zero. A hidden (or newly added) minimum must
-    # never turn into an implicit zero when a buyer refreshes a selection.
-    if pairs - bins.keys():
-        existing = {(b.item_code, b.warehouse) for b in frappe.get_all("Bin",
-            filters={"warehouse": ["in", scope], "item_code": ["in", codes]}, fields=["item_code", "warehouse"])}
-        hidden = existing - bins.keys()
-        minima = [m for m in minima if (m.item_code, m.warehouse) not in hidden]
-    if deficits:
-        configured = {(m.item_code, m.warehouse) for m in frappe.get_all(MINIMUM,
-            filters={"warehouse": ["in", scope], "item_code": ["in", list({b.item_code for b in deficits})]},
-            fields=["item_code", "warehouse"])}
-        for b in deficits:
-            if (b.item_code, b.warehouse) not in configured:
-                minima.append(frappe._dict(name="bin:" + b.name, item_code=b.item_code, warehouse=b.warehouse,
-                                           minimum_qty=0, implicit=True))
-    return minima, bins
+def _targets(scope):
+    # Also fetch positive balances for items with a deficit at another warehouse.
+    limits = {"warehouse": ["in", [*scope, ""]]}
+    minima = _list(MINIMUM, ["name", "item_code", "warehouse", "minimum_scope", "minimum_qty",
+                             "manual_target", "recommended_qty"], limits)
+    places = {"warehouse": ["in", scope]}
+    demand = [[field, ">", 0] for field in (*DEMAND_FIELDS, "reserved_stock")]
+    demand.append(["actual_qty", "<", 0])
+    codes = {m.item_code for m in minima}
+    codes.update(b.item_code for b in _list("Bin", ["item_code"], places, or_filters=demand))
+    if not codes:
+        return {}, {}
+    places["item_code"] = limits["item_code"] = ["in", list(codes)]
+    check = frappe.get_hooks("has_permission", {}).get("Bin")
+    bins = {(b.item_code, b.warehouse): b for b in _list("Bin", availability.BIN_FIELDS, places)
+            if not check or availability.readable("Bin", b)}
+    rules = {(m.item_code, m.warehouse): m for m in minima}
+    # A hidden minimum or balance cannot be treated as a zero in a total.
+    for dt, filters, visible in (("Bin", places, bins), (MINIMUM, limits, rules)):
+        for row in frappe.get_all(dt, filters=filters, fields=["item_code", "warehouse"]):
+            if (row.item_code, row.warehouse) not in visible:
+                codes.discard(row.item_code)
+    targets = {code: {} for code in sorted(codes)}
+    for (code, place), rule in rules.items():
+        if code in targets:
+            targets[code][place] = rule
+    return targets, bins
 
 
-def _region_supplier(supplier):
-    # Some MoySklad imports link an uncontactable country label as a supplier.
-    return bool(supplier.country and not (supplier.supplier_primary_contact or supplier.email_id or supplier.mobile_no)
-                and supplier.name in {supplier.country, _(supplier.country, lang="uk"), _(supplier.country, lang="ru")})
+def _levels(rule):
+    if not rule:
+        return 0, 0
+    minimum = rule.minimum_qty
+    return minimum, rule.recommended_qty if rule.manual_target else 2 * minimum
+
+
+def _balance(code, places, rules, bins, incoming, aggregate):
+    shared = rules.get("")
+    combined = shared and shared.minimum_scope == "Total across warehouses"
+    minimum, target = _levels(shared) if combined and aggregate else (0, 0)
+    actual = committed = expected = 0
+    candidates = []
+    for place in places:
+        rule = None if combined else rules.get(place) or shared
+        low, high = _levels(rule)
+        minimum += low
+        target += high
+        stock = bins.get((code, place), frappe._dict())
+        on_hand = availability.qty(stock.actual_qty)
+        reserved = _commitments(stock)
+        arriving = incoming[code, place]
+        actual += on_hand
+        committed += reserved
+        expected += arriving
+        # Propose the warehouse with the largest projected shortfall for a combined draft.
+        candidates.append((flt(on_hand - reserved) + arriving - high, place))
+    place = min(candidates)[1]
+    rule = (shared if aggregate else None) if combined else rules.get(place) or shared
+    if not rule and not combined:
+        rule = next((rules[w] for w in places if w in rules), None)
+    free = flt(actual - committed, 9)
+    if not rule and free >= 0:
+        return
+    # Incoming goods can cover the only negative bin. The proposed destination
+    # may then be an empty warehouse without a Bin of its own.
+    key = rule.name if rule else "bin:" + next(bins[code, w].name for w in places if (code, w) in bins)
+    if aggregate:
+        key = "total:" + key + ":" + place
+    elif rule and not rule.warehouse:
+        key = "shared:" + key + ":" + place
+    return dict(name=key, warehouse=place, aggregate=aggregate, actual=float(actual), reserved=float(committed),
+                free=free, incoming=flt(expected, 9), minimum=flt(minimum, 9), recommended=flt(target, 9),
+                implicit=not rule,
+                need=max(0, flt(target - free - expected, 9)) if free < minimum else 0)
 
 
 def _stock(filters, selected=None):
     frappe.has_permission(MINIMUM, "read", throw=True)
     frappe.has_permission("Supplier", "read", throw=True)
-    _, places = availability.scopes({"company": "", "warehouse": ""})
+    _company, places = availability.scopes({"company": "", "warehouse": ""})
     warehouses = {w.name: w for w in places}
-    suppliers = {s.name: s for s in _list("Supplier", ["name", "country", "email_id", "mobile_no",
-                "supplier_primary_contact"], {"disabled": 0})}
-    groups = _list("Item Group", ["name"], order_by="name asc")
+    suppliers = {s.name: s for s in _list("Supplier", ["name", "country", "supplier_group"], {"disabled": 0})}
+    item_groups = _list("Item Group", ["name"], order_by="name asc")
     options = dict(warehouse=sorted(warehouses), supplier=sorted(suppliers),
+                   supplier_group=sorted({s.supplier_group for s in suppliers.values() if s.supplier_group}),
                    country=sorted({s.country for s in suppliers.values() if s.country}),
-                   item_group=[g.name for g in groups])
+                   item_group=[g.name for g in item_groups])
     for key, choices in options.items():
         if filters.get(key) and filters[key] not in choices:
             frappe.throw(_("Check your purchasing filters."))
 
     scope = [filters.warehouse] if filters.warehouse else list(warehouses)
-    minima, bins = _targets(scope, selected) if scope else ([], {})
+    minima, bins = _targets(scope) if scope else ({}, {})
     if not minima:
         return [], options
-    criteria = {"name": ["in", list({m.item_code for m in minima})], "is_purchase_item": 1,
+    criteria = {"name": ["in", list(minima)], "is_purchase_item": 1,
                 "disabled": 0, "is_stock_item": 1, "has_variants": 0}
     if filters.item_group:
         criteria["item_group"] = filters.item_group
-    items = {row.name: row for row in _list("Item", availability.ITEM_FIELDS + ["custom_moysklad_id"], criteria,
+    items = {row.name: row for row in _list("Item", availability.ITEM_FIELDS, criteria,
              or_filters=_search(filters.query, ("name", "item_name")))}
     if not items:
         return [], options
@@ -277,41 +303,39 @@ def _stock(filters, selected=None):
                 "items.item_code": ["in", list(items)], "items.warehouse": ["in", scope],
                 "items.delivered_by_supplier": 0}):
         incoming_qty[line.item, line.warehouse] += max(0, flt(line.qty) - flt(line.received)) * flt(line.factor)
+    aggregate = not filters.warehouse if not selected else all(k.startswith("total:") for k in selected)
+    groups = defaultdict(list)
+    for place in scope:
+        groups[warehouses[place].company, "" if aggregate else place].append(place)
     rows = []
-    for minimum in minima:
-        code, place = minimum.item_code, minimum.warehouse
+    for code, rules in minima.items():
         if code not in items:
             continue
-        company = warehouses[place].company
-        vendors = sorted(s for s in links[code] | links[code, company]
-                         if (not filters.supplier or filters.supplier == s)
-                         and (not filters.country or filters.country == suppliers[s].country))
-        if not vendors and (filters.supplier or filters.country):
-            continue
-        stock = bins.get((code, place), frappe._dict())
-        actual = availability.qty(stock.actual_qty)
-        committed = _commitments(stock)
-        free = flt(actual - committed, 9)
-        if ((filters.stock == "zero" and actual != 0) or (filters.stock == "positive" and actual <= 0)
-                or (filters.available == "zero" and free != 0)
-                or (filters.available == "negative" and free >= 0)
-                or (filters.available == "below" and free >= minimum.minimum_qty)):
-            continue
-        incoming = flt(incoming_qty[code, place], 9)
-        need = max(0, flt(minimum.minimum_qty - free - incoming, 9))
-        rows.append(dict(name=minimum.name, item_code=code, item_name=items[code].item_name,
-                         company=company, warehouse=place, uom=items[code].stock_uom, suppliers=vendors,
-                         drafts=drafts[code, place],
-                         region=next((s for s in vendors if items[code].custom_moysklad_id
-                                      and _region_supplier(suppliers[s])), None),
-                         actual=float(actual), reserved=float(committed), free=free, incoming=incoming,
-                         minimum=minimum.minimum_qty, implicit=bool(minimum.get("implicit")), need=need))
+        for (company, _group_place), places in groups.items():
+            vendors = sorted(s for s in links[code] | links[code, company]
+                             if (not filters.supplier or filters.supplier == s)
+                             and (not filters.supplier_group or filters.supplier_group == suppliers[s].supplier_group)
+                             and (not filters.country or filters.country == suppliers[s].country))
+            if not vendors and (filters.supplier or filters.supplier_group or filters.country):
+                continue
+            row = _balance(code, places, rules, bins, incoming_qty, aggregate)
+            if not row or (selected and row["name"] not in selected):
+                continue
+            actual, free = row["actual"], row["free"]
+            if ((filters.stock == "zero" and actual != 0) or (filters.stock == "positive" and actual <= 0)
+                    or (filters.available == "zero" and free != 0)
+                    or (filters.available == "negative" and free >= 0)
+                    or (filters.available == "below" and free >= row["minimum"])):
+                continue
+            rows.append(dict(**row, item_code=code, item_name=items[code].item_name,
+                             company=company, uom=items[code].stock_uom, suppliers=vendors,
+                             drafts=[d for w in places for d in drafts[code, w]]))
     return rows, options
 
 
 @frappe.whitelist(methods=["GET"])
 def replenishment(filters=None, start=0):
-    filters = _filters(filters, ("warehouse", "supplier", "country", "item_group", "query", "stock", "available"))
+    filters = _filters(filters, ("warehouse", "supplier", "supplier_group", "country", "item_group", "query", "stock", "available"))
     if filters.stock not in ("", "zero", "positive") or filters.available not in ("", "below", "zero", "negative"):
         frappe.throw(_("Check your purchasing filters."))
     rows, options = _stock(filters)
@@ -339,8 +363,6 @@ def prepare_order(supplier, selections, delivery, reviewed_drafts=None):
     reviewed = frappe.parse_json(reviewed_drafts or [])
     if not isinstance(reviewed, list) or any(not isinstance(v, str) for v in reviewed) or existing.difference(reviewed):
         frappe.throw(_("Another draft exists. Refresh and review orders in progress."))
-    if any(r["region"] == vendor.name for r in rows):
-        frappe.throw(_("Choose the actual supplier instead of the sourcing region."))
     order = frappe.new_doc(ORDER)
     order.update(dict(company=rows[0]["company"], supplier=vendor.name, transaction_date=nowdate(),
                       schedule_date=delivery))
@@ -458,8 +480,8 @@ def _progress(orders):
                       "billing" if name in invoiced or doc.custom_supplier_bill else "documents")
         managed = bool(doc.custom_order_process)
         cleared = not managed or doc.custom_deferred or (doc.custom_sent_to_accounts and payment == "paid")
-        eligible = receipt == "received" and payment == "paid" and cleared
-        done = eligible and (doc.custom_completed_by if managed else accounting == "posted")
+        eligible = receipt == "received" and payment == "paid"
+        done = eligible and ((cint(doc.custom_automatic_status) or doc.custom_completed_by) if managed else accounting == "posted")
         state = ("cancelled" if doc.docstatus == 2 else "draft" if not doc.docstatus else
                  "closed" if doc.status == "Closed" else "hold" if doc.status == "On Hold" else
                  "done" if done else "open")
@@ -619,7 +641,7 @@ def suppliers(item: str, company: str):
     result = []
     for s in _list("Supplier", ["name", "supplier_name", "country", "supplier_primary_contact",
             "email_id", "mobile_no"], {"disabled": 0, "name": ["in", list(vendors)]}) if vendors else []:
-        if not availability.readable("Supplier", s) or (doc.custom_moysklad_id and _region_supplier(s)):
+        if not availability.readable("Supplier", s):
             continue
         contact = s.supplier_primary_contact
         if contact and frappe.has_permission("Contact", "read", doc=contact):
@@ -631,3 +653,39 @@ def suppliers(item: str, company: str):
             days=median(days[s.name]) if days[s.name] else None))
     return sorted(result, key=lambda s: (not s["preferred"], s["title"]))
 
+
+@frappe.whitelist(methods=["GET"])
+def stock_history(item: str, warehouse: str):
+    """Optional estimate. Never overwrite the user's target or reveal restricted vouchers."""
+    from math import ceil
+    from statistics import median
+    from frappe.utils import add_days, date_diff
+
+    for dt in (MINIMUM, "Stock Ledger Entry", ORDER, "Purchase Receipt"):
+        frappe.has_permission(dt, "read", throw=True)
+    frappe.get_doc("Item", item).check_permission("read")
+    _company, places = availability.scopes({"company": "", "warehouse": warehouse})
+    if warehouse not in {place.name for place in places}:
+        frappe.throw(_("Choose an active receiving warehouse."))
+    today = nowdate()
+    ledger = _list("Stock Ledger Entry", ["name", "actual_qty"], {
+        "item_code": item, "warehouse": warehouse, "is_cancelled": 0,
+        "posting_date": ["between", [add_days(today, -89), today]],
+        "voucher_type": ["in", ["Sales Invoice", "Delivery Note", "POS Invoice"]]})
+    used = -sum(flt(line.actual_qty) for line in ledger)
+    if used <= 0:
+        return
+    first = {}
+    for row in _list("Purchase Receipt", ["name", "posting_date", "items.purchase_order as po"],
+            {"docstatus": 1, "is_return": 0, "items.item_code": item, "items.warehouse": warehouse,
+             "posting_date": ["<=", today]}, order_by="posting_date asc"):
+        if row.po and row.po not in first and availability.readable("Purchase Receipt", row):
+            first[row.po] = row.posting_date
+    if not first:
+        return
+    lead = [date_diff(first[row.name], row.transaction_date) for row in _list(ORDER,
+            ["name", "transaction_date"], {"name": ["in", list(first)], "docstatus": 1})
+            if availability.readable(ORDER, row) and getdate(row.transaction_date) <= getdate(first[row.name])]
+    if lead:
+        days = median(lead)
+        return dict(used=flt(used, 9), days=days, buffer=ceil(used * days / 90))

@@ -21,7 +21,7 @@ const base = `http://localhost:${httpPort}`;
                 contentType: 'application/javascript',
             }));
             await context.route('**/assets/warehouse_core/js/overview_pins.js*', route => route.fulfill({ body: '' }));
-            for (const name of ['navigation_breadcrumbs', 'user_navigation']) {
+            for (const name of ['navigation_breadcrumbs', 'user_navigation', 'layout_editor']) {
                 await context.route(`**/assets/warehouse_core/js/${name}.js*`, route => route.fulfill({
                     path: path.join(assets, `js/${name}.js`), contentType: 'application/javascript',
                 }));
@@ -33,12 +33,45 @@ const base = `http://localhost:${httpPort}`;
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', e => errors.push(e.stack));
-        const pins = page.locator('.body-sidebar .vector-overview-pin');
+        const pins = page.locator('.body-sidebar .standard-sidebar-item[data-pin-key]');
+        async function toggleShortcut(row, pinned = false, input = 'mouse') {
+            const action = row.page().locator('.es-menu[data-state="open"] .vector-overview-action');
+            if (input === 'keyboard') await row.locator('a[href], .drop-icon').first().press('Shift+F10');
+            else if (input === 'touch') {
+                const pin = row.locator('.vector-sidebar-pin');
+                const target = await pin.count() ? pin : row;
+                await target.scrollIntoViewIfNeeded();
+                const box = await target.boundingBox();
+                const cdp = await row.page().context().newCDPSession(row.page());
+                const point = {x: box.x + box.width / 2, y: box.y + box.height / 2};
+                await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [point]});
+                await row.page().waitForTimeout(600);
+                await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+                await cdp.detach();
+            } else await row.click({button: 'right'});
+            await action.waitFor();
+            assert.equal(await action.locator(`use[href="#icon-${pinned ? 'pin-off' : 'pin'}"]`).count(), 1);
+            if (input === 'keyboard') await action.press('Enter');
+            else if (input === 'touch') await action.tap();
+            else await action.click();
+            await action.waitFor({state: 'hidden'});
+        }
         const rows = page.locator('.body-sidebar [data-overview-key]');
         const group = page.locator('.body-sidebar [data-overview-group="pinned"]');
         const pinnedRows = group.locator(':scope > .nested-container > [data-overview-key]');
         const pinnedKeys = () => pinnedRows.evaluateAll(rows => rows.map(row => row.dataset.overviewKey));
         const keys = () => rows.evaluateAll(rows => rows.map(row => row.dataset.overviewKey));
+        async function edit(target = page) {
+            await target.locator('.vector-appearance-button:visible').click();
+            await target.locator('.vector-edit-layout:visible').click();
+            await target.locator('.vector-layout-toolbar').waitFor();
+            await target.evaluate(() => frappe.app.sidebar.open());
+        }
+        async function finish() {
+            await page.locator('.vector-layout-toolbar button').last().click();
+            await page.locator('.vector-layout-toolbar').waitFor({ state: 'detached' });
+            assert.equal(await pins.count(), 0);
+        }
         async function overview() {
             await page.goto(base + '/desk/operations-overview');
             await page.locator('[data-overview-section="attention"]').waitFor();
@@ -46,20 +79,21 @@ const base = `http://localhost:${httpPort}`;
             await page.waitForTimeout(250);
         }
         await page.goto(base + '/desk/stock');
-        await pins.first().waitFor({ state: 'attached' });
+        await page.locator('.vector-appearance-button:visible').waitFor();
         await page.evaluate(() => frappe.app.sidebar.open());
+        const firstLink = page.locator('.body-sidebar .sidebar-items a.item-anchor[href]').first();
+        await firstLink.hover();
+        await firstLink.focus();
+        assert.equal(await pins.count(), 0, 'hover and focus never reveal pins outside the editor');
+        await edit();
         const linkCount = await page.locator('.body-sidebar .sidebar-items a.item-anchor[href]').count();
-        const groupPin = page.locator('.body-sidebar .section-item > .standard-sidebar-item > .vector-overview-pin');
+        const groupPin = page.locator('.body-sidebar .section-item > .standard-sidebar-item[data-pin-key]');
         assert.equal(await groupPin.count(), 1, 'Stock has a pinnable More menu');
-        assert.equal(await pins.count(), linkCount + 1, 'every destination and dropdown has a pin');
+        assert.equal(await pins.count(), linkCount + 1, 'every destination and dropdown has a shortcut menu');
         const pin = pins.locator('visible=true').first();
         const key = await pin.getAttribute('data-pin-key');
-        const sourceRow = pin.locator('..');
-        const href = await sourceRow.locator('a').getAttribute('href');
+        assert.equal(await page.locator('.vector-overview-pin').count(), 0, 'only the gray layout pin is visible');
         const before = page.url();
-        await page.mouse.move(1000, 500);
-        assert.equal(await pin.evaluate(el => getComputedStyle(el).opacity), '0');
-        await sourceRow.hover();
         assert.equal(await pin.evaluate(el => getComputedStyle(el).opacity), '1');
         await page.evaluate(() => {
             window.restorePinStorage = Storage.prototype.setItem;
@@ -68,31 +102,18 @@ const base = `http://localhost:${httpPort}`;
                 return window.restorePinStorage.call(this, key, value);
             };
         });
-        await pin.click();
-        assert.equal(await pin.getAttribute('aria-pressed'), 'false', 'failed save does not claim pinning succeeded');
+        await toggleShortcut(pin);
         await page.evaluate(() => { Storage.prototype.setItem = window.restorePinStorage; delete window.restorePinStorage; });
-        await pin.click();
-        assert.equal(await pin.getAttribute('aria-pressed'), 'true');
+        // Failed storage must leave the action in its initial state.
+        await toggleShortcut(pin);
         assert.equal(page.url(), before, 'pin does not navigate');
-        assert.equal(await pin.getAttribute('title'), null, 'styled tooltip only');
-        await page.mouse.move(1000, 500);
-        assert.equal(await pin.evaluate(el => getComputedStyle(el).opacity), '0.45', 'mouse focus does not keep the pinned icon highlighted');
-        await pin.hover();
-        assert.equal(await pin.evaluate(el => getComputedStyle(el).opacity), '1', 'hover restores full opacity');
-        await pin.click();
-        assert.equal(await pin.getAttribute('aria-pressed'), 'false');
-        await page.mouse.move(1000, 500);
-        assert.equal(await pin.evaluate(el => getComputedStyle(el).opacity), '0', 'unpin then hover-out hides the icon without blurring');
-        await sourceRow.hover();
-        await pin.click();
-        await page.mouse.move(1000, 500);
-        await sourceRow.locator('a').focus();
-        await page.keyboard.press('Tab');
-        assert(await pin.evaluate(el => el === document.activeElement));
-        assert.equal(await pin.evaluate(el => getComputedStyle(el).opacity), '1', 'keyboard focus restores full opacity');
+        await toggleShortcut(pin, true);
+        await toggleShortcut(pin, false, 'keyboard');
         const secondPin = pins.locator('visible=true').nth(1);
         const secondKey = await secondPin.getAttribute('data-pin-key');
-        await secondPin.click();
+        await toggleShortcut(secondPin);
+        await page.screenshot({ path: path.join(root, '.artifacts/overview-pin-button.png') });
+        await finish();
         // Preserve the relative pin order saved before the Pinned group existed.
         await page.evaluate(({ key, secondKey }) => {
             const name = `vector-overview-pins:${frappe.session.user}`;
@@ -100,10 +121,11 @@ const base = `http://localhost:${httpPort}`;
             state.order = ['section:attention', secondKey, key];
             localStorage.setItem(name, JSON.stringify(state));
         }, { key, secondKey });
-        await page.screenshot({ path: path.join(root, '.artifacts/overview-pin-button.png') });
         await overview();
-        assert.equal(await pins.count(), 2, 'only pinned pages have unpin buttons in Overview');
-        assert.equal(await page.locator('[data-overview-section] .vector-overview-pin').count(), 0);
+        await edit();
+        assert.equal(await pins.count(), 2, 'only shortcuts have an Overview action');
+        assert.equal(await page.locator('.standard-sidebar-item[data-pin-key] [data-overview-section]').count(), 0);
+        await finish();
         assert.equal((await keys()).filter(k => k === key).length, 1);
         const pinnedHref = `/desk/operations-overview/${key.slice(6)}`;
         const pinnedRow = pinnedRows.filter({ has: page.locator(`a[href="${pinnedHref}"]`) });
@@ -149,7 +171,8 @@ const base = `http://localhost:${httpPort}`;
         assert.equal(await page.evaluate(() => frappe.app.sidebar.current_module), 'Operations Overview');
         assert.equal(await page.locator('#desk-dock .vector-dashboard-link.active').count(), 1);
         assert.equal(await page.locator('#desk-dock .dock-items > .active').count(), 0);
-        assert.equal(await pins.count(), 2);
+        assert.equal(await pins.count(), 0);
+        assert.equal(await pinnedRows.count(), 2);
         assert.equal(await pinnedRow.locator('a').getAttribute('aria-current'), 'page');
         assert(await page.locator('.page-head:visible .vector-navigation-breadcrumbs').innerText().then(text => text.startsWith('Огляд')));
         await page.reload();
@@ -165,27 +188,25 @@ const base = `http://localhost:${httpPort}`;
         await page.waitForTimeout(400);
         await page.screenshot({ path: path.join(root, '.artifacts/overview-pinned-content.png') });
         const openedPage = page.url();
-        await pinnedRow.locator('.vector-overview-pin').click();
+        await edit();
+        await toggleShortcut(pinnedRow.locator('[data-pin-key]'), true);
         await pinnedRow.waitFor({ state: 'detached' });
+        await finish();
         assert.equal(page.url(), openedPage, 'unpinning the active page does not navigate');
         assert.equal(await page.evaluate(() => frappe.app.sidebar.current_module), 'Operations Overview');
         assert.equal(await page.evaluate(() => frappe.get_route()[1]), 'Stock', 'active content is preserved');
         // Selecting a module still switches to that module's own sidebar.
         await page.locator('#desk-dock .dock-items > .dock-item').filter({ hasText: 'Склад' }).click();
         await page.waitForFunction(() => frappe.app.sidebar.current_module === 'Stock');
-        await pins.first().waitFor({ state: 'attached' });
+        await edit();
         // The original destination remains in its module and can be unpinned there.
-        const target = await page.locator('.vector-overview-pin').evaluateAll((buttons, key) =>
-            buttons.findIndex(button => button.dataset.pinKey === key), key);
-        assert(target >= 0);
-        assert.equal(await pins.nth(target).getAttribute('aria-pressed'), 'false', 'source menu reflects dropdown removal');
-        await pins.nth(target).click();
-        await pins.nth(target).focus();
-        await page.keyboard.press('Enter');
+        const target = page.locator(`.standard-sidebar-item[data-pin-key="${key}"]`);
+        await toggleShortcut(target);
+        await toggleShortcut(target, true, 'keyboard');
         await overview();
         assert(!(await keys()).includes(key), 'unpin removes only the shortcut');
-        await pinnedRows.first().locator('.vector-overview-pin').focus();
-        await page.keyboard.press('Enter');
+        await edit();
+        await toggleShortcut(pinnedRows.first().locator('[data-pin-key]'), true, 'keyboard');
         assert.equal(await group.count(), 0, 'no empty Pinned group');
         assert(await page.locator('[data-overview-section="attention"]').evaluate(el => el === document.activeElement),
             'keyboard focus returns to navigation after removing the last pin');
@@ -195,16 +216,17 @@ const base = `http://localhost:${httpPort}`;
 
         // Whole dropdowns and direct shortcuts have separate identities, even for the same page.
         await page.goto(base + '/desk/stock');
-        await groupPin.click();
+        await edit();
+        await toggleShortcut(groupPin);
         const menuKey = await groupPin.getAttribute('data-pin-key');
         const menu = page.locator('.body-sidebar [data-overview-group]:not([data-overview-group="pinned"])');
         await overview();
+        await edit();
         assert.equal(await menu.getAttribute('data-overview-key'), menuKey);
         const toggle = menu.locator('.drop-icon');
         await toggle.click();
-        const member = menu.locator('.vector-overview-pin[data-pin-key="/desk/item"]');
-        await member.press('Enter');
-        assert.equal(await member.getAttribute('aria-pressed'), 'true');
+        const member = menu.locator('[data-pin-key="/desk/item"]');
+        await toggleShortcut(member, false, 'keyboard');
         assert.deepEqual(await pinnedKeys(), ['/desk/item']);
         const menuPosition = (await keys()).indexOf(menuKey);
         await toggle.press('Alt+ArrowUp');
@@ -221,10 +243,12 @@ const base = `http://localhost:${httpPort}`;
             } finally { stock.items = original; }
         }, menuKey);
         assert.equal(remaining, false, 'a dropdown with no remaining permitted links disappears');
-        await menu.locator(':scope > .standard-sidebar-item .vector-overview-pin').press('Enter');
+        await edit();
+        await toggleShortcut(menu.locator(':scope > .standard-sidebar-item'), true, 'keyboard');
         assert.equal(await menu.count(), 0);
         assert.deepEqual(await pinnedKeys(), ['/desk/item'], 'unpinning the dropdown keeps separately pinned links');
-        await pinnedRows.locator('.vector-overview-pin').click();
+        await toggleShortcut(pinnedRows.locator('[data-pin-key]'), true);
+        await finish();
 
         const destinations = await page.evaluate(() => {
             const all = Object.entries(frappe.boot.module_sidebars).filter(([name]) => name !== 'Operations Overview')
@@ -243,7 +267,8 @@ const base = `http://localhost:${httpPort}`;
             await page.waitForURL(url => url.pathname === new URL(href, base).pathname);
             await page.evaluate(() => new Promise(resolve => frappe.after_ajax(resolve)));
             assert.equal(await page.evaluate(() => frappe.app.sidebar.current_module), 'Operations Overview');
-            assert.equal(await page.locator('.body-sidebar .vector-overview-pin').count(), destinations.length);
+            assert.equal(await pins.count(), 0);
+            assert.equal(await pinnedRows.count(), destinations.length);
             assert(await page.locator('.page-head:visible .vector-navigation-breadcrumbs').innerText().then(text => text.startsWith('Огляд')));
             if (destination === destinations[0]) {
                 await page.waitForFunction(() => cur_list?.doctype === 'Item');
@@ -292,32 +317,30 @@ const base = `http://localhost:${httpPort}`;
         const mobile = await touch.newPage();
         await mobile.goto(base + '/desk/stock');
         await mobile.waitForFunction(() => frappe.app?.sidebar?.current_module === 'Stock');
-        await mobile.evaluate(() => frappe.app.sidebar.open());
         if (!process.env.VECTOR_TEST_LOCAL_ASSETS) {
-            const mobileGroup = mobile.locator('.section-item > .standard-sidebar-item > .vector-overview-pin');
-            await mobileGroup.tap();
-            assert.equal(await mobileGroup.getAttribute('aria-pressed'), 'true');
+            assert.equal(await mobile.locator('[data-pin-key]').count(), 0);
+            await edit(mobile);
+            const mobileGroup = mobile.locator('.section-item > .standard-sidebar-item[data-pin-key]');
+            await toggleShortcut(mobileGroup, false, 'touch');
             await mobile.goto(base + '/desk/operations-overview');
             await mobile.locator('[data-overview-section="attention"]').waitFor({ state: 'attached' });
-            await mobile.evaluate(() => frappe.app.sidebar.open());
+            await edit(mobile);
             const mobileToggle = mobile.locator('[data-overview-group] .drop-icon');
             if (await mobileToggle.getAttribute('aria-expanded') === 'false') await mobileToggle.tap();
             const child = mobile.locator('[data-overview-group] [data-pin-key="/desk/item"]');
-            await child.tap();
-            await mobileGroup.tap();
+            await toggleShortcut(child, false, 'touch');
+            await toggleShortcut(mobileGroup, true, 'touch');
             assert(await mobile.evaluate(() => frappe.app.sidebar.sidebar_expanded), 'pin changes keep the drawer open');
-            await child.tap();
+            await toggleShortcut(child, true, 'touch');
             await mobile.goto(base + '/desk/stock');
             await mobile.waitForFunction(() => frappe.app?.sidebar?.current_module === 'Stock');
-            await mobile.evaluate(() => frappe.app.sidebar.open());
-            assert.equal(await mobileGroup.getAttribute('aria-pressed'), 'false');
-            const mobilePin = mobile.locator('.vector-overview-pin').first();
-            assert.equal(await mobilePin.evaluate(el => getComputedStyle(el).opacity), '1');
-            await mobilePin.click();
-            assert.equal(await mobilePin.getAttribute('aria-pressed'), 'true');
+            await edit(mobile);
+            await toggleShortcut(mobileGroup, false, 'touch');
+            await toggleShortcut(mobileGroup, true, 'touch');
+            await toggleShortcut(mobile.locator('.standard-sidebar-item[data-pin-key]').first(), false, 'touch');
             await mobile.goto(base + '/desk/operations-overview');
             await mobile.locator('[data-overview-section="attention"]').waitFor({ state: 'attached' });
-            await mobile.evaluate(() => frappe.app.sidebar.open());
+            await edit(mobile);
             const mobileRows = mobile.locator('.body-sidebar .sidebar-items > [data-overview-key]');
             const originalKey = await mobileRows.last().getAttribute('data-overview-key');
             const start = await mobileRows.last().locator(':scope > .standard-sidebar-item').boundingBox();
@@ -334,11 +357,11 @@ const base = `http://localhost:${httpPort}`;
             await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
             await mobile.waitForTimeout(200);
             assert.equal(await mobileRows.first().getAttribute('data-overview-key'), originalKey, 'touch drag reorders');
-            await mobile.locator('[data-overview-group] .vector-overview-pin').tap();
+            await toggleShortcut(mobile.locator('[data-overview-group] [data-pin-key]'), true, 'touch');
             assert.equal(await mobile.locator('[data-overview-group]').count(), 0, 'touch can unpin directly from the group');
         }
         assert.deepEqual(errors, []);
-        console.log('PASS: sidebar links and dropdowns, independent pins, hover/focus pin, failed storage, no navigation on pin, Overview exclusion, drag and keyboard order, reload/refresh, cross-tab updates, shortcut navigation, unpin, filters, deduplication, permissions and user isolation.'
+        console.log('PASS: sidebar links and dropdowns, independent edit-only pins, failed storage, no navigation on pin, Overview exclusion, drag and keyboard order, reload/refresh, cross-tab updates, shortcut navigation, unpin, filters, deduplication, permissions and user isolation.'
             + ' Pinned workspaces, lists, record forms, pages and reports keep Overview; reload, Back, section links and explicit module switching passed.'
             + (process.env.VECTOR_TEST_LOCAL_ASSETS ? '' : ' Touch pinning and dragging passed.'));
     } finally { await browser.close(); }

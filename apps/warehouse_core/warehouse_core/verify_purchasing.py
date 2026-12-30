@@ -51,6 +51,10 @@ def run():
         assert buying._commitments(frappe._dict(reserved_stock=3, reserved_qty=3,
             reserved_qty_for_production=4, reserved_qty_for_production_plan=2,
             reserved_qty_for_sub_contract=1)) == 10
+        covered = buying._balance("A", [MAIN, SECONDARY], {},
+            {("A", MAIN): frappe._dict(name="test", actual_qty=0, reserved_qty=2)},
+            {("A", MAIN): 3, ("A", SECONDARY): 0}, True)
+        assert covered["free"] == -2 and covered["need"] == 0 and covered["implicit"]
         buyer, accountant, clerk = [user(r) for r in ("Purchase User", "Accounts User", "Stock User")]
         supplier = frappe.get_doc(dict(doctype="Supplier", supplier_name="UA-" + suffix,
             supplier_type="Company", supplier_group="Local", country="Ukraine")).insert().name
@@ -73,9 +77,43 @@ def run():
             frappe.get_doc(minimum).insert()
         filters = dict(supplier=supplier, country="Ukraine", item_group="Products", query=code, warehouse=MAIN,
                        available="below")
-        assert buying.replenishment({**filters, "stock": "zero"})["rows"][0]["need"] == 10
+        assert buying.replenishment({**filters, "stock": "zero"})["rows"][0]["need"] == 20
         assert not buying.replenishment({**filters, "stock": "positive"})["rows"]
         assert not buying.replenishment({**filters, "warehouse": SECONDARY})["rows"]
+        assert buying.replenishment({**filters, "supplier_group": "Local"})["rows"][0]["recommended"] == 20
+        with check.assertRaises(frappe.ValidationError):
+            buying.replenishment({**filters, "supplier_group": "unknown-" + suffix})
+        frappe.db.savepoint("shared_stock")
+        default = frappe.get_doc({**minimum, "warehouse": "", "minimum_scope": "Same for each warehouse"}).insert()
+        with check.assertRaises(frappe.ValidationError):
+            frappe.get_doc({**minimum, "warehouse": "", "minimum_scope": "Total across warehouses"}).insert()
+        limit.minimum_qty = 15
+        limit.save()
+        places = [frappe._dict(name=w, company=COMPANY) for w in (MAIN, SECONDARY, "Third")]
+        with patch.object(buying.availability, "scopes", return_value=("", places)):
+            all_stock = {**filters, "warehouse": ""}
+            row = buying.replenishment(all_stock)["rows"][0]
+            assert (row["minimum"], row["recommended"], row["need"]) == (35, 70, 70), row
+            assert buying.prepare_order(supplier, {row["name"]: 70}, today).items[0].warehouse == MAIN
+            inherited = buying.replenishment({**filters, "warehouse": SECONDARY})["rows"][0]
+            assert (inherited["minimum"], inherited["need"]) == (10, 20)
+            assert buying.prepare_order(supplier, {inherited["name"]: 20}, today).items[0].warehouse == SECONDARY
+            default.minimum_scope = "Total across warehouses"
+            default.save()
+            row = buying.replenishment(all_stock)["rows"][0]
+            assert (row["minimum"], row["recommended"]) == (10, 20)
+            assert not buying.replenishment(filters)["rows"]
+        frappe.db.rollback(save_point="shared_stock")
+        limit.reload()
+        limit.manual_target = 1
+        limit.recommended_qty = 9
+        with check.assertRaises(frappe.ValidationError):
+            limit.save()
+        limit.reload()
+        limit.manual_target = 1
+        limit.recommended_qty = 10
+        limit.save()
+        assert buying.replenishment(filters)["rows"][0]["need"] == 10
         sample = f"Invoice {suffix}\nSupplier: {supplier}\nDue date: 2027-01-15\nCurrency: UAH\n{code} 10 100 1000"
         assert intake._local(sample)["items"][0]["rate"] == "100"
         assert not intake._local("035180 5 100 900")["items"]
@@ -106,6 +144,7 @@ def run():
         frappe.db.rollback(save_point="invoice_draft")
         order = buying.prepare_order(supplier, {limit.name: 10}, today)
         assert order.is_new() and order.items[0].qty == 10 and order.items[0].warehouse == MAIN
+        assert int(order.custom_automatic_status) == 1
         order.items[0].rate = 100
         order.insert()
         name = order.name
@@ -134,6 +173,8 @@ def run():
         frappe.set_user(buyer)
         order.reload().submit()
         assert buying.replenishment(filters)["rows"][0]["need"] == 0
+        total = buying.replenishment({**filters, "warehouse": ""})["rows"][0]
+        assert (total["minimum"], total["incoming"], total["need"]) == (10, 10, 0)
         order.update_status("On Hold")
         assert buying.replenishment(filters)["rows"][0]["need"] == 10
         order.update_status("To Receive and Bill")
@@ -249,21 +290,22 @@ def run():
             warehouse=MAIN, qty_to_reserve=2)], notify=False)
         assert frappe.db.get_value("Bin", dict(item_code=code, warehouse=MAIN), "reserved_stock") == 2
         frappe.set_user(buyer)
+        limit.manual_target = 0
         limit.minimum_qty = 4
         limit.save()
         negative = {**filters, "available": "negative"}
         part = buying.replenishment(negative)["rows"][0]
-        assert (part["actual"], part["reserved"], part["free"], part["incoming"], part["need"]) == (4, 10, -6, 6, 4), part
+        assert (part["actual"], part["reserved"], part["free"], part["incoming"], part["need"]) == (4, 10, -6, 6, 8), part
         assert not buying.replenishment({**filters, "available": "zero"})["rows"]
         assert not buying.replenishment({**negative, "warehouse": SECONDARY})["rows"]
         order.reload().update_status("On Hold")
         part = buying.replenishment(filters)["rows"][0]
-        assert (part["free"], part["minimum"], part["incoming"], part["need"]) == (-6, 4, 0, 10), part
+        assert (part["free"], part["minimum"], part["incoming"], part["need"]) == (-6, 4, 0, 14), part
         missing = buying.replenishment({**filters, "query": other})["rows"][0]
         assert missing["implicit"] and (missing["minimum"], missing["free"], missing["need"]) == (0, -3, 3)
-        selection = {limit.name: 10, missing["name"]: 3}
+        selection = {limit.name: 14, missing["name"]: 3}
         draft = buying.prepare_order(supplier, selection, today)
-        assert {i.item_code: i.qty for i in draft.items} == {code: 10, other: 3}
+        assert {i.item_code: i.qty for i in draft.items} == {code: 14, other: 3}
         # Adding a zero threshold keeps the shortage, but invalidates the old row identifier.
         zero = frappe.get_doc({**minimum, "item_code": other, "minimum_qty": 0}).insert()
         explicit = buying.replenishment({**negative, "query": other})["rows"][0]
@@ -306,7 +348,15 @@ def run():
         frappe.set_user(clerk)
         replacement = submit(parcel_receipt(first, 4))
         assert buying.orders("receipts", name, "issue")["total"] == 1
+        assert buying.progress(name)["state"] == "open"
         buying.record_issue(name, "Replacement received", resolve=1)
+        assert buying.progress(name)["state"] == "done"
+        assert not buying.orders("receipts", name)["rows"]
+        frappe.set_user(buyer)
+        order.reload()
+        order.custom_automatic_status = 0
+        order.save()
+        frappe.set_user(clerk)
         assert buying.progress(name)["state"] == "open"
         assert buying.orders("receipts", name)["rows"][0]["can_complete"]
         frappe.set_user(accountant)
@@ -359,16 +409,26 @@ def run():
         frappe.set_user(accountant)
         assert buying.progress(postpaid.name)["invoice"] == invoice.name
         payment = pay(invoice)
-        assert buying.progress(postpaid.name)["state"] == "open"
-        frappe.set_user(clerk)
-        complete("Purchase Order", postpaid.name)
         assert buying.progress(postpaid.name)["state"] == "done"
-        frappe.set_user(accountant)
         assert not buying.orders("payments", postpaid.name)["total"]
         frappe.set_user("Administrator")
         frappe.db.delete("Notification Log", {"for_user": accountant, "document_name": postpaid.name})
         followup.remind_accounts()
         assert not notifications(accountant, postpaid)
+        assert buying.stock_history(code, MAIN) is None
+        original_list = buying._list
+
+        def history_rows(doctype, *args, **kwargs):
+            if doctype == "Stock Ledger Entry":
+                return [frappe._dict(actual_qty=-95), frappe._dict(actual_qty=5)]
+            rows = original_list(doctype, *args, **kwargs)
+            if doctype == "Purchase Order":
+                for row in rows:
+                    row.transaction_date = add_days(today, -6 if row.name == name else -9)
+            return rows
+
+        with patch.object(buying, "_list", side_effect=history_rows):
+            assert buying.stock_history(code, MAIN) == dict(used=90, days=7.5, buffer=8)
         payment.cancel()
         assert buying.progress(postpaid.name)["state"] == "open"
         assert buying.orders("payments", postpaid.name)["total"] == 1
@@ -380,10 +440,10 @@ def run():
         with check.assertRaises(frappe.PermissionError):
             buying.progress(name)
         return {"ok": True, "checks": ["Reviewed invoice imports, draft conflicts, supplier history and posted billing",
-            "Warehouse minimum, supplier, stock filters and stale needs",
+            "Shared totals, defaults with overrides, editable targets, supplier categories and stale needs",
             "Purchase request alerts, incoming tracking, automatic payment queue and overdue reminders",
             "Independent waybills, out-of-order deliveries, partial parcel, cancellation and stale guards",
-            "Payment gate and manual warehouse completion including deferred payment",
+            "Automatic and manual completion, including deferred payment",
             "Tracked standard receipts, final quantities, stale drafts and historical discrepancies",
             "Signed availability, partial reservations, pending receipts and shortages without a minimum",
             "Private handoff and three role profiles", "Partial advances and split deliveries",

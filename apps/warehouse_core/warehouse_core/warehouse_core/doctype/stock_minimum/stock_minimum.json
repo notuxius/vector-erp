@@ -10,8 +10,11 @@
  "title_field": "item_code",
  "field_order": [
   "item_code",
+  "minimum_scope",
   "warehouse",
-  "minimum_qty"
+  "minimum_qty",
+  "manual_target",
+  "recommended_qty"
  ],
  "fields": [
   {
@@ -23,12 +26,22 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "minimum_scope",
+   "label": "Minimum scope",
+   "fieldtype": "Select",
+   "options": "Specific warehouse\nSame for each warehouse\nTotal across warehouses",
+   "default": "Specific warehouse",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
    "fieldname": "warehouse",
    "label": "Warehouse",
    "fieldtype": "Link",
    "options": "Warehouse",
-   "reqd": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "depends_on": "eval:doc.minimum_scope=='Specific warehouse'",
+   "mandatory_depends_on": "eval:doc.minimum_scope=='Specific warehouse'"
   },
   {
    "fieldname": "minimum_qty",
@@ -36,6 +49,20 @@
    "fieldtype": "Float",
    "non_negative": 1,
    "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "manual_target",
+   "label": "Set recommended stock manually",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "recommended_qty",
+   "label": "Recommended stock",
+   "fieldtype": "Float",
+   "non_negative": 1,
+   "read_only_depends_on": "eval:!doc.manual_target",
    "in_list_view": 1
   }
  ],

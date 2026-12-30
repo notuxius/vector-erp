@@ -1,4 +1,4 @@
-// Frappe appends each msgprint to the same dialog until it is dismissed.
+// Desk notifications and error feedback.
 (() => {
     const original = frappe.msgprint;
     const feedback = "/api/method/" + frappe.vector_feedback.api;
@@ -11,17 +11,67 @@
     const refresh = history.state?.vectorRefresh;
     if (refresh) history.replaceState(refresh.state, "", refresh.url);
 
-    // A different session can change the account language while this tab is open.
-    $(() => frappe.realtime.on("version-update", () => {
-        const label = __("Refresh");
-        const button = frappe.msg_dialog.set_primary_action(label, () => {
-            const url = new URL(location.href);
-            url.searchParams.set("_lang", frappe.boot.lang);
-            history.replaceState({vectorRefresh: {state: history.state, url: location.href}}, "", url);
-            location.reload();
+    function refreshPage() {
+        const url = new URL(location.href);
+        url.searchParams.set("_lang", frappe.boot.lang);
+        history.replaceState({vectorRefresh: {state: history.state, url: location.href}}, "", url);
+        location.reload();
+    }
+
+    function applyUpdate() {
+        if (frappe.ui.form.is_saving) return;
+        const form = window.cur_frm;
+        if (!form?.is_dirty() && !form?.is_new()) return refreshPage();
+        const dialog = new frappe.ui.Dialog({
+            title: __("Unsaved changes"), indicator: "orange",
+            secondary_action_label: __("Cancel"),
+            secondary_action: () => dialog.hide(),
         });
-        frappe.ui.button.dress(button, {label, icon: "refresh-cw", variant: "solid"});
-    }));
+        dialog.$body.append($('<div class="frappe-confirm-message">')
+            .text(__("Refreshing this page will discard your unsaved changes.")));
+        dialog.footer.addClass("vector-update-actions");
+        dialog.get_secondary_btn().prepend(icon("x"));
+        dialog.custom_actions.append(frappe.ui.button({
+            label: __("Refresh anyway"), icon: "refresh-cw", theme: "red", variant: "ghost",
+            onclick: () => {
+                dialog.hide();
+                // The user already confirmed discarding this form. Keep other unload guards.
+                window.removeEventListener("beforeunload", form.beforeUnloadListener, true);
+                refreshPage();
+            },
+        }));
+        const action = form.toolbar.get_action_status();
+        const permission = form.is_new() ? "create" : form.action_perm_type_map[action];
+        if (!form.save_disabled && ["Save", "Update"].includes(action) && form.perm[0][permission]) {
+            dialog.set_primary_action(__("Save and refresh"), () => {
+                dialog.hide();
+                // Desk's save promise can resolve on errors. Require the server's saved document.
+                form.save(action, response => {
+                    const saved = response?.docs?.[0];
+                    if (response?.exc || saved?.doctype !== form.doctype) return;
+                    frappe.after_ajax(() => {
+                        if (window.cur_frm === form && form.doc?.name === saved.name &&
+                            !form.is_new() && !form.is_dirty()) refreshPage();
+                    });
+                });
+            }).prepend(icon("save"));
+        }
+        dialog.show();
+    }
+
+    $(() => {
+        // Replace Desk's built-in version dialog, leaving other socket events alone.
+        const notice = frappe.realtime.socket?.listeners("version-update")[0];
+        if (notice) frappe.realtime.off("version-update", notice);
+        frappe.realtime.on("version-update", () => {
+            if (document.querySelector(".vector-update-ready")) return;
+            const toast = frappe.ui.toast({
+                type: "success", message: __("Update ready"), duration: 0, closable: false,
+                action: {label: __("Refresh"), onclick: applyUpdate},
+            });
+            toast.$el.addClass("vector-update-ready").find(".es-toast__action").prepend(icon("refresh-cw"));
+        });
+    });
 
     // Frappe clears the shared dialog's text but keeps the previous notice's controls.
     function resetActions(clear = false) {

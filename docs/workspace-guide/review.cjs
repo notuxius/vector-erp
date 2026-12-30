@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "../../apps/warehouse_core/warehouse_core")
 const manifest = path.join(__dirname, "reviewed.json");
 const scripts = [
     "user_navigation",
+    "tutorials",
     "navigation_resize",
     "navigation_localization",
     "navigation_breadcrumbs",
@@ -25,6 +26,7 @@ const scripts = [
     "daily_workspace",
     "quantity_display",
     "stock_workspace",
+    "stock_access",
     "selling_workspace",
     "buying_workspace",
     "item_minimums",
@@ -33,12 +35,12 @@ const scripts = [
     "nova_poshta",
     "interface_preferences",
 ];
-const styles = ["layout_editor", "menu_pins", "navigation_position", "page_print", "stock_workspace", "interface_preferences"];
+const styles = ["tutorials", "layout_editor", "menu_pins", "navigation_position", "page_print", "stock_workspace", "interface_preferences"];
 const digest = (data) => createHash("sha256").update(data).digest("hex");
 const text = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 
 function snapshot() {
-    const result = {};
+    const result = {"build.py": digest(text(path.join(__dirname, "build.py")))};
     const labels = new Set([
         "Help",
         "Edit Sidebar",
@@ -76,6 +78,15 @@ function snapshot() {
         const source = text(path.join(root, "public", file));
         result[file] = digest(source);
         for (const [, key] of source.matchAll(/__\("([^"]+)"/g)) labels.add(key);
+    }
+    const dispatch = "warehouse_core/report/daily_dispatch_list/daily_dispatch_list";
+    const issue = "warehouse_core/page/production_issue/production_issue";
+    const requests = "warehouse_core/page/production_requests/production_requests";
+    for (const file of [dispatch + ".js", dispatch + ".py", issue + ".js", issue + ".css", issue + ".json", "production_issues.py",
+        requests + ".js", requests + ".css", requests + ".json", "production_requests.py"]) {
+        const source = text(path.join(root, file));
+        result[file] = digest(source);
+        for (const [, key] of source.matchAll(/_{1,2}\("([^"]+)"/g)) labels.add(key);
     }
     for (const lang of ["uk", "en", "ru"]) {
         const copy = text(path.join(__dirname, lang + ".txt"));

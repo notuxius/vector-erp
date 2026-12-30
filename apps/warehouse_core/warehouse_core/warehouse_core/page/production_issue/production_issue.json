@@ -1,0 +1,10 @@
+{
+ "doctype": "Page",
+ "name": "production-issue",
+ "page_name": "production-issue",
+ "module": "Warehouse Core",
+ "title": "Issue to production",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [{"role": "Stock User"}, {"role": "Stock Manager"}]
+}

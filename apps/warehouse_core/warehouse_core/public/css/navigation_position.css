@@ -1,8 +1,7 @@
 .body-sidebar .vector-pinnable-row { position: relative; }
 .body-sidebar-container.expanded .vector-pinnable-row .item-anchor { padding-right: 32px; }
-.body-sidebar-container:not(.expanded) :is(.vector-overview-pin, .vector-sidebar-pin),
-body:has(.vector-layout-toolbar) .body-sidebar .vector-overview-pin { display: none; }
-.body-sidebar :is(.vector-overview-pin, .vector-sidebar-pin) {
+.body-sidebar-container:not(.expanded) .vector-sidebar-pin { display: none; }
+.body-sidebar .vector-sidebar-pin {
     position: absolute;
     right: 4px;
     top: 50%;
@@ -14,18 +13,9 @@ body:has(.vector-layout-toolbar) .body-sidebar .vector-overview-pin { display: n
     border-radius: 5px;
     color: var(--ink-gray-5);
 }
-.body-sidebar .vector-overview-pin { opacity: 0; }
-.body-sidebar .vector-sidebar-pin { color: var(--ink-gray-7); }
-.body-sidebar .vector-sidebar-pin[aria-pressed="false"] { color: var(--ink-gray-5); }
-.body-sidebar .vector-overview-pin[aria-pressed="true"] { color: var(--ink-gray-9); opacity: .45; }
-.body-sidebar .vector-pinnable-row:hover > .vector-overview-pin,
-.body-sidebar .vector-pinnable-row:has(:focus-visible) > .vector-overview-pin { opacity: 1; }
-.body-sidebar :is(.vector-overview-pin, .vector-sidebar-pin):is(:hover, :focus-visible) { background: var(--control-bg); }
+.body-sidebar .vector-sidebar-pin[aria-pressed="true"] { color: var(--ink-gray-7); }
+.body-sidebar .vector-sidebar-pin:is(:hover, :focus-visible) { background: var(--control-bg); }
 .body-sidebar .vector-overview-dragging { opacity: .35; }
-@media (hover: none) {
-    .body-sidebar .vector-overview-pin,
-    .body-sidebar .vector-overview-pin[aria-pressed="true"] { opacity: 1; }
-}
 /* A single horizontal module row, with the native module menu below it. */
 /* Return / Dashboard scrolls with the modules in every panel layout. */
 #desk-dock .vector-dock-viewport {

@@ -1,10 +1,10 @@
 Warehouse Core,Вектор ERP
 Vector ERP,Вектор ERP
-Warehouse Sales,Продажі складу
-Warehouse Purchasing,Закупівлі складу
-Warehouse Staff,Працівники складу
-Warehouse Accounting,Бухгалтерія складу
-Warehouse Operations Manager,Керівник складських операцій
+Warehouse Sales,Менеджер з продажу
+Warehouse Purchasing,Менеджер із закупівель
+Warehouse Staff,Комірник
+Warehouse Accounting,Бухгалтер
+Warehouse Operations Manager,Керівник операцій
 MoySklad Data,Дані MoySklad
 MoySklad ID,Ідентифікатор MoySklad
 Original immutable MoySklad entity ID. Leave empty for new ERPNext records.,Початковий незмінний ідентифікатор запису MoySklad. Для нових записів ERPNext залиште порожнім.
@@ -1662,8 +1662,8 @@ Uploading...,Завантаження файлу…
 Daily Dispatch List,Щоденний список для комірника,
 Machine Service History,Історія сервісу верстата,
 Warehouse Operation Log,Журнал операцій,
-Warehouse Manufacturing,Виробництво та склад,
-Warehouse Service,Сервіс,
+Warehouse Manufacturing,Керівник виробництва
+Warehouse Service,Сервісний інженер
 Nova Poshta Settings,Налаштування Нової пошти
 Nova Poshta Shipment,Відправлення Нової пошти
 Uncertain,Потрібна звірка
@@ -1717,3 +1717,9 @@ Expected Production,Очікуваний випуск виробництва
 Machine Assembly Installation,Встановлення серійних вузлів
 "Permissions are set on Roles and Document Types (called DocTypes) by setting rights like Read, Write, Create, Delete, Submit, Cancel, Amend, Report, Import, Export, Print, Email and Set User Permissions.","Дозволи задаються для ролей і типів документів через права: читання, редагування, створення, видалення, проведення, скасування, внесення виправлень, перегляд звітів, імпорт, експорт, друк, надсилання електронною поштою та налаштування дозволів користувачів."
 "Once you have set this, the users will only be able access documents (eg. Blog Post) where the link exists (eg. Blogger).","Після цього користувачі матимуть доступ лише до документів (наприклад, дописів блогу), у яких є відповідне посилання (наприклад, на автора блогу)."
+Production Manager,Керівник виробництва
+Warehouse Clerk,Комірник
+Sales Specialist,Менеджер з продажу
+Purchasing Manager,Менеджер із закупівель
+Operations Manager,Керівник операцій
+Service Engineer,Сервісний інженер

@@ -51,7 +51,7 @@ def execute(filters=None):
     if frappe.has_permission("Packing Session", "read") and frappe.has_permission("Delivery Note", "create"):
         from warehouse_core.packing import OPEN
 
-        columns.append({"fieldname": "packing", "label": _("Packing"), "fieldtype": "Data", "width": 155})
+        columns.append({"fieldname": "packing", "label": _("Packing"), "fieldtype": "Data", "width": 224})
         sessions = {}
         for order_names in range(0, len(orders), 500):
             names = list(orders)[order_names:order_names + 500]

@@ -44,7 +44,7 @@ const base = "http://localhost:" + httpPort;
             await headers.nth(1).dragTo(headers.first());
             assert.deepEqual(await order(), before);
             await edit();
-            for (const [name, count] of [["orders", 5], ["receipts", 6], ["payments", 6], ["needs", 7]]) {
+            for (const [name, count] of [["orders", 5], ["receipts", 6], ["payments", 6], ["needs", 8]]) {
                 await tab(name);
                 const grips = headers.locator(".vector-layout-grip:visible");
                 await grips.nth(count - 1).waitFor();
@@ -129,6 +129,14 @@ const base = "http://localhost:" + httpPort;
                     if (view === "orders") assert.equal(await panel.locator("h2").innerText(), orderStatus);
                     assert.deepEqual(await tabBounds(), bounds, `${lang}: tabs moved on ${view}`);
                 }
+                const category = panel.locator('[data-filter="supplier_group"]');
+                assert.equal(await category.getAttribute("aria-label"),
+                    {uk:"Категорія постачальника", ru:"Категория поставщика", en:"Supplier category"}[lang]);
+                await category.selectOption({index: 1});
+                await ready();
+                assert(await category.inputValue());
+                await category.selectOption("");
+                await ready();
                 const filter = panel.locator('[data-filter="available"]');
                 assert.equal(await filter.getAttribute("aria-label"), available);
                 assert.equal(await filter.locator('[value="negative"]').textContent(), negative);
@@ -147,7 +155,7 @@ const base = "http://localhost:" + httpPort;
                 assert.equal(page.url(), buyingUrl);
                 const unit = lang === "en" ? "Nos" : "шт.";
                 const checkQuantities = async () => {
-                    for (const key of ["actual", "reserved", "free", "minimum", "incoming", "need"]) {
+                    for (const key of ["actual", "reserved", "free", "minimum", "recommended", "incoming", "need"]) {
                         const amount = cell(key).locator(".vector-quantity");
                         assert.equal(await amount.evaluate(el => el.getClientRects().length), 1);
                         assert((await amount.innerText()).endsWith("\u00a0" + unit));
@@ -242,6 +250,8 @@ const base = "http://localhost:" + httpPort;
                 await parcels.nth(2).waitFor();
                 assert.equal(await parcels.first().locator("button").count(), 0);
                 assert.equal(await page.evaluate(() => __(cur_frm.fields_dict.custom_inbound_waybills.df.label)), caption);
+                assert.equal(await page.evaluate(() => __(cur_frm.fields_dict.custom_automatic_status.df.label)),
+                    {uk:"Автоматичний статус", ru:"Автоматический статус", en:"Automatic status"}[lang]);
                 const action = parcels.nth(1).getByRole("button", {name: receive + " 20400000000001", exact: true});
                 assert.equal(await action.locator("svg").count(), 1);
                 await action.click();

@@ -36,10 +36,14 @@ const base = "http://localhost:" + httpPort, item = "TRAIN-BUY-BEARING";
             const minimum = row.locator('[data-column="buy:needs:minimum"]');
             const amount = await minimum.innerText();
             assert.equal(await minimum.locator("a").count(), 0);
+            const recommended = {uk: "Рекомендований залишок", ru: "Рекомендуемый остаток", en: "Recommended stock"}[lang];
+            const target = row.locator('[data-column="buy:needs:recommended"]');
+            assert.equal(await target.getAttribute("data-label"), recommended);
+            assert.equal(await target.innerText(), "40\u00a0" + unit);
             await row.locator("td:first-child a").click();
             await page.locator("#item-purchasing_tab-tab").click();
             const first = field.locator("tbody tr").first();
-            assert.equal(await first.locator(".vector-quantity").innerText(), amount);
+            assert.equal(await first.locator(".vector-quantity").first().innerText(), amount);
             assert(amount.endsWith("\u00a0" + unit));
             assert.equal(await page.evaluate(() => frappe.boot.lang), lang);
             await page.locator(".form-section:visible").getByText(title, {exact: true}).first().waitFor();
@@ -49,6 +53,15 @@ const base = "http://localhost:" + httpPort, item = "TRAIN-BUY-BEARING";
             assert.equal(await input.inputValue(), amount.split("\u00a0")[0]);
             assert((await dialog.innerText()).includes(unit));
             assert(await save.locator("svg").count());
+            const [estimate, empty] = {
+                uk: ["Оцінити за історією", "Недостатньо даних про відвантаження або поставки."],
+                ru: ["Оценить по истории", "Недостаточно данных об отгрузках или поставках."],
+                en: ["Estimate from history", "Not enough usage or delivery history."],
+            }[lang];
+            const history = dialog.getByRole("button", {name: estimate});
+            await history.locator("svg").waitFor();
+            await history.click();
+            await dialog.getByText(empty, {exact: true}).waitFor();
             await input.fill("0");
             await save.click();
             await dialog.waitFor({state: "hidden"});
@@ -56,11 +69,14 @@ const base = "http://localhost:" + httpPort, item = "TRAIN-BUY-BEARING";
             assert(changed.name && changed.modified && changed.item_code === item);
             assert.equal(changed.warehouse, warehouse);
             assert.equal(changed.minimum_qty, 0);
+            assert.equal(changed.recommended_qty, 0);
             assert(await page.evaluate(() => cur_frm.is_dirty()));
             await field.getByRole("button", {name: add}).click();
             await dialog.locator("input[data-fieldname=warehouse]").click();
             await dialog.getByText("Додатковий склад - MTech", {exact: true}).first().click();
             await input.fill("2.5");
+            await dialog.locator("input[data-fieldname=manual_target]").check();
+            await dialog.locator("input[data-fieldname=recommended_qty]:visible").fill("6");
             await save.click();
             await dialog.waitFor({state: "hidden"});
             const created = writes.shift();
@@ -68,6 +84,20 @@ const base = "http://localhost:" + httpPort, item = "TRAIN-BUY-BEARING";
             assert.equal(created.doctype, "Stock Minimum");
             assert.equal(created.item_code, item);
             assert.equal(created.minimum_qty, 2.5);
+            assert.equal(created.recommended_qty, 6);
+            await field.getByRole("button", {name: add}).click();
+            const scope = dialog.locator("select[data-fieldname=minimum_scope]");
+            await scope.waitFor();
+            assert.equal(await scope.locator("option").count(), 3);
+            await scope.selectOption("Same for each warehouse");
+            await dialog.locator("input[data-fieldname=warehouse]").waitFor({state: "hidden"});
+            await input.fill("10");
+            await save.click();
+            await dialog.waitFor({state: "hidden"});
+            const shared = writes.shift();
+            assert.equal(shared.minimum_scope, "Same for each warehouse");
+            assert.equal(shared.warehouse, "");
+            assert.equal(shared.recommended_qty, 20);
             assert.equal(writes.length, 0);
             await first.waitFor();
             await page.setViewportSize({width: 390, height: 844});
@@ -76,7 +106,7 @@ const base = "http://localhost:" + httpPort, item = "TRAIN-BUY-BEARING";
             await page.setViewportSize({width: 1440, height: 900});
         }
         assert.deepEqual(errors, []);
-        console.log("PASS: Buying to Item, independent warehouse minimum edits, zero and new minimum in UK/RU/EN.");
+        console.log("PASS: Buying to Item, stock history, default and manual targets, shared and warehouse minimums in UK/RU/EN.");
     } finally {
         await browser.close();
     }

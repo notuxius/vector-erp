@@ -1,0 +1,22 @@
+{% for include in app_include_css %}
+    {% if include == "desk.bundle.css" and inline_desk_css %}
+        <style id="vector-desk-css">{{ inline_desk_css | safe }}</style>
+    {% else %}
+        {{ include_style(include) }}
+    {% endif %}
+{% endfor %}
+<script>
+    // This parser-blocking script runs after the stylesheets settle, before Desk can paint.
+    (() => {
+        const url = new URL(location.href);
+        const key = "_vector_inline_css";
+        if (url.searchParams.get(key) === "1") {
+            url.searchParams.delete(key);
+            history.replaceState(history.state, "", url);
+        } else if (!getComputedStyle(document.documentElement).getPropertyValue("--text-color")) {
+            document.documentElement.style.display = "none";
+            url.searchParams.set(key, "1");
+            location.replace(url);
+        }
+    })();
+</script>

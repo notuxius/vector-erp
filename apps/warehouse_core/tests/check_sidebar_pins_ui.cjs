@@ -23,11 +23,14 @@ const base = "http://localhost:" + httpPort;
         const pin = key => side.locator('.vector-sidebar-pin[data-layout-link="' + key + '"]');
         const receipt = pin("Link|DocType|Purchase Receipt||");
         const entry = pin("Link|DocType|Stock Entry||");
+        const overviewAction = page.locator('.es-menu[data-state="open"] .vector-overview-action');
+        const noPins = async () => assert.equal(await side.locator(".vector-sidebar-pin, [data-pin-key]").count(), 0);
         const edit = async () => {
+            await noPins();
             await page.locator(".vector-appearance-button:visible").click();
             await page.locator(".vector-edit-layout:visible").click();
             await page.locator(".vector-layout-toolbar").waitFor();
-            assert.equal(await side.locator(".vector-overview-pin:visible").count(), 0);
+            assert.equal(await side.locator(".vector-overview-pin").count(), 0, "no second pin");
         };
         const action = index => page.locator(".vector-layout-toolbar button").nth(index).click();
         const visit = async (route, language = "en") => {
@@ -43,7 +46,10 @@ const base = "http://localhost:" + httpPort;
             ["en", "More", "Unpin Receipts and move it to More", "Pin Receipts in the sidebar", "Receipts", "Status"],
         ]) {
             await visit("stock", lang);
+            await side.locator(href).hover();
+            await noPins();
             await edit();
+            assert.equal(await side.locator(href).locator("..").locator("button").count(), 1);
             assert.equal(await receipt.getAttribute("aria-label"), unpin);
             assert.equal(await receipt.getAttribute("data-vector-tooltip"), unpin);
             assert.equal(await receipt.locator("use").getAttribute("href"), "#icon-pin-off");
@@ -53,7 +59,7 @@ const base = "http://localhost:" + httpPort;
             assert(await receipt.evaluate(button => button === document.activeElement));
             assert.equal(await group(more).locator(href).count(), 1);
             await action(2);
-            assert.equal(await side.locator(".vector-sidebar-pin").count(), 0);
+            await noPins();
             await page.reload();
             const dropdown = group(more).locator("button.drop-icon");
             await toggle.click();
@@ -88,19 +94,24 @@ const base = "http://localhost:" + httpPort;
             await menuPin.click();
             assert.equal(await menuPin.getAttribute("aria-pressed"), "true");
             await action(2);
-            const overviewPin = heading.locator(".vector-overview-pin");
+            await edit();
+            await menuPin.press("Shift+F10");
             const [module, pinLabel, unpinLabel, itemName, column] = {
                 uk: ["Склад", "Закріпити «Ще» в огляді", "Відкріпити «Ще» з огляду", "Товари", "Назва товару"],
                 ru: ["Склад", "Закрепить «Ещё» в обзоре", "Открепить «Ещё» от обзора", "Товары", "Название товара"],
                 en: ["Stock", "Pin More to Overview", "Unpin More from Overview", "Items", "Item Name"],
             }[lang];
-            assert.equal(await overviewPin.getAttribute("aria-label"), pinLabel);
+            assert.equal(await overviewAction.innerText(), pinLabel);
             const count = await group(more).locator("a[href]").count();
             const state = await dropdown.getAttribute("data-state");
-            await overviewPin.press("Enter");
+            await overviewAction.press("Enter");
             assert.equal(await dropdown.getAttribute("data-state"), state);
-            assert.equal(await overviewPin.getAttribute("data-vector-tooltip"), unpinLabel);
-            assert.equal(await overviewPin.locator("use").getAttribute("href"), "#icon-pin-off");
+            await menuPin.click({button: "right"});
+            assert.equal(await overviewAction.innerText(), unpinLabel);
+            assert.equal(await overviewAction.locator('use[href="#icon-pin-off"]').count(), 1);
+            await page.keyboard.press("Escape");
+            await action(2);
+            await noPins();
             await visit("operations-overview", lang);
             await side.locator("[data-overview-section=stock]").waitFor();
             const name = module + " · " + more;
@@ -118,8 +129,12 @@ const base = "http://localhost:" + httpPort;
             assert.deepEqual(await page.evaluate(() => frappe.get_current_page().get_breadcrumbs().slice(-2).map(b => b.label)),
                 [name, itemName]);
             assert.equal(await page.evaluate(() => frappe.app.sidebar.current_module), "Operations Overview");
-            await saved.locator(":scope > .standard-sidebar-item .vector-overview-pin").click();
+            await edit();
+            await savedToggle.click({button: "right"});
+            await overviewAction.click();
             assert.equal(await saved.count(), 0);
+            await action(1);
+            await noPins();
             assert.equal(new URL(page.url()).pathname, "/desk/operations-overview/item");
         }
 
@@ -180,15 +195,19 @@ const base = "http://localhost:" + httpPort;
 
         // Moving an Overview shortcut must not remove it from the user's shortcuts.
         await visit("stock");
-        await side.locator(href).locator("..").locator(".vector-overview-pin").click();
+        await edit();
+        await receipt.click({button: "right"});
+        await overviewAction.click();
+        await action(2);
         await visit("operations-overview");
         const warehouse = side.locator('[data-overview-section="stock"]');
         await warehouse.waitFor();
         await edit();
         await pin("/desk/purchase-receipt").click();
         await pin("section:stock").click();
+        assert.equal(await group("More").locator('[data-pin-key="/desk/purchase-receipt"] .vector-sidebar-pin').count(), 1);
         await action(2);
-        assert.equal(await group("More").locator(".vector-overview-pin[aria-pressed=true]").count(), 1);
+        await noPins();
         await group("More").locator(".drop-icon").click();
         await warehouse.click();
         assert.equal(await page.evaluate(() => document.activeElement.id), "vo-stock");

@@ -1,4 +1,13 @@
 (() => {
+    // Desk checks write access even for empty fields in Quick Entry and the full form.
+    // Only the unsaved item gets a writable copy of the level-zero permissions.
+    const getPerm = frappe.perm.get_perm;
+    frappe.perm.get_perm = function (doctype, doc) {
+        const rows = getPerm.apply(this, arguments);
+        if (doctype !== "Item" || !doc?.__islocal || !rows[0]?.create || rows[0].write) return rows;
+        return [{ ...rows[0], write: 1 }, ...rows.slice(1)];
+    };
+
     function refresh(frm) {
         const rules = frappe.boot.vector_posting;
         if (!rules || frm.doc.docstatus === 2) return;

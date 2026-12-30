@@ -28,7 +28,7 @@ _quantity_js = f"/assets/warehouse_core/js/quantity_display.js?v={_quantity_vers
 app_include_js.append(_quantity_js)
 web_include_js = [_quantity_js]
 # Keep essential navigation separate from onboarding display customization.
-for _ui_asset in ("stock_access", "inner_button_icons", "module_preferences", "order_profitability", "interface_preferences", "chart_rendering", "table_column_fit", "grid_edit", "styled_tooltips", "support_feedback", "error_feedback", "filter_presets", "daily_workspace", "stock_workspace", "selling_workspace", "buying_workspace", "onboarding_labels", "navigation_logo", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "layout_editor", "page_print", "page_appearance", "menu_pins", "dialog_navigation", "pos_navigation", "list_updates"):
+for _ui_asset in ("stock_access", "inner_button_icons", "module_preferences", "order_profitability", "interface_preferences", "chart_rendering", "table_column_fit", "grid_edit", "styled_tooltips", "support_feedback", "error_feedback", "filter_presets", "daily_workspace", "stock_workspace", "selling_workspace", "buying_workspace", "onboarding_labels", "navigation_logo", "tutorials", "user_navigation", "overview_pins", "dashboard_navigation", "navigation_localization", "navigation_resize", "navigation_mobile", "navigation_position", "dock_labels", "navigation_scroll", "navigation_sections", "layout_editor", "page_print", "page_appearance", "menu_pins", "dialog_navigation", "pos_navigation", "list_updates"):
     _asset_version = _sha256((_Path(__file__).parent / f"public/js/{_ui_asset}.js").read_bytes()).hexdigest()[:12]
     app_include_js.append(f"/assets/warehouse_core/js/{_ui_asset}.js?v={_asset_version}")
 _tutorial_version = _sha256((_Path(__file__).parent / "public/js/tutorial_media.js").read_bytes()).hexdigest()[:12]
@@ -47,6 +47,8 @@ _preferences_css_version = _sha256((_Path(__file__).parent / "public/css/interfa
 app_include_css.append(f"/assets/warehouse_core/css/interface_preferences.css?v={_preferences_css_version}")
 _layout_css_version = _sha256((_Path(__file__).parent / "public/css/layout_editor.css").read_bytes()).hexdigest()[:12]
 app_include_css.append(f"/assets/warehouse_core/css/layout_editor.css?v={_layout_css_version}")
+_guide_css_version = _sha256((_Path(__file__).parent / "public/css/tutorials.css").read_bytes()).hexdigest()[:12]
+app_include_css.append(f"/assets/warehouse_core/css/tutorials.css?v={_guide_css_version}")
 _stock_css_version = _sha256((_Path(__file__).parent / "public/css/stock_workspace.css").read_bytes()).hexdigest()[:12]
 app_include_css.append(f"/assets/warehouse_core/css/stock_workspace.css?v={_stock_css_version}")
 _print_css_version = _sha256((_Path(__file__).parent / "public/css/page_print.css").read_bytes()).hexdigest()[:12]
@@ -116,7 +118,8 @@ doc_events["*"] = {event: "warehouse_core.field_rules.validate" for event in ("v
 doc_events["Item"] = {"before_validate": ["warehouse_core.operations.prevent_negative_stock",
                                          "warehouse_core.operations.validate_machine"]}
 doc_events["Stock Settings"] = {"before_validate": "warehouse_core.operations.prevent_negative_stock"}
-doc_events.setdefault("Material Request", {})["on_submit"] = "warehouse_core.purchase_followup.notify_buyers"
+doc_events.setdefault("Material Request", {})["before_submit"] = "warehouse_core.production_requests.validate_manual"
+doc_events["Material Request"]["on_submit"] = "warehouse_core.purchase_followup.notify_buyers"
 doc_events["Purchase Receipt"]["validate"] = "warehouse_core.incoming.validate_receipt"
 doc_events["Maintenance Visit"]["validate"] = "warehouse_core.operations.validate_service"
 doc_events["Delivery Note"]["validate"] = "warehouse_core.operations.validate_shipping"
@@ -183,6 +186,7 @@ for doctype in ("Payment Entry", "Delivery Note", "Purchase Receipt"):
 
 doc_events["Item"]["on_trash"] = "warehouse_core.stock_access.check_item_delete"
 has_permission["Stock Entry"] = "warehouse_core.stock_access.entry_permission"
+has_permission["Delivery Note"] = "warehouse_core.stock_access.delivery_permission"
 permission_query_conditions["Stock Entry"] = "warehouse_core.stock_access.entry_query"
 doc_events["Stock Entry"]["validate"] = "warehouse_core.stock_access.check_entry_edit"
 for doctype in ("Stock Entry", "Stock Reconciliation"):

@@ -1,6 +1,7 @@
 {% extends "www/login.html" %}
 
 {% block head %}
+<link rel="prefetch" as="style" href="{{ bundled_asset('desk.bundle.css') }}">
 <script>
     // Apply the guest preference before loading the page styles.
     (() => {

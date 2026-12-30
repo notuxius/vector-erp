@@ -967,8 +967,15 @@ View Log,View log,Record name
 Voice Call Settings,Voice call profiles,List name
 Voice Call Settings,Voice call profile,Record name
 "WARNING: Exotel app has been separated from ERPNext, please install the app to continue using Exotel integration.","WARNING: Exotel app has been separated from Vector ERP, please install the app to continue using Exotel integration."
+Warehouse Accounting,Accountant
+Warehouse Manufacturing,Production Manager
 Warehouse Operation Log,Warehouse operation logs,List name
 Warehouse Operation Log,Warehouse operation log,Record name
+Warehouse Operations Manager,Operations Manager
+Warehouse Purchasing,Purchasing Manager
+Warehouse Sales,Sales Specialist
+Warehouse Service,Service Engineer
+Warehouse Staff,Warehouse Clerk
 Warehouse Type,Warehouse types,List name
 Warehouse Type,Warehouse type,Record name
 Warehouse,Warehouses,List name

@@ -39,12 +39,17 @@
                 const guide = {
                     name: "vector-workspace-guide", label: __("Workspace guide (PDF)"),
                     icon: "book-open", target: "_blank",
-                    href: "/api/method/warehouse_core.workspace_guide.open_guide?_lang="
-                        + encodeURIComponent(frappe.boot.lang || "en"),
+                    href: frappe.vector_tutorials.guide,
                 };
                 const helpItem = {
                     name: "help", label: __("Help"), icon: "info",
-                    submenu: [guide, ...help],
+                    submenu: [guide, {
+                        name: "vector-tutorials", label: frappe.vector_tutorials.title, icon: "graduation-cap",
+                        onclick: () => frappe.vector_tutorials.show(),
+                    }, ...(frappe.vector_tutorials.available() ? [{
+                        name: "vector-page-guide", label: frappe.vector_tutorials.here, icon: "mouse-pointer-click",
+                        onclick: () => frappe.vector_tutorials.show(true),
+                    }] : []), ...help],
                 };
                 const returnToERP = frappe.app?.sidebar?.get_sidebar_app()?.app_name === "frappe";
                 const targetApp = returnToERP ? "erpnext" : "frappe";

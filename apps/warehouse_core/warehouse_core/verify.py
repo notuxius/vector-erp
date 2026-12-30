@@ -251,6 +251,7 @@ def run():
 
         actions = {"Sales Order", "Purchase Order", "Purchase Receipt", "Delivery Note", "Stock Entry",
                    "Stock Reconciliation", "Payment Entry", "Work Order", "Maintenance Visit"}
+        actors = {}
         for profile, allowed in {
             "Warehouse Sales": {"Sales Order"},
             "Warehouse Purchasing": {"Purchase Order"},
@@ -264,6 +265,7 @@ def run():
             user = frappe.get_doc({"doctype": "User", "email": email, "first_name": "Verification",
                 "enabled": 1, "send_welcome_email": 0, "user_type": "System User",
                 "roles": [{"role": role} for role in ROLE_PROFILES[profile]]}).insert()
+            actors[profile] = user.name
             frappe.set_user(user.name)
             actual = {dt for dt in actions if frappe.has_permission(dt, "submit")}
             assert actual == allowed, (profile, actual, allowed)
@@ -278,6 +280,28 @@ def run():
                 for action in ("submit", "cancel"):
                     assert entry.has_permission(action) == permitted, (profile, purpose, action)
             assert not frappe.has_permission("Item", "delete")
+            creates_items = profile in ("Warehouse Staff", "Warehouse Manufacturing")
+            assert bool(frappe.has_permission("Item", "create")) == creates_items, profile
+            if creates_items:
+                created = frappe.get_doc(dict(doctype="Item", item_code=f"{code}-{profile.split()[-1]}",
+                    item_group="Products", stock_uom="Nos", is_stock_item=1)).insert()
+                assert not created.has_permission("write")
+            if profile == "Warehouse Purchasing":
+                assert frappe.has_permission("Purchase Receipt", "read")
+                assert not any(frappe.has_permission("Purchase Receipt", p) for p in ("create", "write", "delete"))
+            if profile == "Warehouse Accounting":
+                tax = frappe.db.get_value("Account", {"company": COMPANY, "account_type": "Tax", "is_group": 0})
+                note = frappe.get_doc(dict(doctype="Delivery Note", company=COMPANY, customer=CUSTOMER,
+                    items=[dict(item_code=code, qty=1, rate=100, warehouse=MAIN)],
+                    taxes=[dict(charge_type="On Net Total", account_head=tax, rate=20, description="VAT")])).insert()
+                assert note.docstatus == 0 and flt(note.grand_total) == 120 and quantity(MAIN) == 7
+                assert note.has_permission("print") and note.has_permission("write")
+                assert not any(note.has_permission(p) for p in ("submit", "cancel", "delete"))
+                assert not frappe.get_doc("Delivery Note", delivery.name).has_permission("write")
+                assert not frappe.get_doc(dict(doctype="Delivery Note", is_return=1)).has_permission("create")
+                with TestCase().assertRaises(frappe.PermissionError):
+                    note.submit()
+                assert quantity(MAIN) == 7
             assert not frappe.has_permission("User", "create"), f"{profile} can create users"
             assert not frappe.has_permission("User", "write", doc="Administrator"), f"{profile} can administer other users"
             with (
@@ -289,6 +313,23 @@ def run():
                 assert all(call.args != ("changelog-update-info",) for call in read_cache.call_args_list), profile
             frappe.set_user("Administrator")
         checks.append("Seven role profiles enforce orders, physical movements, manufacturing and accounting boundaries")
+        checks.append("Warehouse and production create items, buyers cannot receive and accounting saves VAT drafts only")
+        frappe.set_user(actors["Warehouse Manufacturing"])
+        frappe.get_doc("Delivery Note", note.name).submit()
+        assert quantity(MAIN) == 6
+        frappe.set_user(actors["Warehouse Service"])
+        repair = frappe.get_doc(dict(doctype="Sales Order", customer=CUSTOMER, company=COMPANY,
+            delivery_date=nowdate(), selling_price_list="Standard Selling",
+            items=[dict(item_code=code, qty=1, rate=150, warehouse=MAIN)])).insert()
+        frappe.set_user(actors["Warehouse Sales"])
+        repair.reload().submit()
+        frappe.set_user(actors["Warehouse Accounting"])
+        issue_request(repair.name, "Deferred payment", pickup=1)
+        frappe.set_user(actors["Warehouse Staff"])
+        submit(make_delivery_note(repair.name))
+        assert quantity(MAIN) == 5
+        frappe.set_user("Administrator")
+        checks.append("Production dispatches the VAT draft and a repair part ships once through a delivery note")
         unused = frappe.get_doc(dict(doctype="Item", item_code=code + "-UNUSED", item_group="Products",
                                     stock_uom="Nos", is_stock_item=1)).insert()
         for role in ("Item Manager", "System Manager"):

@@ -553,8 +553,10 @@ test('paused assistant drops stale buttons and queued work while the bot menu an
   const notice = content.texts.help_ai_paused;
   assert.ok(sent.some(([method, payload]) => method === 'answerCallbackQuery' && payload.text === notice));
   assert.equal(sent.filter(([method, payload]) => method === 'sendMessage' && payload.text === notice).length, 3);
-  assert.ok(sent.some(([method, payload]) => method === 'sendMessage' &&
-    payload.text === [content.texts.help, notice, content.texts.help_layout, content.invoice_alert_help.uk].join('\n\n')));
+  const parts = sent.filter(([method]) => method === 'sendMessage').map(([, payload]) => payload.text);
+  const expectedHelp = [content.texts.help, notice, content.texts.help_layout, content.invoice_alert_help.uk].join('\n\n');
+  assert.ok(parts.every(text => text.length <= 3500));
+  assert.ok(parts.join('').includes(expectedHelp));
   assert.ok(sent.every(([, payload]) => !payload.text?.startsWith('Old')));
   const menus = sent.filter(([method]) => method === 'setMyCommands');
   assert.equal(menus.length, 4);

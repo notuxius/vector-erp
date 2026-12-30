@@ -12,19 +12,30 @@ MANUFACTURING_PURPOSES = {
 ISSUE = "Material Issue"
 
 
-def install():
-    """One-time changes to level zero only. Leave profile and user assignments alone."""
+def change(doctype, role, **rights):
+    """Change only the specified level-zero rights. Leave user assignments alone."""
     from frappe.permissions import add_permission, setup_custom_perms
     from frappe.core.doctype.custom_docperm.custom_docperm import update_custom_docperm
 
-    def change(doctype, role, **rights):
-        setup_custom_perms(doctype)
-        key = dict(parent=doctype, role=role, permlevel=0, if_owner=0)
-        name = frappe.db.get_value("Custom DocPerm", key)
-        if not name and rights.get("read"):
-            name = add_permission(doctype, role)
-        if name:
-            update_custom_docperm(name, rights)
+    setup_custom_perms(doctype)
+    key = dict(parent=doctype, role=role, permlevel=0, if_owner=0)
+    name = frappe.db.get_value("Custom DocPerm", key)
+    if not name and rights.get("read"):
+        name = add_permission(doctype, role)
+    if name:
+        update_custom_docperm(name, rights)
+
+
+def install_role_updates():
+    # Warehouse Manufacturing includes Stock User. Creation doesn't confer catalog maintenance.
+    change("Item", "Stock User", read=1, create=1)
+    change("Purchase Receipt", "Purchase User", create=0, write=0, delete=0)
+    for role in ACCOUNTING:
+        change("Delivery Note", role, read=1, create=1, write=1, print=1)
+
+
+def install():
+    install_role_updates()
 
     change("Item", "Item Manager", delete=0)
     change("Item", "System Manager", read=1, delete=1)
@@ -34,6 +45,15 @@ def install():
     for role in ACCOUNTING:
         for doctype in ("Stock Entry", "Stock Reconciliation"):
             change(doctype, role, read=1, write=1, submit=1, cancel=1)
+
+
+def delivery_permission(doc, ptype, user=None):
+    # A VAT draft must not also grant access to edit shipments or prepare stock returns.
+    if ptype in ("create", "write") and (doc.docstatus or doc.is_return):
+        roles = set(frappe.get_roles(user))
+        if roles & ACCOUNTING and not roles & WAREHOUSE:
+            return False
+    return True
 
 
 def accounting_only(user):
@@ -50,9 +70,18 @@ def entry_permission(doc, ptype, user=None):
     # An accountant can open saved issues without gaining access to other stock entries.
     if doc.purpose != ISSUE and accounting_only(user):
         return False
+    if ptype == "submit" and _production_issue(doc, user):
+        return True
     if ptype in ("submit", "cancel"):
         return can_post(doc.doctype, doc.purpose, user)
     return True
+
+
+def _production_issue(doc, user):
+    entry = frappe.flags.production_issue
+    return (entry and (entry is doc or entry.get_doc_before_save() is doc)
+            and doc.purpose == "Material Transfer for Manufacture"
+            and bool(WAREHOUSE.intersection(frappe.get_roles(user))))
 
 
 def can_post(doctype, purpose, user):
@@ -77,6 +106,8 @@ def check_posting(doc, method=None):
             purpose = doc.get_value_before_save("purpose")
             if doc.purpose != purpose:
                 frappe.throw(_("Check the stock entry type and purpose."), frappe.PermissionError)
+        if method == "before_submit" and _production_issue(doc, frappe.session.user):
+            return
         if frappe.flags.get("training_issue") is doc:
             return
     if not can_post(doc.doctype, purpose, frappe.session.user):

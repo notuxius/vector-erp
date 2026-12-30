@@ -270,11 +270,15 @@ async function capture(browser, lang, out, from) {
         await shot(32);
         await visit("stock");
         await expand();
-        const links = bar.locator(".vector-overview-pin");
-        await links.nth(1).hover();
-        await shot(33, links.nth(1), { hover: true });
-        await links.nth(1).click();
-        await links.nth(4).click();
+        await edit();
+        const receipt = bar.locator('.vector-sidebar-pin[data-layout-link="Link|DocType|Purchase Receipt||"]');
+        const shortcut = p.locator('.es-menu[data-state="open"] .vector-overview-action');
+        await receipt.click({ button: "right" });
+        await shot(33, shortcut);
+        await shortcut.click();
+        await bar.locator(".section-item > .standard-sidebar-item > .vector-sidebar-pin").first().click({ button: "right" });
+        await shortcut.click();
+        await act(2);
         await visit("operations-overview");
         await expand();
         await shot(34, bar.locator("[data-overview-key]:visible").last(), { w: 1000, h: 530 });
@@ -406,14 +410,28 @@ async function capture(browser, lang, out, from) {
         const section = p.locator('.form-section[data-fieldname="custom_stock_minimums_section"]');
         await section.locator("td button").first().waitFor();
         await settle();
-        await section.screenshot({path: path.join(dir, "53.png")});
+        await section.getByRole("button", {name: await tr("Add"), exact:true}).click();
+        const dialog = p.locator(".modal:visible");
+        await dialog.locator("select[data-fieldname=minimum_scope]").selectOption("Same for each warehouse");
+        const minimum = dialog.locator("input[data-fieldname=minimum_qty]");
+        await minimum.fill("10");
+        await minimum.press("Tab");
+        await settle();
+        await dialog.locator(".modal-content").screenshot({path: path.join(dir, "53.png")});
     }
     if (from <= 56) {
         await p.setViewportSize({width:1450,height:1000});
         await visit("buying/purchase-order/TRAIN-BUY-INVOICE");
         const buying = p.locator(".vb-progress:visible");
         await buying.getByRole("button", {name:await tr("Send for payment"), exact:true}).waitFor();
-        await buying.screenshot({path:path.join(dir, "54.png")});
+        const automatic = p.locator('[data-fieldname="custom_automatic_status"]:visible').first();
+        await automatic.waitFor();
+        await settle();
+        await automatic.scrollIntoViewIfNeeded();
+        const start = await buying.boundingBox(), end = await automatic.boundingBox();
+        await p.screenshot({path:path.join(dir, "54.png"), clip: {
+            x:start.x-4, y:start.y-4, width:start.width+8, height:end.y+end.height-start.y+8,
+        }});
         await visit("selling/sales-order/TRAIN-SALE-TERMS");
         const sales = p.locator('[data-fieldname="custom_completion_check"] .alert:visible');
         const issue = sales.getByRole("button", {name:await tr("Issue payment request"), exact:true});
@@ -422,6 +440,155 @@ async function capture(browser, lang, out, from) {
         await issue.click();
         await settle();
         await p.locator(".modal-content:visible").first().screenshot({path:path.join(dir, "56.png")});
+    }
+    if (from <= 58) {
+        await p.setViewportSize({width:1280,height:780});
+        for (const [route, field, number] of [["item", "item_code", 57], ["delivery-note", "taxes_and_charges", 58]]) {
+            await visit(route);
+            await p.locator(".page-head .primary-action:visible").first().click();
+            const control = p.locator(`.frappe-control[data-fieldname="${field}"]:visible`).first();
+            await control.waitFor();
+            await control.scrollIntoViewIfNeeded();
+            await settle();
+            await control.evaluate(el => el.style.outline = "2px solid #0074d9");
+            const area = number === 57 ? p.locator(".modal-content:visible").first()
+                : control.locator("xpath=ancestor::*[contains(@class,'form-section')][1]");
+            await area.screenshot({path:path.join(dir, number + ".png")});
+        }
+    }
+    if (from <= 60) {
+        await p.setViewportSize({width: 1280, height: 780});
+        await visit("stock");
+        await expand();
+        const link = bar.locator('a[href$="/production-issue"]');
+        await shot(59, link, {w: 1280, h: 425});
+        await link.click();
+        const section = p.locator(".vp-request").filter({hasText: "TRAIN-ISSUE-6204"}).first();
+        const fill = section.getByRole("button", {name: await tr("Fill from available stock"), exact: true});
+        await fill.click();
+        await settle();
+        await fill.evaluate(el => el.style.outline = "2px solid #0074d9");
+        await section.screenshot({path: path.join(dir, "60.png")});
+    }
+    if (from <= 62) {
+        await p.setViewportSize({width: 1390, height: 830});
+        await visit("manufacturing");
+        await expand();
+        const link = bar.locator('a[href$="/production-requests"]');
+        await link.click();
+        const row = p.locator(".vp-request").filter({hasText: "TRAIN-ISSUE-6204"}).first();
+        await row.waitFor();
+        await settle();
+        await p.screenshot({path: path.join(dir, "61.png"), clip: {x: 0, y: 62, width: 1390, height: 470}});
+        await p.locator(".page-head .primary-action:visible").first().click();
+        const dialog = p.locator(".modal.show");
+        const select = dialog.locator(".vpr-order select");
+        const option = select.locator("option").filter({hasText: "TRAIN-REQUEST-KIT"}).first();
+        await select.selectOption(await option.getAttribute("value"));
+        await dialog.locator(".vp-request td input").first().fill("6");
+        await dialog.locator("td.vpr-balance").filter({hasText: /^\d/}).nth(1).waitFor();
+        await settle();
+        await dialog.locator(".modal-content").screenshot({path: path.join(dir, "62.png")});
+    }
+    if (from <= 65) {
+        await p.setViewportSize({width: 1280, height: 820});
+        await visit("stock");
+        async function tutorials() {
+            await p.locator("#desk-dock .avatar:visible").last().click();
+            await p.getByRole("menuitem", {name: await tr("Help"), exact: true}).hover();
+            await p.getByRole("menuitem", {name: await tr("Interactive tutorials"), exact: true}).click();
+            await p.locator(".vt-list:visible").waitFor();
+            await settle();
+        }
+        await tutorials();
+        await p.locator(".modal-content:visible").screenshot({path: path.join(dir, "63.png")});
+        await p.locator('[data-tutorial="transfer"]:visible').click();
+        await p.locator(".vs-actions .vt-focus").waitFor();
+        await settle();
+        await p.screenshot({path: path.join(dir, "64.png"), clip: {x: 570, y: 122, width: 710, height: 698}});
+        await p.locator(".vt-bar button").last().click();
+        await tutorials();
+        await p.locator(".vt-mode:visible button").last().click();
+        await p.locator('[data-tutorial="issue"]:visible').click();
+        await p.locator(".vt-list:visible input").fill("TRAIN-ISSUE-6204");
+        await p.locator(".vt-list:visible .vt-nav button").last().click();
+        await p.locator(".vt-list:visible input").fill("6");
+        await settle();
+        await p.locator(".modal-content:visible").screenshot({path: path.join(dir, "65.png")});
+    }
+    if (from <= 66) {
+        await p.setViewportSize({width: 1390, height: 830});
+        await visit("manufacturing");
+        await expand();
+        await bar.locator('a[href$="/production-requests"]').click();
+        await p.locator(".page-head .primary-action:visible").first().click();
+        const d = p.locator(".modal.show").filter({has: p.locator(".vpr-modes")});
+        await d.locator(".vpr-modes button").last().click();
+        const fill = async (key, value) => {
+            const input = d.locator('input[data-fieldname="' + key + '"]').last();
+            await input.fill(value);
+            await input.press("Tab");
+            await p.waitForFunction(() => !frappe.request.ajax_count);
+        };
+        await d.locator(".vpr-purpose input").fill({uk: "Ремонт верстата", en: "Machine repair", ru: "Ремонт станка"}[lang]);
+        await fill("source", "Основний склад - MTech");
+        await fill("target", "Виробничий склад - MTech");
+        await fill("part", "TRAIN-ISSUE-6204");
+        await d.locator(".vpr-part input[inputmode=decimal]").first().fill("6");
+        await d.locator(".vpr-manual > button").click();
+        await fill("part", "TRAIN-ISSUE-DM542");
+        await d.locator(".vpr-part input[inputmode=decimal]").last().fill("1");
+        await d.locator(".vpr-balance").filter({hasText: /^\d/}).nth(1).waitFor();
+        await settle();
+        await d.locator(".modal-content").screenshot({path: path.join(dir, "66.png")});
+    }
+    if (from <= 69) {
+        await p.setViewportSize({width: 1520, height: 930});
+        await visit("stock");
+        const actions = p.locator(".vector-stock:visible .vs-actions");
+        await actions.getByRole("button", {name: await tr("Transfer stock"), exact: true}).click();
+        const grid = p.locator('.frappe-control[data-fieldname="items"]:visible .grid-field').first();
+        await grid.locator('.grid-body [data-fieldname="s_warehouse"]').first().waitFor();
+        await settle();
+        await grid.screenshot({path: path.join(dir, "67.png")});
+        await visit("sales-order");
+        await p.locator(".page-head .primary-action:visible").first().click();
+        const customer = p.locator('.frappe-control[data-fieldname="customer"]:visible').first();
+        const date = p.locator('.frappe-control[data-fieldname="delivery_date"]:visible').first();
+        await date.waitFor();
+        await settle();
+        await customer.evaluate(el => el.style.outline = "2px solid #0074d9");
+        await date.evaluate(el => el.style.outline = "2px solid #0074d9");
+        await customer.locator("xpath=ancestor::*[contains(@class,'form-section')][1]").screenshot({path: path.join(dir, "68.png")});
+        await visit("stock");
+
+        await actions.getByRole("button", {name: await tr("Dispatch"), exact: true}).click();
+        const pack = p.locator('[data-packing-order="DISPATCH-SO-001"]').first();
+        await pack.waitFor();
+        await pack.evaluate(el => el.closest(".dt-cell").scrollIntoView({block: "center", inline: "end"}));
+        await settle();
+        await p.mouse.move(5, 50);
+        await settle();
+        const box = await pack.boundingBox();
+        const cell = await pack.locator("xpath=ancestor::*[contains(@class,'dt-cell ')][1]").boundingBox();
+        assert(box.x + box.width + 2 < cell.x + cell.width, "Packing button clipped");
+        await pack.evaluate(el => Object.assign(el.style, {outline: "2px solid #0074d9", outlineOffset: "-3px"}));
+        await p.screenshot({path: path.join(dir, "69.png"), clip: {
+            x: Math.max(0, cell.x + cell.width - 858), y: Math.max(70, box.y - 86), width: 866, height: 182,
+        }});
+    }
+
+    if (from <= 70) {
+        await p.setViewportSize({width: 1280, height: 780});
+        await visit("stock");
+        await expand();
+        await bar.locator('a[href$="/production-issue"]').click();
+        const section = p.locator(".vp-request").filter({hasText: "TRAIN-ISSUE-6204"}).first();
+        await section.getByRole("button", {name: await tr("Create purchase request"), exact: true}).click();
+        const dialog = p.locator(".modal.show").filter({has: p.locator(".vp-purchase-preview")});
+        await dialog.locator("tbody tr").first().waitFor();
+        await settle();
+        await dialog.locator(".modal-content").screenshot({path: path.join(dir, "70.png")});
     }
     await c.close();
 }

@@ -72,22 +72,12 @@
         }
         return entries;
     }
-    function updateButton(button) {
-        const pinned = state.pins.includes(button.dataset.pinKey);
-        const name = button.closest(".sidebar-item-container").dataset.id;
-        const label = pinned ? __("Unpin {0} from Overview", [name]) : __("Pin {0} to Overview", [name]);
-        button.setAttribute("aria-label", label);
-        button.setAttribute("aria-pressed", String(pinned));
-        button.innerHTML = frappe.utils.icon(pinned ? "pin-off" : "pin", "sm", "", "", "current-color", true);
-        frappe.vector_tooltip(button, label);
-    }
     function refresh() {
         // Rebuilding Overview resets a mobile drawer or a temporarily expanded icon strip.
         const sidebar = frappe.app?.sidebar;
         const open = sidebar?.current_module === shell && sidebar.sidebar_expanded;
         frappe.vector_overview_navigation?.refresh();
         if (open && !sidebar.sidebar_expanded) sidebar.open();
-        document.querySelectorAll(".vector-overview-pin").forEach(updateButton);
     }
     const link = frappe.ui.sidebar_item.TypeLink.prototype;
     const getPath = link.get_path;
@@ -97,6 +87,7 @@
     const make = link.make;
     link.make = function (...args) {
         const result = make.apply(this, args);
+        if (!frappe.vector_layout?.editingSidebar(this)) return result;
         const item = this.item;
         const overview = this.current_module === shell;
         let key = item.overview_pin;
@@ -105,31 +96,53 @@
             key = groupPrefix(this.current_module) + item.key;
         }
         if (!key || !this.wrapper) return result;
-        read();
-        const row = this.wrapper.find(".standard-sidebar-item").first();
-        const button = $("<button>", { type: "button", class: "btn-reset vector-overview-pin",
-            "data-pin-key": key }).appendTo(row)[0];
-        row.addClass("vector-pinnable-row");
-        updateButton(button);
-        button.addEventListener("click", event => {
-            event.preventDefault();
-            event.stopPropagation();
+        const row = this.wrapper.find(".standard-sidebar-item").first()[0];
+        row.dataset.pinKey = key;
+        const changeShortcut = pinned => {
             read();
-            const pinned = state.pins.includes(key);
-            const restoreFocus = overview && button.matches(":focus-visible");
-            const focusKey = (this.wrapper[0].nextElementSibling || this.wrapper[0].previousElementSibling)?.dataset.overviewKey;
-            if (save({ pins: pinned ? state.pins.filter(value => value !== key) : [...state.pins, key],
-                order: state.order.filter(value => value !== key) })) {
-                refresh();
-                if (restoreFocus) {
-                    const container = frappe.app.sidebar.$items_container[0];
-                    const rows = [...container.querySelectorAll("[data-overview-key]")];
-                    const current = rows.find(row => row.dataset.overviewKey === item.overview_key);
-                    const next = rows.find(row => row.dataset.overviewKey === focusKey);
-                    (current?.querySelector(".vector-overview-pin") || next?.querySelector("a.item-anchor[href], .drop-icon")
-                        || container.querySelector("a.item-anchor[href], .drop-icon"))?.focus();
-                }
-            }
+            const pins = state.pins.filter(value => value !== key);
+            if (!pinned) pins.push(key);
+            if (!save({ pins, order: state.order.filter(value => value !== key) })) return;
+            const sibling = this.wrapper[0].nextElementSibling || this.wrapper[0].previousElementSibling;
+            const focusKey = sibling?.dataset.overviewKey;
+            refresh();
+            if (!overview) return;
+            const container = frappe.app.sidebar.$items_container[0];
+            const rows = [...container.querySelectorAll("[data-overview-key]")];
+            const target = rows.find(node => node.dataset.overviewKey === item.overview_key)
+                || rows.find(node => node.dataset.overviewKey === focusKey) || container;
+            target.querySelector("a.item-anchor[href], .drop-icon")?.focus();
+        };
+        const menu = new frappe.ui.ContextMenu({
+            target: row,
+            options: () => {
+                read();
+                const pinned = state.pins.includes(key);
+                const name = this.wrapper[0].dataset.id;
+                return [{
+                    label: pinned ? __("Unpin {0} from Overview", [name]) : __("Pin {0} to Overview", [name]),
+                    icon: pinned ? "pin-off" : "pin",
+                    css_class: "vector-overview-action",
+                    onclick: event => {
+                        // The portalled menu is outside the drawer's click-away boundary.
+                        event.stopPropagation();
+                        changeShortcut(pinned);
+                    },
+                }];
+            },
+        });
+        // Touch browsers don't consistently send contextmenu on buttons.
+        let held;
+        row.addEventListener("touchstart", event => {
+            held = event.touches.length === 1 && (item.vectorHome || event.target.closest(".vector-sidebar-pin"))
+                ? event.timeStamp : null;
+        }, { passive: true });
+        row.addEventListener("touchmove", () => { held = null; }, { passive: true });
+        row.addEventListener("touchend", event => {
+            if (held == null || event.timeStamp - held < 500) return;
+            event.preventDefault();
+            const point = event.changedTouches[0];
+            if (!menu.is_open) menu.open_at(point.clientX, point.clientY);
         });
         return result;
     };
@@ -206,7 +219,7 @@
             sortables = [container, ...container.querySelectorAll("[data-overview-group] > .nested-container")]
                 .map(list => new Sortable(list, {
                 draggable: ">[data-overview-key]", animation: 150,
-                filter: ".vector-overview-pin, .vector-sidebar-pin", preventOnFilter: false,
+                filter: ".vector-sidebar-pin", preventOnFilter: false,
                 delay: 200, delayOnTouchOnly: true, touchStartThreshold: 5,
                 ghostClass: "vector-overview-dragging", onEnd: persistOrder,
             }));

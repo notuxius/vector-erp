@@ -1,0 +1,27 @@
+#page-production-issue .layout-main { padding-inline-start: 0; }
+#page-production-issue .vp-request header { overflow-wrap: anywhere; }
+#page-production-issue .vp-request .vp-unknown { white-space: normal; }
+@media (min-width: 761px) {
+    #page-production-issue .vp-request :is(th, td) { padding-inline: 10px; }
+    #page-production-issue .vp-request th { white-space: normal; }
+}
+/* A sidebar can leave a tablet less space than the seven columns need. */
+#page-production-issue .vp-scroll { container-type: inline-size; }
+@container (max-width: 750px) {
+    #page-production-issue .vp-request thead { position: absolute; clip-path: inset(100%); }
+    #page-production-issue .vp-request :is(table, tbody, tr, td) { display: block; }
+    #page-production-issue .vp-request tr { padding: 10px 16px; border-top: 1px solid var(--border-color); }
+    #page-production-issue .vp-request td { padding: 4px 0; border: 0; }
+    #page-production-issue .vp-request td[data-label] { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    #page-production-issue .vp-request td[data-label]::before { content: attr(data-label); color: var(--text-muted); font-weight: 400; }
+}
+.vp-purchases:not(:empty) { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0 16px 12px; }
+.vp-purchases a { color: var(--text-link); text-decoration: underline; overflow-wrap: anywhere; }
+.vp-buy { margin-inline-end: auto; }
+.vp-purchase-preview table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+.vp-purchase-preview :is(td, th):last-child { text-align: end; width: 25%; }
+@media (max-width: 500px) {
+    .vp-purchase-preview :is(td, th) { padding: 6px; }
+    #page-production-issue .vp-request footer { padding-inline: 10px; flex-direction: column; align-items: stretch; }
+    #page-production-issue .vp-request footer button { width: 100%; height: auto; min-height: 36px; white-space: normal; }
+}

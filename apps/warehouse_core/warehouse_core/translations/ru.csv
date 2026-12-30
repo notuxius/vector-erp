@@ -264,6 +264,7 @@ For e.g. 1 USD = 100 Cent","1 Валюта = [?] Дробь
 90 - 120 Days,90 - 120 дней
 90 Above,Больше 90
 90+ days,90+ дней
+90-day usage: {0} · Median delivery: {1} days · Suggested stock: {2},"Отгружено за 90 дней: {0} · Медианный срок поставки, дней: {1} · Предлагаемый остаток: {2}"
 <,<
 <0,<0
 <=,<=
@@ -1494,6 +1495,7 @@ Accounting Status,бухгалтерский статус
 Accounting can only review existing write-offs here.,Здесь бухгалтерия может работать только с сохранёнными списаниями.
 Accounting can review this draft. Submit the order before payment.,Бухгалтер может просмотреть черновик. Проведите заказ до оплаты.
 Accounting entries are frozen up to this date. Only users with the specified role can create or modify entries before this date.,Бухгалтерские записи заморожены до этой даты. Создавать или изменять записи до этой даты могут только пользователи с указанной ролью.
+Accounting · record supplier payment,Бухгалтерия · оплата поставщику
 Accounts,Счета
 Accounts - DEMO,Демо - Демо
 Accounts - MTech,Счетные записи - MTech
@@ -1817,6 +1819,7 @@ Add numbers or special characters.,Добавьте цифры или специ
 Add one to start sending and receiving email.,Добавьте учетную запись для отправки и получения писем.
 Add or Deduct,Добавить или вычесть
 Add page,Добавить страницу
+Add part,Добавить запчасть
 Add people…,Добавьте людей...
 Add raw material,Добавить сырье
 Add raw materials to the finished good.,Добавьте сырьё к готовому изделию.
@@ -1938,6 +1941,7 @@ Adds a custom field to a DocType,Добавить пользовательско
 "Adds freight, duty and other charges to the cost of received items.","Добавляет грузы, пошлины и другие сборы к стоимости полученных товаров."
 Adds to prompt,Добавить в поспех
 Adds up to,Итого
+Adjust the quantities or enter zero to skip a part. Sending submits the request to Stock.,"Проверьте количество. Чтобы пропустить деталь, введите 0. После отправки система проведёт заявку и кладовщик увидит её на складе."
 Adjusted By,Приспособлено по
 Adjustment Against,Корректировка в отношении
 Adjustment Date,Дата корректировки
@@ -1998,6 +2002,7 @@ After Submission,После представления
 After Submit,После отправки
 After converting,После преобразования
 "After the adjustment, Item {0} in Warehouse {1} would hold a qty of {2} worth {3}, instead of {4} worth {5}.","После корректировки, пункт {0} В складе {1} Он должен был удержать в {2} Стоит {3}Вместо того чтобы {4} Стоит {5}."
+"After the bank transfer, choose Record payment for the correct order. For deferred payment, first post the supplier invoice after receipt.",После перевода в банке зарегистрируйте оплату нужного заказа. При отсрочке сначала проведите счёт поставщика после приёмки.
 "After this, only items in Customer Specific Items can be sold to this customer.","После этого, только товары в Клиент-специфические товары могут быть проданы этому Клиенту."
 "After this, only items in Supplier Specific Items can be bought from this supplier.",После этого можно купить только товары в Поставщике Специфические товары от этого Поставщика.
 After,После,Valuation Rate Breakdown
@@ -2348,6 +2353,7 @@ Already Started,Уже началось
 Already amended as {0},Уже исправлено как {0}
 Already imported row {0},В настоящее время импортированный {0}
 Already in the following Users ToDo list:{0},Уже в списке задач следующих пользователей:{0}
+Already issued,Выдано
 Already record exists for the item {0},Уже существует запись для элемента {0}
 "Already set default in pos profile {0} for user {1}, kindly disabled default","Уже задан по умолчанию в pos-профиле {0} для пользователя {1}, любезно отключен по умолчанию"
 Also adding the dependent currency field {0},Также добавьте зависимое поле валюты {0}
@@ -3116,6 +3122,7 @@ Automatic,Автоматический
 Automatic Linking can be activated only for one Email Account.,Автоматическую привязку можно активировать только для одной учетной записи электронной почты.
 Automatic Linking can be activated only if Incoming is enabled.,"Автоматическое связывание можно активировать только в том случае, если включена функция входящих сообщений."
 Automatic sending of emails is disabled via site config.,Автоматическая отправка писем отключена через конфигурацию сайта.
+Automatic status,Автоматический статус
 Automatically Add Filtered Item To Cart,Автоматически добавлять отфильтрованный товар в корзину
 Automatically Assign Documents to Users,Автоматически назначать документы пользователям
 Automatically Create New Batch,Автоматически создать новую партию
@@ -3220,6 +3227,7 @@ Awaiting Return,В ожидании возвращения
 Awaiting accountant confirmation,Ожидает подтверждения бухгалтера
 Awaiting delivery,Ожидается
 Awaiting documents,Ожидает документов
+Awaiting issue,Ожидает выдачи
 Awaiting password,Ожидание пароля
 Awaiting payment,Ожидает оплаты
 Awaiting payment request,Бухгалтер должен выставить счёт
@@ -3582,6 +3590,7 @@ Batches share one value,Партии имеют общую стоимость е
 "Batches with stock on a given date, per item and warehouse, with expiry date and balance qty. Expired batches are left out unless asked for.",Остатки партий по товарам и складам на дату со сроками годности. Просроченные партии можно включить отдельно.
 "Batches with stock that expire within a date range, with batch qty, expiry date and days left until expiry.","Партии в наличии, срок годности которых завершается в выбранном периоде, с количеством и остатком дней."
 Batchwise Valuation,Оценка по партиям
+Bearing 6204,Подшипник 6204
 Before,До
 Before Cancel,Перед Отменой
 Before Delete,Перед Удалением
@@ -3896,6 +3905,7 @@ Buying and Selling,Покупка и продажа
 By fieldname,По имени поля
 By month,По месяцу
 By script,По сценарию
+By work order,По заказу
 By-Product,Побочный продукт
 Bypass Restricted IP Address Check If Two Factor Auth Enabled,Обход проверки ограниченного IP-адреса при включенной двухфакторной аутентификации
 Bypass Two Factor Auth for users who login from restricted IP Address,"Обход двухфакторной аутентификации для пользователей, которые входят в систему с ограниченного IP-адреса"
@@ -4455,26 +4465,41 @@ Check Availability in Warehouse,Проверить наличие на скла�
 Check Request URL,Проверить URL-адрес запроса
 Check Serial No,Проверьте сериал No
 Check Supplier invoice number uniqueness,Проверка уникальности номера счета поставщика
+"Check both warehouses and enter quantities. Without a work order, select each part. For a work order, use zero to skip a part.","Проверьте склады и укажите количество. Без заказа выберите каждую запчасть. В заявке по заказу укажите 0, чтобы пропустить позицию."
+Check both warehouses. Enter the quantities needed now. Use zero to leave a part out.,"Сверьте оба склада. Введите нужное количество каждой детали. Оставьте ноль, чтобы пропустить деталь."
 "Check columns to select, drag to set order.","Отметьте столбцы для выбора, перетащите, чтобы установить порядок."
+"Check delivery and payment dates, quantities and prices against the invoice. Fill in missing values and save the draft with the invoice.","Сверьте даты поставки и оплаты, количества и цены со счётом. Введите недостающие данные и сохраните черновик со счётом."
+Check every row and save the draft. Resolve any validation errors before continuing.,Проверьте все строки и сохраните черновик. Исправьте ошибки перед следующим шагом.
 Check from,Проверьте от
 Check if it is a hydroponic unit,"Проверьте, является ли это гидропонной установкой"
 Check if material transfer entry is not required,"Проверьте, не требуется ли запись о передаче материалов"
 Check if this tax is not applicable to items (distinct from 0% rate),"Проверка, не применяется ли этот налог к товарам (отличается от ставки 0%)"
 Check its depreciation,Проверьте его амортизацию
 Check payment terms before dispatch.,Проверьте условия оплаты до отгрузки.
+"Check payment, receipts and accounting here. With automatic status, full payment, receipt and resolution of discrepancies complete the order. Otherwise the stockkeeper completes it.","Проверьте оплату, поступление и учёт. При автоматическом статусе полная оплата, приёмка и устранение расхождений завершают заказ. Иначе его завершает кладовщик."
 Check row {0} for account {1}: Party Type is only allowed for Receivable or Payable accounts,Проверьте строку {0} для счёта {1}: тип контрагента разрешён только для счетов дебиторской или кредиторской задолженности
 Check row {0} for account {1}: Party is only allowed if Party Type is set,Проверьте строку {0} для счёта {1}: контрагент допускается только при указанном типе контрагента
 Check settlement,Проверить расчёты
 Check the Error Log for details.,Подробности см. в журнале ошибок.
 Check the Error Log for more information: {0},Для получения дополнительной информации проверьте журнал ошибок: {0}
+"Check the Material Transfer filter and open a document by number. For parts requested by production, use Issue to production instead.",Проверьте фильтр «Перемещение товаров» и откройте документ по номеру. Для запчастей по заявке выберите «Выдача в производство».
 "Check the WhatsApp number, sender ID, template name and access token.","Проверьте номер WhatsApp, идентификатор отправителя, название шаблона и токен доступа."
+"Check the bank account, paid amount, reference and date. Verify allocation to the order or posted invoice and attach proof of payment.","Проверьте банковский счёт, сумму, номер и дату платежа. Сверьте привязку к заказу или проведённому счёту и приложите подтверждение оплаты."
+"Check the code, name and unit, then save the product once.","Сверьте код, название и единицу измерения и сохраните товар один раз."
+"Check the date and warehouse. In the packing column, open the session for the correct order. Scroll right if necessary.",Проверьте дату и склад. В столбце упаковки откройте сеанс нужного заказа. При необходимости прокрутите вправо.
+Check the example above the field.,Сверьте значение с образцом над полем.
 "Check the hours. The estimate exceeds 10,000 working days.",Проверьте количество часов. Оценка превышает 10 000 рабочих дней.
 "Check the invoice number, currency and items against the order.","Сверьте номер счёта, валюту и товары с заказом."
 "Check the link, or open one from the dashboard list.","Проверьте ссылку, или открыть одну из списка панелей."
+"Check the page, filters and permissions. If the control is hidden, restore it or skip this step.","Проверьте страницу, фильтры и права. Если элемент скрыт, восстановите его или пропустите шаг."
+Check the product and receiving warehouse. Use the order or waybill to verify each line.,Сверьте товар и склад получения в каждой строке с заказом или ТТН.
 Check the purchase order and order item on each receipt line.,Проверьте заказ поставщику и соответствующую позицию заказа в каждой строке поступления.
+"Check the quantities and payment terms. Wait for full prepayment if required. Enter the waybill unless this is customer pickup, then save.","Сверьте количество и условия оплаты. При предоплате дождитесь полной суммы. Введите ТТН, кроме самовывоза, и сохраните."
+Check the quantity and unit of measure.,Проверьте количество и единицу измерения.
 "Check the sender, order and amount before attaching a file. Everyone who can read this order can open it.","Проверьте отправителя, заказ и сумму. Файл смогут открыть все, у кого есть доступ к заказу."
 Check the stock entry type and purpose.,Проверьте тип и назначение складской операции.
 Check the supplier address and attachment again.,Ещё раз проверьте адрес поставщика и вложение.
+"Check the unit price, currency and order total. Add any other rows.","Сверьте цену за единицу, валюту и сумму заказа. Добавьте остальные строки."
 Check this if the Update Value is a formula or expression (e.g. doc.amount * 2). Leave unchecked for plain text values.,"Установите этот флажок, если обновляемое значение представляет собой формулу или выражение (например, doc.amount * 2). Оставьте флажок снятым для значений в виде обычного текста."
 Check this if you don't want users to sign up for an account on your site. Users won't get desk access unless you explicitly provide it.,"Установите этот флажок, если вы не хотите, чтобы пользователи регистрировали учетную запись на вашем сайте. Пользователи не получат доступ к рабочему столу, если вы явно не предоставите его."
 Check this if you want to force the user to select a series before saving. There will be no default if you check this.,"Установите этот флажок, если вы хотите заставить пользователя выбрать серию перед сохранением. Если вы установите этот флажок, значения по умолчанию не будет."
@@ -4541,8 +4566,10 @@ Child table rows laid out with your own template,Детские стольные
 Child tables that will also be deleted,"Дочерние таблицы, которые также будут удалены"
 Child warehouse exists for this warehouse. You can not delete this warehouse.,Детский склад существует для этого склада. Вы не можете удалить этот склад.
 China,Китай
+"Choose By work order and select an open order. For repairs, use the separate tutorial without a work order.",Выберите «По заказу» и укажите открытый заказ. Для ремонта есть отдельная инструкция без заказа.
 Choose Existing Card or create New Card,Выберите существующую карточку или создайте новую
 Choose Model,Выберите модель
+"Choose Receive goods for the matching order. For a parcel, enter the quantities received and prepare the receipt.",Нажмите «Принять» в нужном заказе. Для посылки укажите полученное количество и подготовьте поступление.
 Choose a CSV channel for this import.,Выберите канал CSV для этого импорта.
 Choose a NovaPay CSV of at most 500 KB.,Выберите CSV-файл NovaPay размером до 500 КБ.
 "Choose a PDF, XLSX, PNG or JPEG up to 5 MB.","Выберите PDF, XLSX, PNG или JPEG размером до 5 МБ."
@@ -4550,12 +4577,15 @@ Choose a NovaPay CSV of at most 500 KB.,Выберите CSV-файл NovaPay р
 Choose a block or continue typing,Выберите блок или продолжайте печатать
 Choose a color,Выбрать цвет
 Choose a company in this chart's filters to see its bank balance.,"Выберите организацию в фильтрах этой диаграммы, чтобы увидеть её банковский баланс."
+Choose a different destination warehouse in the same row.,В этой же строке выберите другой склад для получения товара.
+Choose a different warehouse to receive the parts.,Для получения запчастей выберите другой склад.
 Choose a numeric field,Выберите цифровое поле
 Choose a project folder before sending a message.,Выберите папку проекта перед отправлением сообщения.
 Choose a project folder to start,Выберите папку проекта для начала
 Choose a provider,Выберите поставщика
 Choose a separate warehouse for goods awaiting inspection.,"Выберите отдельный склад для товаров, ожидающих проверки."
 Choose a starting point for your print format.,Выберите точку начала для вашего формата печати.
+Choose a stock item for each line.,В каждой строке выберите товар со складским учётом.
 Choose a submitted Sales Order for this direct cost.,Выберите проведённый заказ клиента для этих прямых затрат.
 Choose a submitted UAH sales invoice for payment verification.,Для проверки оплаты выберите проведённый счёт клиенту в гривнах.
 Choose a submitted delivery with a valid Nova Poshta waybill and its linked UAH sales invoice.,Выберите проведённую отгрузку с действующей ТТН Новой почты и связанный с ней счёт клиенту в гривнах.
@@ -4580,21 +4610,32 @@ Choose an open line in this packing session.,Выберите открытую �
 Choose an open order to estimate completion.,Для оценки срока выполнения выберите открытый заказ.
 Choose an open submitted sales order.,"Выберите проведённый заказ клиента, который ещё открыт."
 Choose an open submitted work order.,"Выберите проведённый производственный заказ, который ещё открыт."
+Choose an open work order or select Without a work order and enter the purpose of issue.,Выберите открытый заказ или нажмите «Без заказа» и укажите цель выдачи.
+"Choose an open work order with unrequested parts. If the list is empty, check the order and material transfer settings.","Выберите открытый производственный заказ с незапрошенными деталями. Если список пуст, проверьте заказ и настройки перемещения."
 Choose an original submitted Delivery Note.,Выберите исходную проведённую отгрузку.
+"Choose any stock and availability below minimum. Filter by supplier category or country, for example Ukraine. Check incoming goods and drafts.","Выберите любой остаток и доступность ниже минимума. Укажите категорию или страну поставщика, например Украину. Проверьте ожидаемые поставки и черновики."
 Choose authentication method to be used by all users,Выберите метод аутентификации для всех пользователей
 Choose date,Выберите дату
 Choose date and time,Выберите дату и время
 Choose dates,Выберите даты
 Choose deferred payment before submitting the order.,Выберите отсрочку оплаты до проведения заказа.
+Choose different source and destination warehouses.,Выберите разные склады отправления и получения.
 Choose field,Выберите поле
 Choose only available ERP modules.,Выберите только доступные модули ERP.
 Choose restocking or inspection for these goods.,"Выберите, что сделать с товаром — вернуть на склад или направить на проверку."
 Choose supplier,Выбрать поставщика
 Choose the actual supplier instead of the sourcing region.,Выберите фактического поставщика вместо региона закупки.
 Choose the agent,Выберите агента
+Choose the customer. Verify the company before entering products.,Выберите клиента. Проверьте компанию перед добавлением товаров.
 Choose the model,Выберите модель
+Choose the product group from the suggestions.,Выберите группу товаров из списка подсказок.
+Choose the product in the first row. Check the code against the document.,Выберите товар в первой строке. Сверьте код с документом.
+Choose the promised delivery date from the calendar.,Выберите в календаре согласованную дату доставки.
+Choose the supplier on the original invoice.,Выберите поставщика из оригинала счёта.
+Choose the warehouse that holds the parts.,"Выберите склад, где хранятся запчасти."
 Choose time,Выберите время
 Choose today or a later date for availability.,Выберите сегодняшнюю или более позднюю дату.
+Choose two active warehouses in the same company.,Выберите два действующих склада одной компании.
 Choose value,Выберите значение
 "Choose what happens when spending goes over, and where it is checked","Выберите, что происходит, когда расходы переходят, и где они проверяются"
 Choose what this step does,Выберите действие для этого шага
@@ -4663,10 +4704,14 @@ Clearance status,Статус таможенного оформления
 Cleared,Очищено
 Clearing Demo Data...,Очистка демо-данных...
 "Clearing end date, as it cannot be in the past for published pages.","Очищаем конечную дату, так как для опубликованных страниц она не может быть в прошлом."
+Click Add Sales Order to open a blank order.,"Нажмите «Добавить заказ клиента», чтобы открыть новый заказ."
 Click Configure new app and search for Frappe,Нажмите «Настроить новое приложение» и найдите Frappe
 Click Configure new app and search for this client ID.,Нажмите «Настроить новое приложение» и выполните поиск по этому идентификатору клиента.
 Click Configure new app and search for this client ID: {0},Нажмите «Настроить новое приложение» и найдите клиента по идентификатору {0}
 Click Customize to add your first widget.,"Нажмите кнопку Customize, чтобы добавить свой первый widget."
+Click Dispatch on Stock → Home to open the daily queue.,"На странице Склад → Главная нажмите «Отправка», чтобы открыть ежедневную очередь."
+Click Issue parts on that request. Check the quantities in the confirmation window.,Нажмите «Выдать запчасти» в этой заявке. Сверьте количества в окне подтверждения.
+"Click Upload invoice, check for existing drafts and choose the supplier’s file.","Нажмите «Загрузить счёт», проверьте существующие черновики и выберите файл поставщика."
 Click below to login.,Кликните ниже для входа.
 Click below to reset your password.,"Нажмите ниже, чтобы перезагрузить пароль."
 Click here,Нажмите здесь
@@ -4973,6 +5018,7 @@ Company,Компании,List name
 Company,Компания,Record name
 Compare Versions,Сравнить версии
 Compare suppliers,Сравнить поставщиков
+"Compare suppliers for the selected item. Check contacts, prices and lead times, agree terms and obtain an invoice. Close the comparison.","Сравните поставщиков выбранного товара. Проверьте контакты, цены и сроки, согласуйте условия и получите счёт. Закройте окно сравнения."
 "Compare the results against the goal, and decide what to change. See [Quality Management](https://docs.frappe.io/erpnext/user/manual/en/quality-management).","Сравните результаты с целью и решите, что нужно изменить. См. [Управление качеством](https://docs.frappe.io/erpnext/user/manual/en/quality-management)."
 Compare with Previous Revision,По сравнению с предыдущей ревизией
 Competitor,Конкурент
@@ -5116,9 +5162,12 @@ Confirm New Password,Подтвердите новый пароль
 Confirm Request,Подтвердить запрос
 Confirm a sales order,Подтвердить заказ клиента
 Confirm before resetting posting date,Подтвердите перед сбросом даты публикации
+Confirm issue,Подтвердите выдачу
+Confirm only when handing over the parts. This moves real stock. Completed requests leave the queue.,Подтверждайте только при передаче деталей. Это переместит реальные запасы. Выполненные заявки исчезнут из очереди.
 Confirm payment and complete,Подтвердить оплату и завершить
 Confirm reset,Подтвердить сброс
 Confirm that you compared the latest source data with the linked Sales Order.,"Подтвердите, что сверили последние данные источника со связанным заказом клиента."
+Confirm the stock unit. Keep stock tracking enabled for physical goods.,Проверьте складскую единицу измерения. Для материальных товаров оставьте учёт запасов включённым.
 Confirm what the customer ordered and when it is due. Deliver and invoice from the order itself. See [Sales Order](https://docs.frappe.io/erpnext/user/manual/en/sales-order).,"Подтвердите, что заказал клиент и к какому сроку. Доставку и счёт выставляйте прямо из самого заказа. См. [Заказ клиента](https://docs.frappe.io/erpnext/user/manual/en/sales-order)."
 Confirm,Подтвердить,Confirm gravatar deletion prompt
 Confirm,Подтвердить,Title of confirmation dialog
@@ -5369,6 +5418,7 @@ Core tools and the built-in prompt.,Основные инструменты и �
 Correct COD Terms,Исправить условия наложенного платежа
 Correct NovaPay Payout,Исправить выплату NovaPay
 Correct version :,Правильная версия :
+Correct. You can continue.,Верно. Перейдите дальше.
 Correction Reason,Причина исправления
 Correction noted as {0}. Previous values were {1}.,Исправление зарегистрировано как {0}. Предыдущие значения — {1}.
 Corrective,Корректирующий
@@ -5471,6 +5521,7 @@ Could not load payables,не может быть оплачиваемых
 Could not load purchases,Купить не может
 Could not load purchasing data. Check the filters and refresh.,Не удалось загрузить закупки. Проверьте фильтры и обновите список.
 Could not load receivables,Не удалось загрузить дебиторскую задолженность
+Could not load requests. Refresh to try again.,Не удалось загрузить заявки. Нажмите «Обновить».
 Could not load sales,Не удалось загрузить данные о продажах
 Could not load stock. Refresh to try again.,Не удалось загрузить остатки. Нажмите «Обновить».
 Could not load tasks,Не может заряжать задания
@@ -5686,7 +5737,9 @@ Create a new {0},Создать новый {0}
 Create a notification to alert users about {0} events.,Создание уведомления для предупреждения пользователей о {0} События.
 Create a preset,Создайте пресет
 Create a print format to customize how {0} prints.,"Создайте формат печати, чтобы персонализировать, как {0} и печати."
+Create a product,Создание товара
 Create a record named after the file's value when the import runs.,"Создайте запис, названный по стоимости файла, когда импорт работает."
+Create a sales order,Создание заказа клиента
 Create a template to reuse when emailing {0}.,Создайте шаблон для повторного использования при отправлении электронной почты {0}.
 Create a variant with the template image.,Создать вариант с изображением шаблона.
 Create a workflow to control the states {0} moves through.,Создание рабочего потока для контроля над государствами {0} перемещается через.
@@ -5700,6 +5753,8 @@ Create invoice,Создать счёт
 Create layout,Создание layout
 Create or Edit Workflow,Создать или изменить рабочий процесс
 Create payment requests in Draft status,Создавать платежные заявки в статусе Черновик
+Create purchase request,Создать заявку на закупку
+Create requests without a work order in Manufacturing → Issue requests.,Создавайте заявки без заказа в разделе «Производство» → «Заявки на выдачу».
 Create sales order,Создать заказ клиента
 "Create the return from the original POS receipt, using the POS return workflow.",Создайте возврат из исходного чека через кассу.
 Create the return from the original loyalty receipt.,"Создайте возврат из исходного чека, по которому начислены бонусы."
@@ -6708,6 +6763,7 @@ Derived From Children,Определяется дочерними элемент
 Descendants Of,Потомки
 Descendants Of (inclusive),Потомки (включительно)
 Descending,По убыванию
+Describe what needs repairing so the stockkeeper can identify the request.,"Опишите, что нужно отремонтировать, чтобы кладовщик мог найти заявку."
 Describe what you want instead…,"Опишите то, что вы хотите вместо..."
 Description,Описание
 Description (LLM-facing),Описание (LLM Face)
@@ -7454,6 +7510,7 @@ Edit page layout,Изменить макет страницы
 Edit preset,Edit Пресс
 Edit provider,Edit Провайдер
 Edit row,Редактировать строку
+Edit the existing shared minimum for this item.,Измените существующий общий минимум для этого товара.
 "Edit the highlighted cells to fix them, or select rows to skip them during import.","Редактировать подчеркнутые клетки, чтобы их исправить, или выбрать рядки, чтобы пересечь их во время импорта."
 Edit the {0} Doctype,Редактирование Doctype {0} 
 Edit this rule,Редактировать это правило
@@ -7787,6 +7844,7 @@ Enable the commerce channel before processing orders.,Включите торг�
 Enable the notification type before emailing it to users.,Уметь тип уведомления перед отправлением его пользователям.
 Enable this checkbox even if you want to set the zero priority,"Включите этот флажок, даже если вы хотите установить нулевой приоритет"
 Enable this if you are experiencing issues with the new budget controller. Uses the older budget validation logic,"Включите, если у вас возникли проблемы с новым контроллером бюджета. Использует более старую логику проверки бюджета"
+Enable this module in My Settings → Modules first.,Сначала включите этот модуль в разделе Мои настройки → Модули.
 "Enable this option to calculate daily depreciation by considering the total number of days in the entire depreciation period, (including leap years) while using daily pro-rata based depreciation","Включите эту опцию, чтобы рассчитать ежедневную амортизацию, учитывая общее количество дней за весь период амортизации (включая високосные годы) с использованием ежедневной пропорциональной амортизации"
 Enable this option to include the field in the data import template,Уметь эту опцию включить поле в шаблон импорта данных
 "Enable this option to permit the use of negative rates for items in sales transactions. This setting is useful for applying substantial discounts, processing refunds or returns, and handling special promotional pricing.","Включите эту опцию, чтобы разрешить использование отрицательных цен для товаров в операциях продажи. Эта настройка полезна для предоставления существенных скидок, обработки возвратов и возмещений, а также для работы со специальными акционными ценами."
@@ -7869,6 +7927,7 @@ Enter Visit Details,Ввести данные посещения
 Enter a correction reason of up to 500 characters.,"Укажите причину исправления, не более 500 символов."
 Enter a date for missing parts to see the finish date.,"Чтобы узнать дату завершения, укажите дату поступления недостающих деталей."
 Enter a description of up to 500 characters.,Введите описание до 500 символов.
+Enter a descriptive name including the model or size.,Укажите понятное название с моделью или размером.
 Enter a direct cost greater than zero.,Сумма прямых затрат должна быть больше нуля.
 Enter a filter name.,Введите название фильтра.
 Enter a loyalty earning rate greater than 0 and up to 100 percent.,Укажите процент начисления бонусов больше 0 и до 100 включительно.
@@ -7879,15 +7938,20 @@ Enter a name for this {0},Введите имя для этого {0}
 Enter a packing quantity within the outstanding quantity.,Укажите количество для упаковки в пределах неупакованного остатка.
 Enter a password.,Введите пароль.
 Enter a positive exchange rate to UAH.,Укажите курс к гривне больше нуля.
+Enter a positive quantity for each part.,Укажите количество больше нуля для каждой запчасти.
 Enter a positive quantity or remove the part from this shipment.,Укажите количество больше нуля или удалите деталь из поставки.
+Enter a positive quantity. Use Add part for other items. Check each item appears only once.,"Введите количество больше нуля. Для других позиций нажмите «Добавить запчасть». Убедитесь, что нет повторов."
 Enter a private Telegram chat ID and a valid bot token.,Введите идентификатор личного чата Telegram и действующий токен бота.
+Enter a quantity for at least one part.,Укажите количество хотя бы для одной детали.
 Enter a supplier's bill,Введите счёт поставщика
+Enter a unique product code from your catalogue.,Введите уникальный код товара из каталога.
 Enter a valid 14-digit Nova Poshta waybill number.,Введите корректный 14-значный номер ТТН Новой почты.
 Enter a valid email address,Введите правильный адрес электронной почты
 Enter a valid http or https URL,Введите правильный адрес с http или https
 Enter a valid monobank invoice ID.,Укажите корректный идентификатор счёта monobank.
 Enter a valid record reference.,Укажите корректный идентификатор записи.
 Enter a value.,Введите значение.
+Enter a whole number from 1 to 10.,Введите целое число от 1 до 10.
 Enter a whole number of workers above zero and up to 24 hours per person per day.,"Укажите целое число работников от 1 и более 0, но не более 24 часов в день на каждого."
 Enter amount to be redeemed.,Введите сумму к выкупу.
 "Enter an Item Code, the name will be auto-filled the same as Item Code on clicking inside the Item Name field.","Введите код товара, название будет автоматически заполнено так же, как и код товара при щелчке внутри поля «Название товара»."
@@ -7902,6 +7966,7 @@ Enter date to scrap asset,Введите дату для утилизации а
 "Enter default value fields (keys) and values. If you add multiple values for a field, the first one will be picked. These defaults are also used to set ""match"" permission rules. To see list of fields, go to ""Customize Form"".","Введите поля (ключи) и значения по умолчанию. Если вы добавите несколько значений для поля, будет выбрано первое. Эти значения по умолчанию также используются для установки правил разрешения ""совпадения"". Чтобы просмотреть список полей, перейдите в раздел ""Настройка формы""."
 Enter depreciation details,Введите данные об амортизации
 Enter discount percentage.,Введите процент скидки.
+Enter each part only once.,Добавьте каждую запчасть только один раз.
 Enter each serial no in a new line,Введите каждый серийный номер в новой строке
 Enter each waybill only once per purchase order.,Укажите каждую ТТН в заказе только один раз.
 Enter expressions that will be evaluated when the card is displayed. For example:,"Введите выражения, которые будут вычисляться при отображении карточки. Например:"
@@ -7911,6 +7976,7 @@ Enter folder name,Введите имя папки
 Enter non-negative quantities and costs.,Количество и расходы не могут быть отрицательными.
 Enter one email address per supplier.,Укажите один адрес электронной почты для каждого поставщика.
 Enter only the quantities in this parcel. Leave other items blank.,Укажите только количества из этой посылки. Остальные позиции оставьте пустыми.
+Enter only the quantity accepted. A partial receipt leaves the rest outstanding. Record discrepancies on the order.,Введите только принятое количество. Остаток останется к получению. Расхождения укажите в заказе.
 "Enter static url parameters here (Eg. sender=ERPNext, username=ERPNext, password=1234 etc.)","Введите здесь статические параметры url (например, sender=ERPNext, username=ERPNext, password=1234 и т.д.)"
 Enter the Bank Guarantee Number before submitting.,Перед отправкой введите номер банковской гарантии.
 Enter the HTTPS address of your ERP site without a path.,Введите HTTPS-адрес сайта ERP без пути к странице.
@@ -7922,16 +7988,19 @@ Enter the Item Code that this customer uses at their end. This will be shown in 
 
  После этого установите время операции в минутах, и таблица рассчитает стоимость операции на основе почасовой ставки и времени операции."
 Enter the Viber subscriber ID and bot token.,Введите идентификатор подписчика Viber и токен бота.
+Enter the actual quantity in this row. Repeat for the other products.,Введите фактическое количество в этой строке. Повторите для остальных товаров.
 "Enter the address your accountant uses to sign in, including https://.","Введите адрес для входа бухгалтера, начиная с https://."
 Enter the bank statement reference used to verify the payout.,"Укажите идентификатор операции из банковской выписки, по которой проверили выплату."
 Enter the closing balance you see in your bank statement for {0} as of the {1},"Введите конечный баланс, указанный в банковской выписке для {0} на {1}",Do MMM YYYY
 Enter the declaration number and customs release date.,Укажите номер таможенной декларации и дату выпуска товаров таможней.
 Enter the expected payout amount and fee in UAH.,Укажите ожидаемую сумму выплаты и комиссию в гривнах.
 Enter the fieldname of the currency field or a cached value (e.g. Company:company:default_currency).,"Введите имя поля валюты или кэшированное значение (например, Company:company:default_currency)."
+Enter the invoice number exactly as printed. Check the currency and payment details.,Введите номер счёта как в оригинале. Проверьте валюту и платёжные реквизиты.
 Enter the monobank merchant token.,Введите токен продавца monobank.
 Enter the name of the Beneficiary before submitting.,Введите имя получателя перед отправкой.
 Enter the name of the bank or lending institution before submitting.,Перед отправкой введите название банка или кредитной организации.
 Enter the opening stock units.,Ввести начальные единицы запаса.
+Enter the purpose of issue in up to 140 characters.,Укажите цель выдачи (до 140 символов).
 Enter the quantities received in this parcel.,"Укажите количество товаров, полученных в этой посылке."
 Enter the quantity of the Item that will be manufactured from this Bill of Materials.,"Введите количество товара, которое будет изготовлено по данной спецификации."
 Enter the quantity to manufacture. Raw material Items will be fetched only when this is set.,Введите количество для производства. Система подберёт сырьевые материалы только при установленном значении.
@@ -7943,6 +8012,7 @@ Enter their bill,Введите их счёт
 Enter this code to complete your login.,"Введите этот код, чтобы завершить свой вход."
 Enter url parameter for message,Введите параметр url для сообщения
 Enter url parameter for receiver nos,Введите параметр url для приемника nos
+"Enter what you are issuing now. For example, issuing 6 of 10 leaves 4. Leave unused lines blank or fill all remaining quantities.","Введите фактическое количество. Если выдать 6 из 10, останется 4. Остальные строки оставьте пустыми или нажмите «Заполнить остаток»."
 Enter your password,Введите пароль
 Enter zero or a positive minimum quantity.,Укажите ноль или положительное минимальное количество.
 Enter {0},Введите {0}
@@ -8011,6 +8081,7 @@ Error,Ошибка,Title of error message in web form
 Errors,Ошибки
 Errors Notification,Уведомление об ошибках
 Estimate completion,Оценить срок выполнения
+Estimate from history,Оценить по истории
 Estimate orders with operation-level semi-finished goods separately.,Для заказов с пооперационным учётом полуфабрикатов срок выполнения нужно рассчитать отдельно.
 Estimate {0},Оценить {0}
 Estimated Arrival,Предполагаемое прибытие
@@ -8123,6 +8194,7 @@ Exclude from BOM,Исключить из спецификации
 Excluded DocType,Исключённый тип документа
 Excluded DocTypes,Исключенные типы документов
 Excluded Fee,Не включенная плата
+Excluded because purchasing is disabled for these items,"Пропущены товары, для которых закупка отключена"
 Execute,Выполнить
 Execute Console script,Выполнить консольный скрипт
 Executing Code,Выполнение кода
@@ -8147,6 +8219,7 @@ Existing transactions in the system belonging to the same bank account and date 
 Exit,Увольнение
 Exit Interview Held On,Интервью при увольнении проведено
 Exit full screen,Выход на полный экран
+Exit tutorial,Выйти из инструкции
 Expand,Развернуть
 Expand / Collapse All,Расширение / распад все
 Expand All,Развернуть все
@@ -8522,7 +8595,9 @@ File,Файл,Record name
 Filename,Фильмовое имя
 Files,Файлы
 Files attached across all runs in this conversation.,"Файлы, привязанные во всех этапах этого разговора."
+Fill from available stock,Заполнить по наличию
 Fill in a blank form,Заполняется в белой форме
+Fill remaining quantities,Заполнить остаток
 Filter,Фильтр
 Filter Area,Блок фильтров
 Filter Based On,Фильтр на основе
@@ -8604,6 +8679,7 @@ Financial reports will be generated using GL Entry doctypes (should be enabled i
 "Financial statement laid out by a user-defined Financial Report Template, such as a custom Balance Sheet or P&L format, per period.","Финансовая отчетность по периодам по собственному шаблону, например баланс или отчет о финансовых результатах."
 Find in tree,Найти в дереве
 Find item or BOM,Найти товар или спецификацию
+"Find the request and check both warehouses. For missing parts, select Create purchase request and review the quantities before sending.","Найдите заявку и проверьте склады. Если запчастей не хватает, нажмите «Создать заявку на закупку» и проверьте количество перед отправкой."
 Find {0} in {1},Найти {0} в {1}
 Finding APIs,Найти АПИ
 Finding DocTypes,Найти ДокТипы
@@ -8619,6 +8695,7 @@ Fingerprint,Отпечатки пальцев
 Fingerprint Stats,Государство отпечатков пальцев
 Finish,Завершить
 Finish making it,Завершить производство
+Finish tutorial,Завершить инструкцию
 Finish {0} to finish this step.,Окончание {0} Завершить этот шаг.
 Finished,Готовые
 Finished 1 day after plan,Завершился 1 день по плану
@@ -8821,6 +8898,7 @@ Folio no.,Идентификатор записи
 Follow,Подписаться
 Follow Calendar Months,Согласно календарным месяцам
 Follow every movement,Отслеживайте каждое перемещение
+Follow the highlights on real pages. You control all edits and confirmations.,Следуйте подсказкам на рабочих страницах. Вы сами меняете данные и подтверждаете действия.
 "Follow the system, or pick one.",Следите за системой или выберите одну.
 Follow up on unpaid invoices,Отслеживайте неоплаченные счета
 Following Material Requests have been raised automatically based on Item's re-order level,Следующие запросы на материалы были созданы автоматически на основании минимального уровня запасов продукта
@@ -9133,6 +9211,7 @@ Fully Delivered,Полностью доставлено
 Fully Depreciated,Полностью Амортизируется
 Fully Depreciated,Полностью Амортизируется,Asset
 Fully Paid,Полностью оплачено
+Fully issued,Выдано полностью
 Function,Функция
 Function Based On,Функция основана на
 Function Name,Функциональное имя
@@ -9485,6 +9564,8 @@ Guest Messages per Hour,Сообщений от гостей в час
 Guest Token,Гостевой токен
 Guest messages per hour,Сообщений от гостей в час
 Guests are not allowed to upload files for {0} Doctype,Гости не могут загружать файлы для {0} Доктейль
+Guide me in the ERP,Подсказки в Вектор ERP
+Guide me on this page,Подсказки для этой страницы
 Guidelines and policies on vulnerability reporting. Defaults to `https://frappe.io/security`,Рекомендации и политики по сообщению об уязвимостях. По умолчанию `https://frappe.io/security`
 H - F,H - F
 HEAD,ГЛАВНАЯ
@@ -10093,6 +10174,7 @@ Importing {0} of {1} transactions,Импорт {0} из {1} транзакций
 Importing...,Импорт...
 In,Входит в
 In BOM,В спецификации
+"In Buying, open Expected receipts. Check the supplier, order and waybill.","В закупках откройте «Ожидаемые поступления». Сверьте поставщика, заказ и ТТН."
 In Days,В дни
 In Filter,В фильтре
 In Global Search,В глобальном поиске
@@ -10102,6 +10184,7 @@ In List View,В виде списка
 In Location,В местоположении
 In Maintenance,В обеспечении
 In Maintenance,В обеспечении,Asset
+"In Manufacturing → Issue requests, check existing requests and select New issue request.",В разделе Производство → Заявки на выдачу проверьте существующие заявки и создайте новую.
 In Mins,В минутах
 In Minutes,В минутах
 "In Minutes (min: 15 mins, max: 60 mins)","В минутах (мин: 15 мин, макс: 60 мин)"
@@ -10142,6 +10225,7 @@ In progress: {0} · Late deliveries: {1},В работе: {0} · Просроч�
 In seconds,В секундах
 In stock,В наличии
 "In the case of multi-tier program, Customers will be auto assigned to the concerned tier as per their spent",В случае многоуровневой программы клиенты будут автоматически назначены на соответствующий уровень в соответствии с их расходами
+"In the first row, choose the warehouse the goods leave.","В первой строке выберите склад, с которого забираете товар."
 "In this case, the amount will be calculated as 25% of the transaction amount. If the transaction amount is 200, then this will be calculated as 200 * 0.25 = 50.","В этом случае сумма будет рассчитана как 25% от суммы транзакции. Если сумма транзакции равна 200, то расчёт будет таким: 200 * 0.25 = 50."
 "In this section, you can define Company-wide transaction-related defaults for this Item. Eg. Default Warehouse, Default Price List, Supplier, etc.","В этом разделе вы можете определить значения по умолчанию для всей компании, связанные с транзакциями для этого элемента. Например, склад по умолчанию, прайс-лист по умолчанию, поставщик и т. д."
 "In {0}, {1} is required in every row.","В {0}, {1} Это необходимо в каждой строке."
@@ -10406,6 +10490,7 @@ Inter Company Reference,Ссылка на межфирменные операц�
 Inter Company Sales Order,Заказ на продажу внутри компании
 Inter Transfer Reference,Ссылка на перевод между компаниями
 Interactive content (a filters panel),Интерактивный контент (панель фильтров)
+Interactive tutorials,Интерактивные инструкции
 Interest,Процент
 Interest Expense,Расход по процентам
 Interest Income,Доход по процентам
@@ -10985,14 +11070,20 @@ Issue Type,Тип вопроса
 Issue Type,Типы обращений,List name
 Issue Type,Тип обращения,Record name
 Issue a debit note against an existing Sales Invoice to adjust the rate. The quantity will be retained from the original invoice.,"Выпишите дебетовую ноту по существующему Счету на продажу, чтобы скорректировать цену. Количество сохраняется из исходного счета."
+Issue a positive quantity up to the remaining amount.,Укажите положительное количество в пределах остатка по заявке.
 "Issue counts by status and SLA status, with average first response, hold and resolution times, grouped by customer, assignee, issue type or priority.","Количество обращений по статусу и SLA, среднее время ответа, ожидания и решения по клиенту, исполнителю, типу или приоритету."
+Issue now,Выдать сейчас
+Issue parts,Выдать запчасти
 Issue payment request,Выставить счёт на оплату
+Issue requests,Заявки на выдачу
+Issue to production,Выдача в производство
 Issue,Запрос,Asset
 Issue,Обращения,List name
 Issue,Обращение,Record name
 Issued,Запрошено
 Issued Items Against Work Order,Продукты выпущенные под заказ
 Issued {0},Выдано {0}
+Issued {0} of 10. Remaining quantity is {1}.,Выдано {0} из 10. Осталось выдать {1}.
 Issued,Запрошено,Material Request
 Issues,Вопросы
 Issues Opened,Открытые проблемы
@@ -11692,6 +11783,7 @@ Left Center,Левый центр
 Left Child,Левый потомок
 Left Index,Левый индекс
 Left this conversation,Покинул этот разговор
+Left to issue,Осталось выдать
 Left,Слева,alignment
 Legacy Fields,Устаревшие поля
 Legacy html content (frappe.show_alert),Наличие HTML контента (frappe.show_alert)
@@ -12051,6 +12143,7 @@ Machine Type,Тип машины
 "Machine downtime from Downtime Entries: hours each workstation was stopped, with operator and stop reason, and a chart of total downtime per workstation.","Часы простоя по рабочим местам с операторами, причинами остановки и диаграммой общего простоя."
 Machine malfunction,Неисправность машины
 Machine operator errors,Ошибки оператора машины
+Machine repair,Ремонт станка
 Madam,Мадам
 Made from Stock Valuation Comparison,Создано из отчёта «Сравнение оценки запасов»
 Magnetic Induction,Магнитная индукция
@@ -12331,6 +12424,7 @@ Material Transferred,Материал передан
 Material Transferred for Manufacture,Материал передан для производства
 Material Transferred for Manufacturing,Материал передан для производства
 Material Transferred for Subcontract,"Материалы, переданные на субподряд"
+Material demand has changed. Select the work order again.,Потребность в материалах изменилась. Выберите заказ ещё раз.
 Material from Customer,Материал от заказчика
 Material request,Материальный запрос
 Material requests,Заявки на товары
@@ -12569,6 +12663,7 @@ Minimum available quantity,Минимальный доступный остат�
 ","Минимальное количество должно соответствовать единице измерения запасов
 
 "
+Minimum scope,Как применять минимум
 Minimum stock level to maintain as a buffer. Used to calculate recommended reorder level: Reorder Level = Safety Stock + (Average Daily Consumption × Lead Time).,"Минимальный уровень запаса, который поддерживается в качестве буфера. Используется для расчета рекомендуемого уровня дозаказа: Уровень дозаказа = Страховой запас + (Среднедневной расход × Срок поставки)."
 Minor,Незначительный
 Minute,Минута
@@ -13015,6 +13110,7 @@ New customs shipment,Новая импортная поставка
 New email account,Новая учётная запись почты
 New filter,Новый фильтр
 New invoices will be generated as per schedule even if current invoices are unpaid or past due date,"Новые счета будут генерироваться по графику, даже если текущие счета неоплачены или просрочены"
+New issue request,Новая заявка на выдачу
 New key for {0},Новый ключ для {0}
 New leads coming in each week.,Новые лидеры приходят каждую неделю.
 "New line separated list of allowed public client URLs (eg <code>https://frappe.io</code>), or <code>*</code> to accept all.
@@ -13187,6 +13283,7 @@ No active user found with email address {0},Никакого активного 
 No activity type,Никакого вида деятельности
 No activity yet,Активности пока нет
 No additional fields available,Нет доступных дополнительных полей
+No additional purchase is needed for this request.,По этой заявке дополнительная закупка не требуется.
 No addresses added yet,Дополнительных адресов пока нет
 No agents found,Никаких агентов не найдено
 No alerts for today,Нет оповещений на сегодня
@@ -13292,6 +13389,7 @@ No invoice handoff,Счёт ещё не передан
 No invoice linked,Счет-фактура не связан
 No invoices in this period,В этот период нет счетов
 No invoices yet,До сих пор нет счетов
+No issue requests yet.,Заявок на выдачу пока нет.
 No issues to fix,"Нет проблем, которые нужно решить"
 No item available for transfer.,Нет доступных для передачи товаров.
 No items,Нет товаров
@@ -13324,6 +13422,7 @@ No matching purchase orders.,Заказов поставщикам по этим
 No matching records,Не совпадает с рекордом
 No matching records.,Никаких совпадающих записей.
 No matching records. Search something new,Нет соответствующих записей. Найдите что-нибудь новое
+No matching requests.,По этому запросу заявок не найдено.
 No matching skills,Не совпадают навыки
 No material request created,Нет созданных заявок на материал
 No messages yet.,Посланий пока нет.
@@ -13361,8 +13460,11 @@ No open Material Requests found for the given criteria.,Не найдено от
 No open POS Opening Entry found for POS Profile {0}.,Не найдено открытых записей открытия POS для профиля POS {0}.
 No open Sales Orders found for this Sales Forecast's items. Use {0} to see the forecasted demand.,"Нет открытых заказов продаж, найденных для этого Прогноза продаж. {0} Посмотреть прогнозируемый спрос."
 No open event,Нет открытого мероприятия
+No open requests. Create one in Manufacturing → Issue requests.,Открытых заявок нет. Создайте заявку в разделе «Производство» → «Заявки на выдачу».
+No open requests. Submit a material transfer request from a work order to see it here.,Открытых заявок нет. Создайте из заказа на производство заявку на перемещение товаров и проведите её.
 No open task,Нет открытой задачи
 No open tasks,Нет открытых задач
+No open work orders need additional parts. Check that material transfer is enabled for the work order.,"Нет открытых заказов, для которых ещё нужны детали. Проверьте, включена ли передача материалов по заказу."
 No operations in this BOM,В этой спецификации нет операций
 No options,Никаких вариантов
 No orders found.,Заказов не найдено.
@@ -13456,6 +13558,7 @@ No skills in {0} yet.,Никаких навыков в {0} И еще.
 No source table selected,Никакой источник таблицы не выбран
 No stock available for this batch.,Для этой партии нет доступных остатков на складе.
 No stock in hand,Нет товаров в наличии
+No stock is available for this request.,Для этой заявки нет свободного остатка.
 "No stock is left, so the stock value is {0}.","Запасов не осталось, поэтому их стоимость составляет {0}."
 No stock ledger entries were created. Please set the quantity or valuation rate for the items properly and try again.,"Записи в журнале складского учёта не созданы. Пожалуйста, правильно укажите количество или оценочную стоимость товаров и попробуйте снова."
 No stock movements,Нет движения запасов
@@ -13474,6 +13577,7 @@ No transaction selected,Транзакция не выбрана
 No transactions found for the given filters.,По заданным фильтрам транзакции не найдены.
 No transactions in this period,За этот период нет операций
 No transactions yet,Транзакций пока нет
+No tutorials are available for your permissions here.,Для ваших прав доступа здесь нет инструкций.
 No unapplied payments,Нет неразнесённых платежей
 No uncommitted changes,Нет неопределённых изменений
 "No units are left, but {0} of value stayed behind, because it went out at a different value than it came in at.","Товара не осталось, но из-за разницы между ценой поступления и списания осталась стоимость {0}."
@@ -13614,6 +13718,7 @@ Not configured,Не конфигурировано
 Not connected,Не подключен
 Not dismissible (only its action closes it),Не отпускается (только его действие закрывает его)
 Not due,Не просрочено
+Not enough usage or delivery history.,Недостаточно данных об отгрузках или поставках.
 Not every skill is shown: this folder has too many entries.,Не все навыки показаны: в этом папке слишком много входов.
 Not found,Не найдено
 Not found: {0},Не нашли: {0}
@@ -13902,6 +14007,7 @@ On Track,По плану
 "On checking this option, URL will be treated like a jinja template string",При установке этой опции URL будет рассматриваться как строка шаблона jinja
 On enabling this cancellation entries will be posted on the actual cancellation date and reports will consider cancelled entries as well,"При включении этой функции, записи об отмене будут создаваться на фактическую дату отмены, и отчеты будут учитывать отмененные записи"
 "On expanding a row in the Items to Manufacture table, you'll see an option to 'Include Exploded Items'. Ticking this includes raw materials of the sub-assembly items in the production process.",При раскрытии строки в таблице «Изготавливаемые изделия» вы увидите опцию «Включить разложенные элементы». Установка этого флажка добавляет в производственный процесс сырьё из составных элементов сборки.
+On hand at source,На складе
 On hold,Приостановлен
 On hold,Приостановлен,Project
 On or After,Не ранее
@@ -14099,6 +14205,7 @@ Open Non Conformances,Открытые несоответствия
 Open Notifications,Открытые уведомления
 Open Opportunity,Открытая возможность
 Open Orders,Открытые заказы
+"Open Payment queue. Match the invoice and order, check the due date, balance and duplicate warnings.","Откройте «Очередь на оплату». Сверьте счёт с заказом, проверьте срок, остаток к оплате и предупреждения о дубликатах."
 Open Pipeline,Открыть воронку
 Open Profit and Loss,Открыть прибыли и убытки
 Open Project Summary,Открыть сводку проекта
@@ -14110,6 +14217,7 @@ Open Quality Actions,Открытые действия по качеству
 Open Quality Reviews,Открытые обзоры качества
 Open Quotations,Открыть коммерческие предложения
 Open Reference Document,Открытый справочный документ
+Open Replenishment in Buying. Ask warehouse staff to create any missing product.,"В закупках откройте «Потребность в закупке». Если товара нет в справочнике, попросите кладовщика создать его."
 Open Role Permissions Manager,Открытый менеджер разрешений
 Open Sales Analytics,Открыть аналитику продаж
 Open Sales Orders,Открыть заказы на продажу
@@ -14129,6 +14237,7 @@ Open To Do,Открыть активные задачи
 Open To Do ,Открыть список задач 
 Open ToDos,Открытые тодосы
 Open Transaction,Открытая транзакция
+Open Transfers on Stock → Home or in the sidebar. The heading opens the list. The plus sign creates a transfer.,"На странице Склад → Главная или на боковой панели нажмите «Перемещения». Заголовок открывает список, а плюс создаёт перемещение."
 Open Translation,Открытый перевод
 Open URL in a New Tab,Открыть URL в новой вкладке
 Open Warehouse,Открыть Склад
@@ -14160,6 +14269,7 @@ Open reference document,Открыть справочный документ
 Open template,Открыть шаблон
 Open the Desk,Открыть деск
 Open the app dock,Открыть панель приложений
+Open the guide on page {0} in a new tab,Открыть страницу {0} руководства в новой вкладке
 Open the settings dialog,Открыть диалоговое окно настроек
 Open the sign-in page,Откройте страницу Sign-in
 "Open this board in the new Kanban experience. When off, the classic Kanban is used. Same List / Kanban route either way.","Откройте эту таблицу в новом опыте Канбана.Когда выходит, используется классический Канбан."
@@ -14256,6 +14366,7 @@ Operation,Операция,Record name
 Operations,Эксплуатация
 Operations - DEMO,Демо - Демо
 Operations - MTech,Операция - MTech
+Operations Manager,Руководитель операций
 Operations Not Enabled,Операции не включены
 Operations Overview,Обзор работы
 Operations cannot be left blank,"Операции, не может быть оставлено пустым"
@@ -14624,6 +14735,7 @@ PSOA Project,Проект PSOA
 PUT,PUT
 PZN,PZN
 Pack Order,Упаковать заказ
+Pack and dispatch an order,Упаковка и отправка заказа
 Package,Пакет
 Package Import,Импорт пакетов
 Package Import,Импорты пакетов,List name
@@ -14826,6 +14938,7 @@ Partially Reserved,Частично зарезервировано
 Partially Sent,Частично отправлено
 Partially Transferred,Частично передано
 Partially Used,Частично используется
+Partially issued,Выдано частично
 Partially paid,Частично оплачено
 Partially received,Частично получено
 Participants,Участники
@@ -14845,6 +14958,8 @@ Parts Without an Item,Части без предмета
 Parts and costs,Детали и расходы
 Parts and stock,Детали и остатки
 Parts from the submitted design file cannot be removed: {0},Части из представленного дизайнерского файла не удаляются: {0}
+Parts issued · {0},Запчасти выданы · {0}
+Parts issued. The email notification was not sent because outgoing email is not configured.,"Запчасти выданы. Уведомление не отправлено, так как исходящая почта не настроена."
 Parts used directly,"Части, используемые непосредственно"
 Parts {0} and {1} in the same assembly are mapped to item {2}.,Часть {0} и {1} В одном и том же собрании картографируются по предмету {2}.
 Party,Партия
@@ -14941,6 +15056,7 @@ Pause,Пауза
 Pause Job,Приостановить работу
 Pause SLA On Status,Приостановить SLA при статусе
 Pause the run and ask the user to approve each call before this tool executes.,"Перестаньте работать и попросите пользователя одобрить каждый звонок, прежде чем этот инструмент выполняется."
+Pause tutorial,Приостановить инструкцию
 Paused,Перерыв
 Paused runs must have at least one pending question.,В перерывах должно быть не менее одного вопроса.
 Pay,Оплатить
@@ -15898,6 +16014,7 @@ Pound/Gallon (US),Фунт/Галлон (США)
 Poundal,Паундаль
 Power,Мощность
 Powered by {0},При поддержке {0}
+Practice with examples,Тренировка на примерах
 Pre Sales,Предпродажа
 Pre-filled on payment entries for this customer. Must be a company account.,Автоматически подставляется в платёжные записи для этого клиента. Должен быть счётом организации.
 Pre-filled with all document fields. Customize from there.,Заполненный всеми документами.Кандифицируйте оттуда.
@@ -15928,6 +16045,7 @@ Prepare Stock Return,Подготовить складской возврат
 Prepare draft,Подготовить черновик
 Prepare receipt,Подготовить поступление
 Prepare supplier invoice,Подготовить счёт поставщика
+Prepare the delivery draft or open the existing delivery note. Check VAT with accounting.,Подготовьте черновик или откройте существующую расходную накладную. Сверьте НДС с бухгалтером.
 Prepared Report,Подготовленный отчет
 Prepared Report Analytics,Подготовленный отчет Аналитика
 Prepared Report User,Подготовленный отчет пользователя
@@ -16217,6 +16335,7 @@ Production - MTech,Производство - MTech
 Production Analytics,Производственная аналитика
 Production Item,Производство товара
 Production Item Info,Информация о товаре
+Production Manager,Руководитель производства
 Production Plan,План производства
 Production Plan Item,Производственный план Пункт
 Production Plan Item Reference,Ссылка на элемент плана производства
@@ -16233,6 +16352,7 @@ Production Plan,План производства,Record name
 Production Planning Report,Отчет о производственном планировании
 Production Reports,Отчеты производства
 Production demand,Нужны для производства
+Production · request parts,Производство · заявка на запчасти
 Products,Продукты
 Prof,Профессор
 Profile,Профиль
@@ -16512,6 +16632,7 @@ Purchase eInvoice,Электронный счёт поставщика
 "Purchase invoice quantity and amount by item, item group, supplier, supplier group or project, compared across months, quarters or years.","Сравнение объемов и сумм счетов поставщиков по месяцам, кварталам или годам по товарам, поставщикам, группам или проектам."
 "Purchase invoices, one row per invoice, with net total, a column per expense account and tax, grand total and outstanding amount.","Счета поставщиков с суммами без налогов, колонками по счетам расходов и налогам, итогом и задолженностью."
 "Purchase material request items not fully received, with ordered and received quantities and the quantity still to order and to receive.",Не полностью полученные товары по заявкам на закупку с заказанным и полученным количеством и остатком до заказа и получения.
+Purchase needs have changed. Review the shortages again.,Потребность в закупке изменилась. Проверьте нехватку ещё раз.
 Purchase order,Покупка заказа
 "Purchase order items with ordered, received and billed quantities and amounts, and what is still to receive or bill. Tracks order fulfilment, not purchase volume.","Выполнение заказов поставщикам по позициям с количеством и суммами по заказу, поступлениями и счетами и остатком до получения и оплаты."
 "Purchase order quantity and amount per month, quarter, half-year or year of a fiscal year, by item, supplier, group or project. Fixed fiscal-year layout, unlike Purchase Analytics.","Количество и сумма заказов поставщикам по месяцам, кварталам, полугодиям или годом в разрезе товаров, поставщиков, групп или проектов."
@@ -16520,6 +16641,8 @@ Purchase orders help you plan and follow up on your purchases,Заказы по�
 Purchase progress,Выполнение заказа
 "Purchase receipt items received from suppliers but not yet fully invoiced, with billed, returned and pending amounts.","Товары, полученные от поставщиков без полного выставления счетов, с суммами по счетам, возвратами и остатком."
 Purchase receipts,Поступления товаров
+Purchase request,Заявка на закупку
+Purchase request sent · {0},Заявка на закупку отправлена · {0}
 "Purchase value or quantity per week, month, quarter or year by supplier, supplier group, item or item group. Based on purchase orders, receipts or invoices.","Динамика стоимости или объема закупок по поставщикам, товарам и группам от недели до года по заказам, поступлениям или счетам."
 Purchased,Куплено
 Purchases,Покупки
@@ -16528,9 +16651,12 @@ Purchases to Bill,Покупки в Билл
 Purchases to Receive,Покупки для получения
 Purchases vs Payments,Покупки против платежей
 Purchasing,Покупка
+Purchasing Manager,Менеджер по закупкам
+Purchasing manager · from demand to payment,Менеджер по закупкам · от потребности до оплаты
 Purple,Фиолетовый
 Purpose,Цель
 Purpose must be one of {0},Цель должна быть одним из следующих значений: {0}
+Purpose of issue,Цель выдачи
 Purposes,Цели
 Purposes Required,Необходимые цели
 Push Notification,Push уведомление
@@ -16667,6 +16793,7 @@ Quality Review Objective,Цель проверки качества
 Quality Review,Обзоры качества,List name
 Quality Review,Обзор качества,Record name
 "Quality actions raised from quality reviews, with corrective or preventive type, date and status.",Корректирующие и превентивные действия по результатам проверок качества с датой и статусом.
+Quantities account for available stock and outstanding linked purchase requests.,Учтены доступные запасы и ожидаемые поступления по связанным заявкам на закупку.
 Quantities are in the BOM row's UOM. The stock UOM equivalent is shown below when it differs.,"Количество указано в единицах измерения строки спецификации. Если складская единица другая, ниже показано пересчитанное количество."
 Quantities updated successfully.,Количество успешно обновлено.
 Quantity,Количество
@@ -16996,6 +17123,7 @@ Receive an email for notifications of these types. Remove a type to stop its ema
 Receive email,Получать письма
 Receive from Customer,Получить от заказчика
 Receive goods,Принять
+Receive goods against an order,Приёмка товара по заказу
 Receive goods from a supplier,Получить товары от поставщика
 Receive parcel {0},Принять посылку {0}
 Received,Получено
@@ -17032,6 +17160,7 @@ Receiving,Получение
 Receiving Return,Получение возвращения
 Receiving Warehouse,Склад приёмки
 Receiving discrepancy,Расхождение при приёмке
+Receiving warehouse,Склад получения
 Recent,Недавно
 Recent Orders,Недавние заказы
 Recent Transactions,Недавние транзакции
@@ -17045,6 +17174,8 @@ Recipient Message And Payment Details,Сообщение получателя и
 Recipient Unsubscribed,Получатель отказался от подписки
 Recipients,Получатели
 Recommended Action,Рекомендуемое действие
+Recommended stock,Рекомендуемый остаток
+Recommended stock cannot be below the minimum.,Рекомендуемый остаток не может быть меньше минимального.
 Reconcile,примирение
 Reconcile All Serial Nos / Batches,Сверить все серийные номера / партии
 Reconcile Effect On,Эффект сверки включен
@@ -17203,6 +17334,7 @@ Refresh Google Sheet,Обновить таблицу Google
 Refresh List,Обновить список
 Refresh Plaid Link,Обновить связь с Plaid
 Refresh Token,Обновить токен
+Refresh anyway,Всё равно обновить
 Refresh models,Ремонт моделей
 Refresh providers,Ремонт поставщиков
 "Refresh the order and check payment, goods and returns.","Обновите заказ и проверьте оплату, движение товара и возвраты."
@@ -17211,6 +17343,7 @@ Refresh the order and check the current waybill.,Обновите заказ и 
 Refresh the order and check the payment status.,Обновите заказ и проверьте статус оплаты.
 Refresh the order and check the remaining quantities.,"Обновите заказ и проверьте, сколько товара осталось принять."
 Refresh to see changes,"Открыть, чтобы увидеть изменения"
+Refreshing this page will discard your unsaved changes.,После обновления страницы несохранённые изменения будут потеряны.
 Refreshing...,Обновление...
 Refreshing,Обновление,Document count in list view
 Refund or Allocation Pending,Ожидается возврат или зачёт средств
@@ -17226,6 +17359,7 @@ Registration Details,Регистрационные данные
 Regular,Стандартный
 "Regular service visits for equipment you sold, planned ahead for the whole contract. See [Maintenance Schedule](https://docs.frappe.io/erpnext/user/manual/en/maintenance-schedule).","Регулярные сервисные визиты для проданного оборудования, запланированные заранее на весь срок договора. См. [График технического обслуживания](https://docs.frappe.io/erpnext/user/manual/en/maintenance-schedule)."
 Regular,Обычный,Font weight
+Rehearse with sample values here. Nothing is sent or saved.,Тренируйтесь здесь на примерах. Данные не отправляются и не сохраняются.
 Reissue payment request,Выставить счёт повторно
 Reject,Отклонить
 Reject to connect your own provider instead.,"Отклоните, чтобы подключить собственного поставщика."
@@ -17319,6 +17453,7 @@ Remove item if charges is not applicable to that item,"Удалить товар
 Remove last column,Удалить последний столбец
 Remove page,Удаление страницы
 Remove page break,Удалить разрыв страницы
+Remove part,Удалить запчасть
 Remove quote,Удаление цитата
 Remove reference,Удаление ссылок
 Remove section,Удалить раздел
@@ -17558,7 +17693,11 @@ Request for Quotation with Item Image,Заявка на цитаты с изоб
 Request for Quotation,Запросы предложений,List name
 Request for Quotation,Запрос предложений,Record name
 Request for Raw Materials,Запрос на сырье
+Request parts for a work order,Запчасти по производственному заказу
+Request parts without a work order,Запчасти без производственного заказа
+Request quantity,В заявку
 Request read receipts for outgoing emails,Запрашивать уведомления о прочтении исходящих писем
+Request sent to warehouse · {0},Заявка отправлена на склад · {0}
 "Request started. If no result appears, check the carrier portal.","Запрос отправлен. Если результат не появится, проверьте его в кабинете перевозчика."
 Request to your server failed.,Запрос к вашему серверу не выполнен.
 Request via Web Form,Заявка через веб-форму
@@ -17756,6 +17895,7 @@ Resume Queue,Резюме Queue
 Resume Run,Резюме Run
 Resume Sending,Возобновление отправки
 Resume Timer,Возобновить таймер
+Resume tutorial,Продолжить инструкцию
 Resync,Ресинк
 Resync started,Ресинк начинается
 Retail & Wholesale,Розничная и оптовая торговля
@@ -17856,6 +17996,7 @@ Review pending imports,Оценка ожидаемых импорта
 Review returns before completion.,Проверьте возвраты перед завершением.
 Review supplier invoice,Проверить счёт поставщика
 Review the Prom.ua order before preparing a draft.,Проверьте порядок Prom.ua перед подготовкой проекта.
+"Review the attached file. For receipt before payment, set deferred payment and the due date. Save changes and submit the order.",Проверьте вложение. Для приёмки до оплаты укажите отсрочку и дату оплаты. Сохраните изменения и проведите заказ.
 Review the existing credit draft for this invoice first.,Сначала проверьте существующий черновик кредит-ноты по этому счёту.
 Review the latest source order in Commerce before submitting this Sales Order.,Перед проведением заказа клиента проверьте последнюю версию исходного заказа в разделе торговли.
 Review the linked invoices in Accounting before issuing a credit.,Перед оформлением кредит-ноты проверьте связанные счета в разделе бухгалтерии.
@@ -18751,6 +18892,7 @@ Sales Register,Книга продаж
 Sales Reports,Отчеты по продажам
 Sales Representative,Торговый представитель
 Sales Return,Возврат от клиента
+Sales Specialist,Менеджер по продажам
 Sales Stage,Этап продажи
 Sales Stage,Этапы продажи,List name
 Sales Stage,Этап продажи,Record name
@@ -18795,6 +18937,7 @@ Same Field is entered more than once,Одно и то же поле вводит
 Same Item,Тот же товар
 Same as what prints,"То же, что и печать"
 Same day,В тот же день
+Same for each warehouse,Одинаково для каждого склада
 Same id updates in place,Такие же обновления на месте
 Same item and warehouse combination already entered.,Такая же комбинация товара и склада уже введена.
 Same item cannot be entered multiple times.,Один продукт нельзя вводить несколько раз.
@@ -18829,6 +18972,7 @@ Save Sorting,Сохранить сортировку
 Save a named version,Скачать названную версию
 Save a waybill on an order awaiting delivery.,"Сохраните ТТН в заказе, по которому ожидается поставка."
 Save and Submit,Сохранить и провести
+Save and refresh,Сохранить и обновить
 Save as Draft,Сохранить как черновик
 Save as Template,Сохранить как шаблон
 Save as snippet,Спасти как снайпер
@@ -18898,6 +19042,7 @@ Scan Returned Items,Сканировать возвращённые товары
 Scan Serial No,Сканировать серийный номер
 Scan Serial Number,Сканировать серийный номер
 Scan barcode for item {0},Сканировать штрих-код для товара {0}
+Scan each barcode or serial number. Check packed quantities and the remaining balance before preparing the delivery draft.,Сканируйте штрихкоды или серийные номера. Перед подготовкой черновика расходной накладной сверьте упакованное количество и остаток.
 "Scan mode enabled, existing quantity will not be fetched.","Режим сканирования включен, существующее количество не будет загружено."
 Scan or enter an item barcode or serial number.,Отсканируйте или введите штрихкод товара либо серийный номер.
 Scan the QR Code and enter the resulting code displayed.,Отсканируйте QR-код и введите полученный код.
@@ -19006,11 +19151,15 @@ Search Term Param Name,Название параметра поискового 
 Search Type,Тип поиска
 Search account...,Поиск счета...
 Search agents…,Поисковые агенты...
+"Search by code or name first. If there is no match, click Add Item.","Сначала проверьте код или название в поиске. Если товара нет, нажмите «Добавить товар»."
 "Search by customer name, phone, email.","Поиск по имени клиента, телефону, электронной почте."
 Search by filename or extension,Поиск по имени или расширению файла
 Search by invoice id or customer name,Поиск по идентификатору счета или имени клиента
 "Search by item code, serial number or barcode","Поиск по коду товара, серийному номеру или штрих-коду"
 Search by label or field name,Поиск по маркировке или названию поля
+"Search by request, order, purpose or part","Поиск по заявке, заказу, цели или детали"
+"Search by request, work order or part","Поиск по заявке, заказу или детали"
+"Search by request, work order or part. Check the source and production warehouses. Only outstanding requests appear.","Найдите заявку по номеру, заказу или детали. Сверьте склад выдачи и производственный склад. Здесь только невыполненные заявки."
 Search chats,Поиск чат
 Search chats…,Поисковые чаты...
 Search company...,Поиск организации...
@@ -19181,6 +19330,7 @@ Select Possible Supplier,Выбор возможного поставщика
 Select Print Format,Выберите формат печати
 Select Quantity,Выберите количество
 Select Report,Выберите отчет
+Select Send for payment once. Deferred orders enter the payment queue automatically on submission. Track progress in Buying → Order status.,Один раз нажмите «Передать на оплату». При отсрочке проведённый заказ автоматически попадает в очередь на оплату. Следите за ним в разделе Закупки → Статус заказов.
 Select Serial No,Выбрать серийный номер
 Select Serial and Batch,Выбрать серийный номер и партию
 Select Shipping Address,Выбрать адрес доставки
@@ -19191,12 +19341,14 @@ Select Target Warehouse,Выберите целевое хранилище
 Select Time,Выбрать время
 Select Time Zone,Выберите часовой пояс
 Select Transaction,Выберите транзакцию
+Select Transfer stock on Stock → Home. The type is set to Material Transfer.,На странице Склад → Главная нажмите «Переместить». Тип «Перемещение товаров» заполнится автоматически.
 "Select Trusted and click Continue, then click Finish on the review screen","Выберите «Доверенный», нажмите «Продолжить», а на экране проверки — «Завершить»"
 "Select Trusted and click Continue, then click Finish on the review screen.","Выберите «Доверенный», нажмите «Продолжить», а на экране проверки — «Завершить»."
 Select View,Выбрать вид
 Select Vouchers to Match,Выберите документы для сопоставления
 Select Warehouse...,Выберите cклад...
 Select Warehouses to get Stock for Materials Planning,Выбрать склады для получения запасов для планирования материалов
+Select Without a work order for a repair or a one-off issue.,Для ремонта или разовой выдачи выберите «Без заказа».
 Select Workflow,Выберите рабочий процесс
 Select Workspace,Выберите рабочую область
 Select a BOM to see every level of it,"Выберите спецификацию, чтобы увидеть все ее уровни"
@@ -19234,6 +19386,7 @@ Select a transaction to match and reconcile with vouchers,Выберите тр�
 Select a valid Sales Order row for Item {0}.,Выберите валидный ряд заказов продажи для товара {0}.
 Select a valid Sender Field for creating documents from Email,Выберите действительное поле отправителя для создания документов из электронной почты
 Select a valid Subject field for creating documents from Email,"Выберите действительное поле ""Тема"" для создания документов из электронной почты"
+Select a work order,Выберите производственный заказ
 Select account,Выберите счёт
 Select all,Выбрать все
 Select an Image,Выберите изображение
@@ -19295,6 +19448,7 @@ Select the customer or supplier.,Выберите клиента или пост
 Select the date,Выбрать дату
 Select the date and your timezone,Выберите дату и часовой пояс
 Select the differences to fix.,Выберите различия для исправления.
+Select the first part by code or name.,Найдите первую запчасть по коду или названию и выберите её.
 Select the group first to filter the applicable withholding categories below.,"Сначала выберите группу, чтобы отфильтровать применимые категории удержания ниже."
 Select the items to order first.,Сначала отметьте товары для заказа.
 Select the label after which you want to insert new field.,"Выберите метку, после которой вы хотите вставить новое поле."
@@ -19409,6 +19563,9 @@ Send the supplier invoice to accounting before payment.,Перед оплато�
 Send this notification's content from an Email Template instead of Subject/Message.,Брать содержимое уведомления из шаблона письма вместо полей темы и сообщения.
 "Send this notification's content from an Email Template instead of Subject/Message. Also used for the bell if Send System Notification is checked. The template is looked up fresh on every send, so editing it later changes what gets sent here too.","Отправляйте содержимое этого уведомления из шаблона электронного письма вместо Темы/Сообщения. Также используется для колокольчика, если отмечено «Отправить системное уведомление». Шаблон загружается заново при каждой отправке, поэтому его последующее изменение влияет и на то, что отправляется здесь."
 Send to Subcontractor,Отправить субподрядчику
+Send to purchasing,Отправить в отдел закупок
+Send to warehouse,Отправить на склад
+"Send to warehouse submits the request immediately. Check the register for quantities requested, issued and still outstanding.","«Отправить на склад» сразу проводит заявку. В списке сверьте, сколько запрошено, выдано и осталось выдать."
 Send unsubscribe message in email,Отправьте сообщение об отказе от подписки в электронном письме
 Send with Attachment,Отправить с вложением
 Send your first invoice,Отправьте первый счет-фактуру
@@ -19422,6 +19579,7 @@ Sender Name Field,Поле имени отправителя
 Sendgrid,Sendgrid
 Sending,Отправка
 Sending Email,Отправка электронной почты
+Sending submits the request for review by the purchasing team.,После отправки заявка будет проведена и передана на рассмотрение отдела закупок.
 Sent,Отправил
 Sent Folder Name,Имя отправленной папки
 Sent On,Отправлено
@@ -19575,6 +19733,7 @@ Service Address,Адрес обслуживания
 Service Cost Per Qty,Стоимость услуги за единицу товара
 Service Day,День обслуживания
 Service End Date,Дата окончания обслуживания
+Service Engineer,Сервисный инженер
 Service Expense Account,Счет расходов по услугам
 Service Expense Total Amount,Общая сумма расходов на обслуживание
 Service Expenses,Расходы на обслуживание
@@ -19711,6 +19870,7 @@ Set one primary email address for this supplier.,Укажите один осн�
 Set only once,Устанавливается только один раз
 Set quantity of process loss item:,"Установить количество товара, потерянного в процессе:"
 Set rate of sub-assembly item based on BOM,Установить цену подсборки на основе спецификации (BOM)
+Set recommended stock manually,Указать рекомендуемый остаток вручную
 Set route variable values here to preview page data,Настройка маршрутных переменных значений здесь для предварительного просмотра данных страницы
 Set size in MB,Установленный размер в МБ
 Set targets Item Group-wise for this Sales Person.,Установите целевые показатели по группам товаров для этого продавца.
@@ -19940,6 +20100,7 @@ Shortage,Не хватает
 Shortage Qty,Нехватка Кол-во
 Shortcut,Краткость
 Shortcuts,Ярлыки
+Shortfall,Не хватает
 Show,Показать
 Show Absolute Datetime in Timeline,Показать абсолютную дату и время на временной шкале
 Show Absolute Values,Показать абсолютные значения
@@ -20308,6 +20469,7 @@ Some of the features might not work in your browser. Please update your browser 
 Some required Company details are missing. You don't have permission to update them. Please contact your System Manager.,Отсутствуют некоторые обязательные данные о компании. У вас нет прав на их обновление. Обратитесь к своему системному администратору.
 Some sections could not be calculated. The error is in the Error Log.,Некоторые разделы не могут быть рассчитаны. ошибка находится в записи ошибок.
 Some settings tabs may not load. Please refresh the page.,"Некоторые клавиши настройки могут не загружать. пожалуйста, обновляйте страницу."
+Some stock balances are unavailable. Check the blank lines before issuing parts.,Некоторые остатки недоступны. Перед выдачей проверьте незаполненные строки.
 Someone saved this sidebar after you opened it. Reload it and make your change again.,"Пока вы редактировали боковую панель, кто-то сохранил изменения. Перезагрузите панель и внесите изменения ещё раз."
 Someone who can log in to your site.,"Пользователь, который может входить на ваш сайт."
 Someone who might buy from you.,"Кто-то, кто может купить у вас."
@@ -20362,7 +20524,7 @@ Source Stock Entry (Manufacture),Исходное движение ТМЦ (Пр�
 Source Stock Entry {0} has no finished goods quantity,Исходное движение ТМЦ {0} не содержит количества готовой продукции
 Source Text,Исходный текст
 Source Type,Источник Тип
-Source Warehouse,Склад источник
+Source Warehouse,Склад отправления
 Source Warehouse Address,Адрес исходного склада
 Source Warehouse Address Link,Ссылка на адрес исходного склада
 Source Warehouse is mandatory for the Item {0}.,Исходный склад является обязательным для товара {0}.
@@ -20372,6 +20534,7 @@ Source Work Order,Исходный производственный заказ
 Source and Target Location cannot be same,Источник и целевое местоположение не могут быть одинаковыми
 Source and target warehouse cannot be same for row {0},Склад-источник и целевой склад не могут совпадать в строке {0}
 Source and target warehouse must be different,Исходный и целевой склад должны быть разными
+Source issue request,Заявка на выдачу
 Source of Funds (Liabilities),Источник финансирования (обязательства)
 Source order changed after a Sales Order was created.,Источник заказа изменился после создания Продажного заказа.
 Source type,Тип источника
@@ -20393,10 +20556,12 @@ Spacer,Разделитель
 Spacing,Пространство
 Spacing (mm),Отступы (мм)
 Spam,Спам
+Spare parts,Запчасти
 SparkPost,SparkPost
 Spawns actions in a background job,Создает действия в фоновом режиме
 Special Characters are not allowed,Специальные символы не допускаются
 "Special Characters except '-', '#', '.', '/', '{{' and '}}' not allowed in naming series {0}","Специальные символы, кроме '-', '#', '.', '/', '{{' and '}}', не допускаются в серии имен {0}"
+Specific warehouse,Отдельный склад
 "Specify a custom timeout, default timeout is 1500 seconds","Укажите пользовательский тайм-аут, по умолчанию он составляет 1500 секунд"
 "Specify the domains or origins that are permitted to embed this form. Enter one domain per line (e.g., https://example.com). If no domains are specified, the form can only be embedded on the same origin.","Укажите домены или источники, которым разрешено встраивать эту форму. Укажите по одному домену в строке (например, https://example.com). Если домены не указаны, форма может быть встроена только в один источник."
 Speed,Скорость
@@ -20724,6 +20889,7 @@ Stock account where inventory value for this item will be tracked,"Складс�
 Stock and Account Value Comparison,Сравнение стоимости запасов с данными бухгалтерского учёта
 Stock and Manufacturing,Запасы и производство
 Stock availability,Наличие товаров
+Stock balance unavailable,Остаток недоступен
 Stock cannot be reserved in group warehouse {0}.,Запас не может быть зарезервирован на групповом складе {0}.
 Stock cannot be reserved in the group warehouse {0}.,Запас не может быть зарезервирован на групповом складе {0}.
 Stock cannot be updated against the following Delivery Notes: {0},Запасы не могут быть обновлены по следующим накладным: {0}
@@ -20928,6 +21094,7 @@ Submit another response,Отправить еще один ответ,Button in 
 Submit button label,Ярлык кнопки отправки
 Submit it to finish this step.,"Поставьте его, чтобы завершить этот шаг."
 Submit on Creation,Отправить при создании
+Submit only after review. Confirm in the dialog if authorized. Posting changes real records.,"После проверки проведите документ и подтвердите действие в окне, если у вас есть права. Это изменит реальные данные."
 Submit the Delivery Note before preparing a waybill.,Перед оформлением ТТН проведите отгрузку.
 Submit the stock return before preparing a credit note.,"Проведите возврат товара, прежде чем оформлять кредит-ноту."
 Submit this Work Order for further processing.,Утвердите этот рабочий заказ для дальнейшей обработки.
@@ -21119,6 +21286,7 @@ Supplier Scorecard,Оценочная карта поставщика,Record nam
 Supplier Specific Items,Специфические товары поставщика
 Supplier Type,Тип поставщика
 Supplier Warehouse,Склад поставщика
+Supplier category,Категория поставщика
 Supplier country,Страна поставщика
 Supplier delivers to Customer,Поставщик доставляет клиенту
 Supplier invoice file,Файл счёта поставщика
@@ -21290,7 +21458,7 @@ Target Location is required for transferring Asset {0},Для передачи �
 Target Location is required while receiving Asset {0},При получении Актива требуется указание Целевого местоположения {0}
 Target On,Целевая На
 Target Qty,Плановое количество
-Target Warehouse,Склад готовой продукции
+Target Warehouse,Склад назначения
 Target Warehouse Address,Адрес склада назначения
 Target Warehouse Address Link,Ссылка на адрес склада назначения
 Target Warehouse Reservation Error,Ошибка резервирования целевого склада
@@ -21849,6 +22017,8 @@ The report you requested has been generated.<br><br>Click here to download:<br><
 The reposting data file {0} is corrupted. Resuming this repost without it would silently skip the affected transactions during GL reposting. Restart the repost to regenerate it.,Файл повторного проведения {0} повреждён. При продолжении связанные транзакции будут пропущены в главной книге без предупреждения. Запустите повторное проведение заново для создания файла.
 The reposting data file {0} is missing. Resuming this repost without it would silently skip the affected transactions during GL reposting. Restart the repost to regenerate it.,Файл повторного проведения {0} отсутствует. При продолжении связанные транзакции будут пропущены в главной книге без предупреждения. Запустите повторное проведение заново для создания файла.
 The request could not be completed. Check your connection and try again.,Не удалось выполнить запрос. Проверьте соединение и повторите попытку.
+"The request is for 10 parts. Try issuing 6, then change the quantity to see how many remain.","В заявке 10 деталей. Попробуйте выдать 6, затем измените количество и проверьте остаток."
+The requested quantity cannot exceed the outstanding demand.,Укажите количество от нуля до остатка потребности.
 The reserved stock will be released when you update items. Are you certain you wish to proceed?,Обновление товаров приведет к освобождению резервированного запаса. Вы точно хотите продолжить?
 The reserved stock will be released. Are you certain you wish to proceed?,"Товар будет снят из резерва. Вы уверены, что хотите продолжить операцию?"
 The reset password link has been expired,Срок действия ссылки для сброса пароля истек
@@ -21880,6 +22050,7 @@ The serial numbers and batches moved in a transaction.,Серийные номе
 The service agents use to search the web.,Службеные агенты используют для поиска сайта.
 The session's agent is disabled.,Агент этого сеанса отключён.
 The session's owner is disabled.,Учётная запись владельца сеанса отключена.
+The shared total replaces individual minimums until you change the scope.,"Пока действует общий минимум, отдельные значения для складов не учитываются."
 The shareholder does not belong to this company,Акционер не принадлежит к этой компании
 The shares already exist,Акции уже существуют
 The shares don't exist with the {0},Акций не существует с {0}
@@ -22259,6 +22430,7 @@ This receipt covers all remaining goods. Clear the partial receipt checkbox or r
 This report shows all entries in the system where the <strong>clearance date is before the posting date</strong> which is incorrect.,"В этом отчёте отображаются все записи в системе, у которых <strong>дата клиринга раньше даты проведения</strong>, что является ошибкой."
 This report was generated on {0},Этот отчет был создан на сайте {0}
 This report was generated {0}.,Этот отчет был создан на сайте {0}.
+This request has changed. Refresh the list before issuing parts.,Заявка изменилась. Перед выдачей обновите список.
 This request has not yet been approved by the user.,Этот запрос еще не был одобрен пользователем.
 This restores the classic layout backup and discards the converted layout. Continue?,Это восстановит резервную копию классического макета и отбросит преобразованный макет. Продолжить?
 This revision has the same parts as {0}.,"Эта ревизия имеет те же части, что и {0}."
@@ -22348,6 +22520,7 @@ Thumbnail URL,URL-адрес миниатюры
 Thumbs rating the user gave this response.,Thumbs рейтинг пользователь дал этот ответ.
 Thursday,Четверг
 Tick Last Step on the step that makes {0}. Its Output Item must be {0}.,"Последний шаг на шаг, который делает {0}Его исходный элемент должен быть {0}."
+"Tick the products to order. Check the suggested quantities. If none are available, review your filters and minimums.","Отметьте нужные товары. Проверьте количество к закупке. Если выбирать нечего, проверьте фильтры и минимальные остатки."
 Tick this on the step that makes this BOM's own item. The other steps make in-between items.,"Нажмите это на шаг, который делает этот BOM собственным предметом. Другие шаги делают в-между предметами."
 Tier Name,Название уровня
 Time,Время
@@ -22769,6 +22942,7 @@ Total Weight (kg),Общий вес (кг)
 Total Working Hours,Общее количество рабочих часов
 Total Working Time,Общее время работы
 Total Workstation Time (In Hours),Общее время рабочего места (в часах)
+Total across warehouses,Суммарно для всех складов
 Total allocated percentage for sales team should be 100,Всего выделено процент для отдела продаж должен быть 100
 Total contribution percentage should be equal to 100,Общий процент взносов должен быть равен 100
 Total cost,Общая стоимость
@@ -22891,6 +23065,7 @@ Transfer Recorded,Перемещение записано
 Transfer Status,Статус передачи
 Transfer Type,Тип передачи
 Transfer and Issue,Передача и выдача
+Transfer between warehouses,Перемещение между складами
 Transfer materials for Work Order {0} from its Job Cards.,Передача материалов для трудового заказа {0} С его карты работы.
 Transfer stock,Переместить
 Transferred,Перемещено
@@ -22995,6 +23170,7 @@ Turn on,Обратитесь к
 Turnover Ratios,Коэффициенты оборачиваемости
 "Turns stock items or services into an asset, or one asset into another.",Преобразует товары со складским учётом или услуги в основное средство либо одно основное средство в другое.
 Turns text into vectors for Knowledge's search. Not offered in chats.,Переводит текст в векторы для поиска знаний. не предлагается в чатах.
+Tutorial step {0} of {1},Шаг {0} из {1}
 Twice Daily,Дважды в день
 Two Factor Authentication,Двухфакторная аутентификация
 Two Factor Authentication method,Метод двухфакторной аутентификации
@@ -23014,6 +23190,7 @@ Type of financial statement this template generates,"Тип финансовог
 Type something in the search box to search,Введите что-нибудь в поле поиска для поиска
 Type something...,Тип чего-то
 "Type text, / for a field","Тип текста, / для поля"
+Type the example,Введите образец
 Type title,Название типа
 Type your reply here...,Введите свой ответ здесь...
 Type {0} or more characters for results.,Введите {0} или более символов для отображения результатов.
@@ -23267,6 +23444,7 @@ Unreconciled Entries,Несогласованные записи
 Unreconciled Transactions,Несверенные транзакции
 Unreconciled,Несверенный,Bank Transaction
 Unregistered automation event: {0},Нерегистрированный автоматический процесс: {0}
+Unrequested quantity,Ещё не заказано
 Unreserve,Отменить резерв
 Unreserve Stock,Отменить резервный запас
 Unreserve for Raw Materials,Не резервировать материалы
@@ -23368,6 +23546,7 @@ Update Value,Обновить значение
 Update existing Price List Rate,Обновить существующую цену по прайс-листу
 Update from Frappe Cloud,Обновление от Frappe Cloud
 Update latest price in all BOMs,Обновить актуальную цену во всех спецификациях
+Update ready,Обновление готово
 Update stock must be enabled for the purchase invoice {0},Для счета-фактуры на покупку необходимо включить обновление запасов {0}
 Update the modified timestamp on new communications received in Lead & Opportunity.,"Обновите измененную временную метку для новых сообщений, полученных в разделе «Лиды и возможности»."
 Update timestamp on new communication,Обновить временную метку при новом сообщении
@@ -23448,6 +23627,7 @@ Use Company Default Round Off Cost Center,Использовать станда�
 Use Company default Cost Center for Round off,Использовать центр затрат компании по умолчанию для округления
 Use Copy,Использовать копию
 Use Default Warehouse,Использовать склад по умолчанию
+Use Fill from available stock or enter quantities manually. Check the amounts before confirming. Issuing 6 of 10 leaves 4.,Нажмите «Заполнить по наличию» или введите количество вручную. Проверьте его перед подтверждением. После выдачи 6 из 10 останется 4.
 Use First Day of Period,Используйте первый день менструации
 Use Google Maps Direction API to calculate estimated arrival times,Используйте API Google Maps Direction для расчета предполагаемого времени прибытия
 Use Google Maps Direction API to optimize route,Используйте API Google Maps Direction для оптимизации маршрута
@@ -23816,6 +23996,7 @@ Verify Email,Подтвердить Email
 Verify Monobank Payment,Проверить оплату через monobank
 Verify Password,Проверка пароля
 Verify all values against the original. Only selected items are included. Enter missing values manually.,Сверьте данные с оригиналом. В заказ войдут только отмеченные товары. Заполните пропуски вручную.
+"Verify both warehouses. Enter the quantities needed now, up to the unrequested balance. Use zero to skip a part.",Сверьте оба склада. Введите нужные количества в пределах незапрошенного остатка. Для пропуска детали введите ноль.
 Version,Версия
 Version History,Версия История
 Version Updated,Обновленная версия
@@ -23988,20 +24169,28 @@ Waiting {0} seconds,ждать {0} секунды
 Walk In,Без записи
 Want to discuss?,Хотите обсудить?
 Warehouse,Склад
+Warehouse Accounting,Бухгалтер
 Warehouse Capacity Summary,Сводка по вместимости склада
 Warehouse Capacity for Item '{0}' must be greater than the existing stock level of {1} {2}.,Вместимость склада для товара «{0}» должна быть больше существующего уровня запасов {1} {2}.
+Warehouse Clerk,Кладовщик
 Warehouse Contact Info,Контактная информация склада
 Warehouse Core,Склад
 Warehouse Defaults,Настройки склада по умолчанию
 Warehouse Detail,Подробности склада
 Warehouse Details,Подробности склада
 Warehouse Disabled?,Склад отключен?
+Warehouse Manufacturing,Руководитель производства
 Warehouse Mismatch,Запчасти Mismatch
 Warehouse Name,Название склада
 Warehouse Operation Log,Журнал складских операций
 Warehouse Operation Log,Журналы складских операций,List name
 Warehouse Operation Log,Журнал складских операций,Record name
+Warehouse Operations Manager,Руководитель операций
+Warehouse Purchasing,Менеджер по закупкам
+Warehouse Sales,Менеджер по продажам
+Warehouse Service,Сервисный инженер
 Warehouse Settings,Настройки склада
+Warehouse Staff,Кладовщик
 Warehouse Stock Summary,Сводка остатков по складам
 Warehouse Type,Тип склада
 Warehouse Type {0} is required by the system and cannot be deleted,Тип складов {0} требуется системой и не может быть удален
@@ -24026,6 +24215,7 @@ Warehouse {0} is a group warehouse,Складка {0} Это групповый 
 "Warehouse {0} is not allowed for Sales Order {1}, it should be {2}","Склад {0} не допускается для заказа на продажу {1}, он должен быть {2}"
 "Warehouse {0} is not linked to any account, please mention the account in the warehouse record or set default inventory account in company {1}.","Склад {0} не привязан ни к одному счету, пожалуйста, укажите счет в записи склада или установите счет инвентаризации по умолчанию в компании {1}."
 Warehouse {0} must be an enabled warehouse that is not a group.,"Складка {0} Он должен быть аккуратным складом, который не является группой."
+Warehouse · issue parts to production,Склад · выдача запчастей в производство
 Warehouse: {0} does not belong to {1},Склад: {0} не принадлежит {1}
 Warehouse,Склады,List name
 Warehouse,Склад,Record name
@@ -24323,6 +24513,7 @@ When this was entered the value per unit after it was {0}. It is {1} now.,На �
 Where,Где
 Where a web address entry goes. A URL row has no shell and is gated by nothing.,Где входит вход веб-адреса. URL-режим не имеет шейла и не покрывается ничем.
 "Where an item is used: as BOM component, output or secondary item, in Product Bundles, subcontracting BOMs, as a variant and as an alternative item.","Использование товара в спецификациях как компонента, продукции или побочного товара, в комплектах, субподряде, вариантах и заменах."
+Where are transfers?,Где найти перемещения?
 Where each detail goes when you print on your bank's cheque.,"Где каждый деталь идет, когда вы печатаете на чек вашего банка."
 Where your leads come from.,Откуда приходят твои лиды.
 "Where your purchase orders stand: to receive, to bill, or done.","Где ваши заказы на покупку стоят: получать, сдать счёт или сделать."
@@ -24399,6 +24590,7 @@ Within 3 days,В течение 3 дней
 Within 4 days,В течение 4 дней
 Within 5 days,В течение 5 дней
 Within estimate,Внутри оценки
+Without a work order,Без заказа
 Won Opportunities,Выигранные возможности
 Won Opportunity (Last 1 Month),Выигранная возможность (за последний месяц)
 Work Done,Работа выполнена

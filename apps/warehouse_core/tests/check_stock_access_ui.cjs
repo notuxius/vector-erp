@@ -25,6 +25,24 @@ const labels = {
             assert.deepEqual(await page.evaluate(() =>
                 [frappe.boot.lang, cur_frm.doc.name, cur_frm.doc.purpose, !!cur_frm.toolbar.can_cancel()]),
                 [lang, "TRAIN-SERVICE-ISSUE", "Material Issue", false]);
+            // Exercise create-only field rendering without giving the shared demo account a new role.
+            assert.deepEqual(await page.evaluate(async () => {
+                await frappe.model.with_doctype("Item");
+                const cached = frappe.perm.doctype_perm;
+                const previous = cached.Item;
+                try {
+                    cached.Item = [{read: 1, create: 1, write: 0}];
+                    const doc = {doctype: "Item", __islocal: 1};
+                    const status = () => frappe.perm.get_field_display_status({fieldname: "item_code"}, doc);
+                    const allowed = status();
+                    const unchanged = frappe.perm.get_perm("Item")[0].write;
+                    cached.Item[0].create = 0;
+                    return [allowed, unchanged, status()];
+                } finally {
+                    if (previous) cached.Item = previous;
+                    else delete cached.Item;
+                }
+            }), ["Write", 0, "Read"]);
             assert.deepEqual(errors, []);
             await page.close();
         }

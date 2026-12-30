@@ -1,0 +1,10 @@
+{
+ "doctype": "Page",
+ "name": "production-requests",
+ "page_name": "production-requests",
+ "module": "Warehouse Core",
+ "title": "Issue requests",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [{"role": "Manufacturing User"}, {"role": "Manufacturing Manager"}]
+}

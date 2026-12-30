@@ -28,6 +28,57 @@
     order: 1;
 }
 
+@media (max-width: 639px) {
+    .modal-footer.vector-update-actions,
+    .vector-update-actions .standard-actions {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+    .vector-update-actions > div,
+    .vector-update-actions .es-button {
+        width: 100%;
+        margin: 0;
+    }
+    .vector-update-actions .standard-actions .es-button { margin: 0; }
+    .vector-update-actions .es-button { min-height: 44px; }
+    .vector-update-actions .es-button > .icon { margin-inline: 0 !important; }
+}
+
+/* Keep the update beside the support launcher and below transient notices. */
+.es-toast.vector-update-ready {
+    order: 1;
+    align-self: flex-end;
+    margin: 0 72px 16px 0;
+    min-width: 0;
+    padding: 8px 10px 8px 14px;
+    gap: 8px;
+}
+.vector-update-ready .es-toast__action {
+    margin: 0;
+    color: inherit;
+    background: rgb(128 128 128 / 25%);
+    --icon-stroke: currentColor;
+}
+.vector-update-ready .es-toast__action:hover { background: rgb(128 128 128 / 45%); }
+body.modal-open .vector-update-ready { display: none; }
+@media screen {
+    /* Let the last fields scroll clear of the persistent notification. */
+    body:has(.vector-update-ready) .main-section > #body { padding-bottom: 84px; }
+}
+@media (max-width: 767px) {
+    .es-toast.vector-update-ready {
+        margin: 0 66px calc(4px + env(safe-area-inset-bottom)) 0;
+        max-width: calc(100vw - 90px);
+        padding: 4px 6px 4px 10px;
+    }
+    .vector-update-ready .es-toast__action { height: 40px; }
+    body.has-mobile-nav .vector-update-ready { margin-bottom: calc(4px + var(--desk-mobile-nav-height)); }
+}
+@media print {
+    .es-toast.vector-update-ready { display: none; }
+}
+
 .vector-error-feedback > [role="status"]:not(:empty) {
     margin-bottom: 8px;
 }
