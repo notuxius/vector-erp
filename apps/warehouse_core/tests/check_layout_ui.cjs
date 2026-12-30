@@ -280,6 +280,11 @@ const base = "http://localhost:" + httpPort;
             assert((await header.innerText()).includes(customer));
 
             await visit("stock/item/view/report", ".dt-row-0");
+            // The first row can render before the header's ResizeObserver updates the report height.
+            await page.waitForFunction(() => {
+                const main = document.querySelector(".main-section");
+                return main.scrollHeight === main.clientHeight;
+            });
             assert(await page.locator(".main-section").evaluate(el => el.scrollHeight === el.clientHeight),
                 "Report View must fit below the header");
             await checkHeading(".dt-row-header", ".dt-cell--col-2 .dt-cell__content");
