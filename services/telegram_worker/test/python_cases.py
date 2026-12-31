@@ -16,7 +16,7 @@ original = Engine.handle
 def capture(self, message, callback=None):
     case = {"state": copy.deepcopy(self.s), "message": copy.deepcopy(message),
             "callback": copy.deepcopy(callback), "chatId": self.chat_id,
-            "customer": copy.deepcopy(self.customer)}
+            "customer": copy.deepcopy(self.customer), "news_items": self.c.get("news_items", [])}
     submit = self.submit
     def wrapped(draft, summary):
         try:

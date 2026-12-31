@@ -420,7 +420,8 @@ class BotCase(unittest.TestCase):
 
     def test_commands_stay_visible_while_news_content_follows_subscription(self):
         api, menus = self.menu_client()
-        title = self.content["news_items"][0]["title"]
+        title = "Оновлення каталогу"
+        self.content["news_items"] = [{"date": "2026-10-31", "title": title, "body": "Нові моделі"}]
 
         def check(subscribed, draft=False):
             dispatch(self.store, api)

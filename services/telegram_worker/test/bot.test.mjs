@@ -647,7 +647,7 @@ test('all Python engine behavior is preserved, including existing saved drafts a
   const cases = JSON.parse(run.stdout); assert.ok(cases.length > 200);
   for (const [index, c] of cases.entries()) {
     const s = structuredClone(c.state);
-    const e = new Engine(content, s, c.chatId, (draft, summary) => {
+    const e = new Engine({ ...content, news_items: c.news_items }, s, c.chatId, (draft, summary) => {
       if (c.limited) throw new RequestLimit();
       assert.deepEqual(draft, c.submission.draft); assert.equal(summary, c.submission.summary); return c.submission.number;
     }, structuredClone(c.customer));
@@ -787,7 +787,9 @@ test('subscriptions require explicit consent, survive expiry and restart, and re
 });
 
 test('commands stay visible while news content follows subscription through drafts, expiry and opt out', async () => {
-  const store = fresh(), title = content.news_items[0].title;
+  const title = 'Оновлення каталогу';
+  const news_items = [{ date: '2026-10-31', title, body: 'Нові моделі' }];
+  const store = new Store(new DB(), { ...content, news_items }, -456);
   const lastText = async () => JSON.parse((await store.sql("SELECT payload FROM outbox WHERE method='sendMessage' ORDER BY id DESC LIMIT 1").first()).payload).text;
   const check = async (subscribed, draft = false) => {
     const menus = await store.sql("SELECT payload FROM outbox WHERE method='setMyCommands' AND chat_id=123 AND status='pending'").all();
